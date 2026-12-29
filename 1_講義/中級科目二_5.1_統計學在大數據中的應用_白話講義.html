@@ -1,0 +1,171 @@
+<!doctype html><html lang="zh-Hant-TW"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1"><title>中級科目二 5.1：統計學在大數據中的應用｜白話講義</title>
+<style>
+:root{--bg:#fbfaf7;--fg:#1f2328;--muted:#5b6470;--line:#d9d6cf;--card:#fff;
+--eg:#eef6ff;--egb:#3b82f6;--key:#ecfdf3;--keyb:#16a34a;--mix:#fff7e6;--mixb:#d97706;
+--sup:#f5f0ff;--supb:#7c3aed;--err:#fff0f0;--errb:#dc2626;--note:#f3f4f6;--noteb:#6b7280}
+@media screen and (prefers-color-scheme:dark){:root{--bg:#16181c;--fg:#e6e6e6;--muted:#a0a7b1;--line:#353a42;--card:#1e2126;
+--eg:#172437;--key:#132a1d;--mix:#2c2210;--sup:#231a36;--err:#331717;--note:#24272c}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:17px/1.8 "Microsoft JhengHei","Noto Sans TC","PingFang TC",sans-serif}
+.wrap{max-width:900px;margin:0 auto;padding:24px 16px 80px}
+h1{font-size:1.7em;margin:.2em 0}
+h2{font-size:1.4em;margin:0 0 .3em;padding-bottom:.3em;border-bottom:3px solid var(--fg)}
+h3{font-size:1.15em;margin:1.4em 0 .4em}
+.ch{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:20px 22px;margin:28px 0}
+.supch{border:2px dashed var(--supb)}
+.src{color:var(--muted);font-size:.9em;margin-top:0}
+table{border-collapse:collapse;width:100%;margin:.6em 0;font-size:.95em;display:block;overflow-x:auto}
+th,td{border:1px solid var(--line);padding:6px 9px;vertical-align:top;text-align:left}
+th{background:var(--note)}
+.eg,.key,.mix,.sup,.err,.note,.formula{border-left:5px solid;border-radius:8px;padding:10px 14px;margin:14px 0}
+.eg{background:var(--eg);border-color:var(--egb)}
+.key{background:var(--key);border-color:var(--keyb)}
+.mix{background:var(--mix);border-color:var(--mixb)}
+.sup{background:var(--sup);border-color:var(--supb)}
+.err{background:var(--err);border-color:var(--errb)}
+.note{background:var(--note);border-color:var(--noteb);font-size:.92em}
+.formula{background:var(--note);border-color:var(--fg);font-family:Consolas,monospace}
+.eg>b:first-child,.key>b:first-child,.mix>b:first-child,.sup>b:first-child,.err>b:first-child{display:block;margin-bottom:4px}
+.flow{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:10px 0}
+.flow span{background:var(--note);border:1px solid var(--line);border-radius:20px;padding:3px 12px}
+.flow span+span::before{content:"→ ";color:var(--muted)}
+.legend span{display:inline-block;margin:3px 6px 3px 0;padding:1px 10px;border-left:5px solid;border-radius:4px;font-size:.9em}
+nav ul{list-style:none;padding-left:0;columns:2;column-gap:28px}@media(max-width:640px){nav ul{columns:1}}
+nav li{break-inside:avoid}nav .pt{font-weight:bold;margin-top:8px}
+.ch,.part{scroll-margin-top:56px}.part h2{border:none;background:var(--fg);color:var(--bg);padding:8px 16px;border-radius:8px;margin:44px 0 0}
+.tag{display:inline-block;background:var(--note);border:1px solid var(--line);border-radius:10px;padding:0 8px;margin-right:6px;font-size:.9em;color:var(--fg)}
+.qs{margin-top:22px;border-top:2px solid var(--line);padding-top:8px}
+.q{border:1px solid var(--line);border-radius:10px;padding:10px 14px;margin:12px 0}
+.q .meta{color:var(--muted);font-size:.85em}
+.q ol{list-style:upper-alpha;margin:.3em 0}
+details summary{cursor:pointer;color:var(--egb);font-weight:bold}
+.ans{margin:.4em 0 0;padding:8px 12px;background:var(--key);border-radius:6px}
+.toolbar{position:sticky;top:0;background:var(--bg);padding:6px 0;z-index:2;display:flex;gap:8px;flex-wrap:wrap}
+button{font:inherit;font-size:.9em;padding:4px 12px;border:1px solid var(--line);border-radius:6px;background:var(--card);color:var(--fg);cursor:pointer}
+.foot{color:var(--muted);font-size:.85em}
+h3{scroll-margin-top:56px}
+.bm{font-size:.7em;padding:1px 8px;margin-left:10px;vertical-align:middle;color:var(--muted);font-weight:normal}
+.bm.on{background:var(--key);border-color:var(--keyb);color:var(--fg)}
+#resume{background:var(--eg);border-color:var(--egb)}#resume:disabled{opacity:.5;cursor:default}
+.fig{margin:18px 0;overflow-x:auto}.fig svg{display:block;width:100%;min-width:600px;height:auto;font-family:inherit}
+.fig figcaption{text-align:center;color:var(--muted);font-size:.88em;margin-top:4px}
+.fig .t{fill:var(--fg)}.fig .mu{fill:var(--muted)}.fig .tb{fill:var(--egb)}
+.fig .ln{stroke:var(--fg);stroke-width:2;fill:none}.fig .ln1{stroke:var(--muted);stroke-width:1;fill:none}.fig .dash{stroke-dasharray:6 4}
+.fig .b0{fill:var(--card);stroke:var(--line);stroke-width:1.5}.fig .hol{fill:var(--card);stroke:var(--fg);stroke-width:1.5}
+.fig .b1{fill:var(--eg);stroke:var(--egb);stroke-width:1.5}.fig .b2{fill:var(--key);stroke:var(--keyb);stroke-width:1.5}
+.fig .b3{fill:var(--mix);stroke:var(--mixb);stroke-width:1.5}.fig .b4{fill:var(--sup);stroke:var(--supb);stroke-width:1.5}
+.fig .b5{fill:var(--err);stroke:var(--errb);stroke-width:1.5}
+.fig .d0{fill:var(--fg)}.fig .d1{fill:var(--egb)}.fig .d3{fill:var(--mixb)}.fig .d4{fill:var(--supb)}.fig .d5{fill:var(--errb)}
+.fig .s1{stroke:var(--egb);stroke-width:2.5;fill:none}.fig .s2{stroke:var(--keyb);stroke-width:2.5;fill:none}
+.fig .s3{stroke:var(--mixb);stroke-width:2.5;fill:none}.fig .s5{stroke:var(--errb);stroke-width:2.5;fill:none}
+@media print{body{background:#fff;color:#000;font-size:12pt}.toolbar,.bm{display:none}.ch{break-inside:auto;border:1px solid #999}
+ .q,.fig{break-inside:avoid}.fig svg{min-width:0}h2{break-after:avoid}a{color:#000;text-decoration:none}}
+.tw,p,li,summary,b,code{overflow-wrap:anywhere}
+@media screen and (max-width:680px){.fig figcaption::after{content:'👉 圖可以左右滑動';display:block;font-size:.92em}}
+</style></head><body><div class="wrap">
+<div class="toolbar"><button onclick="setAll(true)">展開全部答案</button><button onclick="setAll(false)">收合全部答案</button><button onclick="print()">列印／存成 PDF</button><button id="resume" onclick="bmJump()" disabled>⏩ 跳到上次看到的地方</button></div>
+<h1>中級科目二 5.1：統計學在大數據中的應用</h1>
+<p>iPAS AI 應用規劃師（中級）白話講義。內容依官方學習指引整理，並套用官方 1150410 勘誤表；每章最後附 iPAS 官方公告試題。本份對應學習指引科目二 5.1：大數據下敘述統計與統計推論的挑戰（p 值膨脹、多重檢定等）與各產業應用。學習指引沒涵蓋但考過的內容，會用「補充：非學習指引內容」標出。</p>
+<p class="legend"><span style="border-color:var(--egb)">生活例子</span><span style="border-color:var(--keyb)">重點三句話</span><span style="border-color:var(--mixb)">容易搞混</span><span style="border-color:var(--errb)">官方勘誤</span><span style="border-color:var(--supb)">補充：非學習指引內容</span><span style="border-color:var(--noteb)">講義提醒</span></p>
+<nav><b>目錄</b><ul class="toc"><li><a href="#c7">第 7 章　統計學遇上大數據：資料多，不代表比較準</a></li></ul></nav>
+<section class="ch" id="c7">
+<h2>第 7 章　統計學遇上大數據：資料多，不代表比較準</h2>
+<p class="src">對應學習指引：科目二 5.1（頁 5-2～5-9）</p>
+
+<h3 id="s7-1">7-1　大數據讓「敘述統計」變難的五個原因<button class="bm" data-id="s7-1">📌 存檔</button></h3>
+<div class="eg"><b>先用一句話懂</b>算全班 30 人的平均身高很簡單；算全世界 80 億人的平均身高，電腦會塞爆、資料一直在變、裡面還有一堆照片和影片——老方法就不夠用了。</div>
+<figure class="fig"><svg viewBox="0 0 760 148" role="img" aria-label="資料太大時的五個麻煩"><rect x="10" y="6" width="136.8" height="136" rx="12" class="b1"/><text x="78.4" y="50" font-size="34" text-anchor="middle" class="t">🐘</text><text x="78.4" y="76" font-size="16" text-anchor="middle" class="t" font-weight="bold">太大</text><text x="78.4" y="101" font-size="14" text-anchor="middle" class="t">一台電腦裝不下</text><rect x="160.8" y="6" width="136.8" height="136" rx="12" class="b3"/><text x="229.2" y="50" font-size="34" text-anchor="middle" class="t">💰</text><text x="229.2" y="76" font-size="16" text-anchor="middle" class="t" font-weight="bold">尾巴太長</text><text x="229.2" y="101" font-size="14" text-anchor="middle" class="t">少數人把平均拉走</text><rect x="311.6" y="6" width="136.8" height="136" rx="12" class="b2"/><text x="380" y="50" font-size="34" text-anchor="middle" class="t">🖼️</text><text x="380" y="76" font-size="16" text-anchor="middle" class="t" font-weight="bold">種類太多</text><text x="380" y="101" font-size="14" text-anchor="middle" class="t">照片、錄音不能直</text><text x="380" y="120.6" font-size="14" text-anchor="middle" class="t">接算平均</text><rect x="462.4" y="6" width="136.8" height="136" rx="12" class="b4"/><text x="530.8" y="50" font-size="34" text-anchor="middle" class="t">🪡</text><text x="530.8" y="76" font-size="16" text-anchor="middle" class="t" font-weight="bold">怪怪的被淹沒</text><text x="530.8" y="101" font-size="14" text-anchor="middle" class="t">一萬筆裡才一筆是</text><text x="530.8" y="120.6" font-size="14" text-anchor="middle" class="t">壞的</text><rect x="613.2" y="6" width="136.8" height="136" rx="12" class="b5"/><text x="681.6" y="50" font-size="34" text-anchor="middle" class="t">🌊</text><text x="681.6" y="76" font-size="16" text-anchor="middle" class="t" font-weight="bold">一直在變</text><text x="681.6" y="101" font-size="14" text-anchor="middle" class="t">算完就過時了</text></svg><figcaption>圖 7-1　資料太大時的五個麻煩</figcaption></figure>
+<p>傳統統計假設：資料<b>放得進記憶體</b>、<b>隨機抽樣</b>、<b>彼此獨立</b>、<b>母體固定</b>。大數據常常四個都不成立。</p>
+<table>
+<tr><th>挑戰</th><th>白話</th><th>怎麼辦</th></tr>
+<tr><td>① <b>運算資源、即時計算</b></td><td>資料大到<b>放不進記憶體</b>；串流資料一直進來，算一次就過時</td><td><b>分散式計算</b>（各台機器先算局部，再彙總）；<b>近似演算法</b>（例如近似分位數 t-digest）</td></tr>
+<tr><td>② <b>長尾、偏態</b></td><td>收入、消費金額被少數極端值拉走，<b>平均數不準</b></td><td>搭配<b>中位數、分位數</b>判讀</td></tr>
+<tr><td>③ <b>多型態資料</b></td><td>文字、圖片、影音、JSON 日誌<b>沒有數字欄位</b>，沒辦法直接算平均</td><td>先轉成可計算的特徵</td></tr>
+<tr><td>④ <b>離群值被淹沒</b></td><td>幾千萬筆裡只有 0.01% 是詐欺，對平均和變異數幾乎沒影響——<b>重要的異常反而看不到</b></td><td>用專門的異常偵測，而不是只看總體統計</td></tr>
+<tr><td>⑤ <b>資料一直在變</b></td><td>串流資料讓「某個時間點的快照」很快就過時</td><td>滑動視窗、即時更新的統計</td></tr>
+</table>
+<div class="eg"><b>生活例子：近似分位數</b>想知道「上億筆轉帳金額的中位數」，精確做法要把全部排序，太慢了。<b>近似分位數</b>只用一點點記憶體記住資料的「摘要」，在可以接受的誤差範圍內<b>很快估出來</b>，適合即時監控。就像不必數完整個操場的人，也能估出「大概一半的人比 160 公分高」。</div>
+<div class="sup"><b>補充：非學習指引內容，但考過——在 Spark 上算標準差</b>
+10 億筆資料不能全部搬到一台電腦上算。正確做法是用 <code>DataFrame.agg({'col': 'stddev'})</code> 這類<b>分散式統計</b>：每台機器先算自己那份的<b>筆數、總和、平方和</b>，最後彙總成全部的標準差，資料不用集中到同一台。</div>
+<figure class="fig"><svg viewBox="0 0 760 206" role="img" aria-label="分散式計算：大家先各自算，再合起來"><rect x="10" y="8" width="148" height="86" rx="10" class="b1"/><text x="84" y="32" font-size="15.5" text-anchor="middle" class="t" font-weight="bold">電腦 1</text><text x="84" y="56" font-size="15" text-anchor="middle" class="t">人數 3</text><text x="84" y="79" font-size="15" text-anchor="middle" class="t">加起來 12</text><line x1="84" y1="96" x2="241.227" y2="131.992" class="ln"/><path d="M250.0,134.0 L240.2,136.4 L242.2,127.6 Z" class="d0"/><rect x="170" y="8" width="148" height="86" rx="10" class="b1"/><text x="244" y="32" font-size="15.5" text-anchor="middle" class="t" font-weight="bold">電腦 2</text><text x="244" y="56" font-size="15" text-anchor="middle" class="t">人數 2</text><text x="244" y="79" font-size="15" text-anchor="middle" class="t">加起來 10</text><line x1="244" y1="96" x2="248.596" y2="125.11" class="ln"/><path d="M250.0,134.0 L244.2,125.8 L253.0,124.4 Z" class="d0"/><rect x="330" y="8" width="148" height="86" rx="10" class="b1"/><text x="404" y="32" font-size="15.5" text-anchor="middle" class="t" font-weight="bold">電腦 3</text><text x="404" y="56" font-size="15" text-anchor="middle" class="t">人數 5</text><text x="404" y="79" font-size="15" text-anchor="middle" class="t">加起來 28</text><line x1="404" y1="96" x2="258.738" y2="131.844" class="ln"/><path d="M250.0,134.0 L257.7,127.5 L259.8,136.2 Z" class="d0"/><rect x="110" y="138" width="280" height="60" rx="10" class="b2"/><text x="250" y="163" font-size="15.5" text-anchor="middle" class="t">人數 10，總和 50</text><text x="250" y="187" font-size="16" text-anchor="middle" class="t" font-weight="bold">平均 ＝ 50 ÷ 10 ＝ 5</text><text x="630" y="60" font-size="16" text-anchor="middle" class="t">每台電腦先算自己的，最後只</text><text x="630" y="82.4" font-size="16" text-anchor="middle" class="t">要合起來兩個數字，不用搬全</text><text x="630" y="104.8" font-size="16" text-anchor="middle" class="t">部的資料。</text></svg><figcaption>圖 7-2　分散式計算：大家先各自算，再合起來</figcaption></figure>
+<div class="key"><b>重點三句話</b><ol>
+<li>五大挑戰：運算資源與即時性、長尾偏態、多型態資料、離群值被淹沒、資料動態變化。</li>
+<li>長尾資料要看中位數、分位數，不能只看平均數。</li>
+<li>資料太大就用分散式計算或近似分位數，在可容忍誤差內快速估算。</li>
+</ol></div>
+
+<h3 id="s7-2">7-2　大數據讓「統計推論」出錯的六個陷阱<button class="bm" data-id="s7-2">📌 存檔</button></h3>
+<div class="eg"><b>先用一句話懂</b>問一百萬個「已經在用你 APP 的人」喜不喜歡你的 APP，人再多也不能代表「全台灣的人」——資料多，<b>偏見也跟著被放大</b>。</div>
+<figure class="fig"><svg viewBox="0 0 760 210" role="img" aria-label="資料很多，也可能都是同一種人"><rect x="20" y="24" width="300" height="150" rx="12" class="b0"/><text x="170" y="196" font-size="15.5" text-anchor="middle" class="t" font-weight="bold">全台灣的人</text><circle cx="40" cy="50" r="7" class="d3"/><circle cx="68" cy="50" r="7" class="d3"/><circle cx="96" cy="50" r="7" class="d3"/><circle cx="124" cy="50" r="7" class="d3"/><circle cx="152" cy="50" r="7" class="d0"/><circle cx="180" cy="50" r="7" class="d0"/><circle cx="208" cy="50" r="7" class="d0"/><circle cx="236" cy="50" r="7" class="d0"/><circle cx="264" cy="50" r="7" class="d0"/><circle cx="292" cy="50" r="7" class="d0"/><circle cx="40" cy="72" r="7" class="d3"/><circle cx="68" cy="72" r="7" class="d3"/><circle cx="96" cy="72" r="7" class="d3"/><circle cx="124" cy="72" r="7" class="d3"/><circle cx="152" cy="72" r="7" class="d0"/><circle cx="180" cy="72" r="7" class="d0"/><circle cx="208" cy="72" r="7" class="d0"/><circle cx="236" cy="72" r="7" class="d0"/><circle cx="264" cy="72" r="7" class="d0"/><circle cx="292" cy="72" r="7" class="d0"/><circle cx="40" cy="94" r="7" class="d3"/><circle cx="68" cy="94" r="7" class="d3"/><circle cx="96" cy="94" r="7" class="d3"/><circle cx="124" cy="94" r="7" class="d3"/><circle cx="152" cy="94" r="7" class="d0"/><circle cx="180" cy="94" r="7" class="d0"/><circle cx="208" cy="94" r="7" class="d0"/><circle cx="236" cy="94" r="7" class="d0"/><circle cx="264" cy="94" r="7" class="d0"/><circle cx="292" cy="94" r="7" class="d0"/><circle cx="40" cy="116" r="7" class="d3"/><circle cx="68" cy="116" r="7" class="d3"/><circle cx="96" cy="116" r="7" class="d3"/><circle cx="124" cy="116" r="7" class="d3"/><circle cx="152" cy="116" r="7" class="d0"/><circle cx="180" cy="116" r="7" class="d0"/><circle cx="208" cy="116" r="7" class="d0"/><circle cx="236" cy="116" r="7" class="d0"/><circle cx="264" cy="116" r="7" class="d0"/><circle cx="292" cy="116" r="7" class="d0"/><circle cx="40" cy="138" r="7" class="d3"/><circle cx="68" cy="138" r="7" class="d3"/><circle cx="96" cy="138" r="7" class="d3"/><circle cx="124" cy="138" r="7" class="d3"/><circle cx="152" cy="138" r="7" class="d0"/><circle cx="180" cy="138" r="7" class="d0"/><circle cx="208" cy="138" r="7" class="d0"/><circle cx="236" cy="138" r="7" class="d0"/><circle cx="264" cy="138" r="7" class="d0"/><circle cx="292" cy="138" r="7" class="d0"/><circle cx="40" cy="160" r="7" class="d3"/><circle cx="68" cy="160" r="7" class="d3"/><circle cx="96" cy="160" r="7" class="d3"/><circle cx="124" cy="160" r="7" class="d3"/><circle cx="152" cy="160" r="7" class="d0"/><circle cx="180" cy="160" r="7" class="d0"/><circle cx="208" cy="160" r="7" class="d0"/><circle cx="236" cy="160" r="7" class="d0"/><circle cx="264" cy="160" r="7" class="d0"/><circle cx="292" cy="160" r="7" class="d0"/><rect x="28" y="34" width="112" height="136" rx="10" class="s3" fill="none"/><line x1="330" y1="100" x2="391" y2="100" class="ln"/><path d="M400.0,100.0 L391.0,104.5 L391.0,95.5 Z" class="d0"/><text x="580" y="54" font-size="16" text-anchor="middle" class="t" font-weight="bold">只問用 APP 的人（橘色）</text><text x="580" y="86" font-size="15.5" text-anchor="middle" class="t">他們當然比較喜歡這個 APP</text><text x="580" y="118" font-size="15.5" text-anchor="middle" class="t">問再多人，還是只問到同一種人</text><text x="580" y="156" font-size="22" text-anchor="middle" class="t" font-weight="bold">多 ≠ 準</text></svg><figcaption>圖 7-3　資料很多，也可能都是同一種人</figcaption></figure>
+<figure class="fig"><svg viewBox="0 0 760 160" role="img" aria-label="連續做很多次檢定，至少冤枉一次的機率（每次 5%，彼此獨立）"><text x="84" y="27" font-size="15" text-anchor="end" class="t">做 1 次</text><rect x="92" y="8" width="27.9" height="26" rx="4" class="b2"/><text x="127.9" y="27" font-size="15" text-anchor="start" class="t" font-weight="bold">5%</text><text x="84" y="65" font-size="15" text-anchor="end" class="t">做 5 次</text><rect x="92" y="46" width="128.34" height="26" rx="4" class="b1"/><text x="228.34" y="65" font-size="15" text-anchor="start" class="t" font-weight="bold">23%</text><text x="84" y="103" font-size="15" text-anchor="end" class="t">做 20 次</text><rect x="92" y="84" width="357.12" height="26" rx="4" class="b3"/><text x="457.12" y="103" font-size="15" text-anchor="start" class="t" font-weight="bold">64%</text><text x="84" y="141" font-size="15" text-anchor="end" class="t">做 100 次</text><rect x="92" y="122" width="554.652" height="26" rx="4" class="b5"/><text x="654.652" y="141" font-size="15" text-anchor="start" class="t" font-weight="bold">99.4%</text></svg><figcaption>圖 7-4　連續做很多次檢定，至少冤枉一次的機率（每次 5%，彼此獨立）</figcaption></figure>
+<table>
+<tr><th>陷阱</th><th>白話</th><th>例子</th></tr>
+<tr><td>① <b>樣本不是隨機的</b></td><td>資料是系統自動收的，本來就只收到某些人，<b>偏掉的地方會越放越大（結構性偏誤）</b></td><td>只分析 APP 用戶，漏掉不用 APP 的人</td></tr>
+<tr><td>② <b>p 值膨脹</b><br>（p-value inflation）</td><td>樣本數超大時，<b>小到沒意義的差異也會「顯著」</b></td><td>兩種按鈕點擊率差 0.01%，p 值卻非常小</td></tr>
+<tr><td>③ <b>多重檢定</b></td><td>一次檢定幾百、幾千個東西，就算每次只有 5% 誤判，<b>總會有一堆偽陽性</b></td><td>同時比較上千個廣告版本</td></tr>
+<tr><td>④ <b>樣本不獨立</b></td><td>同一個人出現很多次，資料彼此相關，破壞 t 檢定、迴歸、卡方檢定的前提</td><td>同一位使用者的多筆瀏覽紀錄、感測器的連續讀值</td></tr>
+<tr><td>⑤ <b>母體說不清楚</b></td><td>不知道資料到底代表哪一群人，推論對象模糊</td><td>電商的交易資料，代表「所有消費者」還是「這個平台的會員」？</td></tr>
+<tr><td>⑥ <b>系統資源限制</b></td><td>Bootstrap、Permutation Test、貝氏估計要<b>重複抽籤、重算幾千次</b>，資料太大時電腦會累壞（例如 Spark、Hive）</td><td>想用 Bootstrap 估信賴區間，卻跑不動</td></tr>
+</table>
+<div class="mix"><b>容易搞混</b><table>
+<tr><th>A</th><th>B</th><th>怎麼分</th></tr>
+<tr><td>統計顯著</td><td>實際上重要</td><td>樣本很大時，<b>很小的差異也會顯著</b>；要再看差異有多大（效果量）才知道值不值得做</td></tr>
+<tr><td>p 值膨脹</td><td>多重檢定</td><td>p 值膨脹是<b>樣本數太大</b>造成；多重檢定是<b>檢定次數太多</b>造成。兩種都會讓「假的發現」變多</td></tr>
+</table></div>
+<div class="sup"><b>補充：非學習指引內容，但考過——自願回覆偏誤</b>
+問卷發給所有人、讓大家自己決定要不要回，比較有興趣的人比較會回，結果就偏了，這叫<b>自願回覆偏誤</b>（Voluntary Response Bias）。回收再多份也不會變準，信賴區間變窄反而讓人誤以為很準。要改用分層隨機抽樣、追訪沒回覆的人，再加權修正。</div>
+<div class="key"><b>重點三句話</b><ol>
+<li>資料多不代表隨機，非隨機樣本的偏誤會被放大。</li>
+<li>樣本大造成 p 值膨脹、檢定多造成偽陽性增加，要搭配效果量和多重檢定校正。</li>
+<li>重複觀測破壞獨立性；母體定義要清楚；重抽樣方法受平台資源限制。</li>
+</ol></div>
+
+<h3 id="s7-3">7-3　統計學在各行各業的應用<button class="bm" data-id="s7-3">📌 存檔</button></h3>
+<div class="eg"><b>先用一句話懂</b>同一套統計工具，換個行業就有不同的用法：猜誰會買、算風險多大、預測機器何時壞。</div>
+<figure class="fig"><svg viewBox="0 0 760 258" role="img" aria-label="同樣的統計工具，不同的工作"><rect x="10" y="6" width="237.333" height="116" rx="12" class="b1"/><text x="128.667" y="50" font-size="34" text-anchor="middle" class="t">🛍️</text><text x="128.667" y="76" font-size="16" text-anchor="middle" class="t" font-weight="bold">賣東西</text><text x="128.667" y="101" font-size="14" text-anchor="middle" class="t">猜誰會買、哪個廣告好</text><rect x="261.333" y="6" width="237.333" height="116" rx="12" class="b3"/><text x="380" y="50" font-size="34" text-anchor="middle" class="t">🏦</text><text x="380" y="76" font-size="16" text-anchor="middle" class="t" font-weight="bold">銀行</text><text x="380" y="101" font-size="14" text-anchor="middle" class="t">猜誰可能還不出錢</text><rect x="512.667" y="6" width="237.333" height="116" rx="12" class="b2"/><text x="631.333" y="50" font-size="34" text-anchor="middle" class="t">🏥</text><text x="631.333" y="76" font-size="16" text-anchor="middle" class="t" font-weight="bold">醫院</text><text x="631.333" y="101" font-size="14" text-anchor="middle" class="t">新藥有沒有效</text><rect x="10" y="136" width="237.333" height="116" rx="12" class="b4"/><text x="128.667" y="180" font-size="34" text-anchor="middle" class="t">🏭</text><text x="128.667" y="206" font-size="16" text-anchor="middle" class="t" font-weight="bold">工廠</text><text x="128.667" y="231" font-size="14" text-anchor="middle" class="t">產品有沒有越做越歪</text><rect x="261.333" y="136" width="237.333" height="116" rx="12" class="b5"/><text x="380" y="180" font-size="34" text-anchor="middle" class="t">🛡️</text><text x="380" y="206" font-size="16" text-anchor="middle" class="t" font-weight="bold">資安</text><text x="380" y="231" font-size="14" text-anchor="middle" class="t">半夜有人亂登入</text><rect x="512.667" y="136" width="237.333" height="116" rx="12" class="b1"/><text x="631.333" y="180" font-size="34" text-anchor="middle" class="t">🚦</text><text x="631.333" y="206" font-size="16" text-anchor="middle" class="t" font-weight="bold">城市</text><text x="631.333" y="231" font-size="14" text-anchor="middle" class="t">哪裡快要塞車</text></svg><figcaption>圖 7-5　同樣的統計工具，不同的工作</figcaption></figure>
+<table>
+<tr><th>領域</th><th>用了哪些統計方法</th></tr>
+<tr><td><b>行銷、顧客分析</b></td><td>邏輯斯迴歸預測購買機率；t 檢定、卡方檢定比較廣告 A／B；K-means 把顧客分群</td></tr>
+<tr><td><b>金融風險</b></td><td>時間序列（<b>ARIMA</b>）預測價格；<b>蒙地卡羅模擬</b>（讓電腦假裝玩幾萬次，看會賠多少）；邏輯斯迴歸預測違約</td></tr>
+<tr><td><b>醫療</b></td><td><b>生存分析</b>（Kaplan-Meier、Cox 迴歸）預測存活時間；假設檢定比較藥物療效</td></tr>
+<tr><td><b>製造業</b></td><td><b>統計製程管制（SPC）</b>、控制圖（X-bar 圖）監控品質；ARIMA 預測維修；以 <b>MAD</b> 方法抓感測器錯誤</td></tr>
+<tr><td><b>資安</b></td><td>建立正常行為分佈，偏離就警示；<b>核密度估計</b>分析流量抓 DDoS；移動平均做即時警示</td></tr>
+<tr><td><b>社會科學、政策</b></td><td>多變量迴歸；抽樣加權和信賴區間校正非隨機抽樣的偏誤</td></tr>
+<tr><td><b>智慧城市、IoT</b></td><td>近似分位數（<b>t-digest</b>）處理高頻資料；時空統計模型預測塞車；區間估計調整號誌</td></tr>
+</table>
+<div class="sup"><b>補充：非學習指引內容，但考過——分位數迴歸看極端風險</b>
+報酬率資料<b>不對稱、極端損失很多</b>時，假設常態分佈的模型會低估風險。<b>分位數迴歸（Quantile Regression）</b>不需要常態假設，可以直接針對<b>尾端</b>（例如最差的 1% 或 5%）建模，專門看極端情況。另外，要即時監控大量 IoT 裝置，需要「<b>大數據平台＋即時分析技術</b>」一起用。</div>
+<div class="key"><b>重點三句話</b><ol>
+<li>金融：ARIMA 預測、蒙地卡羅估風險、邏輯斯迴歸預測違約。</li>
+<li>醫療用生存分析；製造用 SPC 控制圖；資安用核密度估計與移動平均。</li>
+<li>高頻資料用 t-digest 近似分位數；極端風險用分位數迴歸看尾端。</li>
+</ol></div>
+
+<div class="qs"><h3 id="c7q">第 7 章 考古題練習<button class="bm" data-id="c7q">📌 存檔</button></h3><div class="q"><div class="meta">第 1 題｜出處：iPAS 官方公告試題 114年第二梯次 第 27 題（I-114-2-L22-Q27）</div><div style="white-space:pre-wrap">某金融科技公司分析每日上億筆交易資料，以監控客戶轉帳金額分佈與異常波動。由於資料量極大，為兼顧效率與準確度，團隊決定採用「近似分位數（Approximate Quantile） 」方法進行資料摘要統計。下列何者最能正確反映該技術的核心目的？</div><ol><li>確保每個分位值的結果完全精確，即使計算時間較長</li><li>利用機器學習模型預測分位數位置，以減少統計計算量</li><li>僅能對結構化資料進行批次處理，無法應用於即時資料流</li><li>在可容忍誤差範圍內，快速估算分位值以支援即時分析</li></ol><details><summary>看答案與解析</summary><div class="ans"><b>答案：（D）在可容忍誤差範圍內，快速估算分位值以支援即時分析</b><br><b>核心觀念：</b>精確計算分位數需要對全部資料排序，資料量極大時成本過高。近似分位數演算法以有限的記憶體維護資料摘要，在可設定的誤差界限內快速給出估計值，適合串流與即時場景。<br><b>本題判斷：</b>題目的動機是每日上億筆資料要「兼顧效率與準確度」。</div></details></div><div class="q"><div class="meta">第 2 題｜出處：iPAS 官方公告試題 115年第一次 第 21 題（I-115-1-L22-Q21）</div><div style="white-space:pre-wrap">某 AI 平台的資料工程師需要在 Apache Spark 叢集上，對包含 10 億筆使用者行為紀錄的 RDD/DataFrame 計算整體標準差 （Standard Deviation） 。請問下列哪種策略在分散式環境中最正確且有效率？</div><ol><li>呼叫 collect()將所有資料傳回 Driver 節點的本機記憶體後，再使用 Python 的statistics.stdev()計算</li><li>先對資料進行全域排序（sortBy） ，再取中間值計算變異數</li><li>將資料輸出為 CSV，再以 Excel 的 STDEV 函數計算</li><li>使用 DataFrame.agg({&#x27;col&#x27;: &#x27;stddev&#x27;}) 或 RDD.aggregate()等分散式統計方法，由各Executor 計算局部統計量後再進行彙總</li></ol><details><summary>看答案與解析</summary><div class="ans"><b>答案：（D）使用 DataFrame.agg({&#x27;col&#x27;: &#x27;stddev&#x27;}) 或 RDD.aggregate()等分散式統計方法，由各Executor 計算局部統計量後再進行彙總</b><br><b>核心觀念：</b>分散式計算標準差的正確作法是讓各節點先算出局部的筆數、總和與平方和，再彙總成全域統計量；整個過程不需要把資料集中到單一節點。<br><b>本題判斷：</b>題目的限制是 10 億筆資料在叢集上，必須避免把資料拉回單一節點。</div></details></div><div class="q"><div class="meta">第 3 題｜出處：iPAS 官方公告試題 114年第二梯次 第 33 題（I-114-2-L22-Q33）</div><div style="white-space:pre-wrap">某金融機構的量化分析師在建立資產風險評估模型時，發現報酬率資料分佈明顯非對稱，且出現多次極端損失事件，使得傳統假設常態分佈的模型無法準確反映真實風險。若希望在不依賴常態分佈假設的前提下，採取更能捕捉資料極端情況的建模策略，下列哪一種方法最為合適？</div><ol><li>採用線性迴歸模型（Linear Regression Model） ，以常態分佈殘差（Residuals）為基礎進行推估</li><li>使用平均數（Mean）與標準差（Standard Deviation）估計波動範圍</li><li>將資料裁剪至 ±3σ 範圍內以排除異常值影響</li><li>採用分位數回歸模型（Quantile Regression Model） ，聚焦於尾部分位（Tail Quantiles）以評估極端風險</li></ol><details><summary>看答案與解析</summary><div class="ans"><b>答案：（D）採用分位數回歸模型（Quantile Regression Model） ，聚焦於尾部分位（Tail Quantiles）以評估極端風險</b><br><b>核心觀念：</b>分位數迴歸直接對指定的分位數建模，不需假設殘差為常態，因此能單獨刻畫尾端（例如第 1 或第 5 百分位）的行為，適合衡量極端損失風險。<br><b>本題判斷：</b>題目的兩個限制是「不依賴常態分佈假設」與「要捕捉極端情況」。</div></details></div><div class="q"><div class="meta">第 4 題｜出處：iPAS 官方公告試題 114年第二梯次 第 11 題（I-114-2-L22-Q11）</div><div style="white-space:pre-wrap">若一家公司需即時監控大量物聯網裝置的異常行為，下列哪一種組合最適合此應用？</div><ol><li>傳統關聯式資料庫+圖形視覺化</li><li>批次資料處理+雲端備份</li><li>大數據平台+即時資料分析技術</li><li>Word 文件+手動標註</li></ol><details><summary>看答案與解析</summary><div class="ans"><b>答案：（C）大數據平台+即時資料分析技術</b><br><b>核心觀念：</b>大量裝置持續產生資料且需即時反應，必須以能水平擴展的大數據平台承接資料量，再搭配串流式的即時分析在資料抵達當下就完成判斷。<br><b>本題判斷：</b>題目的兩個關鍵條件是「大量物聯網裝置」與「即時監控異常」。</div></details></div><div class="q"><div class="meta">第 5 題｜出處：iPAS 官方公告試題 115年第二次 第 11 題（I-115-2-L22-Q11）</div><div style="white-space:pre-wrap">某影音平台評估 AI個人化摘要功能的付費意願，向 1,200萬名會員推播問卷，回收 12萬份，有意願者占 38%，一般比例估計的 95%信賴區間為37.7%～38.3%。在母體中活躍會員占全體 25%，但在回收的問卷中活躍會員占 80%；另經隨機電話追訪，發現同一活躍度群體內，對 AI功能較有興趣者也較常回覆問卷。若要推估全體會員意願，下列處理何者最合適？</div><ol><li>持續透過相同推播方式擴大回收，沿用一般比例信賴區間以提高估計精確度</li><li>依全體活躍度比例進行後加權，將加權結果視為已排除自願回覆偏差（Voluntary Response Bias）的估計</li><li>依活躍度進行分層隨機抽樣並追訪未回覆者，結合抽樣與回覆資訊加權，檢查剩餘偏差</li><li>保留現有回覆比例並改用 99%信賴區間，將增加的區間寬度作為無回應偏差（Non-response Bias）的補償</li></ol><details><summary>看答案與解析</summary><div class="ans"><b>答案：（C）依活躍度進行分層隨機抽樣並追訪未回覆者，結合抽樣與回覆資訊加權，檢查剩餘偏差</b><br><b>核心觀念：</b>自願回覆的樣本有選擇偏誤，樣本再大也不會消失；要用分層隨機抽樣並追訪未回覆者，再加權修正並檢查剩餘偏差。<br><b>本題判斷：</b>回覆者中活躍會員比例過高，而且同一群內較有興趣者也較會回覆，兩種偏誤都要處理。</div></details></div></div>
+</section>
+
+<p class="foot">本講義非 iPAS 官方教材。章節內容整理自經濟部產業發展署 iPAS《AI 應用規劃師（中級）學習指引》科目二，以及《中級學習指引勘誤表 1150410》（檔案位於 2_模擬考測試工具/sources/official）。考古題取自 2_模擬考測試工具/data/questions.json 所收錄的官方公告試題（共 5 題）；題目解析為本工具第 3 版解析，不是官方解析。標示「補充」的段落是依官方評鑑內容範圍與考古題考點整理，不是學習指引原文。考試規則以官方公告為準。</p>
+</div><script>
+function setAll(open){document.querySelectorAll('details').forEach(d=>d.open=open)}
+window.addEventListener('beforeprint',()=>setAll(true));
+// 手動存檔點：按小節旁的「📌 存檔」記下位置，按上方「⏩ 跳到上次看到的地方」回來。
+// 只存在這台電腦、這個瀏覽器（localStorage）；換電腦或清除瀏覽器資料會不見。
+const BM_KEY='ipas-handout-bookmark-mid-L22-5.1';
+function bmGet(){try{return JSON.parse(localStorage.getItem(BM_KEY))}catch(e){return null}}
+function bmShow(){
+  const b=bmGet(),btn=document.getElementById('resume');
+  document.querySelectorAll('.bm').forEach(x=>{const on=b&&x.dataset.id===b.id;x.classList.toggle('on',!!on);x.textContent=on?'📍 上次看到這裡':'📌 存檔'});
+  if(b&&document.getElementById(b.id)){btn.disabled=false;btn.textContent='⏩ 跳到上次看到的地方：'+b.label+'（'+b.time+'）'}
+  else{btn.disabled=true;btn.textContent='⏩ 跳到上次看到的地方（還沒有存檔）'}
+}
+function bmSave(id){
+  const h=document.getElementById(id),label=h.firstChild.textContent.trim(),d=new Date(),p=n=>String(n).padStart(2,'0');
+  try{localStorage.setItem(BM_KEY,JSON.stringify({id,label,time:(d.getMonth()+1)+'/'+d.getDate()+' '+p(d.getHours())+':'+p(d.getMinutes())}))}
+  catch(e){alert('這個瀏覽器不能存檔（可能是隱私模式）。');return}
+  bmShow();
+}
+function bmJump(){const b=bmGet(),h=b&&document.getElementById(b.id);if(h)h.scrollIntoView({behavior:'smooth'})}
+document.addEventListener('click',e=>{if(e.target.classList.contains('bm'))bmSave(e.target.dataset.id)});
+bmShow();
+</script></body></html>

@@ -1,0 +1,505 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>iPAS AI 應用規劃師（初級）｜AI 新手速成學習包</title>
+<!-- 刻意不用任何 CDN：整個資料夾複製到別台電腦、沒網路也能雙擊開啟 -->
+<style>
+:root{
+  --bg:#f8fafc; --card:#fff; --line:#e2e8f0; --text:#0f172a; --muted:#64748b;
+  --brand:#4f46e5; --brand2:#0ea5e9; --soft:#eef2ff; --ok:#059669;
+}
+.dark{ --bg:#020617; --card:#0f172a; --line:#1e293b; --text:#f1f5f9; --muted:#94a3b8; --soft:#1e1b4b; }
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--text);
+  font-family:'Noto Sans TC','Microsoft JhengHei','PingFang TC',-apple-system,sans-serif;line-height:1.65;
+  -webkit-tap-highlight-color:transparent;overflow-x:hidden}
+a{color:inherit}
+/* 側欄（桌機）／底部選單（手機），沿用老師範例的配置 */
+aside{position:fixed;inset:0 auto 0 0;width:288px;background:var(--card);border-right:1px solid var(--line);
+  display:flex;flex-direction:column;z-index:30}
+.brand{padding:24px;border-bottom:1px solid var(--line);display:flex;gap:12px;align-items:center}
+.logo{width:44px;height:44px;border-radius:16px;flex:none;display:grid;place-items:center;color:#fff;font-size:22px;
+  background:linear-gradient(135deg,var(--brand),var(--brand2));box-shadow:0 4px 12px rgba(79,70,229,.25)}
+.brand small{display:block;font-size:12px;color:var(--brand);font-weight:700;letter-spacing:.05em}
+.brand b{display:block;font-size:16px}
+.brand span{font-size:12px;color:var(--muted)}
+nav.side{flex:1;padding:16px;overflow-y:auto}
+.nav-btn{display:flex;gap:12px;align-items:center;width:100%;padding:12px 16px;margin-bottom:6px;border:0;border-radius:12px;
+  background:none;color:var(--muted);font:600 14px/1.4 inherit;text-align:left;cursor:pointer;text-decoration:none}
+.nav-btn:hover{background:var(--soft);color:var(--text)}
+.nav-btn.on{background:var(--brand);color:#fff;box-shadow:0 4px 12px rgba(79,70,229,.25)}
+.nav-btn i{font-style:normal;width:22px;text-align:center}
+.side-foot{padding:16px;border-top:1px solid var(--line)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;padding:10px 16px;border-radius:12px;border:1px solid var(--line);
+  background:var(--card);color:var(--text);font:600 14px/1.3 inherit;cursor:pointer;text-decoration:none}
+.btn:hover{border-color:var(--brand);color:var(--brand)}
+.btn.primary{background:var(--brand);border-color:var(--brand);color:#fff}
+.btn.primary:hover{filter:brightness(1.1);color:#fff}
+.btn.sm{padding:7px 12px;font-size:13px;border-radius:10px}
+nav.bottom{display:none}
+main{margin-left:288px;padding:32px;max-width:1180px}
+section.view{display:none;animation:fade .25s ease-out}
+section.view.on{display:block}
+@keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+h2{font-size:28px;margin:0 0 6px}
+h3{font-size:18px;margin:0 0 8px}
+.lead{color:var(--muted);margin:0 0 24px}
+.hero{border-radius:24px;padding:32px;color:#fff;position:relative;overflow:hidden;margin-bottom:24px;
+  background:linear-gradient(135deg,rgba(79,70,229,.92),rgba(37,99,235,.85),rgba(14,165,233,.75)),url("3_GAME/assets/img/bg_home.webp") center/cover}
+.hero h2{font-size:32px}
+.hero p{max-width:640px;opacity:.95}
+.pill{display:inline-block;padding:4px 12px;border-radius:999px;background:rgba(255,255,255,.2);font-size:13px;font-weight:700;margin-bottom:12px}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:20px}
+.stat{background:rgba(255,255,255,.15);border-radius:16px;padding:12px 14px}
+.stat b{display:block;font-size:24px}
+.stat span{font-size:13px;opacity:.9}
+.grid{display:grid;gap:16px}
+.g2{grid-template-columns:repeat(2,1fr)} .g3{grid-template-columns:repeat(3,1fr)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:20px;box-shadow:0 1px 2px rgba(0,0,0,.04)}
+.card p{margin:0 0 12px;color:var(--muted)}
+.card .row{display:flex;flex-wrap:wrap;gap:8px}
+.work{cursor:pointer;transition:transform .15s, box-shadow .15s}
+.work:hover{transform:translateY(-2px);box-shadow:0 8px 24px rgba(15,23,42,.08)}
+.icon{width:44px;height:44px;border-radius:14px;display:grid;place-items:center;font-size:22px;margin-bottom:12px;background:var(--soft)}
+.tag{display:inline-block;font-size:12px;font-weight:700;padding:2px 10px;border-radius:999px;background:var(--soft);color:var(--brand);margin:0 6px 6px 0}
+.tag.todo{background:#fef3c7;color:#92400e}
+.callout{border-radius:18px;padding:20px;background:#ecfdf5;border:1px solid #a7f3d0;color:#064e3b;margin-top:16px}
+.dark .callout{background:#022c22;border-color:#065f46;color:#a7f3d0}
+/* 級別切換：初級／中級各有自己的總覽與選單；中級換主題色 */
+.lv-switch{display:flex;gap:4px;padding:4px;margin:0 24px 0;border:1px solid var(--line);border-radius:12px;background:var(--bg)}
+.lv-switch a{flex:1;text-align:center;padding:8px 0;border-radius:9px;font:700 14px/1.2 inherit;color:var(--muted);text-decoration:none}
+.lv-switch a.on{background:var(--brand);color:#fff;box-shadow:0 2px 8px rgba(0,0,0,.15)}
+.lv-switch a:hover:not(.on){color:var(--text)}
+.mobile-top .lv-switch{margin:0;flex:0 0 150px}
+html.lv-mid{--brand:#0e7490;--brand2:#10b981;--soft:#ecfeff}
+html.lv-mid.dark{--soft:#083344}
+html.lv-mid .lv-basic-only{display:none}
+/* 中級講義：科目 → 章 → 小節卡片 */
+.subj{border:1px solid var(--line);border-radius:16px;margin-top:16px;overflow:hidden}
+.subj-head{display:flex;align-items:center;gap:12px;padding:14px 16px;background:linear-gradient(135deg,var(--c),color-mix(in srgb,var(--c) 70%,#000));color:#fff}
+.subj-head .icon{margin:0;background:rgba(255,255,255,.2)}
+.subj-head b{display:block;font-size:16px}.subj-head small{opacity:.9}
+.subj-head .badge{margin-left:auto;font-size:12px;font-weight:700;background:rgba(255,255,255,.22);padding:3px 10px;border-radius:999px;white-space:nowrap}
+.subj-body{padding:4px 16px 16px}
+.chap{display:block;margin:12px 0 8px;font-size:13px;font-weight:700;color:var(--c);text-decoration:none}
+a.chap:hover{text-decoration:underline}
+.tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:10px}
+.tile{display:flex;flex-direction:column;gap:6px;padding:12px;border:1px solid var(--line);border-left:4px solid var(--c);border-radius:12px;background:var(--card);color:var(--text);text-decoration:none;transition:transform .15s,box-shadow .15s}
+.tile:hover,.tile:focus-visible{transform:translateY(-2px);box-shadow:0 6px 16px rgba(0,0,0,.08);border-color:var(--c)}
+.tile .ti{font-size:26px;line-height:1}
+.tile small{font-size:12px;font-weight:700;color:var(--c)}
+.tile span{font-size:14px;font-weight:600;line-height:1.4}
+@media (prefers-reduced-motion:reduce){.tile{transition:none}.tile:hover{transform:none}}
+/* 學習地圖 */
+.part{display:grid;grid-template-columns:220px 1fr;gap:0;padding:0;overflow:hidden;margin-bottom:16px}
+.part .cover{background-size:cover;background-position:center;position:relative;min-height:150px}
+.part .cover::after{content:attr(data-no);position:absolute;left:14px;bottom:10px;color:#fff;font-size:30px;font-weight:900;text-shadow:0 2px 8px rgba(0,0,0,.6)}
+.part .body{padding:18px 20px}
+.part .body p{margin:0 0 10px}
+.step{display:flex;gap:6px;flex-wrap:wrap}
+.done-chk{margin-left:auto;font-size:13px;color:var(--muted);display:flex;align-items:center;gap:6px;cursor:pointer}
+.progress{height:10px;background:var(--line);border-radius:999px;overflow:hidden;margin:8px 0 4px}
+.progress div{height:100%;background:linear-gradient(90deg,var(--brand),var(--brand2));width:0;transition:width .4s}
+ul.clean{margin:0;padding-left:20px;color:var(--muted)}
+ul.clean li{margin:4px 0}
+.yt{position:relative;display:block;width:100%;aspect-ratio:16/9;border:0;border-radius:12px;overflow:hidden;background:#000}
+.yt img{width:100%;height:100%;object-fit:cover;display:block}
+.yt span{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);padding:10px 20px;border-radius:999px;background:rgb(0 0 0 / .72);color:#fff;font-weight:700;white-space:nowrap}
+.yt:hover span,.yt:focus-visible span{background:#dc2626}
+.video-meta{display:flex;justify-content:space-between;align-items:baseline;margin-top:10px}
+.video-meta small{color:var(--muted)}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th,td{padding:10px 12px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+th{color:var(--muted);font-weight:700;font-size:13px}
+@media (max-width:1100px){.g3{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:1023px){
+  aside{display:none}
+  main{margin-left:0;padding:20px 16px 96px}
+  nav.bottom{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:30;background:var(--card);border-top:1px solid var(--line);
+    overflow-x:auto;padding:6px 6px calc(6px + env(safe-area-inset-bottom,0px))}
+  nav.bottom .nav-btn{flex:1 0 64px;flex-direction:column;gap:2px;padding:8px 4px;margin:0;font-size:11px;text-align:center}
+  .stats{grid-template-columns:repeat(2,1fr)}
+  .g2,.g3{grid-template-columns:1fr}
+  .part{grid-template-columns:1fr}
+  .hero{padding:24px} .hero h2{font-size:24px}
+  .mobile-top{display:flex!important}
+}
+.mobile-top{display:none;justify-content:space-between;align-items:center;margin-bottom:16px}
+:focus-visible{outline:3px solid var(--brand2);outline-offset:2px}
+</style>
+</head>
+<body>
+<aside>
+  <div class="brand"><div class="logo" aria-hidden="true">🧭</div>
+    <div><small>AI 新手速成學習包</small><b>iPAS AI 應用規劃師</b><span id="lv-sub">初級｜講義・模擬考・遊戲・影片</span></div>
+  </div>
+  <div class="lv-switch js-lv" role="group" aria-label="切換級別" style="margin-top:12px"></div>
+  <nav class="side" id="side-nav" aria-label="主導覽選單"></nav>
+  <div class="side-foot">
+    <div class="lv-basic-only"><div style="font-size:12px;color:var(--muted)">七部學習進度</div>
+    <div class="progress"><div class="js-bar"></div></div>
+    <div style="font-size:12px;color:var(--muted);margin-bottom:12px" class="js-count">完成 0 / 7 部</div></div>
+    <button type="button" class="btn sm js-theme" style="width:100%">🌓 切換深色模式</button>
+  </div>
+</aside>
+
+<main>
+  <div class="mobile-top"><b>iPAS AI 應用規劃師</b><div class="lv-switch js-lv" role="group" aria-label="切換級別"></div><button type="button" class="btn sm js-theme">🌓</button></div>
+
+  <!-- 1. 總覽 -->
+  <section class="view" id="home">
+    <div class="hero">
+      <span class="pill">AI 工作流專題作品</span>
+      <h2>讓 AI 新手，短時間考過 iPAS 初級</h2>
+      <p>同一份官方題庫、同一套「七部」學習順序，做成四種學習方式：讀白話講義、看動畫影片、玩闖關遊戲、刷模擬考。照著學習地圖一部一部走，就是完整的備考路線。</p>
+      <div class="row" style="display:flex;gap:10px;flex-wrap:wrap;margin-top:8px">
+        <a class="btn primary" href="#map" style="background:#fff;color:var(--brand);border-color:#fff">開始學習地圖 →</a>
+      </div>
+      <div class="stats">
+        <div class="stat"><b>690</b><span>題初級模擬題（含 500 題官方歷屆題）</span></div>
+        <div class="stat"><b>15 章</b><span>初級白話講義，依七部排列</span></div>
+        <div class="stat"><b>7 支</b><span>講解動畫，約 76 分鐘</span></div>
+        <div class="stat"><b>7＋1</b><span>座道館＋冠軍戰闖關遊戲</span></div>
+      </div>
+    </div>
+
+    <div class="grid g2" id="work-cards"></div>
+  </section>
+
+  <!-- 2. 學習地圖 -->
+  <section class="view" id="map">
+    <h2>學習地圖</h2>
+    <p class="lead">講義、影片、遊戲道館都依同樣的七部排列。建議每一部照「看影片 → 讀講義 → 打道館」的順序，勾選完成後會記錄在這台電腦上。</p>
+    <div id="map-list"></div>
+    <div class="card" style="margin-top:8px">
+      <h3>🏆 最後一關</h3>
+      <p>七部都完成後：到遊戲挑戰冠軍戰（專挑你的弱點出題），再到模擬考做一次 50 題、75 分鐘的正式模擬考。</p>
+      <div class="row"><a class="btn primary" href="3_GAME/index.html" target="_blank" rel="noopener">冠軍戰</a>
+        <a class="btn" href="2_模擬考測試工具/index.html" target="_blank" rel="noopener">正式模擬考</a></div>
+    </div>
+  </section>
+
+  <!-- 3. 白話講義 -->
+  <section class="view" id="notes">
+    <h2>白話講義</h2>
+    <p class="lead">把官方學習指引改寫成白話版，每章最後直接附上官方考古題與解析（從模擬考題庫自動帶入）。有「存檔點」記住讀到哪。</p>
+    <div class="card" style="margin-bottom:16px">
+      <span class="tag">初級主力</span>
+      <h3>初級整合版：從認識 AI 到企業導入</h3>
+      <p>科目一、科目二合併，依學習順序重排為七部 15 章。點圖示卡片直接跳到那一章。</p>
+      <div id="note-parts"></div>
+    </div>
+    <div class="card">
+      <span class="tag">準備中級？</span>
+      <h3>中級講義在「中級」總覽</h3>
+      <p>中級三科共 34 份講義，已經移到獨立的中級總覽。</p>
+      <div class="row"><a class="btn" href="#mid-notes">切換到中級講義 →</a></div>
+    </div>
+  </section>
+
+  <!-- 4. 模擬考 -->
+  <section class="view" id="exam">
+    <h2>模擬考測試工具</h2>
+    <p class="lead">免費的刷題程式，作答紀錄只存在你自己的瀏覽器，不需登入。</p>
+    <div class="grid g3">
+      <div class="card"><div class="icon">🎯</div><h3>新手路徑＋學習模式</h3><p>先做定義題認識名詞，再做情境題，最後做官方題實戰；每題立即顯示對錯與四個選項的辨析。</p></div>
+      <div class="card"><div class="icon">📕</div><h3>錯題專攻</h3><p>答錯的題目自動記錄，下次優先出題；連續答對 2 次才移除。</p></div>
+      <div class="card"><div class="icon">⏱️</div><h3>正式模擬考</h3><p>單科隨機 50 題、倒數 75 分鐘，交卷後可匯出含逐題解析的 Word 檔。</p></div>
+    </div>
+    <div class="card" style="margin-top:16px">
+      <h3>初級題庫組成</h3>
+      <table>
+        <tr><th>來源</th><th>題數</th><th>說明</th></tr>
+        <tr><td>官方歷屆題</td><td>500</td><td>答案已與官方公告試題 PDF 逐題比對</td></tr>
+        <tr><td>官方考點變形題</td><td>90</td><td>保留原題考點改寫情境，畫面標示來源題號</td></tr>
+        <tr><td>依官方範圍自編題</td><td>100</td><td>依 115.02 評鑑範圍撰寫，補強新出現的考點</td></tr>
+      </table>
+      <div class="row" style="margin-top:14px"><a class="btn primary" href="2_模擬考測試工具/index.html?level=初級" target="_blank" rel="noopener">開啟初級模擬考</a></div>
+    </div>
+  </section>
+
+  <!-- 5. 遊戲 -->
+  <section class="view" id="game">
+    <h2>闖關遊戲：AI應用規劃大冒險</h2>
+    <p class="lead">把枯燥的背誦變成道館挑戰。練習關卡用情境卡理解觀念、累積經驗值升級；館主戰用官方考古題驗收。</p>
+    <div class="grid g2">
+      <div class="card"><h3>核心循環</h3>
+        <ul class="clean"><li>區域練習關卡：答對率換經驗值，升級</li><li>達到館主要求等級 → 挑戰道館館主（官方題）</li>
+          <li>贏：拿徽章、開放下一區；輸：答錯題記下來回去練</li><li>七枚徽章 → 冠軍戰</li></ul></div>
+      <div class="card"><h3>七座道館</h3><ul class="clean" id="gym-list"></ul></div>
+    </div>
+    <div class="row" style="margin-top:16px;display:flex;gap:8px"><a class="btn primary" href="3_GAME/index.html" target="_blank" rel="noopener">開始遊戲</a></div>
+  </section>
+
+  <!-- 6. 影片 -->
+  <section class="view" id="video">
+    <h2>影片講解</h2>
+    <p class="lead">七部講解動畫，對應講義的七部章節。先看影片建立整體印象，再讀講義補細節。影片放在 YouTube，需要網路。</p>
+    <div class="grid g2" id="video-list"></div>
+  </section>
+
+  <!-- ===== 中級 ===== -->
+  <!-- 中級 1. 總覽 -->
+  <section class="view" id="mid-home">
+    <div class="hero">
+      <span class="pill">中級</span>
+      <h2>從會用 AI，到會規劃、會建模</h2>
+      <p>中級考三科中的兩科：科目一必考，科目二、科目三選考一科。講義依官方學習指引一個小節一份，用白話和生活例子解釋，每份最後附官方考古題；讀完再到模擬考刷中級題庫。</p>
+      <div class="row" style="display:flex;gap:10px;flex-wrap:wrap;margin-top:8px">
+        <a class="btn primary" href="#mid-notes" style="background:#fff;color:var(--brand);border-color:#fff">開始讀中級講義 →</a>
+        <a class="btn" href="2_模擬考測試工具/index.html?level=中級" target="_blank" rel="noopener" style="background:transparent;color:#fff;border-color:rgba(255,255,255,.6)">開啟中級模擬考</a>
+      </div>
+      <div class="stats">
+        <div class="stat"><b>34 份</b><span>白話講義（三科）</span></div>
+        <div class="stat"><b>612</b><span>題中級模擬題（含 450 題官方歷屆題）</span></div>
+        <div class="stat"><b>2 科</b><span>科目一必考＋科目二或三選一</span></div>
+        <div class="stat"><b>90 分鐘</b><span>中級正式模擬考作答時間</span></div>
+      </div>
+    </div>
+    <div class="grid g3" id="mid-subject-cards"></div>
+    <div class="card" style="margin-top:16px">
+      <h3>📌 建議讀法</h3>
+      <ul class="clean">
+        <li>先讀<b>科目一</b>（必考），再從科目二（大數據）或科目三（機器學習）挑一科。</li>
+        <li>每讀完一份講義，就到模擬考選同一科做「學習模式」，答錯的題目會進錯題專攻。</li>
+        <li>學習指引的第一、二章是考試介紹（職能基準與評鑑主題），沒有考題，所以講義從第三章開始。</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- 中級 2. 講義 -->
+  <section class="view" id="mid-notes">
+    <h2>中級白話講義</h2>
+    <p class="lead">科目一必考，科目二、科目三選考一科。一個學習指引小節一份，點圖示卡片就能開啟；每份最後附該小節的官方考古題，也有「存檔點」記住讀到哪。</p>
+    <div id="mid-note-list"></div>
+  </section>
+
+  <!-- 中級 3. 模擬考 -->
+  <section class="view" id="mid-exam">
+    <h2>中級模擬考</h2>
+    <p class="lead">和初級共用同一個刷題程式，從這裡開啟會自動選好「中級」。題目與作答紀錄只存在這台電腦。</p>
+    <div class="grid g3">
+      <div class="card"><div class="icon">🎯</div><h3>學習模式</h3><p>每題立即顯示對錯與四個選項的辨析，適合讀完一份講義後馬上練習。</p></div>
+      <div class="card"><div class="icon">📕</div><h3>錯題專攻</h3><p>答錯的題目自動記錄，下次優先出題；連續答對 2 次才移除。</p></div>
+      <div class="card"><div class="icon">⏱️</div><h3>正式模擬考</h3><p>單科隨機 50 題、倒數 90 分鐘，交卷後可匯出含逐題解析的 Word 檔。</p></div>
+    </div>
+    <div class="card" style="margin-top:16px">
+      <h3>中級題庫組成</h3>
+      <table>
+        <tr><th>來源</th><th>題數</th><th>說明</th></tr>
+        <tr><td>官方歷屆題</td><td>450</td><td>114 年第 2 次、115 年第 1 次與第 2 次公告試題，三科各 150 題</td></tr>
+        <tr><td>官方考點變形題</td><td>90</td><td>保留原題考點改寫情境，三科各 30 題</td></tr>
+        <tr><td>依官方範圍自編題</td><td>72</td><td>依評鑑範圍撰寫，三科各 24 題</td></tr>
+      </table>
+      <div class="row" style="margin-top:14px"><a class="btn primary" href="2_模擬考測試工具/index.html?level=中級" target="_blank" rel="noopener">開啟中級模擬考</a></div>
+    </div>
+  </section>
+<footer style="margin-top:40px;padding-top:16px;border-top:1px solid var(--line);font-size:13px;color:var(--muted)">本站為個人製作的免費學習工具，<b>不是 iPAS 官方網站</b>，與經濟部產業發展署、工業技術研究院無關。考試資訊、試題與答案請以 <a href="https://ipd.nat.gov.tw/ipas/" target="_blank" rel="noopener">iPAS 官網</a>為準。<br>官方歷屆題取自 iPAS 官網公告試題；解析、變形題、自編題與講義為本站自行編寫。遊戲音樂以 Suno 生成，遊戲圖片以 ChatGPT 生成。進度只存在你的瀏覽器，本站不蒐集個人資料；影片由 YouTube 播放。<br><a href="copyright.html">著作權說明與聯絡方式</a></footer>
+</main>
+
+<nav class="bottom" id="bottom-nav" aria-label="行動裝置導覽列"></nav>
+
+<script>
+// ===== 資料：要改文字、連結、檔名都在這裡，程式碼不用動 =====
+// 兩個級別各自的選單；畫面上的 section id 不能重複，中級的都加 mid- 開頭
+const LEVELS = {
+  basic: { label: "初級", sub: "初級｜講義・模擬考・遊戲・影片", home: "home", nav: [
+    { id: "home",     icon: "🏠", label: "總覽" },
+    { id: "map",      icon: "🗺️", label: "學習地圖" },
+    { id: "video",    icon: "🎬", label: "影片講解" },   // 順序＝學習地圖的「看影片 → 讀講義 → 打道館」，刷題另有入口
+    { id: "notes",    icon: "📘", label: "白話講義" },
+    { id: "game",     icon: "🎮", label: "闖關遊戲" },
+    { id: "exam",     icon: "📝", label: "模擬考" }] },
+  mid: { label: "中級", sub: "中級｜講義・模擬考", home: "mid-home", nav: [
+    { id: "mid-home",  icon: "🏠", label: "中級總覽" },
+    { id: "mid-notes", icon: "📗", label: "中級講義" },
+    { id: "mid-exam",  icon: "📝", label: "中級模擬考" }] }
+};
+const NAV = [...LEVELS.basic.nav, ...LEVELS.mid.nav];
+const levelOf = id => LEVELS.mid.nav.some(n => n.id === id) ? "mid" : "basic";
+
+const WORKS = [
+  { nav: "video", icon: "🎬", title: "影片講解", desc: "七部講解動畫，約 76 分鐘，先看影片再讀講義。" },
+  { nav: "notes", icon: "📘", title: "白話講義", desc: "官方學習指引改寫成白話版，七部 15 章，每章附考古題。" },
+  { nav: "game",  icon: "🎮", title: "AI應用規劃大冒險", desc: "七座道館闖關，練習關卡學觀念、館主戰考官方題。" },
+  { nav: "exam",  icon: "📝", title: "模擬考測試工具", desc: "初級 690 題，學習模式、錯題專攻、正式模擬考與 Word 匯出。" }
+];
+
+const HANDOUT = "1_講義/初級科目一二整合_依學習順序_白話講義.html";
+const GAME = "3_GAME/index.html";
+
+// yt：YouTube 影片代碼（youtu.be/ 後面那串）；anchor：講義裡該部的錨點（講義的 id 不是連號，是照原始檔案編的）
+const PARTS = [
+  { no: "一", title: "認識 AI",               chapters: "第 1 章", anchor: "p1",  yt: "qbWRqiPjPf4", min: 6,  gym: "智魔道館・許智魔" },
+  { no: "二", title: "資料：AI 的食物",        chapters: "第 2–3 章", anchor: "p2",  yt: "Hu_-yo98QIM", min: 14, gym: "清流道館・白淨川" },
+  { no: "三", title: "機器學習",               chapters: "第 4–6 章", anchor: "p4",  yt: "8x9P9b8GaoE", min: 14, gym: "訓練場道館・葛瑞迪" },
+  { no: "四", title: "深度學習與生成式 AI",    chapters: "第 7–9 章", anchor: "p7",  yt: "uYKEBnx0BOE", min: 12, gym: "幻生道館・繪音" },
+  { no: "五", title: "動手用 AI：提示工程與工具", chapters: "第 10–11 章", anchor: "p10", yt: "sUvbwYxcIs4", min: 11, gym: "提示工坊・鍊詞" },
+  { no: "六", title: "企業導入生成式 AI",      chapters: "第 12–13 章", anchor: "p12", yt: "ajUhVV6VKH0", min: 9,  gym: "大亨商會・塔路薇娜" },
+  { no: "七", title: "AI 治理與風險管理",      chapters: "第 14–15 章", anchor: "p14", yt: "4Az29Wj1IKs", min: 10, gym: "仁心道館・黃人薰" }
+];
+
+// 中級講義：檔名＝「中級科目{科目}_{小節}_{名稱}_白話講義.html」，放在 1_講義。icon 只是分類用的圖示
+// 初級整合版講義的章節：[章號, 章名, 圖示]，依 PARTS 的七部分組；color 是該部卡片的代表色
+const BASIC_CHAPTERS = [
+  { color: "#2563eb", chs: [[1, "人工智慧是什麼？", "🤖"]] },
+  { color: "#0891b2", chs: [[2, "資料從哪裡來？怎麼整理？", "🧹"], [3, "資料分析與統計", "📊"]] },
+  { color: "#16a34a", chs: [[4, "常見演算法", "🧰"], [5, "機器學習的三種學習方式", "🎓"], [6, "模型是怎麼「練」出來的？", "🏋️"]] },
+  { color: "#9333ea", chs: [[7, "深度學習三大經典模型", "🕸️"], [8, "鑑別式 AI 與生成式 AI", "⚖️"], [9, "生成式 AI 的原理、工具與應用", "✨"]] },
+  { color: "#d97706", chs: [[10, "如何善用生成式 AI 工具", "💬"], [11, "No Code／Low Code 是什麼？", "🧩"]] },
+  { color: "#db2777", chs: [[12, "生成式 AI 導入評估", "📋"], [13, "生成式 AI 導入規劃", "🗓️"]] },
+  { color: "#dc2626", chs: [[14, "AI 治理、資料隱私與可解釋 AI", "🔍"], [15, "生成式 AI 風險管理", "🛡️"]] }
+];
+const MID_SUBJECTS = [
+  { no: "一", title: "人工智慧技術應用規劃", note: "必考", icon: "🤖", color: "#4f46e5", chapters: [
+    { title: "第三章　AI 相關技術應用", items: [["3.1", "自然語言處理技術與應用", "💬"], ["3.2", "電腦視覺技術與應用", "👁️"], ["3.3", "生成式AI技術與應用", "🎨"], ["3.4", "多模態人工智慧應用", "🧩"]] },
+    { title: "第四章　AI 導入評估規劃", items: [["4.1", "AI導入評估", "📊"], ["4.2", "AI導入規劃", "🗓️"], ["4.3", "AI風險管理", "🛡️"]] },
+    { title: "第五章　AI 技術應用與系統部署", items: [["5.1", "數據準備與模型選擇", "🧪"], ["5.2", "AI技術系統集成與部署", "🚀"]] }] },
+  { no: "二", title: "大數據處理分析與應用", note: "選考", icon: "📦", color: "#0891b2", chapters: [
+    { title: "第三章　機率統計基礎", items: [["3.1", "敘述性統計與資料摘要技術", "📏"], ["3.2", "機率分佈與資料分佈模型", "🎲"], ["3.3", "假設檢定與統計推論", "⚖️"]] },
+    { title: "第四章　大數據處理技術", items: [["4.1", "數據收集與清理", "🧹"], ["4.2", "數據儲存與管理", "🗄️"], ["4.3", "數據處理技術與工具", "⚙️"]] },
+    { title: "第五章　大數據分析方法與工具", items: [["5.1", "統計學在大數據中的應用", "📐"], ["5.2", "常見的大數據分析方法", "🔍"], ["5.3", "數據可視化工具", "📈"]] },
+    { title: "第六章　大數據在人工智慧之應用", items: [["6.1", "大數據與機器學習", "🏭"], ["6.2", "大數據在鑑別式AI中的應用", "🏷️"], ["6.3", "大數據在生成式AI中的應用", "✨"], ["6.4", "大數據隱私保護安全與合規", "🔒"]] }] },
+  { no: "三", title: "機器學習技術與應用", note: "選考", icon: "🧠", color: "#d97706", chapters: [
+    { title: "第三章　機器學習基礎數學", items: [["3.1", "機率統計之機器學習基礎應用", "🎲"], ["3.2", "線性代數之機器學習基礎應用", "🔢"], ["3.3", "數值優化技術與方法", "⛰️"]] },
+    { title: "第四章　機器學習與深度學習", items: [["4.1", "機器學習原理與技術", "💡"], ["4.2", "常見機器學習演算法", "🧰"], ["4.3", "深度學習原理與框架", "🕸️"]] },
+    { title: "第五章　機器學習建模與參數調校", items: [["5.1", "數據準備與特徵工程", "🧹"], ["5.2", "模型選擇與架構設計", "🎯"], ["5.3", "模型訓練評估與驗證", "📝"], ["5.4", "模型調整與優化", "🔧"]] },
+    { title: "第六章　機器學習治理", items: [["6.1", "數據隱私安全與合規", "🔒"], ["6.2", "演算法偏見與公平性", "⚖️"]] }] }
+];
+
+const PROGRESS_KEY = "ipas-home-parts-done";   // 只存「哪幾部打勾」，不影響各作品自己的存檔
+const THEME_KEY = "ipas-home-theme";
+
+// ===== 畫面 =====
+const $ = s => document.querySelector(s);
+const ext = (href, text, primary) => `<a class="btn sm${primary ? " primary" : ""}" href="${encodeURI(href)}" target="_blank" rel="noopener">${text}</a>`;
+
+function loadDone() {
+  try { return new Set(JSON.parse(localStorage.getItem(PROGRESS_KEY) || "[]")); }
+  catch (e) { console.warn("學習進度紀錄損壞，已重設", e); return new Set(); }
+}
+function saveDone(done) {
+  try { localStorage.setItem(PROGRESS_KEY, JSON.stringify([...done])); }
+  catch (e) { console.warn("無法儲存學習進度（瀏覽器可能封鎖本機儲存）", e); }
+}
+
+function render() {
+
+  $("#work-cards").innerHTML = WORKS.map(w => `
+    <a class="card work" href="#${w.nav}" style="text-decoration:none">
+      <div class="icon">${w.icon}</div>
+      <h3>${w.title}</h3><p>${w.desc}</p></a>`).join("");
+
+  const done = loadDone();
+  $("#map-list").innerHTML = PARTS.map((p, i) => `
+    <div class="card part">
+      <div class="cover" data-no="${p.no}" style="background-image:url('3_GAME/assets/img/bg_gym${i + 1}.webp')"></div>
+      <div class="body">
+        <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap">
+          <h3 style="margin:0">第${p.no}部　${p.title}</h3>
+          <label class="done-chk"><input type="checkbox" data-part="${i}" ${done.has(i) ? "checked" : ""}> 這部完成了</label>
+        </div>
+        <p>講義${p.chapters}｜影片約 ${p.min} 分鐘｜道館：${p.gym}</p>
+        <div class="step">
+          <a class="btn sm" href="#video" data-play="${i}">① 看影片</a>
+          ${ext(HANDOUT + "#" + p.anchor, "② 讀講義")}
+          ${ext(GAME, "③ 打道館")}
+        </div>
+      </div>
+    </div>`).join("");
+
+  if (BASIC_CHAPTERS.length !== PARTS.length) console.warn("BASIC_CHAPTERS 和 PARTS 的部數不一致");
+  $("#note-parts").innerHTML = `<div class="row" style="margin-bottom:4px">${ext(HANDOUT, "從頭開始讀", true)}</div>` + PARTS.map((p, i) => {
+    const B = BASIC_CHAPTERS[i] || { color: "#64748b", chs: [] };
+    return `<div style="--c:${B.color}"><a class="chap" href="${encodeURI(HANDOUT)}#${p.anchor}" target="_blank" rel="noopener">第${p.no}部　${p.title}</a><div class="tiles">${B.chs.map(([n, name, icon]) =>
+      `<a class="tile" href="${encodeURI(HANDOUT)}#c${n}" target="_blank" rel="noopener"><span class="ti" aria-hidden="true">${icon}</span><small>第 ${n} 章</small><span>${name}</span></a>`).join("")}</div></div>`;
+  }).join("");
+  $("#mid-subject-cards").innerHTML = MID_SUBJECTS.map(s => `
+    <a class="card work" href="#mid-notes" style="text-decoration:none;border-top:4px solid ${s.color}">
+      <div class="icon">${s.icon}</div><span class="tag">${s.note}</span>
+      <h3>科目${s.no}　${s.title}</h3><p>${s.chapters.map(c => c.title.split("　")[1]).join("、")}</p></a>`).join("");
+  $("#mid-note-list").innerHTML = MID_SUBJECTS.map(s => {
+    const n = s.chapters.reduce((k, c) => k + c.items.length, 0);
+    return `<div class="subj" style="--c:${s.color}">
+      <div class="subj-head"><div class="icon" aria-hidden="true">${s.icon}</div><div><b>科目${s.no}　${s.title}</b><small>${s.note}</small></div><span class="badge">${n} 份</span></div>
+      <div class="subj-body">${s.chapters.map(c => `<div class="chap">${c.title}</div><div class="tiles">${c.items.map(([sec, name, icon]) =>
+        `<a class="tile" href="${encodeURI(`1_講義/中級科目${s.no}_${sec}_${name}_白話講義.html`)}" target="_blank" rel="noopener"><span class="ti" aria-hidden="true">${icon}</span><small>${sec}</small><span>${name.replace(/AI/g, " AI ").trim()}</span></a>`).join("")}</div>`).join("")}</div></div>`;
+  }).join("");
+  $("#gym-list").innerHTML = PARTS.map(p => `<li>第${p.no}部 ${p.title}：${p.gym}</li>`).join("") + "<li>冠軍戰：久利生靜平</li>";
+
+  $("#video-list").innerHTML = PARTS.map((p, i) => `
+    <div class="card" id="v${i}">
+      ${videoCover(i)}
+      <div class="video-meta"><h3 style="margin:0">第${p.no}部　${p.title}</h3><small>約 ${p.min} 分鐘${i === 0 ? "・英語配音" : ""}</small></div>
+    </div>`).join("");
+
+  updateProgress(done);
+}
+
+// 影片先只放封面，按了才載入 YouTube 播放器。YouTube 不讓雙擊開啟的本機網頁（file://）嵌入播放，這時照一般連結開新分頁
+function videoCover(i) {
+  const p = PARTS[i];
+  return `<a class="yt" data-yt="${i}" href="https://youtu.be/${p.yt}" target="_blank" rel="noopener" aria-label="播放第${p.no}部　${p.title}"><img src="home_assets/video${i + 1}.jpg" alt=""><span>▶ 播放</span></a>`;
+}
+function updateProgress(done) {
+  const pct = Math.round(done.size / PARTS.length * 100);
+  document.querySelectorAll(".js-bar").forEach(b => b.style.width = pct + "%");
+  document.querySelectorAll(".js-count").forEach(c => c.textContent = `完成 ${done.size} / ${PARTS.length} 部`);
+}
+
+// 依目前頁面所屬的級別，畫出那個級別的選單、副標題與切換鈕
+let curLevel = null;
+function renderLevel(lv) {
+  if (lv === curLevel) return;
+  curLevel = lv;
+  const L = LEVELS[lv], navHtml = L.nav.map(n => `<a class="nav-btn" href="#${n.id}" data-nav="${n.id}"><i aria-hidden="true">${n.icon}</i><span>${n.label}</span></a>`).join("");
+  $("#side-nav").innerHTML = navHtml;
+  $("#bottom-nav").innerHTML = navHtml;
+  $("#lv-sub").textContent = L.sub;
+  document.querySelectorAll(".js-lv").forEach(box => box.innerHTML = Object.entries(LEVELS).map(([k, v]) =>
+    `<a href="#${v.home}" class="${k === lv ? "on" : ""}" ${k === lv ? 'aria-current="true"' : ""}>${v.label}</a>`).join(""));
+  document.documentElement.classList.toggle("lv-mid", lv === "mid");
+  document.title = `iPAS AI 應用規劃師｜${L.label}學習包`;
+}
+function show(id) {
+  if (!NAV.some(n => n.id === id)) id = "home";
+  renderLevel(levelOf(id));
+  document.querySelectorAll("section.view").forEach(s => s.classList.toggle("on", s.id === id));
+  document.querySelectorAll("[data-nav]").forEach(b => b.classList.toggle("on", b.dataset.nav === id));
+  // 離開影片頁就收回播放器，避免換頁後聲音還在播
+  if (id !== "video") document.querySelectorAll("iframe[data-yt]").forEach(f => f.outerHTML = videoCover(f.dataset.yt));
+  window.scrollTo(0, 0);
+}
+
+document.addEventListener("change", e => {
+  if (!e.target.dataset.part) return;
+  const done = loadDone(), i = Number(e.target.dataset.part);
+  e.target.checked ? done.add(i) : done.delete(i);
+  saveDone(done); updateProgress(done);
+});
+document.addEventListener("click", e => {
+  const yt = e.target.closest("a[data-yt]");
+  if (yt && location.protocol !== "file:") {
+    e.preventDefault();
+    const i = yt.dataset.yt, p = PARTS[i];
+    yt.outerHTML = `<iframe class="yt" data-yt="${i}" src="https://www.youtube-nocookie.com/embed/${p.yt}?autoplay=1&rel=0" title="第${p.no}部　${p.title}" allow="autoplay; encrypted-media; fullscreen; picture-in-picture" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>`;
+    return;
+  }
+  const play = e.target.closest("[data-play]");
+  if (play) setTimeout(() => $("#v" + play.dataset.play).scrollIntoView({ behavior: "smooth" }), 50);
+  if (e.target.closest(".js-theme")) {
+    const dark = document.documentElement.classList.toggle("dark");
+    try { localStorage.setItem(THEME_KEY, dark ? "dark" : "light"); } catch (err) { /* 無法儲存只影響下次開啟的主題，不影響使用 */ }
+  }
+});
+window.addEventListener("hashchange", () => show(location.hash.slice(1)));
+
+try { if (localStorage.getItem(THEME_KEY) === "dark") document.documentElement.classList.add("dark"); } catch (e) {}
+render();
+show(location.hash.slice(1));
+</script>
+</body>
+</html>

@@ -1,0 +1,249 @@
+<!doctype html><html lang="zh-Hant-TW"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1"><title>中級科目一 4.2：AI導入規劃｜白話講義</title>
+<style>
+:root{--bg:#fbfaf7;--fg:#1f2328;--muted:#5b6470;--line:#d9d6cf;--card:#fff;
+--eg:#eef6ff;--egb:#3b82f6;--key:#ecfdf3;--keyb:#16a34a;--mix:#fff7e6;--mixb:#d97706;
+--sup:#f5f0ff;--supb:#7c3aed;--err:#fff0f0;--errb:#dc2626;--note:#f3f4f6;--noteb:#6b7280}
+@media screen and (prefers-color-scheme:dark){:root{--bg:#16181c;--fg:#e6e6e6;--muted:#a0a7b1;--line:#353a42;--card:#1e2126;
+--eg:#172437;--key:#132a1d;--mix:#2c2210;--sup:#231a36;--err:#331717;--note:#24272c}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:17px/1.8 "Microsoft JhengHei","Noto Sans TC","PingFang TC",sans-serif}
+.wrap{max-width:900px;margin:0 auto;padding:24px 16px 80px}
+h1{font-size:1.7em;margin:.2em 0}
+h2{font-size:1.4em;margin:0 0 .3em;padding-bottom:.3em;border-bottom:3px solid var(--fg)}
+h3{font-size:1.15em;margin:1.4em 0 .4em}
+.ch{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:20px 22px;margin:28px 0}
+.supch{border:2px dashed var(--supb)}
+.src{color:var(--muted);font-size:.9em;margin-top:0}
+table{border-collapse:collapse;width:100%;margin:.6em 0;font-size:.95em;display:block;overflow-x:auto}
+th,td{border:1px solid var(--line);padding:6px 9px;vertical-align:top;text-align:left}
+th{background:var(--note)}
+.eg,.key,.mix,.sup,.err,.note,.formula{border-left:5px solid;border-radius:8px;padding:10px 14px;margin:14px 0}
+.eg{background:var(--eg);border-color:var(--egb)}
+.key{background:var(--key);border-color:var(--keyb)}
+.mix{background:var(--mix);border-color:var(--mixb)}
+.sup{background:var(--sup);border-color:var(--supb)}
+.err{background:var(--err);border-color:var(--errb)}
+.note{background:var(--note);border-color:var(--noteb);font-size:.92em}
+.formula{background:var(--note);border-color:var(--fg);font-family:Consolas,monospace}
+.eg>b:first-child,.key>b:first-child,.mix>b:first-child,.sup>b:first-child,.err>b:first-child{display:block;margin-bottom:4px}
+.flow{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:10px 0}
+.flow span{background:var(--note);border:1px solid var(--line);border-radius:20px;padding:3px 12px}
+.flow span+span::before{content:"→ ";color:var(--muted)}
+.legend span{display:inline-block;margin:3px 6px 3px 0;padding:1px 10px;border-left:5px solid;border-radius:4px;font-size:.9em}
+nav ul{list-style:none;padding-left:0;columns:2;column-gap:28px}@media(max-width:640px){nav ul{columns:1}}
+nav li{break-inside:avoid}nav .pt{font-weight:bold;margin-top:8px}
+.ch,.part{scroll-margin-top:56px}.part h2{border:none;background:var(--fg);color:var(--bg);padding:8px 16px;border-radius:8px;margin:44px 0 0}
+.tag{display:inline-block;background:var(--note);border:1px solid var(--line);border-radius:10px;padding:0 8px;margin-right:6px;font-size:.9em;color:var(--fg)}
+.qs{margin-top:22px;border-top:2px solid var(--line);padding-top:8px}
+.q{border:1px solid var(--line);border-radius:10px;padding:10px 14px;margin:12px 0}
+.q .meta{color:var(--muted);font-size:.85em}
+.q ol{list-style:upper-alpha;margin:.3em 0}
+details summary{cursor:pointer;color:var(--egb);font-weight:bold}
+.ans{margin:.4em 0 0;padding:8px 12px;background:var(--key);border-radius:6px}
+.toolbar{position:sticky;top:0;background:var(--bg);padding:6px 0;z-index:2;display:flex;gap:8px;flex-wrap:wrap}
+button{font:inherit;font-size:.9em;padding:4px 12px;border:1px solid var(--line);border-radius:6px;background:var(--card);color:var(--fg);cursor:pointer}
+.foot{color:var(--muted);font-size:.85em}
+h3{scroll-margin-top:56px}
+.bm{font-size:.7em;padding:1px 8px;margin-left:10px;vertical-align:middle;color:var(--muted);font-weight:normal}
+.bm.on{background:var(--key);border-color:var(--keyb);color:var(--fg)}
+#resume{background:var(--eg);border-color:var(--egb)}#resume:disabled{opacity:.5;cursor:default}
+.fig{margin:18px 0;overflow-x:auto}.fig svg{display:block;width:100%;min-width:600px;height:auto;font-family:inherit}
+.fig figcaption{text-align:center;color:var(--muted);font-size:.88em;margin-top:4px}
+.fig .t{fill:var(--fg)}.fig .mu{fill:var(--muted)}.fig .tb{fill:var(--egb)}
+.fig .ln{stroke:var(--fg);stroke-width:2;fill:none}.fig .ln1{stroke:var(--muted);stroke-width:1;fill:none}.fig .dash{stroke-dasharray:6 4}
+.fig .b0{fill:var(--card);stroke:var(--line);stroke-width:1.5}.fig .hol{fill:var(--card);stroke:var(--fg);stroke-width:1.5}
+.fig .b1{fill:var(--eg);stroke:var(--egb);stroke-width:1.5}.fig .b2{fill:var(--key);stroke:var(--keyb);stroke-width:1.5}
+.fig .b3{fill:var(--mix);stroke:var(--mixb);stroke-width:1.5}.fig .b4{fill:var(--sup);stroke:var(--supb);stroke-width:1.5}
+.fig .b5{fill:var(--err);stroke:var(--errb);stroke-width:1.5}
+.fig .d0{fill:var(--fg)}.fig .d1{fill:var(--egb)}.fig .d3{fill:var(--mixb)}.fig .d4{fill:var(--supb)}.fig .d5{fill:var(--errb)}
+.fig .s1{stroke:var(--egb);stroke-width:2.5;fill:none}.fig .s2{stroke:var(--keyb);stroke-width:2.5;fill:none}
+.fig .s3{stroke:var(--mixb);stroke-width:2.5;fill:none}.fig .s5{stroke:var(--errb);stroke-width:2.5;fill:none}
+@media print{body{background:#fff;color:#000;font-size:12pt}.toolbar,.bm{display:none}.ch{break-inside:auto;border:1px solid #999}
+ .q,.fig{break-inside:avoid}.fig svg{min-width:0}h2{break-after:avoid}a{color:#000;text-decoration:none}}
+.tw,p,li,summary,b,code{overflow-wrap:anywhere}
+@media screen and (max-width:680px){.fig figcaption::after{content:'👉 圖可以左右滑動';display:block;font-size:.92em}}
+</style></head><body><div class="wrap">
+<div class="toolbar"><button onclick="setAll(true)">展開全部答案</button><button onclick="setAll(false)">收合全部答案</button><button onclick="print()">列印／存成 PDF</button><button id="resume" onclick="bmJump()" disabled>⏩ 跳到上次看到的地方</button></div>
+<h1>中級科目一 4.2：AI導入規劃</h1>
+<p>iPAS AI 應用規劃師（中級）白話講義。內容依官方學習指引整理，並套用官方 1150410 勘誤表；每章最後附 iPAS 官方公告試題。本份對應學習指引科目一 4.2：規劃原則、資源與角色、甘特圖、WBS、Scrum、協作工具、三種導入模式與規劃成果。學習指引沒涵蓋但考過的內容，會用「補充：非學習指引內容」標出。</p>
+<p class="legend"><span style="border-color:var(--egb)">生活例子</span><span style="border-color:var(--keyb)">重點三句話</span><span style="border-color:var(--mixb)">容易搞混</span><span style="border-color:var(--errb)">官方勘誤</span><span style="border-color:var(--supb)">補充：非學習指引內容</span><span style="border-color:var(--noteb)">講義提醒</span></p>
+<nav><b>目錄</b><ul class="toc"><li><a href="#c6">第 6 章　AI 導入規劃：把「想做」變成「怎麼做」</a></li></ul></nav>
+<section class="ch" id="c6">
+<h2>第 6 章　AI 導入規劃：把「想做」變成「怎麼做」</h2>
+<p class="src">對應學習指引：科目一 4.2（頁 4-15～4-28）</p>
+
+<h3 id="s6-1">6-1　導入規劃的三個核心原則<button class="bm" data-id="s6-1">📌 存檔</button></h3>
+<figure class="fig"><svg viewBox="0 0 760 124" role="img" aria-label="規劃 AI 專案，就像規劃校外教學"><rect x="8" y="6" width="230.667" height="112" rx="12" class="b1"/><text x="123.333" y="44" font-size="30" text-anchor="middle" class="t">🎯</text><text x="123.333" y="68" font-size="15" text-anchor="middle" class="t" font-weight="bold">先定目標</text><text x="123.333" y="91" font-size="13" text-anchor="middle" class="mu">想去哪裡？為什麼去？</text><line x1="241.667" y1="62" x2="252.667" y2="62" class="ln"/><path d="M261.7,62.0 L252.7,66.5 L252.7,57.5 Z" class="d0"/><rect x="264.667" y="6" width="230.667" height="112" rx="12" class="b3"/><text x="380" y="44" font-size="30" text-anchor="middle" class="t">🎒</text><text x="380" y="68" font-size="15" text-anchor="middle" class="t" font-weight="bold">數一數資源</text><text x="380" y="91" font-size="13" text-anchor="middle" class="mu">有多少錢？幾位老師？</text><line x1="498.333" y1="62" x2="509.333" y2="62" class="ln"/><path d="M518.3,62.0 L509.3,66.5 L509.3,57.5 Z" class="d0"/><rect x="521.333" y="6" width="230.667" height="112" rx="12" class="b2"/><text x="636.667" y="44" font-size="30" text-anchor="middle" class="t">🌧️</text><text x="636.667" y="68" font-size="15" text-anchor="middle" class="t" font-weight="bold">隨時調整</text><text x="636.667" y="91" font-size="13" text-anchor="middle" class="mu">下雨就換室內行程</text></svg><figcaption>圖 6-1　規劃 AI 專案，就像規劃校外教學</figcaption></figure>
+<p>確定「值得做、做得到」之後，接著要<b>規劃</b>：誰做、什麼時候做、怎麼做。每間公司不一樣，工廠在意機器快不快，銀行在意資料安不安全，所以<b>沒有一種方法適合所有人</b>。</p>
+<table>
+<tr><th>原則</th><th>意思</th><th>例子</th></tr>
+<tr><td>情境／目的導向</td><td>先想清楚要解決什麼問題</td><td>零售業做銷售預測；醫療業做診斷輔助</td></tr>
+<tr><td>資源盤點</td><td>數一數有多少資料、多少人、多少錢，再決定做多大</td><td>資料品質不足就先整備資料，不要急著開發模型</td></tr>
+<tr><td>彈性調整</td><td>事情有變化，就跟著改計畫</td><td>原訂三個月上線，發現感測器資料不完整，先花一個月改善資料收集，最後成功上線、產能效率提升 15%</td></tr>
+</table>
+<div class="eg"><b>生活例子：規劃畢業旅行</b>先決定目的（去哪、玩什麼），再看有多少錢和幾位老師能帶隊（資源盤點），遇到颱風就改行程（彈性調整）。重點不是「照表操課」，而是能應變。</div>
+<div class="key"><b>重點三句話</b><ol>
+<li>導入規劃三原則：情境／目的導向、資源盤點、彈性調整。</li>
+<li>沒有一體適用的導入模式，要依組織條件調整。</li>
+<li>資料品質不足時，先整備資料再做模型。</li>
+</ol></div>
+
+<h3 id="s6-2">6-2　資源盤點與配置：人、硬體、工具<button class="bm" data-id="s6-2">📌 存檔</button></h3>
+<figure class="fig"><svg viewBox="0 0 760 258" role="img" aria-label="AI 專案小隊的七個角色"><rect x="10" y="6" width="174.5" height="116" rx="12" class="b1"/><text x="97.25" y="50" font-size="34" text-anchor="middle" class="t">🧑‍✈️</text><text x="97.25" y="76" font-size="16" text-anchor="middle" class="t" font-weight="bold">專案負責人</text><text x="97.25" y="101" font-size="14" text-anchor="middle" class="t">隊長：管進度、排解問題</text><rect x="198.5" y="6" width="174.5" height="116" rx="12" class="b3"/><text x="285.75" y="50" font-size="34" text-anchor="middle" class="t">🧹</text><text x="285.75" y="76" font-size="16" text-anchor="middle" class="t" font-weight="bold">資料工程師</text><text x="285.75" y="101" font-size="14" text-anchor="middle" class="t">把資料收來、洗乾淨</text><rect x="387" y="6" width="174.5" height="116" rx="12" class="b2"/><text x="474.25" y="50" font-size="34" text-anchor="middle" class="t">🧠</text><text x="474.25" y="76" font-size="16" text-anchor="middle" class="t" font-weight="bold">AI 模型開發者</text><text x="474.25" y="101" font-size="14" text-anchor="middle" class="t">訓練模型</text><rect x="575.5" y="6" width="174.5" height="116" rx="12" class="b4"/><text x="662.75" y="50" font-size="34" text-anchor="middle" class="t">🎨</text><text x="662.75" y="76" font-size="16" text-anchor="middle" class="t" font-weight="bold">UI/UX 設計師</text><text x="662.75" y="101" font-size="14" text-anchor="middle" class="t">讓畫面好看又好按</text><rect x="104.25" y="136" width="174.5" height="116" rx="12" class="b5"/><text x="191.5" y="180" font-size="34" text-anchor="middle" class="t">🗣️</text><text x="191.5" y="206" font-size="16" text-anchor="middle" class="t" font-weight="bold">業務顧問</text><text x="191.5" y="231" font-size="14" text-anchor="middle" class="t">翻譯大家想要什麼</text><rect x="292.75" y="136" width="174.5" height="116" rx="12" class="b1"/><text x="380" y="180" font-size="34" text-anchor="middle" class="t">🏗️</text><text x="380" y="206" font-size="16" text-anchor="middle" class="t" font-weight="bold">系統架構師</text><text x="380" y="231" font-size="14" text-anchor="middle" class="t">畫藍圖，把系統搭起來</text><rect x="481.25" y="136" width="174.5" height="116" rx="12" class="b3"/><text x="568.5" y="180" font-size="34" text-anchor="middle" class="t">🔍</text><text x="568.5" y="206" font-size="16" text-anchor="middle" class="t" font-weight="bold">測試工程師</text><text x="568.5" y="231" font-size="14" text-anchor="middle" class="t">專門找毛病</text></svg><figcaption>圖 6-2　AI 專案小隊的七個角色</figcaption></figure>
+<table>
+<tr><th>角色</th><th>負責什麼</th></tr>
+<tr><td>專案負責人（Project Manager）</td><td>當<b>隊長</b>：排時間、追進度、幫大家排解問題、向老闆報告；要懂專案管理（如 PMP），也要會溝通</td></tr>
+<tr><td>資料工程師</td><td>資料<b>收集、清理、整合</b>；熟悉資料庫與 <b>ETL</b></td></tr>
+<tr><td>AI 模型開發者</td><td>模型<b>設計、訓練、優化</b>；會 Python、TensorFlow、PyTorch</td></tr>
+<tr><td>UI/UX 設計師</td><td>設計好上手的<b>使用者介面</b>（例如 AI 客服）</td></tr>
+<tr><td>業務顧問</td><td><b>當翻譯</b>：把「公司想要什麼」說給工程師聽，並一起決定怎樣才算成功</td></tr>
+<tr><td>系統架構師</td><td>設計<b>技術架構與部署方案</b>（伺服器、資料流、API 介接），讓模型能整合進現有系統</td></tr>
+<tr><td>測試工程師</td><td><b>檢查模型準不準、系統會不會當機</b>，例如假裝有一萬人同時使用（壓力測試）</td></tr>
+</table>
+<table>
+<tr><th>硬體資源</th><th>適合</th></tr>
+<tr><td>GPU 伺服器（如 NVIDIA A100）</td><td>加速訓練與推論，適合影像辨識、NLP</td></tr>
+<tr><td>雲端平台（AWS、Google Cloud、Azure）</td><td>彈性擴展，適合資料量大或要即時處理</td></tr>
+<tr><td>本地運算設備（高效能工作站）</td><td>小型試辦，或<b>資料敏感性高</b>（如醫療病患資料要在本地處理）</td></tr>
+</table>
+<p><b>開發工具與框架</b>：Python、TensorFlow、PyTorch；大數據處理用 Spark 或 Hadoop；用 <b>Git</b> 做原始碼管理與版本控制。</p>
+<div class="mix"><b>容易搞混</b><table>
+<tr><th>A</th><th>B</th><th>怎麼分</th></tr>
+<tr><td>資料工程師</td><td>AI 模型開發者</td><td>資料工程師管「<b>資料怎麼來、怎麼洗</b>」；模型開發者管「<b>模型怎麼訓練</b>」</td></tr>
+<tr><td>系統架構師</td><td>測試工程師</td><td>架構師<b>設計</b>系統怎麼搭、怎麼部署；測試工程師<b>驗證</b>它穩不穩</td></tr>
+<tr><td>專案負責人</td><td>業務顧問</td><td>專案負責人管<b>進度與協調</b>；業務顧問把<b>業務需求翻譯成專案目標</b></td></tr>
+</table></div>
+<div class="key"><b>重點三句話</b><ol>
+<li>七種角色：專案負責人、資料工程師、AI 模型開發者、UI/UX 設計師、業務顧問、系統架構師、測試工程師。</li>
+<li>資料敏感就用本地設備；要彈性擴展就用雲端；訓練加速靠 GPU。</li>
+<li>人力要提早招聘或培訓，避免臨時調度拖延進度。</li>
+</ol></div>
+
+<h3 id="s6-3">6-3　任務分解與時程：甘特圖、WBS、Scrum<button class="bm" data-id="s6-3">📌 存檔</button></h3>
+<p><b>甘特圖（Gantt Chart）</b>：橫軸是時間、縱軸是任務，一看就知道哪件事先做、哪些事同時做，還有哪一串工作一延後、整個計畫就跟著延後（<b>關鍵路徑 Critical Path</b>）。大家看同一張圖，比較不會吵架。</p>
+<figure class="fig"><svg viewBox="0 0 760 225" role="img" aria-label="甘特圖範例：橫軸是時間，縱軸是任務"><line x1="190" y1="34" x2="190" y2="190" class="ln1 dash"/><text x="212.0" y="28" font-size="12" text-anchor="middle" class="mu">第1週</text><line x1="234" y1="34" x2="234" y2="190" class="ln1 dash"/><text x="256.0" y="28" font-size="12" text-anchor="middle" class="mu">第2週</text><line x1="278" y1="34" x2="278" y2="190" class="ln1 dash"/><text x="300.0" y="28" font-size="12" text-anchor="middle" class="mu">第3週</text><line x1="322" y1="34" x2="322" y2="190" class="ln1 dash"/><text x="344.0" y="28" font-size="12" text-anchor="middle" class="mu">第4週</text><line x1="366" y1="34" x2="366" y2="190" class="ln1 dash"/><text x="388.0" y="28" font-size="12" text-anchor="middle" class="mu">第5週</text><line x1="410" y1="34" x2="410" y2="190" class="ln1 dash"/><text x="432.0" y="28" font-size="12" text-anchor="middle" class="mu">第6週</text><line x1="454" y1="34" x2="454" y2="190" class="ln1 dash"/><text x="476.0" y="28" font-size="12" text-anchor="middle" class="mu">第7週</text><line x1="498" y1="34" x2="498" y2="190" class="ln1 dash"/><text x="520.0" y="28" font-size="12" text-anchor="middle" class="mu">第8週</text><line x1="542" y1="34" x2="542" y2="190" class="ln1 dash"/><text x="564.0" y="28" font-size="12" text-anchor="middle" class="mu">第9週</text><line x1="586" y1="34" x2="586" y2="190" class="ln1 dash"/><text x="608.0" y="28" font-size="12" text-anchor="middle" class="mu">第10週</text><line x1="630" y1="34" x2="630" y2="190" class="ln1 dash"/><text x="652.0" y="28" font-size="12" text-anchor="middle" class="mu">第11週</text><line x1="674" y1="34" x2="674" y2="190" class="ln1 dash"/><text x="696.0" y="28" font-size="12" text-anchor="middle" class="mu">第12週</text><line x1="718" y1="34" x2="718" y2="190" class="ln1 dash"/><text x="180" y="60" font-size="13" text-anchor="end" class="t">問題定義與需求訪談</text><rect x="190" y="45" width="88" height="20" rx="4" class="b1"/><text x="180" y="90" font-size="13" text-anchor="end" class="t">資料準備與標註</text><rect x="234" y="75" width="220" height="20" rx="4" class="b3"/><text x="180" y="120" font-size="13" text-anchor="end" class="t">模型設計與訓練</text><rect x="410" y="105" width="176" height="20" rx="4" class="b4"/><text x="180" y="150" font-size="13" text-anchor="end" class="t">驗證測試與回饋調整</text><rect x="542" y="135" width="132" height="20" rx="4" class="b2"/><text x="180" y="180" font-size="13" text-anchor="end" class="t">部署與落地</text><rect x="630" y="165" width="88" height="20" rx="4" class="b5"/><text x="432.0" y="212" font-size="13" text-anchor="middle" class="mu">橫軸＝時間、縱軸＝任務；長條重疊的地方（例如第 6 週）代表兩件事同時進行，要注意人力夠不夠</text></svg><figcaption>圖 6-3　AI 導入專案的甘特圖（示意圖，週數為舉例）</figcaption></figure>
+<p><b>工作分解結構（Work Breakdown Structure, WBS）</b>：<b>由上而下</b>把大任務拆成可控的小任務。例如「資料準備」拆成：資料源盤點 → 資料清理 → 欄位標準化 → 欄位對齊與標註流程建立。每個子任務都要寫清楚<b>責任角色、預期成果、所需資源、預估時長</b>。</p>
+<figure class="fig"><svg viewBox="0 0 760 236" role="img" aria-label="工作分解結構（WBS）：把大任務拆成小任務"><rect x="290" y="6" width="180" height="44" rx="10" class="b1"/><text x="380" y="34" font-size="18" text-anchor="middle" class="t" font-weight="bold">做科展</text><line x1="380" y1="50" x2="98" y2="82" class="ln"/><rect x="14" y="82" width="168" height="40" rx="8" class="b3"/><text x="98" y="108" font-size="16.5" text-anchor="middle" class="t" font-weight="bold">查資料</text><text x="98" y="148" font-size="15" text-anchor="middle" class="t">・借 3 本書</text><text x="98" y="173" font-size="15" text-anchor="middle" class="t">・上網找圖</text><line x1="380" y1="50" x2="286" y2="82" class="ln"/><rect x="202" y="82" width="168" height="40" rx="8" class="b3"/><text x="286" y="108" font-size="16.5" text-anchor="middle" class="t" font-weight="bold">做實驗</text><text x="286" y="148" font-size="15" text-anchor="middle" class="t">・買材料</text><text x="286" y="173" font-size="15" text-anchor="middle" class="t">・做 5 次</text><text x="286" y="198" font-size="15" text-anchor="middle" class="t">・記錄數字</text><line x1="380" y1="50" x2="474" y2="82" class="ln"/><rect x="390" y="82" width="168" height="40" rx="8" class="b3"/><text x="474" y="108" font-size="16.5" text-anchor="middle" class="t" font-weight="bold">畫海報</text><text x="474" y="148" font-size="15" text-anchor="middle" class="t">・打草稿</text><text x="474" y="173" font-size="15" text-anchor="middle" class="t">・上顏色</text><line x1="380" y1="50" x2="662" y2="82" class="ln"/><rect x="578" y="82" width="168" height="40" rx="8" class="b3"/><text x="662" y="108" font-size="16.5" text-anchor="middle" class="t" font-weight="bold">練報告</text><text x="662" y="148" font-size="15" text-anchor="middle" class="t">・寫稿子</text><text x="662" y="173" font-size="15" text-anchor="middle" class="t">・練 3 次</text><text x="380" y="230" font-size="14.5" text-anchor="middle" class="mu">大事拆成小事，每件小事都寫上：誰做、做到什麼、要多久</text></svg><figcaption>圖 6-4　工作分解結構（WBS）：把大任務拆成小任務</figcaption></figure>
+<p><b>短衝（Sprint）與 Scrum</b>：做 AI 常常做到一半想法就變了。如果一次計畫到底，很難改。所以常用<b>敏捷開發（Agile Development）</b>：做一點、看一看、改一改，其中最常見的框架是 Scrum：<b>三個角色、五個活動、三個產出</b>。</p>
+<figure class="fig"><svg viewBox="0 0 760 162" role="img" aria-label="Scrum 的一輪（1～4 週），做完再來一輪"><rect x="8" y="6" width="128" height="150" rx="12" class="b1"/><text x="72" y="44" font-size="30" text-anchor="middle" class="t">📋</text><text x="72" y="68" font-size="15" text-anchor="middle" class="t" font-weight="bold">規劃會議</text><text x="72" y="111" font-size="13" text-anchor="middle" class="mu">這次要做哪幾件？</text><line x1="139" y1="81" x2="150" y2="81" class="ln"/><path d="M159.0,81.0 L150.0,85.5 L150.0,76.5 Z" class="d0"/><rect x="162" y="6" width="128" height="150" rx="12" class="b3"/><text x="226" y="44" font-size="30" text-anchor="middle" class="t">🏃</text><text x="226" y="68" font-size="15" text-anchor="middle" class="t" font-weight="bold">每天站著聊 15 </text><text x="226" y="87.5" font-size="15" text-anchor="middle" class="t" font-weight="bold">分鐘</text><text x="226" y="111" font-size="13" text-anchor="middle" class="mu">昨天做什麼？卡住</text><text x="226" y="129.2" font-size="13" text-anchor="middle" class="mu">了嗎？</text><line x1="293" y1="81" x2="304" y2="81" class="ln"/><path d="M313.0,81.0 L304.0,85.5 L304.0,76.5 Z" class="d0"/><rect x="316" y="6" width="128" height="150" rx="12" class="b2"/><text x="380" y="44" font-size="30" text-anchor="middle" class="t">🎁</text><text x="380" y="68" font-size="15" text-anchor="middle" class="t" font-weight="bold">展示成果 </text><text x="380" y="87.5" font-size="15" text-anchor="middle" class="t" font-weight="bold">Review</text><text x="380" y="111" font-size="13" text-anchor="middle" class="mu">給大家看，聽意見</text><line x1="447" y1="81" x2="458" y2="81" class="ln"/><path d="M467.0,81.0 L458.0,85.5 L458.0,76.5 Z" class="d0"/><rect x="470" y="6" width="128" height="150" rx="12" class="b4"/><text x="534" y="44" font-size="30" text-anchor="middle" class="t">🪞</text><text x="534" y="68" font-size="15" text-anchor="middle" class="t" font-weight="bold">回顧檢討 </text><text x="534" y="87.5" font-size="15" text-anchor="middle" class="t" font-weight="bold">Retrospective</text><text x="534" y="111" font-size="13" text-anchor="middle" class="mu">我們自己哪裡可以</text><text x="534" y="129.2" font-size="13" text-anchor="middle" class="mu">更好？</text><line x1="601" y1="81" x2="612" y2="81" class="ln"/><path d="M621.0,81.0 L612.0,85.5 L612.0,76.5 Z" class="d0"/><rect x="624" y="6" width="128" height="150" rx="12" class="b5"/><text x="688" y="44" font-size="30" text-anchor="middle" class="t">🔁</text><text x="688" y="68" font-size="15" text-anchor="middle" class="t" font-weight="bold">下一輪</text><text x="688" y="111" font-size="13" text-anchor="middle" class="mu">再從規劃開始</text></svg><figcaption>圖 6-5　Scrum 的一輪（1～4 週），做完再來一輪</figcaption></figure>
+<table>
+<tr><th>三個角色</th><th>負責什麼</th></tr>
+<tr><td>Product Owner（產品負責人）</td><td>定義需求與<b>優先順序</b>，維護 Product Backlog</td></tr>
+<tr><td>Scrum Master（敏捷教練）</td><td>協助團隊遵守 Scrum 流程、<b>移除障礙</b></td></tr>
+<tr><td>Development Team（開發團隊）</td><td>各種專長的人，<b>真正動手</b>做事</td></tr>
+</table>
+<table>
+<tr><th>五個活動</th><th>做什麼</th></tr>
+<tr><td>Sprint Planning（短衝規劃會議）</td><td>決定這次 Sprint 要完成哪些任務</td></tr>
+<tr><td>Daily Scrum（每日站會）</td><td>快速同步進度與阻礙，通常 15 分鐘</td></tr>
+<tr><td>Sprint（短衝）</td><td>固定週期的開發節奏，<b>1～4 週</b>（常見 2 週）</td></tr>
+<tr><td>Sprint Review（展示成果會議）</td><td>把做好的部分<b>秀給大家看，聽聽意見</b></td></tr>
+<tr><td>Sprint Retrospective（回顧檢討會議）</td><td>團隊<b>內部檢討流程</b>，提出改善措施</td></tr>
+</table>
+<table>
+<tr><th>三個產出（Artifacts）</th><th>內容</th></tr>
+<tr><td>Product Backlog</td><td>整個產品的待辦清單</td></tr>
+<tr><td>Sprint Backlog</td><td>這次 Sprint 要完成的任務清單</td></tr>
+<tr><td>Increment（可交付成果）</td><td>每次 Sprint 結束時，完整且可運作的產品版本</td></tr>
+</table>
+<div class="flow"><span>Sprint Planning</span><span>Sprint（每天 Daily Scrum）</span><span>Sprint Review</span><span>Sprint Retrospective</span><span>下一輪 Planning</span></div>
+<div class="eg"><b>生活例子：分組做科展</b>WBS 像把「做科展」拆成「查資料、做實驗、畫海報、練報告」；甘特圖像貼在牆上的進度表；Scrum 像每兩週交一次小成果給老師看（Review），再全組討論哪裡可以做得更好（Retrospective）。</div>
+<div class="mix"><b>容易搞混</b><table>
+<tr><th>A</th><th>B</th><th>怎麼分</th></tr>
+<tr><td>甘特圖</td><td>WBS</td><td>甘特圖看「<b>什麼時候做</b>」（時間）；WBS 看「<b>要做哪些事</b>」（拆解）</td></tr>
+<tr><td>Sprint Review</td><td>Sprint Retrospective</td><td>Review 對<b>外</b>展示<b>成果</b>、收回饋；Retrospective 對<b>內</b>檢討<b>過程</b></td></tr>
+<tr><td>Product Owner</td><td>Scrum Master</td><td>Product Owner 決定「<b>做什麼、先做哪個</b>」；Scrum Master 確保「<b>流程順、沒人卡住</b>」</td></tr>
+<tr><td>Product Backlog</td><td>Sprint Backlog</td><td>前者是<b>全部</b>待辦；後者是<b>這一輪</b>要做的</td></tr>
+</table></div>
+<div class="key"><b>重點三句話</b><ol>
+<li>甘特圖：時間 × 任務，看重疊與關鍵路徑；WBS：由上而下拆任務，並定責任、成果、資源、時長。</li>
+<li>Scrum＝3 角色（PO、Scrum Master、開發團隊）＋ 5 活動 ＋ 3 產出；Sprint 為 1～4 週。</li>
+<li>Review 展示成果給外部看；Retrospective 是團隊內部檢討。</li>
+</ol></div>
+
+<h3 id="s6-4">6-4　跨部門協作與任務追蹤工具<button class="bm" data-id="s6-4">📌 存檔</button></h3>
+<figure class="fig"><svg viewBox="0 0 760 196" role="img" aria-label="看板（Kanban）：便利貼從左邊移到右邊，一看就知道進度"><rect x="10" y="6" width="236" height="184" rx="12" class="b1"/><text x="128" y="34" font-size="17" text-anchor="middle" class="t" font-weight="bold">要做</text><rect x="28" y="46" width="200" height="38" rx="6" class="b0"/><text x="128" y="71" font-size="15.5" text-anchor="middle" class="t">收集照片</text><rect x="28" y="92" width="200" height="38" rx="6" class="b0"/><text x="128" y="117" font-size="15.5" text-anchor="middle" class="t">寫說明書</text><rect x="260" y="6" width="236" height="184" rx="12" class="b3"/><text x="378" y="34" font-size="17" text-anchor="middle" class="t" font-weight="bold">正在做</text><rect x="278" y="46" width="200" height="38" rx="6" class="b0"/><text x="378" y="71" font-size="15.5" text-anchor="middle" class="t">訓練模型</text><rect x="510" y="6" width="236" height="184" rx="12" class="b2"/><text x="628" y="34" font-size="17" text-anchor="middle" class="t" font-weight="bold">做完了</text><rect x="528" y="46" width="200" height="38" rx="6" class="b0"/><text x="628" y="71" font-size="15.5" text-anchor="middle" class="t">開會</text><rect x="528" y="92" width="200" height="38" rx="6" class="b0"/><text x="628" y="117" font-size="15.5" text-anchor="middle" class="t">借電腦</text><rect x="528" y="138" width="200" height="38" rx="6" class="b0"/><text x="628" y="163" font-size="15.5" text-anchor="middle" class="t">整理表格</text></svg><figcaption>圖 6-6　看板（Kanban）：便利貼從左邊移到右邊，一看就知道進度</figcaption></figure>
+<p>AI 專案會牽涉 IT、業務、法務、資料部門。協作機制有三件事：<b>協作流程設計</b>（誰給資料、誰檢查模型、誰把它裝進系統）、<b>例行同步節奏</b>（例如每週例會）、<b>共用工具平台</b>（看板：Jira、Trello；文件：Notion、Confluence；即時通訊：Slack、Microsoft Teams）。</p>
+<table>
+<tr><th>工具</th><th>特色</th><th>適合</th><th>缺點</th></tr>
+<tr><td>Trello</td><td>輕量、<b>看板（Kanban）</b>卡片</td><td><b>小型團隊</b>、初期原型階段</td><td>大型專案缺進階功能（自動化工作流、複雜依賴關係）</td></tr>
+<tr><td>Asana</td><td>任務分層、<b>時間軸</b>檢視、跨專案整合</td><td>需要<b>跨部門協作</b>的專案</td><td>初期要花時間建立結構</td></tr>
+<tr><td>JIRA</td><td>問題追蹤（Issue Tracking）、自訂工作流、支援 Scrum 與 Kanban</td><td><b>技術團隊</b>（資料科學家、工程師）主導的專案</td><td>非技術人員有學習曲線</td></tr>
+<tr><td>ClickUp</td><td>結合 Trello 看板與 Asana 結構化；檢查清單、里程碑</td><td><b>中型</b>專案</td><td>選項太多，設定較複雜</td></tr>
+</table>
+<div class="key"><b>重點三句話</b><ol>
+<li>協作三件事：流程設計（責任分清楚）、例行同步（每週例會）、共用工具平台。</li>
+<li>Trello 輕量適合小團隊；Asana 適合跨部門；JIRA 適合技術團隊；ClickUp 功能全面適合中型專案。</li>
+<li>想避免各部門各做各的，關鍵是<b>先講好怎麼合作、誰負責什麼</b>。</li>
+</ol></div>
+
+<h3 id="s6-5">6-5　三種導入模式：買現成、自己做、委外<button class="bm" data-id="s6-5">📌 存檔</button></h3>
+<figure class="fig"><svg viewBox="0 0 760 148" role="img" aria-label="三種做法，像準備便當"><rect x="10" y="6" width="237.333" height="136" rx="12" class="b1"/><text x="128.667" y="50" font-size="34" text-anchor="middle" class="t">🏪</text><text x="128.667" y="76" font-size="16" text-anchor="middle" class="t" font-weight="bold">買現成的</text><text x="128.667" y="101" font-size="14" text-anchor="middle" class="t">最快，但口味不能改，天天買很貴</text><rect x="261.333" y="6" width="237.333" height="136" rx="12" class="b3"/><text x="380" y="50" font-size="34" text-anchor="middle" class="t">👩‍🍳</text><text x="380" y="76" font-size="16" text-anchor="middle" class="t" font-weight="bold">自己煮</text><text x="380" y="101" font-size="14" text-anchor="middle" class="t">想吃什麼就煮什麼，但要會煮、要</text><text x="380" y="120.6" font-size="14" text-anchor="middle" class="t">花時間</text><rect x="512.667" y="6" width="237.333" height="136" rx="12" class="b2"/><text x="631.333" y="50" font-size="34" text-anchor="middle" class="t">🛵</text><text x="631.333" y="76" font-size="16" text-anchor="middle" class="t" font-weight="bold">請人外燴</text><text x="631.333" y="101" font-size="14" text-anchor="middle" class="t">專家來做，但要先講好數量、價錢</text><text x="631.333" y="120.6" font-size="14" text-anchor="middle" class="t">和時間</text></svg><figcaption>圖 6-7　三種做法，像準備便當</figcaption></figure>
+<table>
+<tr><th>模式</th><th>優勢</th><th>挑戰</th><th>適合誰</th></tr>
+<tr><td>選用現有商業服務（Low-code、No-code 平台）</td><td><b>快速部署</b>、技術門檻低、可依需求選擇調整</td><td><b>彈性有限</b>（如 Google AutoML 難調整深層模型結構）；<b>訂閱費</b>長期累積成本高；資料經雲端處理有<b>隱私風險</b></td><td>自己不太會做，或很趕時間的公司</td></tr>
+<tr><td>內部技術團隊開發</td><td><b>想怎麼做就怎麼做</b>，不用靠別人</td><td>要投入大量時間與資源（招人、買 GPU、建流程），<b>初期成本高</b></td><td>有技術人力與硬體，且有<b>長期 AI 發展計畫</b>的企業</td></tr>
+<tr><td>委外開發</td><td><b>專家來做</b>，又快又好</td><td><b>合約管理</b>（交付範圍、時程）與<b>資料安全</b>（敏感資料外流）</td><td>缺內部技術能力但有預算的企業</td></tr>
+</table>
+<div class="eg"><b>生活例子：辦班級園遊會的攤位</b>買現成＝直接批冷凍雞塊來炸，最快但口味沒得改；自己做＝從醃肉開始，最有特色但最累；委外＝請家長會的餐飲業爸爸幫忙做，專業又快，但要先講清楚數量、時間和費用。</div>
+<div class="key"><b>重點三句話</b><ol>
+<li>商業服務：快、門檻低，但彈性有限、長期訂閱貴、有資料隱私風險。</li>
+<li>內部開發：可控、可客製，但初期成本高，要有技術基礎。</li>
+<li>委外開發：專業、快，但要顧好合約條款與資料安全。</li>
+</ol></div>
+
+<h3 id="s6-6">6-6　POC 快速迭代與規劃成果整合<button class="bm" data-id="s6-6">📌 存檔</button></h3>
+<p>規劃階段的 POC 重點是「<b>小範圍測試＋多次快速迭代（Rapid Iteration）</b>」：</p>
+<ul>
+<li><b>設定明確、可量化的驗證目標</b>，例如「測試推薦模型能否提升銷售 5%」。</li>
+<li>技術選型不必複雜，可用現成工具（如 Google AutoML）快速做原型。</li>
+<li>從<b>準備資料</b>一路到<b>測試模型</b>，每一步都要寫進去。</li>
+<li>每次迭代限制時間（例如 <b>1–2 週</b>），每輪都有具體目標，結束後評估再調整。</li>
+<li>驗證指標三類：<b>技術效能</b>（準確率、延遲）、<b>商業價值</b>（成本節省、業務成長）、<b>使用者回饋</b>（問卷、訪談）。</li>
+</ul>
+<p>規劃完成後，要把成果整理成文件，給主管審查並交給下一階段使用：</p>
+<table>
+<tr><th>成果</th><th>內容</th></tr>
+<tr><td>導入規劃文件（Implementation Plan Document）</td><td>專案背景、目標、策略、範疇、任務、時程、團隊、預算與資源；貫穿全程的<b>核心文件</b></td></tr>
+<tr><td>專案成果彙整報告（Planning Summary）</td><td>關鍵決策點、原型成果、評估指標結果、分工、風險預警；讓<b>高階主管</b>快速掌握</td></tr>
+<tr><td>甘特圖與時程規劃</td><td>分成幾步、什麼時候做、做到哪裡算過一關（<b>里程碑 Milestone</b>）、誰負責</td></tr>
+<tr><td>資源估算與成本預算表</td><td>人力、硬體、軟體、外部合作；資金來源（自有／補助／外包）</td></tr>
+<tr><td>利害關係人審查紀錄（Stakeholder Review）</td><td>技術、業務、法務／資安、高階管理層的意見與決議，是進入實作階段的條件</td></tr>
+</table>
+<div class="sup"><b>補充：非學習指引內容，但考過——漸進式部署（Phased Rollout）</b>
+「先小後大」的想法也用在上線：醫院要部署輔助診斷 AI 時，最合適的做法是<b>先從單一專科（如放射科）或特定病房啟用，確認風險可控、回饋收斂後，再逐步擴展到全院</b>。</div>
+<figure class="fig"><svg viewBox="0 0 760 204" role="img" aria-label="漸進式部署（Phased Rollout）：先小後大"><circle cx="70" cy="92" r="26" class="b2"/><text x="70" y="186" font-size="16" text-anchor="middle" class="t" font-weight="bold">一個病房</text><circle cx="260" cy="92" r="48" class="b3"/><text x="260" y="186" font-size="16" text-anchor="middle" class="t" font-weight="bold">一個科別</text><circle cx="520" cy="92" r="76" class="b1"/><text x="520" y="186" font-size="16" text-anchor="middle" class="t" font-weight="bold">整間醫院</text><line x1="104" y1="92" x2="195" y2="92" class="ln"/><path d="M204.0,92.0 L195.0,96.5 L195.0,87.5 Z" class="d0"/><line x1="316" y1="92" x2="427" y2="92" class="ln"/><path d="M436.0,92.0 L427.0,96.5 L427.0,87.5 Z" class="d0"/><text x="154" y="80" font-size="14" text-anchor="middle" class="mu">沒問題</text><text x="376" y="80" font-size="14" text-anchor="middle" class="mu">還是沒問題</text><text x="70" y="102" font-size="28" text-anchor="middle" class="t">🛏️</text><text x="260" y="106" font-size="40" text-anchor="middle" class="t">🏥</text><text x="520" y="116" font-size="72" text-anchor="middle" class="t">🏥</text></svg><figcaption>圖 6-8　漸進式部署（Phased Rollout）：先小後大</figcaption></figure>
+<div class="key"><b>重點三句話</b><ol>
+<li>POC 要有可量化目標、小範圍、每輪 1–2 週快速迭代。</li>
+<li>POC 三類指標：技術效能、商業價值、使用者回饋。</li>
+<li>規劃成果五項：導入規劃文件、成果彙整報告、甘特圖、成本預算表、利害關係人審查紀錄。</li>
+</ol></div>
+
+<div class="qs"><h3 id="c6q">第 6 章 考古題練習<button class="bm" data-id="c6q">📌 存檔</button></h3><div class="q"><div class="meta">第 1 題｜出處：iPAS 官方公告試題 114年第二梯次 第 23 題（I-114-2-L21-Q23）</div><div style="white-space:pre-wrap">某大型醫院即將部署一套輔助診斷的 AI 系統，為降低對臨床流程的衝擊，同時確保風險可控與回饋可收斂，應採取何種『漸進式部署』（Phased Rollout）策略最為合適？</div><ol><li>從單一專科（如放射科）或特定病房開始啟用，逐步擴展至全院</li><li>先部署於病例量較高的急診單位，加速收集高頻使用回饋</li><li>僅在夜班或離峰時段啟用，避免影響主要臨床工作負載</li><li>在使用者界面啟用提示模式，讓全院同步體驗但不影響診斷流程</li></ol><details><summary>看答案與解析</summary><div class="ans"><b>答案：（A）從單一專科（如放射科）或特定病房開始啟用，逐步擴展至全院</b><br><b>核心觀念：</b>漸進式部署的原則是先在範圍可控、使用情境同質的單位試行，確認風險與回饋收斂後再逐步擴大，讓問題在影響面最小時就被發現。<br><b>本題判斷：</b>題目的兩個目標是降低對臨床流程的衝擊，以及確保風險可控、回饋能收斂。</div></details></div><div class="q"><div class="meta">第 2 題｜出處：iPAS 官方公告試題 115年第二次 第 21 題（I-115-2-L21-Q21）</div><div style="white-space:pre-wrap">某電信公司以自建的大型語言模型提供全天候即時客服，每日處理數十萬則對話。公司 ESG 目標要求兩年內同時降低 AI 服務的用電量與碳排放，且客服回覆品質不得明顯下降。下列哪一項策略最合適？</div><ol><li>將所有對話改由模型蒸餾（Model Distillation）後的小型模型處理，並關閉原大型模型，以最大幅度降低用電量</li><li>維持現有模型與架構，改向電力公司採購再生能源憑證，抵銷 AI服務所產生的碳排放</li><li>將客服對話累積後集中於夜間離峰時段進行推論，利用較低電價與較充足的綠電供應</li><li>對模型進行模型量化（Model Quantization），並依問題難度將簡單請求交給小模型、複雜請求才交給大型模型處理</li></ol><details><summary>看答案與解析</summary><div class="ans"><b>答案：（D）對模型進行模型量化（Model Quantization），並依問題難度將簡單請求交給小模型、複雜請求才交給大型模型處理</b><br><b>核心觀念：</b>AI 服務要節能減碳又維持品質，常見做法是模型量化與模型分流：簡單問題交給小模型，難題才用大模型。<br><b>本題判斷：</b>要同時降低用電與碳排，且回覆品質不能明顯下降，需要兼顧效率與品質的做法。</div></details></div><div class="q"><div class="meta">第 3 題｜出處：iPAS 官方公告試題 115年第二次 第 22 題（I-115-2-L21-Q22）</div><div style="white-space:pre-wrap">某縣市政府以高解析度航照影像辨識違章建築，每季須以新標註影像重新訓練模型，並在一週內完成。經測試顯示，現有 CPU伺服器訓練需10天；依既有政府雲合約租用 GPU，含資料傳輸與驗證需 3天。正式系統每晚批次處理約 200張影像，現有 CPU 伺服器4小時即可完成，隔日上午交付即可。在滿足兩項時效要求下，何種配置最能避免不必要的 GPU支出？</div><ol><li>購置一台高階 GPU 伺服器常駐運作，平日執行推論，每季訓練時暫停推論以集中資源訓練</li><li>訓練使用現有 CPU 伺服器以節省雲端預算，每日推論改為租用 GPU以縮短處理時間</li><li>每季訓練時依需求租用雲端 GPU，每日推論沿用現有 CPU伺服器以夜間批次方式處理</li><li>訓練與推論皆使用現有 CPU伺服器，並將模型量化（Quantization）為INT8以縮短每季重新訓練的時間</li></ol><details><summary>看答案與解析</summary><div class="ans"><b>答案：（C）每季訓練時依需求租用雲端 GPU，每日推論沿用現有 CPU伺服器以夜間批次方式處理</b><br><b>核心觀念：</b>硬體配置應依工作量與時效要求決定：偶爾的大量運算可以按需租用雲端 GPU，CPU 就能及時完成的日常工作不必改用 GPU。<br><b>本題判斷：</b>訓練要一週內完成，CPU 要 10 天不夠、租 GPU 3 天可以；推論 CPU 4 小時就能在隔天交付，不需要 GPU。</div></details></div></div>
+</section>
+
+<p class="foot">本講義非 iPAS 官方教材。章節內容整理自經濟部產業發展署 iPAS《AI 應用規劃師（中級）學習指引》科目一，以及《中級學習指引勘誤表 1150410》（檔案位於 2_模擬考測試工具/sources/official）。考古題取自 2_模擬考測試工具/data/questions.json 所收錄的官方公告試題（共 3 題）；題目解析為本工具第 3 版解析，不是官方解析。標示「補充」的段落是依官方評鑑內容範圍與考古題考點整理，不是學習指引原文。考試規則以官方公告為準。</p>
+</div><script>
+function setAll(open){document.querySelectorAll('details').forEach(d=>d.open=open)}
+window.addEventListener('beforeprint',()=>setAll(true));
+// 手動存檔點：按小節旁的「📌 存檔」記下位置，按上方「⏩ 跳到上次看到的地方」回來。
+// 只存在這台電腦、這個瀏覽器（localStorage）；換電腦或清除瀏覽器資料會不見。
+const BM_KEY='ipas-handout-bookmark-mid-L21-4.2';
+function bmGet(){try{return JSON.parse(localStorage.getItem(BM_KEY))}catch(e){return null}}
+function bmShow(){
+  const b=bmGet(),btn=document.getElementById('resume');
+  document.querySelectorAll('.bm').forEach(x=>{const on=b&&x.dataset.id===b.id;x.classList.toggle('on',!!on);x.textContent=on?'📍 上次看到這裡':'📌 存檔'});
+  if(b&&document.getElementById(b.id)){btn.disabled=false;btn.textContent='⏩ 跳到上次看到的地方：'+b.label+'（'+b.time+'）'}
+  else{btn.disabled=true;btn.textContent='⏩ 跳到上次看到的地方（還沒有存檔）'}
+}
+function bmSave(id){
+  const h=document.getElementById(id),label=h.firstChild.textContent.trim(),d=new Date(),p=n=>String(n).padStart(2,'0');
+  try{localStorage.setItem(BM_KEY,JSON.stringify({id,label,time:(d.getMonth()+1)+'/'+d.getDate()+' '+p(d.getHours())+':'+p(d.getMinutes())}))}
+  catch(e){alert('這個瀏覽器不能存檔（可能是隱私模式）。');return}
+  bmShow();
+}
+function bmJump(){const b=bmGet(),h=b&&document.getElementById(b.id);if(h)h.scrollIntoView({behavior:'smooth'})}
+document.addEventListener('click',e=>{if(e.target.classList.contains('bm'))bmSave(e.target.dataset.id)});
+bmShow();
+</script></body></html>

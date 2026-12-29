@@ -1,0 +1,356 @@
+<!doctype html><html lang="zh-Hant-TW"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1"><title>中級科目一 3.2：電腦視覺技術與應用｜白話講義</title>
+<style>
+:root{--bg:#fbfaf7;--fg:#1f2328;--muted:#5b6470;--line:#d9d6cf;--card:#fff;
+--eg:#eef6ff;--egb:#3b82f6;--key:#ecfdf3;--keyb:#16a34a;--mix:#fff7e6;--mixb:#d97706;
+--sup:#f5f0ff;--supb:#7c3aed;--err:#fff0f0;--errb:#dc2626;--note:#f3f4f6;--noteb:#6b7280}
+@media screen and (prefers-color-scheme:dark){:root{--bg:#16181c;--fg:#e6e6e6;--muted:#a0a7b1;--line:#353a42;--card:#1e2126;
+--eg:#172437;--key:#132a1d;--mix:#2c2210;--sup:#231a36;--err:#331717;--note:#24272c}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:17px/1.8 "Microsoft JhengHei","Noto Sans TC","PingFang TC",sans-serif}
+.wrap{max-width:900px;margin:0 auto;padding:24px 16px 80px}
+h1{font-size:1.7em;margin:.2em 0}
+h2{font-size:1.4em;margin:0 0 .3em;padding-bottom:.3em;border-bottom:3px solid var(--fg)}
+h3{font-size:1.15em;margin:1.4em 0 .4em}
+.ch{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:20px 22px;margin:28px 0}
+.supch{border:2px dashed var(--supb)}
+.src{color:var(--muted);font-size:.9em;margin-top:0}
+table{border-collapse:collapse;width:100%;margin:.6em 0;font-size:.95em;display:block;overflow-x:auto}
+th,td{border:1px solid var(--line);padding:6px 9px;vertical-align:top;text-align:left}
+th{background:var(--note)}
+.eg,.key,.mix,.sup,.err,.note,.formula{border-left:5px solid;border-radius:8px;padding:10px 14px;margin:14px 0}
+.eg{background:var(--eg);border-color:var(--egb)}
+.key{background:var(--key);border-color:var(--keyb)}
+.mix{background:var(--mix);border-color:var(--mixb)}
+.sup{background:var(--sup);border-color:var(--supb)}
+.err{background:var(--err);border-color:var(--errb)}
+.note{background:var(--note);border-color:var(--noteb);font-size:.92em}
+.formula{background:var(--note);border-color:var(--fg);font-family:Consolas,monospace}
+.eg>b:first-child,.key>b:first-child,.mix>b:first-child,.sup>b:first-child,.err>b:first-child{display:block;margin-bottom:4px}
+.flow{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:10px 0}
+.flow span{background:var(--note);border:1px solid var(--line);border-radius:20px;padding:3px 12px}
+.flow span+span::before{content:"→ ";color:var(--muted)}
+.legend span{display:inline-block;margin:3px 6px 3px 0;padding:1px 10px;border-left:5px solid;border-radius:4px;font-size:.9em}
+nav ul{list-style:none;padding-left:0;columns:2;column-gap:28px}@media(max-width:640px){nav ul{columns:1}}
+nav li{break-inside:avoid}nav .pt{font-weight:bold;margin-top:8px}
+.ch,.part{scroll-margin-top:56px}.part h2{border:none;background:var(--fg);color:var(--bg);padding:8px 16px;border-radius:8px;margin:44px 0 0}
+.tag{display:inline-block;background:var(--note);border:1px solid var(--line);border-radius:10px;padding:0 8px;margin-right:6px;font-size:.9em;color:var(--fg)}
+.qs{margin-top:22px;border-top:2px solid var(--line);padding-top:8px}
+.q{border:1px solid var(--line);border-radius:10px;padding:10px 14px;margin:12px 0}
+.q .meta{color:var(--muted);font-size:.85em}
+.q ol{list-style:upper-alpha;margin:.3em 0}
+details summary{cursor:pointer;color:var(--egb);font-weight:bold}
+.ans{margin:.4em 0 0;padding:8px 12px;background:var(--key);border-radius:6px}
+.toolbar{position:sticky;top:0;background:var(--bg);padding:6px 0;z-index:2;display:flex;gap:8px;flex-wrap:wrap}
+button{font:inherit;font-size:.9em;padding:4px 12px;border:1px solid var(--line);border-radius:6px;background:var(--card);color:var(--fg);cursor:pointer}
+.foot{color:var(--muted);font-size:.85em}
+h3{scroll-margin-top:56px}
+.bm{font-size:.7em;padding:1px 8px;margin-left:10px;vertical-align:middle;color:var(--muted);font-weight:normal}
+.bm.on{background:var(--key);border-color:var(--keyb);color:var(--fg)}
+#resume{background:var(--eg);border-color:var(--egb)}#resume:disabled{opacity:.5;cursor:default}
+.fig{margin:18px 0;overflow-x:auto}.fig svg{display:block;width:100%;min-width:600px;height:auto;font-family:inherit}
+.fig figcaption{text-align:center;color:var(--muted);font-size:.88em;margin-top:4px}
+.fig .t{fill:var(--fg)}.fig .mu{fill:var(--muted)}.fig .tb{fill:var(--egb)}
+.fig .ln{stroke:var(--fg);stroke-width:2;fill:none}.fig .ln1{stroke:var(--muted);stroke-width:1;fill:none}.fig .dash{stroke-dasharray:6 4}
+.fig .b0{fill:var(--card);stroke:var(--line);stroke-width:1.5}.fig .hol{fill:var(--card);stroke:var(--fg);stroke-width:1.5}
+.fig .b1{fill:var(--eg);stroke:var(--egb);stroke-width:1.5}.fig .b2{fill:var(--key);stroke:var(--keyb);stroke-width:1.5}
+.fig .b3{fill:var(--mix);stroke:var(--mixb);stroke-width:1.5}.fig .b4{fill:var(--sup);stroke:var(--supb);stroke-width:1.5}
+.fig .b5{fill:var(--err);stroke:var(--errb);stroke-width:1.5}
+.fig .d0{fill:var(--fg)}.fig .d1{fill:var(--egb)}.fig .d3{fill:var(--mixb)}.fig .d4{fill:var(--supb)}.fig .d5{fill:var(--errb)}
+.fig .s1{stroke:var(--egb);stroke-width:2.5;fill:none}.fig .s2{stroke:var(--keyb);stroke-width:2.5;fill:none}
+.fig .s3{stroke:var(--mixb);stroke-width:2.5;fill:none}.fig .s5{stroke:var(--errb);stroke-width:2.5;fill:none}
+@media print{body{background:#fff;color:#000;font-size:12pt}.toolbar,.bm{display:none}.ch{break-inside:auto;border:1px solid #999}
+ .q,.fig{break-inside:avoid}.fig svg{min-width:0}h2{break-after:avoid}a{color:#000;text-decoration:none}}
+.tw,p,li,summary,b,code{overflow-wrap:anywhere}
+@media screen and (max-width:680px){.fig figcaption::after{content:'👉 圖可以左右滑動';display:block;font-size:.92em}}
+</style></head><body><div class="wrap">
+<div class="toolbar"><button onclick="setAll(true)">展開全部答案</button><button onclick="setAll(false)">收合全部答案</button><button onclick="print()">列印／存成 PDF</button><button id="resume" onclick="bmJump()" disabled>⏩ 跳到上次看到的地方</button></div>
+<h1>中級科目一 3.2：電腦視覺技術與應用</h1>
+<p>iPAS AI 應用規劃師（中級）白話講義。內容依官方學習指引整理，並套用官方 1150410 勘誤表；每章最後附 iPAS 官方公告試題。本份對應學習指引科目一 3.2：電腦視覺的任務、演進、標註與前處理、CNN、物件偵測、影像分割、應用與風險。學習指引沒涵蓋但考過的內容，會用「補充：非學習指引內容」標出。</p>
+<p class="legend"><span style="border-color:var(--egb)">生活例子</span><span style="border-color:var(--keyb)">重點三句話</span><span style="border-color:var(--mixb)">容易搞混</span><span style="border-color:var(--errb)">官方勘誤</span><span style="border-color:var(--supb)">補充：非學習指引內容</span><span style="border-color:var(--noteb)">講義提醒</span></p>
+<nav><b>目錄</b><ul class="toc"><li><a href="#c2">第 2 章　電腦視覺（CV）：讓電腦看懂世界</a></li></ul></nav>
+<section class="ch" id="c2">
+<h2>第 2 章　電腦視覺（CV）：讓電腦看懂世界</h2>
+<p class="src">對應學習指引：科目一 3.2（頁 3-40～3-58）</p>
+
+<h3 id="s2-1">2-1　電腦視覺是什麼？五種常見任務<button class="bm" data-id="s2-1">📌 存檔</button></h3>
+<p>電腦視覺（Computer Vision, CV）是讓機器有「<b>視覺理解能力</b>」的 AI 領域：看<b>照片</b>或<b>影片</b>，說出裡面有什麼，再幫忙做決定。它把<b>影像處理、模式辨識、機器學習、深度學習</b>合在一起用。2012 年有個叫 AlexNet 的模型在 ImageNet 看圖比賽大勝，之後電腦看圖就進步得飛快。</p>
+<figure class="fig"><svg viewBox="0 0 760 250" role="img" aria-label="同一張街景在分類、偵測、語意分割、實例分割下的輸出"><text x="95" y="22" font-size="15" text-anchor="middle" class="t" font-weight="bold">① 影像分類</text><g transform="translate(10,34)"><rect x="0" y="0" width="170" height="52" class="b0"/><rect x="0" y="82" width="170" height="40" class="b0"/><rect x="18" y="62" width="52" height="30" rx="4" class="b0"/><rect x="98" y="66" width="46" height="26" rx="4" class="b0"/><text x="85" y="40" font-size="14" text-anchor="middle" class="mu">街景</text></g><text x="95" y="178" font-size="13" text-anchor="middle" class="mu">整張圖貼一個標籤</text><text x="285" y="22" font-size="15" text-anchor="middle" class="t" font-weight="bold">② 物件偵測</text><g transform="translate(200,34)"><rect x="0" y="0" width="170" height="52" class="b0"/><rect x="0" y="82" width="170" height="40" class="b0"/><rect x="18" y="62" width="52" height="30" rx="4" class="b0"/><rect x="98" y="66" width="46" height="26" rx="4" class="b0"/><rect x="14" y="56" width="60" height="42" class="s5"/><rect x="94" y="60" width="54" height="38" class="s5"/><text x="14" y="52" font-size="12" class="t">車 0.92</text><text x="94" y="56" font-size="12" class="t">車 0.88</text></g><text x="285" y="178" font-size="13" text-anchor="middle" class="mu">框出位置＋類別</text><text x="475" y="22" font-size="15" text-anchor="middle" class="t" font-weight="bold">③ 語意分割</text><g transform="translate(390,34)"><rect x="0" y="0" width="170" height="52" class="b3"/><rect x="0" y="82" width="170" height="40" class="b2"/><rect x="18" y="62" width="52" height="30" rx="4" class="b1"/><rect x="98" y="66" width="46" height="26" rx="4" class="b1"/></g><text x="475" y="178" font-size="13" text-anchor="middle" class="mu">每個像素都分類，兩台車同色</text><text x="665" y="22" font-size="15" text-anchor="middle" class="t" font-weight="bold">④ 實例分割</text><g transform="translate(580,34)"><rect x="0" y="0" width="170" height="52" class="b3"/><rect x="0" y="82" width="170" height="40" class="b2"/><rect x="18" y="62" width="52" height="30" rx="4" class="b1"/><rect x="98" y="66" width="46" height="26" rx="4" class="b4"/></g><text x="665" y="178" font-size="13" text-anchor="middle" class="mu">同類也分個體，兩台車分開</text><text x="380" y="215" font-size="13" text-anchor="middle" class="mu">③ ④ 的顏色＝模型替每個像素標的類別（橘＝建築、綠＝道路、藍／紫＝車）；全景分割則是把 ③ 和 ④ 合在一起做</text></svg><figcaption>圖 2-1　同一張街景，四種任務的輸出差在哪（示意圖）</figcaption></figure>
+<table>
+<tr><th>任務</th><th>在做什麼</th><th>應用</th></tr>
+<tr><td>影像分類（Image Classification）</td><td>判斷<b>整張影像</b>屬於哪一類</td><td>商品辨識、醫療影像診斷、社群內容分類</td></tr>
+<tr><td>物件偵測（Object Detection）</td><td>找出影像裡有沒有特定物件，並用<b>邊界框</b>標出位置</td><td>自動駕駛、安防監控、人流偵測</td></tr>
+<tr><td>語意分割（Semantic Segmentation）</td><td>替<b>每一個像素</b>標上類別（道路、車輛、行人…）</td><td>城市街景理解、農作物分類、醫學影像</td></tr>
+<tr><td>實例分割（Instance Segmentation）</td><td>除了像素分類，還要分清楚<b>同一類裡的不同個體</b>（兩台車分開標）</td><td>自駕車多目標辨識、AR 虛實分離、精密製造檢測</td></tr>
+<tr><td>影像生成與合成（Image Generation &amp; Synthesis）</td><td>用生成模型做出新影像（文字生圖、風格轉換）</td><td>設計輔助、遊戲開發、產出訓練用資料</td></tr>
+</table>
+<div class="eg"><b>生活例子：一張全班大合照</b>分類：「這是一張合照」。偵測：把每個人用框框圈起來。語意分割：把「人」的部分全部塗成同一個顏色。實例分割：每個同學塗<b>不同</b>顏色，分得出誰是誰。</div>
+<div class="sup"><b>補充：非學習指引內容，但考過——全景分割（Panoptic Segmentation）</b>
+如果題目要求「<b>每個像素都要有類別</b>（道路、建築也要），<b>同時</b>還要分開同類的不同個體（多位行人）」，答案是全景分割＝語意分割＋實例分割。若只要求「物件要有像素級遮罩並區分個體」，選實例分割即可。</div>
+<div class="mix"><b>容易搞混</b><table>
+<tr><th>A</th><th>B</th><th>怎麼分</th></tr>
+<tr><td>影像分類</td><td>物件偵測</td><td>分類只回答「這張圖是什麼」；偵測還要回答「<b>在哪裡</b>」（邊界框），一張圖可以有很多個物件</td></tr>
+<tr><td>語意分割</td><td>實例分割</td><td>語意分割同類<b>連成一片</b>，不分個體；實例分割替<b>每個個體</b>各做一張遮罩（Mask）</td></tr>
+<tr><td>實例分割</td><td>全景分割</td><td>實例分割只管「可數的物件」；全景分割連道路、天空這種背景也一起標，畫面<b>每個像素</b>都有答案</td></tr>
+</table></div>
+<div class="key"><b>重點三句話</b><ol>
+<li>分類看整張圖、偵測畫框、分割到像素。</li>
+<li>語意分割不分個體；實例分割分個體；全景分割＝兩者合一。</li>
+<li>CV 是影像處理、模式辨識、機器學習、深度學習的整合，2012 年 AlexNet 是轉捩點。</li>
+</ol></div>
+
+<h3 id="s2-2">2-2　技術演進三階段<button class="bm" data-id="s2-2">📌 存檔</button></h3>
+<figure class="fig"><svg viewBox="0 0 760 124" role="img" aria-label="電腦看圖片的三個時代"><rect x="8" y="6" width="230.667" height="112" rx="12" class="b1"/><text x="123.333" y="44" font-size="30" text-anchor="middle" class="t">📏</text><text x="123.333" y="68" font-size="15" text-anchor="middle" class="t" font-weight="bold">特徵工程（1980s–2010）</text><text x="123.333" y="91" font-size="13" text-anchor="middle" class="mu">老師先告訴你：貓有尖耳朵、有鬍鬚</text><line x1="241.667" y1="62" x2="252.667" y2="62" class="ln"/><path d="M261.7,62.0 L252.7,66.5 L252.7,57.5 Z" class="d0"/><rect x="264.667" y="6" width="230.667" height="112" rx="12" class="b3"/><text x="380" y="44" font-size="30" text-anchor="middle" class="t">🐱</text><text x="380" y="68" font-size="15" text-anchor="middle" class="t" font-weight="bold">CNN 革命（2012–2020）</text><text x="380" y="91" font-size="13" text-anchor="middle" class="mu">自己看一萬張貓，自己找出規律</text><line x1="498.333" y1="62" x2="509.333" y2="62" class="ln"/><path d="M518.3,62.0 L509.3,66.5 L509.3,57.5 Z" class="d0"/><rect x="521.333" y="6" width="230.667" height="112" rx="12" class="b2"/><text x="636.667" y="44" font-size="30" text-anchor="middle" class="t">🎨</text><text x="636.667" y="68" font-size="15" text-anchor="middle" class="t" font-weight="bold">多模態與生成式（2020–現在）</text><text x="636.667" y="91" font-size="13" text-anchor="middle" class="mu">看得懂圖，也聽得懂話，還會畫圖</text></svg><figcaption>圖 2-2　電腦看圖片的三個時代</figcaption></figure>
+<div class="flow"><span>特徵工程主導（1980s–2010）</span><span>CNN 革命（2012–2020）</span><span>多模態與生成式 AI 融合（2020–至今）</span></div>
+<table>
+<tr><th>階段</th><th>怎麼做</th><th>代表</th><th>特色／限制</th></tr>
+<tr><td>特徵工程主導</td><td><b>人手設計</b>特徵，再交給傳統分類器</td><td>邊緣偵測（Canny）、特徵點（SIFT、SURF、ORB）、色彩與紋理分析；分類器 SVM、KNN、隨機森林</td><td>只認得線條和角角，不懂「這是貓」；人想得到什麼特徵，它才會什麼</td></tr>
+<tr><td>CNN 革命</td><td>模型<b>自己學</b>影像特徵</td><td>AlexNet、VGGNet、GoogLeNet、ResNet、DenseNet；偵測 YOLO、Faster R-CNN；分割 FCN、U-Net；人臉 FaceNet</td><td>需要大量標註資料與 GPU 算力</td></tr>
+<tr><td>多模態與生成式融合</td><td>影像結合語言，還能「生成」</td><td>CLIP、ViT、DALL·E、Stable Diffusion、Midjourney、SAM</td><td>從「看懂」走向「創造」與跨模態理解</td></tr>
+</table>
+<table>
+<tr><th>模型</th><th>誰做的</th><th>一句話</th></tr>
+<tr><td>CLIP（Contrastive Language-Image Pre-Training）</td><td>OpenAI</td><td>把<b>影像和文字嵌入到同一個語意空間</b>，做跨模態理解</td></tr>
+<tr><td>ViT（Vision Transformer）</td><td>—</td><td>把 NLP 的 <b>Transformer</b> 架構拿來處理影像，挑戰 CNN 的主導地位</td></tr>
+<tr><td>DALL·E</td><td>OpenAI</td><td>依文字描述生成圖像，也能風格轉換</td></tr>
+<tr><td>Stable Diffusion</td><td>Stability AI</td><td><b>開源</b>的文字生圖模型，也能影像編輯與風格變換</td></tr>
+<tr><td>Midjourney</td><td>—</td><td>專注<b>藝術風格</b>創作的商業服務平台</td></tr>
+<tr><td>SAM（Segment Anything Model）</td><td>Meta</td><td>通用的<b>影像分割</b>模型，強調可遷移性與泛化，沒看過的分割任務也能做</td></tr>
+</table>
+<div class="eg"><b>生活例子</b>特徵工程像老師先告訴你「貓有尖耳朵、有鬍鬚」，你照規則找；CNN 像你自己看了一萬張貓照片，<b>自己歸納</b>出貓的樣子；多模態時代則是你不但認得貓，還能聽到「畫一隻戴帽子的貓」就畫出來。</div>
+<div class="key"><b>重點三句話</b><ol>
+<li>三階段：人工設計特徵 → CNN 自動學特徵 → 多模態與生成式融合。</li>
+<li>SIFT、SURF、ORB、Canny 是傳統特徵方法；SVM、KNN、隨機森林是當時配的分類器。</li>
+<li>CLIP 對齊圖文、ViT 用 Transformer 看圖、SAM 做通用分割、Stable Diffusion 是開源生圖。</li>
+</ol></div>
+
+<h3 id="s2-3">2-3　影像標註與前處理<button class="bm" data-id="s2-3">📌 存檔</button></h3>
+<p>AI 要學會看圖，得先有「附答案的練習題」。人先在照片上標出答案，這叫<b>影像標註（Image Annotation）</b>；標好的答案叫<b>標準答案（Ground Truth）</b>。答案標錯，AI 就跟著學錯。</p>
+<figure class="fig"><svg viewBox="0 0 760 218" role="img" aria-label="四種標註方法，越右邊越費工"><rect x="8" y="6" width="180" height="204" rx="12" class="b0"/><text x="98" y="108" font-size="66" text-anchor="middle" class="t">🐈</text><rect x="64" y="18" width="68" height="26" rx="13" class="b2"/><text x="98" y="37" font-size="16" text-anchor="middle" class="t" font-weight="bold">貓</text><text x="98" y="158" font-size="17" text-anchor="middle" class="t" font-weight="bold">類別標籤</text><text x="98" y="184" font-size="14.5" text-anchor="middle" class="mu">這張圖是：貓</text><rect x="196" y="6" width="180" height="204" rx="12" class="b0"/><text x="286" y="108" font-size="66" text-anchor="middle" class="t">🐈</text><rect x="240" y="42" width="92" height="80" rx="2" class="s5 "/><text x="286" y="158" font-size="17" text-anchor="middle" class="t" font-weight="bold">邊界框</text><text x="286" y="184" font-size="14.5" text-anchor="middle" class="mu">貓在這個框裡</text><rect x="384" y="6" width="180" height="204" rx="12" class="b0"/><ellipse cx="474" cy="88" rx="52" ry="50" class="b3"/><text x="474" y="108" font-size="66" text-anchor="middle" class="t">🐈</text><text x="474" y="158" font-size="17" text-anchor="middle" class="t" font-weight="bold">像素遮罩</text><text x="474" y="184" font-size="14.5" text-anchor="middle" class="mu">把貓塗滿顏色</text><rect x="572" y="6" width="180" height="204" rx="12" class="b0"/><text x="662" y="108" font-size="66" text-anchor="middle" class="t">🐈</text><circle cx="636" cy="60" r="5" class="d5"/><circle cx="652" cy="72" r="5" class="d5"/><circle cx="670" cy="84" r="5" class="d5"/><circle cx="688" cy="80" r="5" class="d5"/><circle cx="640" cy="104" r="5" class="d5"/><circle cx="682" cy="106" r="5" class="d5"/><text x="662" y="158" font-size="17" text-anchor="middle" class="t" font-weight="bold">關鍵點</text><text x="662" y="184" font-size="14.5" text-anchor="middle" class="mu">標出身體的點</text></svg><figcaption>圖 2-3　四種標註方法，越右邊越費工</figcaption></figure>
+<table>
+<tr><th>任務</th><th>標註方式</th><th>說明</th><th>常見工具</th></tr>
+<tr><td>影像分類</td><td>類別標籤（Label）</td><td>整張影像標一個類別</td><td>LabelImg、Label Studio</td></tr>
+<tr><td>物件偵測</td><td>邊界框（Bounding Box）</td><td>標出物件位置與類別</td><td>CVAT、Roboflow</td></tr>
+<tr><td>語意分割</td><td>每個像素的分割標籤</td><td>每一像素都對應類別</td><td>LabelMe、SuperAnnotate</td></tr>
+<tr><td>實例分割</td><td>像素遮罩＋實例 ID</td><td>區分同類型的多個物件</td><td>VGG Image Annotator</td></tr>
+<tr><td>關鍵點標注（Keypoint Annotation）</td><td>身體節點或特定點位座標</td><td>常用於人體姿態估計</td><td>COCO Annotator</td></tr>
+<tr><td>文字辨識（OCR）</td><td>區塊框選＋文字內容</td><td>框出每段文字並輸入正確字串</td><td>Tesseract Trainer、LabelImg OCR 模式</td></tr>
+</table>
+<p>省人力的進階做法：</p>
+<ul>
+<li><b>自動化標註（Auto-labeling）</b>：先讓模型自動標，人只要<b>校對和修正</b>。</li>
+<li><b>半監督式學習</b>：少量有標註＋大量沒標註的資料一起訓練。</li>
+<li><b>主動學習</b>：讓模型<b>自己挑最沒把握的樣本</b>請人標，把人力花在刀口上。</li>
+</ul>
+<p><b>標註準則（Annotation Guideline）</b>要顧三件事：<b>一致性</b>（大家照同一套規則）、<b>細節與準確度</b>（框和像素範圍要準）、<b>品質控制</b>（定期抽查，例如每標 10 張檢查一次；或用「<b>雙重標註</b>」——兩個人標同一張再比對）。</p>
+<h4>影像前處理</h4>
+<table>
+<tr><th>步驟</th><th>技術</th><th>目的</th></tr>
+<tr><td>圖像尺寸處理</td><td>Resize／Padding／Cropping</td><td>把每張圖變成一樣大，又不能壓扁變形</td></tr>
+<tr><td>正規化處理</td><td>Pixel Normalization</td><td>把每個點的亮度從 0–255 縮成 0–1，或調成平均 0、標準差 1，電腦比較好算</td></tr>
+<tr><td>像素增強</td><td>直方圖均衡化、Gamma 校正</td><td>把太暗、灰濛濛的照片調亮、調清楚，晚上拍的照片很需要</td></tr>
+<tr><td>噪聲去除</td><td>平滑濾波、邊緣保留濾波（高斯濾波、雙邊濾波）</td><td>把照片上的小雜點擦乾淨</td></tr>
+<tr><td>色彩空間轉換</td><td>RGB ↔ Grayscale、HSV</td><td>依任務調整顏色通道；轉灰階可簡化輸入</td></tr>
+<tr><td>資料擴增（Data Augmentation）</td><td>翻轉、旋轉、裁剪、模糊、色彩偏移</td><td>增強泛化能力、<b>對抗過擬合</b>，常和訓練同步進行</td></tr>
+<tr><td>序列統一</td><td>影片或時間序列的影格取樣</td><td>看連續的畫面，猜出人在做什麼動作（例如跑步或揮手）</td></tr>
+</table>
+<p>進階處理：<b>資料清洗</b>（去掉模糊、重複、標錯的圖）、<b>分層抽樣（Stratified Sampling）</b>（資料不平衡時，讓各類別比例合理）、<b>圖像編碼（Encoding）</b>（把圖轉成張量或嵌入向量，例如 CLIP embeddings）。</p>
+<div class="eg"><b>生活例子：資料擴增</b>只有 100 張貓照片不夠練，就把每張<b>左右翻轉、轉個角度、調亮一點</b>，變成好幾百張「看起來不同但還是貓」的照片，模型就不會死背那 100 張。</div>
+<figure class="fig"><svg viewBox="0 0 760 168" role="img" aria-label="資料擴增：一張變好多張"><text x="70" y="86" font-size="58" text-anchor="middle" class="t">🐈</text><text x="70" y="130" font-size="15" text-anchor="middle" class="t">1 張照片</text><line x1="125" y1="75" x2="156" y2="75" class="ln"/><path d="M165.0,75.0 L156.0,79.5 L156.0,70.5 Z" class="d0"/><rect x="178" y="14" width="116" height="104" rx="10" class="b1"/><text transform="translate(236 86) scale(-1 1)" font-size="52" text-anchor="middle" class="t">🐈</text><text x="236" y="140" font-size="15" text-anchor="middle" class="t">左右翻轉</text><rect x="308" y="14" width="116" height="104" rx="10" class="b3"/><text transform="translate(366 78) rotate(-22)" font-size="52" text-anchor="middle" class="t">🐈</text><text x="366" y="140" font-size="15" text-anchor="middle" class="t">轉個角度</text><rect x="438" y="14" width="116" height="104" rx="10" class="b2"/><text transform="translate(496 94) scale(1.35)" font-size="58" text-anchor="middle" class="t">🐈</text><text x="496" y="140" font-size="15" text-anchor="middle" class="t">放大裁切</text><rect x="582" y="14" width="116" height="104" rx="10" class="b4"/><text transform="translate(640 86)" font-size="52" text-anchor="middle" class="t" opacity=".45">🐈</text><text x="640" y="140" font-size="15" text-anchor="middle" class="t">調暗一點</text><text x="380" y="163" font-size="14" text-anchor="middle" class="mu">變成好多張「不一樣，但還是貓」的照片</text></svg><figcaption>圖 2-4　資料擴增：一張變好多張</figcaption></figure>
+<div class="sup"><b>補充：非學習指引內容，但考過——資料擴增也會幫倒忙</b>
+擴增後的資料必須<b>語意不變</b>。如果把數字「6」上下翻轉就變成「9」，或加工到和真實資料分佈差太多，模型學到的是不具代表性的樣本，效能反而下降。對策是<b>檢查並調整擴增策略，維持語意一致性</b>。</div>
+<div class="mix"><b>容易搞混</b><table>
+<tr><th>A</th><th>B</th><th>怎麼分</th></tr>
+<tr><td>半監督式學習</td><td>主動學習</td><td>半監督：<b>沒標註的資料也拿來訓練</b>；主動學習：模型<b>挑出最值得標的樣本</b>交給人標</td></tr>
+<tr><td>正規化（Normalization）</td><td>像素增強</td><td>正規化是把數值<b>縮到固定範圍</b>方便訓練；像素增強是<b>改善畫面</b>的對比與亮度</td></tr>
+<tr><td>資料擴增</td><td>資料清洗</td><td>擴增是<b>變多</b>（翻轉、旋轉）；清洗是<b>去掉壞的</b>（模糊、重複、標錯）</td></tr>
+</table></div>
+<div class="key"><b>重點三句話</b><ol>
+<li>分類標「標籤」、偵測標「邊界框」、分割標「像素遮罩」、姿態標「關鍵點」。</li>
+<li>標註準則顧一致性、準確度、品質控制（抽查、雙重標註）；自動標註＋人工校對可省人力。</li>
+<li>資料擴增能對抗過擬合，但擴增後語意要維持不變。</li>
+</ol></div>
+
+<h3 id="s2-4">2-4　影像分類與 CNN<button class="bm" data-id="s2-4">📌 存檔</button></h3>
+<figure class="fig"><svg viewBox="0 0 760 142" role="img" aria-label="CNN 認出一隻貓的過程"><rect x="8" y="6" width="102.333" height="130" rx="12" class="b1"/><text x="59.1667" y="44" font-size="30" text-anchor="middle" class="t">🖼️</text><text x="59.1667" y="68" font-size="14" text-anchor="middle" class="t" font-weight="bold">輸入</text><text x="59.1667" y="91" font-size="13" text-anchor="middle" class="mu">一張照片</text><line x1="113.333" y1="71" x2="124.333" y2="71" class="ln"/><path d="M133.3,71.0 L124.3,75.5 L124.3,66.5 Z" class="d0"/><rect x="136.333" y="6" width="102.333" height="130" rx="12" class="b3"/><text x="187.5" y="44" font-size="30" text-anchor="middle" class="t">🔍</text><text x="187.5" y="68" font-size="14" text-anchor="middle" class="t" font-weight="bold">卷積層</text><text x="187.5" y="91" font-size="13" text-anchor="middle" class="mu">找線條、圓弧</text><line x1="241.667" y1="71" x2="252.667" y2="71" class="ln"/><path d="M261.7,71.0 L252.7,75.5 L252.7,66.5 Z" class="d0"/><rect x="264.667" y="6" width="102.333" height="130" rx="12" class="b2"/><text x="315.833" y="44" font-size="30" text-anchor="middle" class="t">⚡</text><text x="315.833" y="68" font-size="14" text-anchor="middle" class="t" font-weight="bold">激活層 ReLU</text><text x="315.833" y="91" font-size="13" text-anchor="middle" class="mu">沒用的線索歸</text><text x="315.833" y="109.2" font-size="13" text-anchor="middle" class="mu">零</text><line x1="370" y1="71" x2="381" y2="71" class="ln"/><path d="M390.0,71.0 L381.0,75.5 L381.0,66.5 Z" class="d0"/><rect x="393" y="6" width="102.333" height="130" rx="12" class="b4"/><text x="444.167" y="44" font-size="30" text-anchor="middle" class="t">📉</text><text x="444.167" y="68" font-size="14" text-anchor="middle" class="t" font-weight="bold">池化層</text><text x="444.167" y="91" font-size="13" text-anchor="middle" class="mu">縮小、留重點</text><line x1="498.333" y1="71" x2="509.333" y2="71" class="ln"/><path d="M518.3,71.0 L509.3,75.5 L509.3,66.5 Z" class="d0"/><rect x="521.333" y="6" width="102.333" height="130" rx="12" class="b5"/><text x="572.5" y="44" font-size="30" text-anchor="middle" class="t">🧩</text><text x="572.5" y="68" font-size="14" text-anchor="middle" class="t" font-weight="bold">全連接層</text><text x="572.5" y="91" font-size="13" text-anchor="middle" class="mu">把線索湊起來</text><line x1="626.667" y1="71" x2="637.667" y2="71" class="ln"/><path d="M646.7,71.0 L637.7,75.5 L637.7,66.5 Z" class="d0"/><rect x="649.667" y="6" width="102.333" height="130" rx="12" class="b1"/><text x="700.833" y="44" font-size="30" text-anchor="middle" class="t">🏆</text><text x="700.833" y="68" font-size="14" text-anchor="middle" class="t" font-weight="bold">Softmax</text><text x="700.833" y="91" font-size="13" text-anchor="middle" class="mu">貓 92%、狗 8%</text></svg><figcaption>圖 2-5　CNN 認出一隻貓的過程</figcaption></figure>
+<p>影像分類的基本流程：</p>
+<div class="flow"><span>資料收集與標註</span><span>前處理（縮放、正規化）</span><span>選模型（最常見：CNN）</span><span>訓練與評估</span></div>
+<p>卷積神經網路（Convolutional Neural Network, CNN）會<b>自動學</b>邊緣、紋理等特徵，不用人手設計。它由幾種「層」組成：</p>
+<div class="flow"><span>卷積層：抓局部特徵</span><span>激活層：加入非線性（ReLU）</span><span>池化層：縮小、降維</span><span>全連接層：整合特徵</span><span>輸出層：Softmax 變機率</span></div>
+<table>
+<tr><th>組件</th><th>做什麼</th></tr>
+<tr><td>卷積層（Convolutional Layer）</td><td>拿小放大鏡（卷積核）掃過整張圖，找出<b>一小塊一小塊的特徵</b>，記在特徵圖（Feature Map）上</td></tr>
+<tr><td>池化層（Pooling Layer）</td><td>把圖<b>縮小</b>、只留重點（<b>降維</b>，例如最大池化 Max Pooling：每一小格只留最大的數字）。算得比較快，看到沒看過的圖也比較不會認錯（<b>泛化能力</b>）</td></tr>
+<tr><td>激活層（Activation Layer）</td><td>讓模型不只會畫直線，也學得會彎彎曲曲的規則（<b>非線性</b>，如 ReLU：負的都變 0）</td></tr>
+<tr><td>全連接層（Fully Connected Layer）</td><td>把所有線索排成一排，湊起來做最後判斷</td></tr>
+<tr><td>輸出層</td><td>通常用 <b>Softmax</b>，把輸出轉成各類別的機率</td></tr>
+</table>
+<figure class="fig"><svg viewBox="0 0 760 262" role="img" aria-label="卷積層：拿著小放大鏡掃過整張圖"><text x="92" y="20" font-size="14" text-anchor="middle" class="t">圖片（1＝白，0＝黑）</text><rect x="12" y="32" width="40" height="40" rx="2" class="b3"/><text x="32" y="57.76" font-size="16" text-anchor="middle" class="t">1</text><rect x="52" y="32" width="40" height="40" rx="2" class="b3"/><text x="72" y="57.76" font-size="16" text-anchor="middle" class="t">1</text><rect x="92" y="32" width="40" height="40" rx="2" class="b0"/><text x="112" y="57.76" font-size="16" text-anchor="middle" class="t">0</text><rect x="132" y="32" width="40" height="40" rx="2" class="b0"/><text x="152" y="57.76" font-size="16" text-anchor="middle" class="t">0</text><rect x="12" y="72" width="40" height="40" rx="2" class="b3"/><text x="32" y="97.76" font-size="16" text-anchor="middle" class="t">1</text><rect x="52" y="72" width="40" height="40" rx="2" class="b3"/><text x="72" y="97.76" font-size="16" text-anchor="middle" class="t">1</text><rect x="92" y="72" width="40" height="40" rx="2" class="b0"/><text x="112" y="97.76" font-size="16" text-anchor="middle" class="t">0</text><rect x="132" y="72" width="40" height="40" rx="2" class="b0"/><text x="152" y="97.76" font-size="16" text-anchor="middle" class="t">0</text><rect x="12" y="112" width="40" height="40" rx="2" class="b0"/><text x="32" y="137.76" font-size="16" text-anchor="middle" class="t">0</text><rect x="52" y="112" width="40" height="40" rx="2" class="b0"/><text x="72" y="137.76" font-size="16" text-anchor="middle" class="t">0</text><rect x="92" y="112" width="40" height="40" rx="2" class="b0"/><text x="112" y="137.76" font-size="16" text-anchor="middle" class="t">1</text><rect x="132" y="112" width="40" height="40" rx="2" class="b0"/><text x="152" y="137.76" font-size="16" text-anchor="middle" class="t">1</text><rect x="12" y="152" width="40" height="40" rx="2" class="b0"/><text x="32" y="177.76" font-size="16" text-anchor="middle" class="t">0</text><rect x="52" y="152" width="40" height="40" rx="2" class="b0"/><text x="72" y="177.76" font-size="16" text-anchor="middle" class="t">0</text><rect x="92" y="152" width="40" height="40" rx="2" class="b0"/><text x="112" y="177.76" font-size="16" text-anchor="middle" class="t">1</text><rect x="132" y="152" width="40" height="40" rx="2" class="b0"/><text x="152" y="177.76" font-size="16" text-anchor="middle" class="t">1</text><text x="232" y="20" font-size="14" text-anchor="middle" class="t">放大鏡（卷積核）</text><rect x="192" y="72" width="40" height="40" rx="2" class="b1"/><text x="212" y="97.76" font-size="16" text-anchor="middle" class="t">1</text><rect x="232" y="72" width="40" height="40" rx="2" class="b1"/><text x="252" y="97.76" font-size="16" text-anchor="middle" class="t">0</text><rect x="192" y="112" width="40" height="40" rx="2" class="b1"/><text x="212" y="137.76" font-size="16" text-anchor="middle" class="t">0</text><rect x="232" y="112" width="40" height="40" rx="2" class="b1"/><text x="252" y="137.76" font-size="16" text-anchor="middle" class="t">1</text><line x1="284" y1="112" x2="311" y2="112" class="ln"/><path d="M320.0,112.0 L311.0,116.5 L311.0,107.5 Z" class="d0"/><text x="395" y="20" font-size="14" text-anchor="middle" class="t">特徵圖</text><rect x="334" y="52" width="40" height="40" rx="2" class="b2"/><text x="354" y="77.76" font-size="16" text-anchor="middle" class="t">2</text><rect x="374" y="52" width="40" height="40" rx="2" class="b0"/><text x="394" y="77.76" font-size="16" text-anchor="middle" class="t">1</text><rect x="414" y="52" width="40" height="40" rx="2" class="b0"/><text x="434" y="77.76" font-size="16" text-anchor="middle" class="t">0</text><rect x="334" y="92" width="40" height="40" rx="2" class="b0"/><text x="354" y="117.76" font-size="16" text-anchor="middle" class="t">1</text><rect x="374" y="92" width="40" height="40" rx="2" class="b2"/><text x="394" y="117.76" font-size="16" text-anchor="middle" class="t">2</text><rect x="414" y="92" width="40" height="40" rx="2" class="b0"/><text x="434" y="117.76" font-size="16" text-anchor="middle" class="t">1</text><rect x="334" y="132" width="40" height="40" rx="2" class="b0"/><text x="354" y="157.76" font-size="16" text-anchor="middle" class="t">0</text><rect x="374" y="132" width="40" height="40" rx="2" class="b0"/><text x="394" y="157.76" font-size="16" text-anchor="middle" class="t">1</text><rect x="414" y="132" width="40" height="40" rx="2" class="b2"/><text x="434" y="157.76" font-size="16" text-anchor="middle" class="t">2</text><line x1="466" y1="112" x2="493" y2="112" class="ln"/><path d="M502.0,112.0 L493.0,116.5 L493.0,107.5 Z" class="d0"/><text x="630" y="60" font-size="15" text-anchor="middle" class="t">放大鏡從左上角開始，一格一格往</text><text x="630" y="81" font-size="15" text-anchor="middle" class="t">右、往下滑。</text><text x="630" y="118" font-size="15" text-anchor="middle" class="t">和放大鏡的圖案越像，分數越高</text><text x="630" y="139" font-size="15" text-anchor="middle" class="t">（綠色的 2）。</text><text x="380" y="222" font-size="16" text-anchor="middle" class="t" font-weight="bold">第一格怎麼算：1×1＋1×0＋1×0＋1×1＝2</text><text x="380" y="248" font-size="14" text-anchor="middle" class="mu">這樣就能找出「斜斜的線」在圖片的哪裡</text></svg><figcaption>圖 2-6　卷積層：拿著小放大鏡掃過整張圖</figcaption></figure>
+<figure class="fig"><svg viewBox="0 0 760 180" role="img" aria-label="最大池化（Max Pooling）：只留每一區的冠軍"><rect x="60" y="12" width="40" height="40" rx="2" class="b1"/><text x="80" y="38.12" font-size="17" text-anchor="middle" class="t">3</text><rect x="100" y="12" width="40" height="40" rx="2" class="b1"/><text x="120" y="38.12" font-size="17" text-anchor="middle" class="t">1</text><rect x="140" y="12" width="40" height="40" rx="2" class="b3"/><text x="160" y="38.12" font-size="17" text-anchor="middle" class="t">2</text><rect x="180" y="12" width="40" height="40" rx="2" class="b3"/><text x="200" y="38.12" font-size="17" text-anchor="middle" class="t">0</text><rect x="60" y="52" width="40" height="40" rx="2" class="b1"/><text x="80" y="78.12" font-size="17" text-anchor="middle" class="t">5</text><rect x="100" y="52" width="40" height="40" rx="2" class="b1"/><text x="120" y="78.12" font-size="17" text-anchor="middle" class="t">2</text><rect x="140" y="52" width="40" height="40" rx="2" class="b3"/><text x="160" y="78.12" font-size="17" text-anchor="middle" class="t">1</text><rect x="180" y="52" width="40" height="40" rx="2" class="b3"/><text x="200" y="78.12" font-size="17" text-anchor="middle" class="t">4</text><rect x="60" y="92" width="40" height="40" rx="2" class="b2"/><text x="80" y="118.12" font-size="17" text-anchor="middle" class="t">0</text><rect x="100" y="92" width="40" height="40" rx="2" class="b2"/><text x="120" y="118.12" font-size="17" text-anchor="middle" class="t">1</text><rect x="140" y="92" width="40" height="40" rx="2" class="b4"/><text x="160" y="118.12" font-size="17" text-anchor="middle" class="t">8</text><rect x="180" y="92" width="40" height="40" rx="2" class="b4"/><text x="200" y="118.12" font-size="17" text-anchor="middle" class="t">2</text><rect x="60" y="132" width="40" height="40" rx="2" class="b2"/><text x="80" y="158.12" font-size="17" text-anchor="middle" class="t">2</text><rect x="100" y="132" width="40" height="40" rx="2" class="b2"/><text x="120" y="158.12" font-size="17" text-anchor="middle" class="t">3</text><rect x="140" y="132" width="40" height="40" rx="2" class="b4"/><text x="160" y="158.12" font-size="17" text-anchor="middle" class="t">1</text><rect x="180" y="132" width="40" height="40" rx="2" class="b4"/><text x="200" y="158.12" font-size="17" text-anchor="middle" class="t">6</text><line x1="236" y1="92" x2="291" y2="92" class="ln"/><path d="M300.0,92.0 L291.0,96.5 L291.0,87.5 Z" class="d0"/><text x="268" y="78" font-size="14" text-anchor="middle" class="mu">留最大</text><rect x="320" y="42" width="50" height="50" rx="2" class="b1"/><text x="345" y="74.2" font-size="20" text-anchor="middle" class="t">5</text><rect x="370" y="42" width="50" height="50" rx="2" class="b3"/><text x="395" y="74.2" font-size="20" text-anchor="middle" class="t">4</text><rect x="320" y="92" width="50" height="50" rx="2" class="b2"/><text x="345" y="124.2" font-size="20" text-anchor="middle" class="t">3</text><rect x="370" y="92" width="50" height="50" rx="2" class="b4"/><text x="395" y="124.2" font-size="20" text-anchor="middle" class="t">8</text><text x="590" y="72" font-size="16" text-anchor="middle" class="t">每一小塊只留最大的數字，圖就變成原</text><text x="590" y="94.4" font-size="16" text-anchor="middle" class="t">來的四分之一大。</text></svg><figcaption>圖 2-7　最大池化（Max Pooling）：只留每一區的冠軍</figcaption></figure>
+<p>CNN 的限制：訓練時間長、需要大量資料與算力；<b>資料少時容易過擬合</b>。</p>
+<table>
+<tr><th>模型</th><th>特色</th></tr>
+<tr><td>LeNet</td><td>Yann LeCun 提出，結構簡單（5 層），早期 CNN，用於<b>手寫數字辨識</b></td></tr>
+<tr><td>AlexNet</td><td>2012 年 ImageNet 競賽一戰成名；8 層，引入 <b>ReLU</b> 與 <b>Dropout</b></td></tr>
+<tr><td>VGG</td><td>強調「深」與<b>小卷積核（3×3）</b>，層數可達 19 層</td></tr>
+<tr><td>ResNet</td><td>多了「抄近路」（<b>殘差連接 Residual Connection</b>），深到 152 層也不會忘記前面學的（解決<b>梯度消失</b>）</td></tr>
+</table>
+<h4>分類的評估指標</h4>
+<ul>
+<li><b>準確率（Accuracy）</b>：猜對的筆數 ÷ 全部筆數。</li>
+<li><b>Top-5 錯誤率（Top-5 Error）</b>：正確答案只要落在模型預測的<b>前五名</b>就算對，用在類別非常多的資料集（如 ImageNet）。</li>
+<li><b>混淆矩陣（Confusion Matrix）</b>：列出各類別「實際 vs 預測」的分佈，方便看錯在哪裡。</li>
+</ul>
+<div class="eg"><b>生活例子：CNN 像拿放大鏡看圖</b>卷積層像用小放大鏡一格一格掃，找「這裡有直線、那裡有圓弧」；池化層像把照片縮小，只留每一小塊最明顯的特徵；最後全連接層把線索湊在一起說：「有尖耳朵＋鬍鬚＝貓，機率 92%」。</div>
+<div class="sup"><b>補充：非學習指引內容，但考過</b>
+<table>
+<tr><th>考點</th><th>要記的事</th></tr>
+<tr><td>Softmax vs Max-Pooling</td><td>Softmax：<b>保留所有輸入</b>，轉成總和為 1 的比例（機率）；Max-Pooling：一小塊區域<b>只留最大值</b>，其他丟掉。前者用在輸出分類，後者用在降維</td></tr>
+<tr><td>Sigmoid</td><td>把任何數字壓到 <b>(0, 1)</b>，可當機率，適合<b>二元分類</b>輸出層；但輸入太大或太小時曲線變平，會<b>梯度消失</b></td></tr>
+<tr><td>Flatten</td><td>卷積層交出來的是一疊方格紙，全連接層只收一長條，所以中間要<b>攤平（Flatten）</b></td></tr>
+<tr><td>遷移學習（Transfer Learning）</td><td>標註影像很少（例如每類只有 50 張）時，拿<b>大型資料集預訓練好的 CNN</b> 來微調，比從頭訓練好得多</td></tr>
+</table></div>
+<div class="sup"><b>補充：非學習指引內容，但考過——Precision、Recall、F1、ROC、AUC</b>
+假設 200 張影像做「有沒有瑕疵」的二元分類，混淆矩陣如下：
+<figure class="fig"><svg viewBox="0 0 760 238" role="img" aria-label="混淆矩陣：200 件產品的檢查成績單"><text x="330" y="20" font-size="16" text-anchor="middle" class="t" font-weight="bold">AI 說</text><text x="235" y="48" font-size="15" text-anchor="middle" class="t">有瑕疵</text><text x="425" y="48" font-size="15" text-anchor="middle" class="t">沒瑕疵</text><text x="60" y="96" font-size="15" text-anchor="middle" class="t">真的有瑕疵</text><text x="60" y="176" font-size="15" text-anchor="middle" class="t">真的沒瑕疵</text><rect x="140" y="58" width="184" height="76" rx="8" class="b2"/><text x="232" y="92" font-size="20" text-anchor="middle" class="t" font-weight="bold">TP＝40</text><text x="232" y="117" font-size="14.5" text-anchor="middle" class="mu">抓對了</text><rect x="330" y="58" width="184" height="76" rx="8" class="b5"/><text x="422" y="92" font-size="20" text-anchor="middle" class="t" font-weight="bold">FN＝20</text><text x="422" y="117" font-size="14.5" text-anchor="middle" class="mu">漏掉了</text><rect x="140" y="140" width="184" height="76" rx="8" class="b3"/><text x="232" y="174" font-size="20" text-anchor="middle" class="t" font-weight="bold">FP＝10</text><text x="232" y="199" font-size="14.5" text-anchor="middle" class="mu">冤枉好的</text><rect x="330" y="140" width="184" height="76" rx="8" class="b2"/><text x="422" y="174" font-size="20" text-anchor="middle" class="t" font-weight="bold">TN＝130</text><text x="422" y="199" font-size="14.5" text-anchor="middle" class="mu">放對了</text><rect x="540" y="50" width="212" height="84" rx="10" class="b1"/><text x="646" y="76" font-size="15" text-anchor="middle" class="t" font-weight="bold">精確率 Precision</text><text x="646" y="98" font-size="14" text-anchor="middle" class="t">AI 說有的，幾成是真的</text><text x="646" y="121" font-size="14.5" text-anchor="middle" class="t">40 ÷（40＋10）＝ 0.80</text><rect x="540" y="142" width="212" height="84" rx="10" class="b4"/><text x="646" y="168" font-size="15" text-anchor="middle" class="t" font-weight="bold">召回率 Recall</text><text x="646" y="190" font-size="14" text-anchor="middle" class="t">真的有的，抓到幾成</text><text x="646" y="213" font-size="14.5" text-anchor="middle" class="t">40 ÷（40＋20）≈ 0.67</text></svg><figcaption>圖 2-8　混淆矩陣：200 件產品的檢查成績單</figcaption></figure>
+<table>
+<tr><th></th><th>預測：有瑕疵</th><th>預測：沒瑕疵</th></tr>
+<tr><th>實際：有瑕疵</th><td>TP ＝ 40</td><td>FN ＝ 20（漏檢）</td></tr>
+<tr><th>實際：沒瑕疵</th><td>FP ＝ 10（誤檢）</td><td>TN ＝ 130</td></tr>
+</table>
+<ul>
+<li>準確率 Accuracy ＝ (40 + 130) ÷ 200 ＝ 0.85</li>
+<li>精確率 Precision ＝ TP ÷ (TP + FP) ＝ 40 ÷ 50 ＝ 0.80（我說有瑕疵的，幾成真的有）</li>
+<li>召回率 Recall ＝ TP ÷ (TP + FN) ＝ 40 ÷ 60 ≈ 0.67（真的有瑕疵的，我抓到幾成）</li>
+<li><b>F1 分數</b> ＝ 2 × P × R ÷ (P + R) ≈ 0.73，是 Precision 和 Recall 的<b>調和平均</b>，想兩者兼顧就看它</li>
+<li><b>ROC 曲線</b>：橫軸<b>假陽率（FPR）</b>、縱軸<b>真陽率（TPR）</b>，畫出不同門檻下的取捨；<b>AUC</b> 是曲線下面積。AUC 要掃過<b>所有門檻</b>才算得出來，所以<b>單一張混淆矩陣算不出 AUC</b></li>
+</ul></div>
+<figure class="fig"><svg viewBox="0 0 760 236" role="img" aria-label="ROC 曲線和 AUC（示意圖）"><line x1="70" y1="200" x2="311" y2="200" class="ln"/><path d="M320.0,200.0 L311.0,204.5 L311.0,195.5 Z" class="d0"/><line x1="70" y1="200" x2="70" y2="29" class="ln"/><path d="M70.0,20.0 L74.5,29.0 L65.5,29.0 Z" class="d0"/><text x="320" y="220" font-size="13" text-anchor="end" class="mu">冤枉好人的比例（FPR）</text><text x="76" y="14" font-size="13" text-anchor="start" class="mu">抓到壞人的比例（TPR）</text><polygon points="70.0,200.0 80.0,120.0 100.0,75.0 140.0,45.0 200.0,30.0 310.0,22.0 310.0,200.0" class="b1"/><polyline points="70.0,200.0 80.0,120.0 100.0,75.0 140.0,45.0 200.0,30.0 310.0,22.0" class="s1"/><polyline points="70.0,200.0 310.0,22.0" class="ln1 dash"/><text x="215" y="125" font-size="15" text-anchor="middle" class="t" font-weight="bold">AUC＝藍色面積</text><text x="550" y="60" font-size="16" text-anchor="middle" class="t">曲線越靠左上角越厲害：抓到很多壞人，又很</text><text x="550" y="82.4" font-size="16" text-anchor="middle" class="t">少冤枉好人。</text><text x="550" y="122" font-size="16" text-anchor="middle" class="t">虛線＝亂猜（AUC 0.5）；完美＝1。</text><text x="550" y="170" font-size="15" text-anchor="middle" class="mu">要試過所有門檻才畫得出整條線，只有一張混淆矩</text><text x="550" y="191" font-size="15" text-anchor="middle" class="mu">陣是算不出來的。</text></svg><figcaption>圖 2-9　ROC 曲線和 AUC（示意圖）</figcaption></figure>
+<div class="mix"><b>容易搞混</b><table>
+<tr><th>A</th><th>B</th><th>怎麼分</th></tr>
+<tr><td>Softmax</td><td>Sigmoid</td><td>Softmax 用於<b>多分類</b>（所有類別機率加起來＝1）；Sigmoid 用於<b>二元分類</b>（單一個 0～1 的值）</td></tr>
+<tr><td>VGG</td><td>ResNet</td><td>VGG 靠小卷積核一路堆深（到 19 層）；ResNet 靠<b>殘差連接</b>才能深到 152 層而不梯度消失</td></tr>
+<tr><td>Precision</td><td>Recall</td><td>Precision 怕<b>誤檢</b>（FP）；Recall 怕<b>漏檢</b>（FN）</td></tr>
+</table></div>
+<div class="key"><b>重點三句話</b><ol>
+<li>CNN＝卷積（抓特徵）→ 激活（ReLU）→ 池化（降維）→ 全連接 → Softmax。</li>
+<li>LeNet 手寫數字、AlexNet 引入 ReLU 與 Dropout、VGG 用 3×3 小卷積核、ResNet 用殘差連接解決梯度消失。</li>
+<li>分類看 Accuracy、Top-5 Error、混淆矩陣；兼顧 Precision 與 Recall 看 F1。</li>
+</ol></div>
+
+<h3 id="s2-5">2-5　物件偵測與影像分割<button class="bm" data-id="s2-5">📌 存檔</button></h3>
+<figure class="fig"><svg viewBox="0 0 760 232" role="img" aria-label="單階段和兩階段的差別"><text x="12" y="24" font-size="17" text-anchor="start" class="t" font-weight="bold">一次看完：YOLO、SSD（單階段）</text><rect x="12" y="36" width="150" height="54" rx="8" class="b0"/><text x="87" y="69" font-size="16" text-anchor="middle" class="t">整張圖</text><line x1="166" y1="63" x2="201" y2="63" class="ln"/><path d="M210.0,63.0 L201.0,67.5 L201.0,58.5 Z" class="d0"/><rect x="214" y="36" width="300" height="54" rx="8" class="b2"/><text x="364" y="69" font-size="16" text-anchor="middle" class="t">同時畫框＋說出是什麼</text><text x="640" y="69" font-size="16" text-anchor="middle" class="tb" font-weight="bold">快，適合即時</text><line x1="12" y1="112" x2="748" y2="112" class="ln1 dash"/><text x="12" y="142" font-size="17" text-anchor="start" class="t" font-weight="bold">先圈再認：Faster R-CNN（兩階段）</text><rect x="12" y="154" width="110" height="54" rx="8" class="b0"/><text x="67" y="187" font-size="16" text-anchor="middle" class="t">整張圖</text><line x1="126" y1="181" x2="141" y2="181" class="ln"/><path d="M150.0,181.0 L141.0,185.5 L141.0,176.5 Z" class="d0"/><rect x="154" y="154" width="180" height="54" rx="8" class="b3"/><text x="244" y="178" font-size="15" text-anchor="middle" class="t">① 先圈可疑的地方</text><text x="244" y="199" font-size="13.5" text-anchor="middle" class="mu">（RPN 候選框）</text><line x1="338" y1="181" x2="353" y2="181" class="ln"/><path d="M362.0,181.0 L353.0,185.5 L353.0,176.5 Z" class="d0"/><rect x="366" y="154" width="180" height="54" rx="8" class="b3"/><text x="456" y="187" font-size="15" text-anchor="middle" class="t">② 再一個一個認</text><text x="650" y="187" font-size="16" text-anchor="middle" class="tb" font-weight="bold">準，但比較慢</text></svg><figcaption>圖 2-10　單階段和兩階段的差別</figcaption></figure>
+<p><b>物件偵測</b>＝同時做「定位」和「分類」，例如在照片裡找出每張臉、停車場讀車牌、工廠挑出壞掉的零件。</p>
+<table>
+<tr><th>模型</th><th>做法</th><th>特色</th></tr>
+<tr><td>YOLO（You Only Look Once）</td><td>基於迴歸，<b>一次</b>同時預測邊界框和類別</td><td><b>速度快</b>，適合即時應用</td></tr>
+<tr><td>Faster R-CNN</td><td>先用區域提議網路（Region Proposal Network, RPN）產生<b>候選框</b>，再分類與迴歸</td><td><b>準確度高</b>，但速度較慢</td></tr>
+<tr><td>SSD（Single Shot Multibox Detector）</td><td>用多尺度特徵做偵測</td><td>速度與準確度之間較<b>平衡</b></td></tr>
+</table>
+<div class="sup"><b>補充：非學習指引內容，但考過——單階段 vs 兩階段</b>
+YOLO、SSD 是<b>單階段（One-stage）</b>：直接從整張影像一次預測位置與類別，快。Faster R-CNN 是<b>兩階段（Two-stage）</b>：先提出候選區域，再逐一分類，準但慢。工廠高速產線要即時偵測，通常先考慮單階段。</div>
+<p><b>影像分割</b>是最細的任務，要替每個像素分類。常見模型：</p>
+<table>
+<tr><th>模型</th><th>重點</th></tr>
+<tr><td>FCN（Fully Convolutional Network）</td><td>用<b>上採樣層（Upsampling）</b>把縮小的圖放大回來，再替每個點分類。適合<b>語意分割</b></td></tr>
+<tr><td>U-Net</td><td>為<b>醫療影像分割</b>設計；先縮小（編碼器 Encoder）再放大（解碼器 Decoder），中間用<b>跳躍連接（Skip Connections）</b>把細節遞過去；要找的東西很小、很少時也好用</td></tr>
+<tr><td>Mask R-CNN</td><td>在 Faster R-CNN 上<b>多加一個分支</b>預測每個物件的二進制遮罩（mask），做到<b>實例分割</b></td></tr>
+</table>
+<figure class="fig"><svg viewBox="0 0 760 210" role="img" aria-label="U-Net 的樣子"><rect x="20" y="20" width="54" height="120" rx="8" class="b1"/><rect x="506" y="20" width="54" height="120" rx="8" class="b2"/><rect x="110" y="50" width="44" height="90" rx="8" class="b1"/><rect x="426" y="50" width="44" height="90" rx="8" class="b2"/><rect x="190" y="84" width="34" height="56" rx="8" class="b1"/><rect x="356" y="84" width="34" height="56" rx="8" class="b2"/><rect x="272" y="118" width="36" height="34" rx="8" class="b3"/><line x1="76" y1="80" x2="97.4619" y2="87.154" class="ln"/><path d="M106.0,90.0 L96.0,91.4 L98.9,82.9 Z" class="d0"/><line x1="156" y1="100" x2="177.304" y2="105.681" class="ln"/><path d="M186.0,108.0 L176.1,110.0 L178.5,101.3 Z" class="d0"/><line x1="226" y1="122" x2="259.346" y2="131.528" class="ln"/><path d="M268.0,134.0 L258.1,135.9 L260.6,127.2 Z" class="d0"/><line x1="312" y1="134" x2="345.346" y2="124.472" class="ln"/><path d="M354.0,122.0 L346.6,128.8 L344.1,120.1 Z" class="d0"/><line x1="392" y1="108" x2="413.462" y2="100.846" class="ln"/><path d="M422.0,98.0 L414.9,105.1 L412.0,96.6 Z" class="d0"/><line x1="472" y1="90" x2="493.462" y2="82.846" class="ln"/><path d="M502.0,80.0 L494.9,87.1 L492.0,78.6 Z" class="d0"/><line x1="76" y1="34" x2="500" y2="34" class="s5 dash"/><text x="288" y="26" font-size="14.5" text-anchor="middle" class="t">跳躍連接：把細節直接遞過去</text><text x="110" y="172" font-size="14.5" text-anchor="middle" class="t">左邊往下：越縮越小，看懂重點</text><text x="446" y="172" font-size="14.5" text-anchor="middle" class="t">右邊往上：放大回原本大小</text><text x="668" y="60" font-size="15" text-anchor="middle" class="t">整個形狀像英文字母 </text><text x="668" y="81" font-size="15" text-anchor="middle" class="t">U，所以叫 U-Net。</text><text x="290" y="200" font-size="14" text-anchor="middle" class="mu">常用在醫療影像：把腫瘤的邊邊描出來</text></svg><figcaption>圖 2-11　U-Net 的樣子</figcaption></figure>
+<h4>IoU（Intersection over Union）</h4>
+<p>IoU 衡量「模型畫的區域」和「標準答案區域」<b>重疊多少</b>：</p>
+<div class="formula">IoU ＝ 交集面積 ÷ 聯集面積　　（聯集 ＝ 真實框 ＋ 預測框 − 交集）</div>
+<figure class="fig"><svg viewBox="0 0 760 270" role="img" aria-label="IoU：交集面積除以聯集面積"><rect x="60" y="50" width="300" height="180" class="b1"/><rect x="210" y="50" width="225" height="180" class="b3" fill-opacity=".6"/><rect x="210" y="50" width="150" height="180" class="b2" fill-opacity=".9"/><text x="135.0" y="150" font-size="14" text-anchor="middle" class="tb">真實框 120</text><text x="285" y="150" font-size="14" text-anchor="middle" class="t">交集 60</text><text x="397" y="150" font-size="13" text-anchor="middle" class="t">預測框 90</text><text x="60" y="38" font-size="14" class="t">真實標註框（Ground Truth）＝人工標好的標準答案；預測框＝模型畫的框</text><text x="500" y="110" font-size="16" class="t">聯集 ＝ 120 ＋ 90 − 60 ＝ 150</text><text x="500" y="145" font-size="18" class="tb" font-weight="bold">IoU ＝ 交集 ÷ 聯集</text><text x="500" y="175" font-size="18" class="tb" font-weight="bold">＝ 60 ÷ 150 ＝ 0.4</text><text x="500" y="205" font-size="13" class="mu">0～1，愈接近 1 框得愈準；</text><text x="500" y="224" font-size="13" class="mu">常用 0.5 或 0.7 當「算對」的門檻</text></svg><figcaption>圖 2-12　IoU 怎麼算</figcaption></figure>
+<div class="sup"><b>補充：非學習指引內容，但考過——mAP 與 IoU 門檻</b>
+物件偵測常用<b>平均精確率 mAP（Mean Average Precision）</b>評估。判斷一個框「算不算對」要先設 IoU 門檻；<b>門檻設得愈高，代表要求預測框與真實框重疊得愈多、定位要愈準</b>才算對。</div>
+<div class="mix"><b>容易搞混</b><table>
+<tr><th>A</th><th>B</th><th>怎麼分</th></tr>
+<tr><td>YOLO</td><td>Faster R-CNN</td><td>YOLO 單階段、<b>快</b>；Faster R-CNN 兩階段（先 RPN 出候選框）、<b>準</b></td></tr>
+<tr><td>Faster R-CNN</td><td>Mask R-CNN</td><td>Faster R-CNN 只給<b>框</b>；Mask R-CNN 多一個分支給<b>像素遮罩</b>（實例分割）</td></tr>
+<tr><td>FCN</td><td>U-Net</td><td>都做分割。FCN 靠上採樣還原大小；U-Net 多了<b>對稱編解碼＋跳躍連接</b>，醫療影像常用</td></tr>
+</table></div>
+<div class="key"><b>重點三句話</b><ol>
+<li>YOLO 快、Faster R-CNN 準（有 RPN）、SSD 平衡。</li>
+<li>FCN 上採樣做語意分割、U-Net 跳躍連接用於醫療、Mask R-CNN 做實例分割。</li>
+<li>IoU＝交集÷聯集，介於 0～1；常以 0.5 或 0.7 以上視為成功預測。</li>
+</ol></div>
+
+<h3 id="s2-6">2-6　電腦視覺的應用情境<button class="bm" data-id="s2-6">📌 存檔</button></h3>
+<figure class="fig"><svg viewBox="0 0 760 236" role="img" aria-label="認臉和認車牌的步驟"><text x="12" y="24" font-size="17" text-anchor="start" class="t" font-weight="bold">人臉辨識（三步）</text><rect x="12" y="36" width="226" height="70" rx="10" class="b1"/><text x="44" y="82" font-size="30" text-anchor="middle" class="t">🖼️</text><text x="146" y="76" font-size="15" text-anchor="middle" class="t">偵測：臉在哪裡</text><line x1="240" y1="71" x2="251" y2="71" class="ln"/><path d="M260.0,71.0 L251.0,75.5 L251.0,66.5 Z" class="d0"/><rect x="262" y="36" width="226" height="70" rx="10" class="b1"/><text x="294" y="82" font-size="30" text-anchor="middle" class="t">📐</text><text x="396" y="66" font-size="15" text-anchor="middle" class="t">特徵擷取：眼睛多寬、</text><text x="396" y="87" font-size="15" text-anchor="middle" class="t">鼻子多高</text><line x1="490" y1="71" x2="501" y2="71" class="ln"/><path d="M510.0,71.0 L501.0,75.5 L501.0,66.5 Z" class="d0"/><rect x="512" y="36" width="226" height="70" rx="10" class="b1"/><text x="544" y="82" font-size="30" text-anchor="middle" class="t">🗂️</text><text x="646" y="66" font-size="15" text-anchor="middle" class="t">比對：和資料庫裡誰最</text><text x="646" y="87" font-size="15" text-anchor="middle" class="t">像</text><text x="12" y="140" font-size="17" text-anchor="start" class="t" font-weight="bold">車牌辨識（兩步）</text><rect x="12" y="152" width="226" height="70" rx="10" class="b3"/><text x="44" y="198" font-size="30" text-anchor="middle" class="t">🚗</text><text x="146" y="192" font-size="15" text-anchor="middle" class="t">區域檢測：車牌在哪裡</text><line x1="240" y1="187" x2="251" y2="187" class="ln"/><path d="M260.0,187.0 L251.0,191.5 L251.0,182.5 Z" class="d0"/><rect x="262" y="152" width="226" height="70" rx="10" class="b3"/><text x="294" y="198" font-size="30" text-anchor="middle" class="t">🔤</text><text x="396" y="182" font-size="15" text-anchor="middle" class="t">字符辨識：上面寫什麼</text><text x="396" y="203" font-size="15" text-anchor="middle" class="t">字</text></svg><figcaption>圖 2-13　認臉和認車牌的步驟</figcaption></figure>
+<table>
+<tr><th>領域</th><th>應用</th><th>重點</th></tr>
+<tr><td rowspan="4">監控與安全</td><td>人臉辨識</td><td>流程：<b>人臉偵測 → 特徵擷取 → 比對與辨識</b></td></tr>
+<tr><td>車牌辨識（ANPR）</td><td>流程：<b>車牌區域檢測 → 字符辨識</b>；用於交通管理</td></tr>
+<tr><td>隱私與合規</td><td>遵守 GDPR、HIPAA；注意不同種族辨識準確度不同的<b>模型偏見</b></td></tr>
+<tr><td>即時推論（Real-time Inference）</td><td>需要高效運算與<b>低延遲</b></td></tr>
+<tr><td rowspan="3">醫療影像診斷</td><td>影像分類</td><td>把 CT、MRI 分類成診斷結果，提升效率、減少誤診</td></tr>
+<tr><td>影像分割</td><td>用 U-Net 等把腫瘤、病灶和背景分開，<b>精確定位病灶</b></td></tr>
+<tr><td>標註與隱私</td><td>需要<b>專業醫師標註</b>；必須遵守醫療隱私法規</td></tr>
+<tr><td rowspan="4">智慧製造與零售</td><td>工業瑕疵偵測</td><td>生產線上檢查表面缺陷、尺寸偏差</td></tr>
+<tr><td>商品行為分析</td><td>看客人拿起哪些商品、在哪裡站最久，再決定東西怎麼擺</td></tr>
+<tr><td>邊緣運算與即時回饋</td><td>把運算放到<b>靠近資料來源的設備</b>，降低延遲；一發現瑕疵就即時通知操作員</td></tr>
+<tr><td>顧客行為追蹤</td><td><b>熱點圖（Heatmap）</b>：依移動路徑與停留時間畫出熱區，優化店面動線</td></tr>
+<tr><td rowspan="2">其他</td><td>AR／VR</td><td>AR：追蹤實體物件並<b>疊上虛擬資訊</b>；VR：追蹤使用者動作映射到虛擬世界</td></tr>
+<tr><td>自動駕駛</td><td>車道線偵測、物件偵測，以及<b>多模態融合</b>（雷達、光達 LiDAR、影像一起用）</td></tr>
+</table>
+<div class="err"><b>勘誤（官方 1150410 勘誤表，頁 3-53、3-55）</b>頁 3-53 人臉辨識流程的用詞由「攝像頭、人臉檢測、特徵提取」更正為「<b>鏡頭、人臉偵測、特徵擷取</b>」；頁 3-55「即時反饋」更正為「即時回饋」。意思不變，本講義已採用更正後用詞。</div>
+<div class="eg"><b>生活例子：停車場的車牌辨識</b>你開進停車場，攝影機先<b>找到車牌在畫面的哪裡</b>（區域檢測），再把車牌上的字<b>一個一個認出來</b>（字符辨識），柵欄就自動打開。</div>
+<div class="key"><b>重點三句話</b><ol>
+<li>人臉辨識三步：偵測 → 特徵擷取 → 比對；車牌辨識兩步：區域檢測 → 字符辨識。</li>
+<li>醫療影像靠專業醫師標註，U-Net 常用來分割病灶。</li>
+<li>製造現場用邊緣運算換低延遲；自駕車靠多感測器的多模態融合。</li>
+</ol></div>
+
+<h3 id="s2-7">2-7　電腦視覺的風險：隱私、偏見、維運<button class="bm" data-id="s2-7">📌 存檔</button></h3>
+<figure class="fig"><svg viewBox="0 0 760 156" role="img" aria-label="兩種看錯，代價不一樣"><rect x="8" y="6" width="356" height="144" rx="12" class="b1"/><text x="48" y="56" font-size="40" text-anchor="middle" class="t">🙆</text><text x="80" y="50" font-size="18" text-anchor="start" class="t" font-weight="bold">誤檢 False Positive</text><text x="30" y="88" font-size="15" text-anchor="start" class="t">・沒有，卻說有</text><text x="30" y="111" font-size="15" text-anchor="start" class="t">・健康的人被說生病，白白擔心</text><rect x="396" y="6" width="356" height="144" rx="12" class="b3"/><text x="436" y="56" font-size="40" text-anchor="middle" class="t">🙈</text><text x="468" y="50" font-size="18" text-anchor="start" class="t" font-weight="bold">漏檢 False Negative</text><text x="418" y="88" font-size="15" text-anchor="start" class="t">・有，卻沒抓到</text><text x="418" y="111" font-size="15" text-anchor="start" class="t">・壞掉的零件流到客人手上</text><text x="380" y="84" font-size="16" text-anchor="middle" class="mu" font-weight="bold"></text></svg><figcaption>圖 2-14　兩種看錯，代價不一樣</figcaption></figure>
+<table>
+<tr><th>面向</th><th>風險</th><th>怎麼處理</th></tr>
+<tr><td rowspan="3">資料隱私與合規</td><td>影像含個人識別資料（PII）；<b>人臉屬敏感個資</b>，車牌、住址、兒童畫面也要保護</td><td>匿名化與去識別化：臉部遮蔽、模糊、遮罩</td></tr>
+<tr><td>未告知就拍攝、使用</td><td><b>合法授權</b>：設攝影機前明示告知、說明用途、取得同意</td></tr>
+<tr><td>資料留太久、用太多</td><td>依<b>資料最小化原則</b>，過期資料自動刪除或加密</td></tr>
+<tr><td rowspan="3">偏見與可靠度</td><td>資料來源不平衡（某些膚色、性別、年齡太集中）</td><td><b>偏見診斷測試（Bias Audit）</b>：分族群檢查模型表現</td></tr>
+<tr><td>標註偏誤、拍攝條件偏差（角度、光照、解析度）</td><td>數據平衡與重加權：過採樣、欠採樣、資料增強</td></tr>
+<tr><td><b>誤檢（False Positive）</b>：健康的人被判成病人；<b>漏檢（False Negative）</b>：瑕疵品沒被抓到流入市場</td><td>用多個指標評估：AUC、精確度、召回率</td></tr>
+<tr><td rowspan="3">部署與維運</td><td>邊緣設備算力有限；影像串流批次處理延遲</td><td>改用輕量模型，如 <b>MobileNet、YOLOv5-Nano</b></td></tr>
+<tr><td>版本管理混亂、<b>資料漂移（Data Drift）</b>、部署測試不足（沒考慮現場光照、模糊）</td><td>實施 <b>MLOps</b>（CI／CD、持續監控）；影像品質監測</td></tr>
+<tr><td>模型異常時服務中斷</td><td><b>容錯與回退機制</b>：自動退回前一版或改用預設邏輯</td></tr>
+</table>
+<div class="eg"><b>生活例子：學校門口的人臉辨識門禁</b>裝了的確比較安全，但如果<b>沒有先取得學生和家長的同意</b>，就可能有倫理與法律風險。安全很重要，隱私也很重要，兩邊都要顧。</div>
+<div class="mix"><b>容易搞混</b><table>
+<tr><th>A</th><th>B</th><th>怎麼分</th></tr>
+<tr><td>誤檢（False Positive）</td><td>漏檢（False Negative）</td><td>誤檢＝<b>沒有卻說有</b>（多做不必要的檢查）；漏檢＝<b>有卻沒抓到</b>（瑕疵品流出、病人沒被發現）</td></tr>
+<tr><td>資料漂移</td><td>版本管理問題</td><td>資料漂移是<b>外面的世界變了</b>（光線、鏡頭、環境不同）；版本問題是<b>自己更新流程不嚴謹</b>，新舊模型結果不一致</td></tr>
+</table></div>
+<div class="key"><b>重點三句話</b><ol>
+<li>CV 風險三面向：資料隱私與合規、偏見與模型可靠度、部署與維運。</li>
+<li>人臉是敏感個資：要去識別化、合法授權、資料最小化。</li>
+<li>邊緣設備用輕量模型（MobileNet、YOLOv5-Nano）；維運靠 MLOps、品質監測與回退機制。</li>
+</ol></div>
+
+<div class="qs"><h3 id="c2q">第 2 章 考古題練習<button class="bm" data-id="c2q">📌 存檔</button></h3><div class="q"><div class="meta">第 1 題｜出處：iPAS 官方公告試題 115年第一次 第 6 題（I-115-1-L21-Q06）</div><div style="white-space:pre-wrap">某自駕車感知系統需要在同一張影像中同時完成道路 、 建築 、 行人的逐像素分類 ，並且能夠區分畫面中兩名相鄰行人（標記為「行人#1」和「行人#2」 ） 。工程師在選擇語義分割（Semantic Segmentation）與實例分割（Instance Segmentation）時，請問兩者的根本差異為何？</div><ol><li>實 例 分 割 對 每 個 像 素 進 行 分 類 但 不 產 生Bounding Box ； 語 義 分 割 產 生Bounding Box 但不進行像素級標記</li><li>實例分割僅用於影像層級的類別分類，語義分割才進行逐像素標記</li><li>語義分割將每個像素分配至預定義類別，但同一類別內的不同個體無法區分；實例分割能對同一類別的不同物件（如兩名行人）分別建立獨立遮罩（Mask）</li><li>語義分割與實例分割皆為逐像素分類任務，但兩者在是否需要區分不同物件個體上並無差異</li></ol><details><summary>看答案與解析</summary><div class="ans"><b>答案：（C）語義分割將每個像素分配至預定義類別，但同一類別內的不同個體無法區分；實例分割能對同一類別的不同物件（如兩名行人）分別建立獨立遮罩（Mask）</b><br><b>核心觀念：</b>語義分割只回答每個像素屬於哪一類，同類物件會被連成一片；實例分割在此之上再區分同類中的不同個體，為每個個體產生獨立遮罩。<br><b>本題判斷：</b>題目的關鍵需求是要能把相鄰的兩名行人分別標示出來。</div></details></div><div class="q"><div class="meta">第 2 題｜出處：iPAS 官方公告試題 115年第一次 第 7 題（I-115-1-L21-Q07）</div><div style="white-space:pre-wrap">某大型超市的防損系統需要即時偵測多名顧客各自手持的購物籃、手機與商品，並需對每個物件進行精確區域標記 （Pixel-level Mask） ， 同時能區分畫面中不同個體 （即使不同顧客拿著相同商品 ， 也需分別標記） 。 請問下列哪一項技術最適合此場景的需求？</div><ol><li>影像分類（Image Classification）</li><li>目標檢測（Object Detection）</li><li>實例分割（Instance Segmentation）</li><li>語義分割（Semantic Segmentation）</li></ol><details><summary>看答案與解析</summary><div class="ans"><b>答案：（C）實例分割（Instance Segmentation）</b><br><b>核心觀念：</b>需要像素級遮罩又要區分同類的不同個體時，只有實例分割能同時滿足：它為畫面中每一個物件個體各自輸出一張精確的遮罩。<br><b>本題判斷：</b>題目同時要求「像素級精確標記」與「區分不同個體」兩個條件。</div></details></div><div class="q"><div class="meta">第 3 題｜出處：iPAS 官方公告試題 114年第二梯次 第 34 題（I-114-2-L21-Q34）</div><div style="white-space:pre-wrap">在自駕車影像辨識系統中，開發團隊希望模型能同時辨識每個像素所屬的物件類別（例如道路、建築、行人） ，又能區分出同類物件的不同個體（例如多位行人） 。此時最適合採用下列哪一項電腦視覺技術？</div><ol><li>語義分割（Semantic Segmentation）</li><li>物件偵測（Object Detection）</li><li>實例分割（Instance Segmentation）</li><li>全景分割（Panoptic Segmentation）</li></ol><details><summary>看答案與解析</summary><div class="ans"><b>答案：（D）全景分割（Panoptic Segmentation）</b><br><b>核心觀念：</b>全景分割同時完成兩件事：對道路、建築等無定形區域做語意標記，並對行人、車輛等可數物件區分個體，讓畫面中每個像素都有類別，同一類的不同個體也分得開。<br><b>本題判斷：</b>題目同時要求「每個像素都要有類別」與「同類物件要能區分不同個體」。</div></details></div><div class="q"><div class="meta">第 4 題｜出處：iPAS 官方公告試題 114年第二梯次 第 9 題（I-114-2-L21-Q09）</div><div style="white-space:pre-wrap">某企業在訓練生成式 AI 模型時，導入資料增強（DataAugmentation）技術以擴充訓練資料，但觀察到模型效能反而下降。下列哪一項最可能的原因與對應改善策略最為正確？</div><ol><li>增強樣本未經隨機初始化，導致模型梯度更新不穩定，應重新設計訓練啟動流程</li><li>增強後資料的特徵分佈與原始資料不一致，影響模型的泛化能力，應檢查並調整增強策略以維持語意一致性</li><li>增強樣本的比例過高，造成模型對特定資料產生偏好，應適度提高增強比例並調整學習率</li><li>增強後資料的標註可信度下降，導致訓練訊號偏差，應以半監督學習方式重新校正資料</li></ol><details><summary>看答案與解析</summary><div class="ans"><b>答案：（B）增強後資料的特徵分佈與原始資料不一致，影響模型的泛化能力，應檢查並調整增強策略以維持語意一致性</b><br><b>核心觀念：</b>資料增強必須保持標籤與語意不變。若增強手法讓樣本的特徵分佈偏離真實資料，模型等於在學習一批不具代表性的樣本，測試表現反而下降。<br><b>本題判斷：</b>題目的現象是導入增強後效能不升反降，原因應落在增強樣本本身是否仍代表原始分佈。</div></details></div><div class="q"><div class="meta">第 5 題｜出處：iPAS 官方公告試題 114年第二梯次 第 8 題（I-114-2-L21-Q08）</div><div style="white-space:pre-wrap">關於 Softmax 與 Max-Pooling，下列敘述何者正確？</div><ol><li>Softmax 與 Max-Pooling 都會將特徵張量壓縮為單一最大值</li><li>Max-Pooling 會對輸入進行機率分佈的轉換</li><li>Softmax 會保留所有輸入資訊，但以比例表示；Max-Pooling 只保留區域最大值</li><li>Softmax 主要用於特徵降維，而Max-Pooling 用於分類輸出</li></ol><details><summary>看答案與解析</summary><div class="ans"><b>答案：（C）Softmax 會保留所有輸入資訊，但以比例表示；Max-Pooling 只保留區域最大值</b><br><b>核心觀念：</b>Softmax 把所有輸入分數轉成總和為 1 的機率分布，每個輸入都反映在輸出比例中；Max-Pooling 則在局部區域只取最大值，其餘數值直接捨棄。<br><b>本題判斷：</b>兩者的差別在於是否保留全部輸入的資訊，以及輸出是不是機率。</div></details></div><div class="q"><div class="meta">第 6 題｜出處：iPAS 官方公告試題 115年第一次 第 12 題（I-115-1-L21-Q12）</div><div style="white-space:pre-wrap">某工程師在設計一個二元分類器 （Binary Classifier） 時 ， 考慮在輸出層使用Sigmoid函數。請問 Sigmoid 函數的主要特性與限制為何？</div><ol><li>可將輸入轉換為任意實數範圍，適合用於迴歸任務</li><li>可將輸入壓縮至(0, 1) 區間，可解釋為機率值，但在輸入值過大或過小時可能產生梯度消失問題</li><li>可將輸入轉換為多類別機率分布，常用於多分類任務</li><li>可在整個輸入範圍內梯度保持穩定，適合用於深層神經網路</li></ol><details><summary>看答案與解析</summary><div class="ans"><b>答案：（B）可將輸入壓縮至(0, 1) 區間，可解釋為機率值，但在輸入值過大或過小時可能產生梯度消失問題</b><br><b>核心觀念：</b>Sigmoid 把任意實數壓縮到 0 與 1 之間，可解讀為機率，適合二元分類的輸出層；但輸入絕對值很大時函數趨於飽和、導數接近零，用於深層隱藏層容易造成梯度消失。<br><b>本題判斷：</b>題目同時問「主要特性」與「限制」，答案要兩者兼具。</div></details></div><div class="q"><div class="meta">第 7 題｜出處：iPAS 官方公告試題 115年第一次 第 32 題（I-115-1-L21-Q32）</div><div style="white-space:pre-wrap">某工程師正在實作一個 CNN 影像分類模型，在 PyTorch 中定義模型架構時，需要在卷積擷取特徵後接上全連結層（Fully Connected Layer）進行分類。在模型程式碼中，需要在卷積輸出與全連結層之間插入什麼操作？</div><ol><li>使用全域平均池化（Global Average Pooling）將特徵圖壓縮後再接全連結層</li><li>使用 Flatten 將特徵圖展平成一維向量</li><li>直接將卷積輸出接到全連結層，系統會自動轉換維度</li><li>先對特徵圖做 Softmax，再輸入全連結層</li></ol><details><summary>看答案與解析</summary><div class="ans"><b>答案：（B）使用 Flatten 將特徵圖展平成一維向量</b><br><b>核心觀念：</b>卷積層輸出的是多通道的二維特徵圖，而全連結層只接受一維向量，因此中間必須有一個把特徵圖攤平成一維的步驟。<br><b>本題判斷：</b>題目問的是「卷積輸出與全連結層之間」必須插入什麼操作。</div></details></div><div class="q"><div class="meta">第 8 題｜出處：iPAS 官方公告試題 115年第一次 第 36 題（I-115-1-L21-Q36）</div><div style="white-space:pre-wrap">某公司希望開發一個工業零件瑕疵辨識分類模型，共有 10 個類別，但每類僅約50 張人工標註影像（總計約 500 張） 。由於標註成本高昂，短期內無法擴充資料集。在此情境下，工程師需要在有限標註資料下建構高效能模型。請問下列哪一種策略最為適合？</div><ol><li>使用在大型資料集預訓練完成的卷積神經網路 （CNN） ， 並進行遷移學習微調</li><li>從頭訓練大型 Vision Transformer（ViT） ，完全使用現有500 張影像</li><li>使用 K-means 對影像進行分群，並直接將群集結果作為分類模型輸出</li><li>複製既有的資料以增加標註影像數量，並從頭訓練深度 CNN 模型</li></ol><details><summary>看答案與解析</summary><div class="ans"><b>答案：（A）使用在大型資料集預訓練完成的卷積神經網路 （CNN） ， 並進行遷移學習微調</b><br><b>核心觀念：</b>標註樣本極少時，遷移學習是最有效的作法：以大型資料集預訓練得到的通用視覺特徵為起點，只用少量樣本微調上層，即可在小資料集上取得不錯的表現。<br><b>本題判斷：</b>題目的限制是每類僅約 50 張、總計 500 張，且短期無法擴充。</div></details></div><div class="q"><div class="meta">第 9 題｜出處：iPAS 官方公告試題 114年第二梯次 第 10 題（I-114-2-L21-Q10）</div><div style="white-space:pre-wrap">如果希望同時兼顧「精確率（Precision） 」和「召回率（Recall）」，下列哪一個指標可以作為綜合評估的標準？</div><ol><li>準確率（Accuracy）</li><li>均方根誤差（RMSE）</li><li>均方誤差（MSE）</li><li>F1 分數（F1 Score）</li></ol><details><summary>看答案與解析</summary><div class="ans"><b>答案：（D）F1 分數（F1 Score）</b><br><b>核心觀念：</b>F1 分數是 Precision 與 Recall 的調和平均：2PR/(P+R)。只要其中一項很低，F1 就會明顯下降，適合需要兼顧誤報與漏報的分類任務。<br><b>本題判斷：</b>題目明確要求同時衡量 Precision 與 Recall，因此應使用直接結合兩者的 F1 分數。</div></details></div><div class="q"><div class="meta">第 10 題｜出處：iPAS 官方公告試題 115年第一次 第 8 題（I-115-1-L21-Q08）</div><div style="white-space:pre-wrap">某工程師訓練了一個皮膚病變二元分類模型（惡性/良性） ，在向臨床醫師報告模型效能時，使用 ROC 曲線（Receiver Operating Characteristic Curve）進行呈現。請問 ROC 曲線的橫軸 （X 軸） 與縱軸 （Y 軸） 分別代表哪些指標，且在醫療情境中代表哪一種意義？</div><ol><li>X 軸為準確率（Accuracy），Y 軸為召回率（Recall） ，表示模型整體分類正確比例與偵測能力</li><li>X 軸為假陽率（False Positive Rate, FPR ），Y 軸為真陽率（True Positive Rate,TPR） ，反映誤診健康個體的風險與正確識別病患的能力</li><li>X 軸為精確率 （Precision），Y 軸為召回率 （Recall） ，表示預測為陽性樣本的準確性與完整性</li><li>X 軸為 IoU 閾值，Y 軸為 mAP，反映物件偵測模型在不同重疊條件下的表現</li></ol><details><summary>看答案與解析</summary><div class="ans"><b>答案：（B）X 軸為假陽率（False Positive Rate, FPR ），Y 軸為真陽率（True Positive Rate,TPR） ，反映誤診健康個體的風險與正確識別病患的能力</b><br><b>核心觀念：</b>ROC 曲線以假陽率為橫軸、真陽率為縱軸，描繪模型在各種判定門檻下的取捨；在醫療情境中，橫軸代表把健康者誤判為患病的比例，縱軸代表真正找出患者的比例。<br><b>本題判斷：</b>要挑出正確指出兩軸指標並說明其醫療意義的敘述。</div></details></div><div class="q"><div class="meta">第 11 題｜出處：iPAS 官方公告試題 115年第一次 第 9 題（I-115-1-L21-Q09）</div><div style="white-space:pre-wrap">某團隊在監控影像分類模型的線上效能時，透過儀表板呈現混淆矩陣 （ConfusionMatrix） ，以觀察模型預測結果與實際標籤的分佈情形。請問下列哪一項無法從混淆矩陣中直接計算？</div><ol><li>精確率（Precision）</li><li>準確率（Accuracy）</li><li>召回率（Recall）</li><li>ROC 曲線下面積（AUC）</li></ol><details><summary>看答案與解析</summary><div class="ans"><b>答案：（D）ROC 曲線下面積（AUC）</b><br><b>核心觀念：</b>混淆矩陣記錄的是在某一個固定判定門檻下的四個計數，可據以算出準確率、精確率、召回率與 F1；曲線下面積則需要掃過所有門檻取得多組真陽率與假陽率，單一矩陣無法提供。<br><b>本題判斷：</b>反向題要挑出無法由單一混淆矩陣直接算出的指標。</div></details></div><div class="q"><div class="meta">第 12 題｜出處：iPAS 官方公告試題 115年第一次 第 10 題（I-115-1-L21-Q10）</div><div style="white-space:pre-wrap">某工廠導入即時影像瑕疵偵測系統，需在高頻影像流中進行快速推論。工程師在YOLO 與 Faster R -CNN 兩種物件偵測架構之間進行評估，請問下列哪一個針對兩者在偵測流程設計上的差異最為正確？</div><ol><li>YOLO 採用單階段偵測，直接從整張影像預測物件位置與類別；Faster R-CNN則先產生候選區域再進行分類</li><li>YOLO 與 Faster R-CNN 皆採用兩階段流程，但在特徵擷取方式上有所不同</li><li>YOLO 採用單階段架構，主要透過增加候選區域數量來提升偵測準確率</li><li>Faster R-CNN 採用單階段偵測方式，將物件定位與分類整合於同一模型中</li></ol><details><summary>看答案與解析</summary><div class="ans"><b>答案：（A）YOLO 採用單階段偵測，直接從整張影像預測物件位置與類別；Faster R-CNN則先產生候選區域再進行分類</b><br><b>核心觀念：</b>單階段偵測器直接在整張影像上一次回歸出邊界框與類別；兩階段偵測器先由候選區域網路提出可能含物件的區域，再對每個區域分類與微調座標，準確度通常較高但速度較慢。<br><b>本題判斷：</b>題目要比較的是兩者在偵測流程設計上的差異。</div></details></div><div class="q"><div class="meta">第 13 題｜出處：iPAS 官方公告試題 114年第二梯次 第 7 題（I-114-2-L21-Q07）</div><div style="white-space:pre-wrap">在企業導入的智慧監控系統中，模型以物件偵測（ObjectDetection）方式自動辨識影像中的人物與車輛。若評估指標採用平均精確率（Mean Average Precision, mAP） ，其中 IoU（Intersection over Union）閾值設定較高時，代表下列哪一項意義？</div><ol><li>預測邊界框與真實邊界框的重疊程度越高，模型偵測結果越精準</li><li>預測邊界框與真實邊界框的誤差越大，導致 mAP 數值上升</li><li>模型整體精確率（Precision）降低，但召回率（Recall）上升</li><li>預測邊界框的評估結果不受真實框大小影響</li></ol><details><summary>看答案與解析</summary><div class="ans"><b>答案：（A）預測邊界框與真實邊界框的重疊程度越高，模型偵測結果越精準</b><br><b>核心觀念：</b>IoU 是預測框與真實框交集面積除以聯集面積。評估時只有 IoU 達到門檻的預測才可能算正確偵測；門檻越高，定位要求越嚴格。<br><b>本題判斷：</b>提高 IoU 門檻代表預測框必須與真實框重疊得更精確，才能被計為真正例。</div></details></div><div class="q"><div class="meta">第 14 題｜出處：iPAS 官方公告試題 115年第二次 第 5 題（I-115-2-L21-Q05）</div><div style="white-space:pre-wrap">某數位病理團隊開發 AI輔助腫瘤分級系統，需計算切片中每顆細胞核的數量，並量測每顆細胞核的面積與形狀。實際切片中，細胞核經常相互接觸、邊界相連。現有模型能將所有細胞核像素正確標為同一類別，但無法得到上述量測結果。下列哪一種調整最合適？</div><ol><li>維持現有模型，將細胞核像素總面積除以平均單顆面積，推估細胞核數量與平均大小</li><li>改用實例分割（Instance Segmentation）模型，為每顆細胞核輸出獨立的像素遮罩（Pixel Mask）</li><li>改用物件偵測（Object Detection）模型，以邊界框（Bounding Box）框出每顆細胞核後計數，並以框的面積估算細胞核大小</li><li>改用影像分類（Image Classification）模型，依整張切片的細胞核密度等級推估各區域的細胞核總數</li></ol><details><summary>看答案與解析</summary><div class="ans"><b>答案：（B）改用實例分割（Instance Segmentation）模型，為每顆細胞核輸出獨立的像素遮罩（Pixel Mask）</b><br><b>核心觀念：</b>語意分割只把像素分類成「細胞核」或「背景」，分不開黏在一起的個體；實例分割會為每一個物體輸出獨立遮罩，才能逐顆計數並量面積形狀。<br><b>本題判斷：</b>需求是「每顆」細胞核的數量、面積與形狀，而且細胞核互相接觸，需要能區分個體的實例分割。</div></details></div><div class="q"><div class="meta">第 15 題｜出處：iPAS 官方公告試題 115年第二次 第 6 題（I-115-2-L21-Q06）</div><div style="white-space:pre-wrap">某醫院規劃導入 AI輔助判讀乳房 X光攝影，但影像解析度極高，以原圖直接推論會導致院內 GPU顯示記憶體（VRAM）不足。醫師要求不可降低解析度，以免遺漏微小鈣化點，並須在整張影像上標出每個可疑病灶位置供醫師複核；依院內規定，病患影像不得傳出醫院，短期內也無預算採購更高階的 GPU。下列哪一種規劃最合適？</div><ol><li>維持整張原圖輸入，並啟用梯度檢查點（Gradient Checkpointing）降低推論時的顯示記憶體用量</li><li>以原解析度將影像切成互不重疊的區塊（Patch）逐一推論，再依各區塊位置拼回整張影像標示結果</li><li>以原解析度將影像切成部分重疊的區塊（Patch）逐一推論，再依原圖座標合併並去除重疊處的重複偵測</li><li>以原解析度將影像切成部分重疊的區塊（Patch）逐一推論，再將各區塊的異常機率平均作為整張結果</li></ol><details><summary>看答案與解析</summary><div class="ans"><b>答案：（C）以原解析度將影像切成部分重疊的區塊（Patch）逐一推論，再依原圖座標合併並去除重疊處的重複偵測</b><br><b>核心觀念：</b>高解析度影像放不進記憶體時，可切成有重疊的區塊逐塊推論；重疊能避免病灶剛好被切在邊界上，最後再依座標合併並去除重複偵測。<br><b>本題判斷：</b>條件是不降解析度、要標出每個病灶位置、資料不出院、不買新 GPU，重疊切塊後再合併最能滿足全部條件。</div></details></div><div class="q"><div class="meta">第 16 題｜出處：iPAS 官方公告試題 115年第二次 第 7 題（I-115-2-L21-Q07）</div><div style="white-space:pre-wrap">某農業科技公司以 ViT（Vision Transformer）分析衛星影像判別作物種類。目前輸入影像為 512×512，以16×16切塊。為辨識面積更小的田區，團隊計畫將輸入改為 1024×1024，切塊大小與模型架構不變。改版後，每張影像中 token 之間兩兩計算注意力分數的運算量，約為原本的幾倍？</div><ol><li>2倍</li><li>4倍</li><li>8倍</li><li>16倍</li></ol><details><summary>看答案與解析</summary><div class="ans"><b>答案：（D）16倍</b><br><b>核心觀念：</b>ViT 的 token 數＝(影像邊長÷切塊邊長)²，自注意力要算 token 兩兩之間的分數，運算量約與 token 數的平方成正比。<br><b>本題判斷：</b>512 改成 1024 時 token 數由 32×32＝1,024 變成 64×64＝4,096，是 4 倍；兩兩配對的運算量約為 4²＝16 倍。</div></details></div><div class="q"><div class="meta">第 17 題｜出處：iPAS 官方公告試題 115年第二次 第 32 題（I-115-2-L21-Q32）</div><div style="white-space:pre-wrap">某物流公司要以影像辨識包裹外箱是否出現撕裂、明顯凹陷或穿孔的破損情形，但僅有約 2,000 張標註影像。工程師採用 ImageNet 預訓練的卷積神經網路（CNN）進行遷移學習，需決定哪些層要凍結、哪些層要微調。依卷積層（Convolutional Layer）在網路中擷取特徵的特性，下列作法何者最合理？</div><ol><li>凍結深層卷積層、只微調淺層卷積層，因深層擷取的是跨任務通用的低階特徵</li><li>移除所有卷積層只保留全連接層重新訓練，因卷積層主要用於儲存預訓練的權重參數</li><li>凍結淺層卷積層、微調較深層卷積層與分類頭，因淺層多擷取邊緣與紋理等通用特徵</li><li>所有層皆以相同的高學習率從頭更新，因預訓練卷積層的特徵無法沿用至新任務</li></ol><details><summary>看答案與解析</summary><div class="ans"><b>答案：（C）凍結淺層卷積層、微調較深層卷積層與分類頭，因淺層多擷取邊緣與紋理等通用特徵</b><br><b>核心觀念：</b>CNN 淺層擷取邊緣、紋理等通用特徵，深層擷取與任務相關的高階特徵；資料少時常凍結淺層，微調較深層與分類頭。<br><b>本題判斷：</b>包裹破損與 ImageNet 任務不同，但邊緣紋理等低階特徵仍可沿用，需要調整的是深層的高階特徵。</div></details></div></div>
+</section>
+
+<p class="foot">本講義非 iPAS 官方教材。章節內容整理自經濟部產業發展署 iPAS《AI 應用規劃師（中級）學習指引》科目一，以及《中級學習指引勘誤表 1150410》（檔案位於 2_模擬考測試工具/sources/official）。考古題取自 2_模擬考測試工具/data/questions.json 所收錄的官方公告試題（共 17 題）；題目解析為本工具第 3 版解析，不是官方解析。標示「補充」的段落是依官方評鑑內容範圍與考古題考點整理，不是學習指引原文。考試規則以官方公告為準。</p>
+</div><script>
+function setAll(open){document.querySelectorAll('details').forEach(d=>d.open=open)}
+window.addEventListener('beforeprint',()=>setAll(true));
+// 手動存檔點：按小節旁的「📌 存檔」記下位置，按上方「⏩ 跳到上次看到的地方」回來。
+// 只存在這台電腦、這個瀏覽器（localStorage）；換電腦或清除瀏覽器資料會不見。
+const BM_KEY='ipas-handout-bookmark-mid-L21-3.2';
+function bmGet(){try{return JSON.parse(localStorage.getItem(BM_KEY))}catch(e){return null}}
+function bmShow(){
+  const b=bmGet(),btn=document.getElementById('resume');
+  document.querySelectorAll('.bm').forEach(x=>{const on=b&&x.dataset.id===b.id;x.classList.toggle('on',!!on);x.textContent=on?'📍 上次看到這裡':'📌 存檔'});
+  if(b&&document.getElementById(b.id)){btn.disabled=false;btn.textContent='⏩ 跳到上次看到的地方：'+b.label+'（'+b.time+'）'}
+  else{btn.disabled=true;btn.textContent='⏩ 跳到上次看到的地方（還沒有存檔）'}
+}
+function bmSave(id){
+  const h=document.getElementById(id),label=h.firstChild.textContent.trim(),d=new Date(),p=n=>String(n).padStart(2,'0');
+  try{localStorage.setItem(BM_KEY,JSON.stringify({id,label,time:(d.getMonth()+1)+'/'+d.getDate()+' '+p(d.getHours())+':'+p(d.getMinutes())}))}
+  catch(e){alert('這個瀏覽器不能存檔（可能是隱私模式）。');return}
+  bmShow();
+}
+function bmJump(){const b=bmGet(),h=b&&document.getElementById(b.id);if(h)h.scrollIntoView({behavior:'smooth'})}
+document.addEventListener('click',e=>{if(e.target.classList.contains('bm'))bmSave(e.target.dataset.id)});
+bmShow();
+</script></body></html>

@@ -1,0 +1,179 @@
+<!doctype html><html lang="zh-Hant-TW"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1"><title>中級科目三 3.1：機率統計之機器學習基礎應用｜白話講義</title>
+<style>
+:root{--bg:#fbfaf7;--fg:#1f2328;--muted:#5b6470;--line:#d9d6cf;--card:#fff;
+--eg:#eef6ff;--egb:#3b82f6;--key:#ecfdf3;--keyb:#16a34a;--mix:#fff7e6;--mixb:#d97706;
+--sup:#f5f0ff;--supb:#7c3aed;--err:#fff0f0;--errb:#dc2626;--note:#f3f4f6;--noteb:#6b7280}
+@media screen and (prefers-color-scheme:dark){:root{--bg:#16181c;--fg:#e6e6e6;--muted:#a0a7b1;--line:#353a42;--card:#1e2126;
+--eg:#172437;--key:#132a1d;--mix:#2c2210;--sup:#231a36;--err:#331717;--note:#24272c}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:17px/1.8 "Microsoft JhengHei","Noto Sans TC","PingFang TC",sans-serif}
+.wrap{max-width:900px;margin:0 auto;padding:24px 16px 80px}
+h1{font-size:1.7em;margin:.2em 0}
+h2{font-size:1.4em;margin:0 0 .3em;padding-bottom:.3em;border-bottom:3px solid var(--fg)}
+h3{font-size:1.15em;margin:1.4em 0 .4em}
+.ch{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:20px 22px;margin:28px 0}
+.supch{border:2px dashed var(--supb)}
+.src{color:var(--muted);font-size:.9em;margin-top:0}
+table{border-collapse:collapse;width:100%;margin:.6em 0;font-size:.95em;display:block;overflow-x:auto}
+th,td{border:1px solid var(--line);padding:6px 9px;vertical-align:top;text-align:left}
+th{background:var(--note)}
+.eg,.key,.mix,.sup,.err,.note,.formula{border-left:5px solid;border-radius:8px;padding:10px 14px;margin:14px 0}
+.eg{background:var(--eg);border-color:var(--egb)}
+.key{background:var(--key);border-color:var(--keyb)}
+.mix{background:var(--mix);border-color:var(--mixb)}
+.sup{background:var(--sup);border-color:var(--supb)}
+.err{background:var(--err);border-color:var(--errb)}
+.note{background:var(--note);border-color:var(--noteb);font-size:.92em}
+.formula{background:var(--note);border-color:var(--fg);font-family:Consolas,monospace}
+.eg>b:first-child,.key>b:first-child,.mix>b:first-child,.sup>b:first-child,.err>b:first-child{display:block;margin-bottom:4px}
+.flow{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:10px 0}
+.flow span{background:var(--note);border:1px solid var(--line);border-radius:20px;padding:3px 12px}
+.flow span+span::before{content:"→ ";color:var(--muted)}
+.legend span{display:inline-block;margin:3px 6px 3px 0;padding:1px 10px;border-left:5px solid;border-radius:4px;font-size:.9em}
+nav ul{list-style:none;padding-left:0;columns:2;column-gap:28px}@media(max-width:640px){nav ul{columns:1}}
+nav li{break-inside:avoid}nav .pt{font-weight:bold;margin-top:8px}
+.ch,.part{scroll-margin-top:56px}.part h2{border:none;background:var(--fg);color:var(--bg);padding:8px 16px;border-radius:8px;margin:44px 0 0}
+.tag{display:inline-block;background:var(--note);border:1px solid var(--line);border-radius:10px;padding:0 8px;margin-right:6px;font-size:.9em;color:var(--fg)}
+.qs{margin-top:22px;border-top:2px solid var(--line);padding-top:8px}
+.q{border:1px solid var(--line);border-radius:10px;padding:10px 14px;margin:12px 0}
+.q .meta{color:var(--muted);font-size:.85em}
+.q ol{list-style:upper-alpha;margin:.3em 0}
+details summary{cursor:pointer;color:var(--egb);font-weight:bold}
+.ans{margin:.4em 0 0;padding:8px 12px;background:var(--key);border-radius:6px}
+.toolbar{position:sticky;top:0;background:var(--bg);padding:6px 0;z-index:2;display:flex;gap:8px;flex-wrap:wrap}
+button{font:inherit;font-size:.9em;padding:4px 12px;border:1px solid var(--line);border-radius:6px;background:var(--card);color:var(--fg);cursor:pointer}
+.foot{color:var(--muted);font-size:.85em}
+h3{scroll-margin-top:56px}
+.bm{font-size:.7em;padding:1px 8px;margin-left:10px;vertical-align:middle;color:var(--muted);font-weight:normal}
+.bm.on{background:var(--key);border-color:var(--keyb);color:var(--fg)}
+#resume{background:var(--eg);border-color:var(--egb)}#resume:disabled{opacity:.5;cursor:default}
+.fig{margin:18px 0;overflow-x:auto}.fig svg{display:block;width:100%;min-width:600px;height:auto;font-family:inherit}
+.fig figcaption{text-align:center;color:var(--muted);font-size:.88em;margin-top:4px}
+.fig .t{fill:var(--fg)}.fig .mu{fill:var(--muted)}.fig .tb{fill:var(--egb)}
+.fig .ln{stroke:var(--fg);stroke-width:2;fill:none}.fig .ln1{stroke:var(--muted);stroke-width:1;fill:none}.fig .dash{stroke-dasharray:6 4}
+.fig .b0{fill:var(--card);stroke:var(--line);stroke-width:1.5}.fig .hol{fill:var(--card);stroke:var(--fg);stroke-width:1.5}
+.fig .b1{fill:var(--eg);stroke:var(--egb);stroke-width:1.5}.fig .b2{fill:var(--key);stroke:var(--keyb);stroke-width:1.5}
+.fig .b3{fill:var(--mix);stroke:var(--mixb);stroke-width:1.5}.fig .b4{fill:var(--sup);stroke:var(--supb);stroke-width:1.5}
+.fig .b5{fill:var(--err);stroke:var(--errb);stroke-width:1.5}
+.fig .d0{fill:var(--fg)}.fig .d1{fill:var(--egb)}.fig .d3{fill:var(--mixb)}.fig .d4{fill:var(--supb)}.fig .d5{fill:var(--errb)}
+.fig .s1{stroke:var(--egb);stroke-width:2.5;fill:none}.fig .s2{stroke:var(--keyb);stroke-width:2.5;fill:none}
+.fig .s3{stroke:var(--mixb);stroke-width:2.5;fill:none}.fig .s5{stroke:var(--errb);stroke-width:2.5;fill:none}
+@media print{body{background:#fff;color:#000;font-size:12pt}.toolbar,.bm{display:none}.ch{break-inside:auto;border:1px solid #999}
+ .q,.fig{break-inside:avoid}.fig svg{min-width:0}h2{break-after:avoid}a{color:#000;text-decoration:none}}
+.tw,p,li,summary,b,code{overflow-wrap:anywhere}
+@media screen and (max-width:680px){.fig figcaption::after{content:'👉 圖可以左右滑動';display:block;font-size:.92em}}
+</style></head><body><div class="wrap">
+<div class="toolbar"><button onclick="setAll(true)">展開全部答案</button><button onclick="setAll(false)">收合全部答案</button><button onclick="print()">列印／存成 PDF</button><button id="resume" onclick="bmJump()" disabled>⏩ 跳到上次看到的地方</button></div>
+<h1>中級科目三 3.1：機率統計之機器學習基礎應用</h1>
+<p>iPAS AI 應用規劃師（中級）白話講義。內容依官方學習指引整理，並套用官方 1150410 勘誤表；每章最後附 iPAS 官方公告試題。本份對應學習指引科目三 3.1：機率、條件機率、貝氏定理、常見分佈與蒙地卡羅方法在機器學習中的角色。學習指引沒涵蓋但考過的內容，會用「補充：非學習指引內容」標出。</p>
+<p class="legend"><span style="border-color:var(--egb)">生活例子</span><span style="border-color:var(--keyb)">重點三句話</span><span style="border-color:var(--mixb)">容易搞混</span><span style="border-color:var(--errb)">官方勘誤</span><span style="border-color:var(--supb)">補充：非學習指引內容</span><span style="border-color:var(--noteb)">講義提醒</span></p>
+<nav><b>目錄</b><ul class="toc"><li><a href="#c1">第 1 章　機率與統計：機器學習的「猜測」語言</a></li></ul></nav>
+<section class="ch" id="c1">
+<h2>第 1 章　機率與統計：機器學習的「猜測」語言</h2>
+<p class="src">對應學習指引：科目三 3.1（頁 3-2～3-8）</p>
+
+<h3 id="s1-1">1-1　為什麼機器學習需要機率<button class="bm" data-id="s1-1">📌 存檔</button></h3>
+<div class="eg"><b>先用一句話懂</b>氣象預報說「明天<b>降雨機率 70%</b>」，不是說一定下雨，而是告訴你<b>有多大把握</b>。機器學習的模型也一樣，它給的答案常常是一個機率。</div>
+<figure class="fig"><svg viewBox="0 0 760 150" role="img" aria-label="模型的答案常常是「有多少把握」"><text x="120" y="24" font-size="16" text-anchor="middle" class="t" font-weight="bold">模型看了一封信…</text><text x="120" y="96" font-size="64" text-anchor="middle" class="t">📧</text><text x="290" y="60" font-size="16" text-anchor="end" class="t">垃圾信</text><rect x="300" y="40" width="331.2" height="28" rx="4" class="b5"/><text x="641.2" y="60" font-size="16" text-anchor="start" class="t" font-weight="bold">0.92</text><text x="290" y="106" font-size="16" text-anchor="end" class="t">正常信</text><rect x="300" y="86" width="28.8" height="28" rx="4" class="b2"/><text x="338.8" y="106" font-size="16" text-anchor="start" class="t" font-weight="bold">0.08</text><text x="480" y="142" font-size="15" text-anchor="middle" class="mu">有 92% 的把握是垃圾信，不是「一定是」</text></svg><figcaption>圖 1-1　模型的答案常常是「有多少把握」</figcaption></figure>
+<p>機率在機器學習裡有兩個用途：</p>
+<ul>
+<li><b>預測導向</b>：模型的輸出常常就是機率，例如「這封信是垃圾郵件的機率是 0.92」。</li>
+<li><b>不確定性評估</b>：機率代表模型<b>對自己的答案有多少信心</b>，幫助我們控制風險、做決策。信心不夠的，就交給人來判斷。</li>
+</ul>
+<p><b>機率分佈</b>分成兩大類（科目二講過，這裡快速複習）：</p>
+<figure class="fig"><svg viewBox="0 0 760 200" role="img" aria-label="離散和連續的差別"><rect x="30" y="110" width="38" height="50" rx="3" class="b1"/><text x="49" y="180" font-size="15" text-anchor="middle" class="t">1</text><text x="49" y="102" font-size="13.5" text-anchor="middle" class="t">1/6</text><rect x="80" y="110" width="38" height="50" rx="3" class="b1"/><text x="99" y="180" font-size="15" text-anchor="middle" class="t">2</text><text x="99" y="102" font-size="13.5" text-anchor="middle" class="t">1/6</text><rect x="130" y="110" width="38" height="50" rx="3" class="b1"/><text x="149" y="180" font-size="15" text-anchor="middle" class="t">3</text><text x="149" y="102" font-size="13.5" text-anchor="middle" class="t">1/6</text><rect x="180" y="110" width="38" height="50" rx="3" class="b1"/><text x="199" y="180" font-size="15" text-anchor="middle" class="t">4</text><text x="199" y="102" font-size="13.5" text-anchor="middle" class="t">1/6</text><rect x="230" y="110" width="38" height="50" rx="3" class="b1"/><text x="249" y="180" font-size="15" text-anchor="middle" class="t">5</text><text x="249" y="102" font-size="13.5" text-anchor="middle" class="t">1/6</text><rect x="280" y="110" width="38" height="50" rx="3" class="b1"/><text x="299" y="180" font-size="15" text-anchor="middle" class="t">6</text><text x="299" y="102" font-size="13.5" text-anchor="middle" class="t">1/6</text><text x="180" y="30" font-size="16" text-anchor="middle" class="t" font-weight="bold">離散：骰子點數，一根一根的</text><text x="180" y="52" font-size="14.5" text-anchor="middle" class="mu">PMF：每根高度加起來＝1</text><line x1="380" y1="10" x2="380" y2="190" class="ln1 dash"/><polygon points="531.2,165.0 531.2,102.8 535.0,98.3 538.8,93.8 542.5,89.5 546.2,85.4 550.0,81.5 553.8,77.9 557.5,74.6 561.2,71.8 565.0,69.4 568.8,67.5 572.5,66.1 576.2,65.3 580.0,65.0 583.8,65.3 587.5,66.1 591.2,67.5 595.0,69.4 598.8,71.8 602.5,74.6 606.2,77.9 610.0,81.5 613.8,85.4 617.5,89.5 621.2,93.8 625.0,98.3 628.8,102.8 628.8,165.0" class="b3"/><polyline points="430.0,163.9 433.8,163.6 437.5,163.3 441.2,162.9 445.0,162.4 448.8,161.8 452.5,161.1 456.2,160.3 460.0,159.4 463.8,158.3 467.5,157.0 471.2,155.6 475.0,154.0 478.8,152.1 482.5,150.1 486.2,147.8 490.0,145.2 493.8,142.4 497.5,139.4 501.2,136.1 505.0,132.5 508.8,128.8 512.5,124.8 516.2,120.6 520.0,116.3 523.8,111.9 527.5,107.4 531.2,102.8 535.0,98.3 538.8,93.8 542.5,89.5 546.2,85.4 550.0,81.5 553.8,77.9 557.5,74.6 561.2,71.8 565.0,69.4 568.8,67.5 572.5,66.1 576.2,65.3 580.0,65.0 583.8,65.3 587.5,66.1 591.2,67.5 595.0,69.4 598.8,71.8 602.5,74.6 606.2,77.9 610.0,81.5 613.8,85.4 617.5,89.5 621.2,93.8 625.0,98.3 628.8,102.8 632.5,107.4 636.2,111.9 640.0,116.3 643.8,120.6 647.5,124.8 651.2,128.8 655.0,132.5 658.8,136.1 662.5,139.4 666.2,142.4 670.0,145.2 673.8,147.8 677.5,150.1 681.2,152.1 685.0,154.0 688.8,155.6 692.5,157.0 696.2,158.3 700.0,159.4 703.8,160.3 707.5,161.1 711.2,161.8 715.0,162.4 718.8,162.9 722.5,163.3 726.2,163.6 730.0,163.9" class="s1"/><line x1="425" y1="165" x2="735" y2="165" class="ln"/><text x="580" y="30" font-size="16" text-anchor="middle" class="t" font-weight="bold">連續：身高，滑滑的曲線</text><text x="580" y="52" font-size="14.5" text-anchor="middle" class="mu">PDF：看範圍的面積</text><text x="580" y="142" font-size="14" text-anchor="middle" class="t">面積＝機率</text><text x="580" y="186" font-size="14.5" text-anchor="middle" class="t">140 公分 ～ 150 公分</text></svg><figcaption>圖 1-2　離散和連續的差別</figcaption></figure>
+<table>
+<tr><th></th><th>離散型</th><th>連續型</th></tr>
+<tr><td>數字長什麼樣</td><td>數得出來：骰子點數、訂單數</td><td>可以無限細分：身高、時間、溫度</td></tr>
+<tr><td>用什麼描述</td><td><b>PMF</b>（機率質量函數）：「剛好等於」某值的機率，全部加起來＝1</td><td><b>PDF</b>（機率密度函數）：「落在某範圍」的機率＝曲線下面積</td></tr>
+<tr><td>常見分佈</td><td><b>伯努利</b>（一次成功或失敗）、<b>二項</b>（n 次成功幾次）、<b>泊松</b>（一段時間發生幾次）</td><td><b>常態</b>（鐘形）、<b>均勻</b>（每個值機會一樣）、<b>指數</b>（等待時間）、<b>卡方</b>（檢定用）</td></tr>
+</table>
+<div class="key"><b>重點三句話</b><ol>
+<li>機率讓模型能「給出答案」也能「說出有多少把握」。</li>
+<li>離散型用 PMF，連續型用 PDF。</li>
+<li>常見離散：伯努利、二項、泊松；常見連續：常態、均勻、指數、卡方。</li>
+</ol></div>
+
+<h3 id="s1-2">1-2　條件機率與貝氏定理：有了新線索，就更新猜測<button class="bm" data-id="s1-2">📌 存檔</button></h3>
+<div class="eg"><b>先用一句話懂</b>你猜同學今天會不會遲到，本來覺得機率 10%；後來聽說<b>捷運故障</b>，你馬上改猜 60%——根據新線索更新想法，這就是貝氏定理在做的事。</div>
+<figure class="fig"><svg viewBox="0 0 760 124" role="img" aria-label="貝氏定理：有新線索，就更新猜測"><rect x="8" y="6" width="230.667" height="112" rx="12" class="b1"/><text x="123.333" y="44" font-size="30" text-anchor="middle" class="t">🤔</text><text x="123.333" y="68" font-size="15" text-anchor="middle" class="t" font-weight="bold">原本的猜測（先驗）</text><text x="123.333" y="91" font-size="13" text-anchor="middle" class="mu">他遲到的機率 10%</text><line x1="241.667" y1="62" x2="252.667" y2="62" class="ln"/><path d="M261.7,62.0 L252.7,66.5 L252.7,57.5 Z" class="d0"/><rect x="264.667" y="6" width="230.667" height="112" rx="12" class="b3"/><text x="380" y="44" font-size="30" text-anchor="middle" class="t">🚇</text><text x="380" y="68" font-size="15" text-anchor="middle" class="t" font-weight="bold">看到新線索</text><text x="380" y="91" font-size="13" text-anchor="middle" class="mu">捷運故障了！</text><line x1="498.333" y1="62" x2="509.333" y2="62" class="ln"/><path d="M518.3,62.0 L509.3,66.5 L509.3,57.5 Z" class="d0"/><rect x="521.333" y="6" width="230.667" height="112" rx="12" class="b2"/><text x="636.667" y="44" font-size="30" text-anchor="middle" class="t">💡</text><text x="636.667" y="68" font-size="15" text-anchor="middle" class="t" font-weight="bold">更新後的猜測（後驗）</text><text x="636.667" y="91" font-size="13" text-anchor="middle" class="mu">遲到的機率變成 60%</text></svg><figcaption>圖 1-3　貝氏定理：有新線索，就更新猜測</figcaption></figure>
+<p><b>條件機率 P(A｜B)</b>：「<b>已經知道 B 發生了</b>」的情況下，A 發生的機率。算法：</p>
+<div class="formula">P(A｜B) ＝ P(A 和 B 同時發生) ÷ P(B)</div>
+<p>機器學習的<b>分類任務</b>，其實就是在學 <b>P(Y｜X)</b>：看到這些特徵 X 之後，答案是 Y 的機率。醫院看到檢驗結果，猜生病的機率；銀行看到資料，猜還不出錢的機率，也都是條件機率。生成模型（變分自編碼器、隱馬可夫模型）也會用到。</p>
+<div class="formula">貝氏定理：P(A｜B) ＝ P(B｜A) × P(A) ÷ P(B)</div>
+<table>
+<tr><th>符號</th><th>名稱</th><th>白話</th></tr>
+<tr><td>P(A)</td><td><b>先驗機率</b>（Prior）</td><td>還沒看到新線索之前，原本的猜測</td></tr>
+<tr><td>P(B｜A)</td><td><b>似然</b>（Likelihood）</td><td>如果 A 是真的，會看到線索 B 的機率</td></tr>
+<tr><td>P(B)</td><td><b>邊際機率</b>（Marginal）</td><td>線索 B 本身出現的總機率</td></tr>
+<tr><td>P(A｜B)</td><td><b>後驗機率</b>（Posterior）</td><td>看到線索 B 之後，<b>更新過的</b>猜測。這是貝氏定理的答案</td></tr>
+</table>
+<div class="eg"><b>生活例子：擲骰子的條件機率</b>事件 A＝擲出偶數（2、4、6），事件 B＝擲出大於 3（4、5、6）。已知擲出大於 3，那是偶數的機率是多少？B 裡面有 4、5、6 三種，其中偶數是 4 和 6 兩種，所以 P(A｜B)＝2/3。用程式模擬時就是：<b>「A 和 B 同時成立的次數」÷「B 成立的次數」</b>，分母一定是 B。</div>
+<figure class="fig"><svg viewBox="0 0 760 168" role="img" aria-label="擲骰子的條件機率：先縮小範圍，再數一數"><rect x="40" y="40" width="58" height="58" rx="10" class="b0"/><text x="69" y="79" font-size="26" text-anchor="middle" class="t">1</text><rect x="110" y="40" width="58" height="58" rx="10" class="b0"/><text x="139" y="79" font-size="26" text-anchor="middle" class="t">2</text><rect x="180" y="40" width="58" height="58" rx="10" class="b0"/><text x="209" y="79" font-size="26" text-anchor="middle" class="t">3</text><rect x="250" y="40" width="58" height="58" rx="10" class="b1"/><text x="279" y="79" font-size="26" text-anchor="middle" class="t" font-weight="bold">4</text><rect x="320" y="40" width="58" height="58" rx="10" class="b3"/><text x="349" y="79" font-size="26" text-anchor="middle" class="t" font-weight="bold">5</text><rect x="390" y="40" width="58" height="58" rx="10" class="b1"/><text x="419" y="79" font-size="26" text-anchor="middle" class="t" font-weight="bold">6</text><text x="145" y="30" font-size="15" text-anchor="middle" class="mu">已經排除</text><text x="350" y="30" font-size="15.5" text-anchor="middle" class="t" font-weight="bold">已知「大於 3」</text><line x1="250" y1="112" x2="448" y2="112" class="s3"/><text x="350" y="138" font-size="15" text-anchor="middle" class="t">只剩 3 種可能（分母）</text><rect x="480" y="34" width="270" height="100" rx="12" class="b2"/><text x="615" y="66" font-size="16" text-anchor="middle" class="t">其中偶數有 4 和 6：2 種</text><text x="615" y="104" font-size="22" text-anchor="middle" class="t" font-weight="bold">答案＝2／3</text></svg><figcaption>圖 1-4　擲骰子的條件機率：先縮小範圍，再數一數</figcaption></figure>
+<div class="mix"><b>容易搞混</b><table>
+<tr><th>A</th><th>B</th><th>怎麼分</th></tr>
+<tr><td>先驗機率</td><td>後驗機率</td><td>先驗是<b>看線索之前</b>的猜測；後驗是<b>看了線索之後</b>更新的猜測</td></tr>
+<tr><td>P(A｜B)</td><td>P(B｜A)</td><td>順序不能反！「下雨時地會濕」的機率很高，不代表「地濕時一定下雨」</td></tr>
+</table></div>
+<div class="key"><b>重點三句話</b><ol>
+<li>條件機率 P(A｜B)＝P(A 且 B)÷P(B)；分類就是在學 P(Y｜X)。</li>
+<li>貝氏定理：後驗＝似然 × 先驗 ÷ 邊際機率。</li>
+<li>先驗是原本的猜測，後驗是看到新證據後更新的猜測。</li>
+</ol></div>
+
+<h3 id="s1-3">1-3　統計推論與描述統計在機器學習中的角色<button class="bm" data-id="s1-3">📌 存檔</button></h3>
+<div class="eg"><b>先用一句話懂</b>模型 A 比模型 B 高 0.5 分，是真的比較好，還是剛好運氣好？統計推論幫你回答這個問題。</div>
+<figure class="fig"><svg viewBox="0 0 760 196" role="img" aria-label="假設檢定：結果落在「很少發生」的區域，才說真的有差（單邊示意圖）"><polygon points="527.2,150.0 527.2,122.2 535.0,126.3 542.8,129.9 550.5,133.1 558.2,135.9 566.0,138.4 573.8,140.5 581.5,142.2 589.2,143.7 597.0,145.0 604.8,146.0 612.5,146.9 620.2,147.6 628.0,148.1 635.8,148.5 643.5,148.9 651.2,149.2 659.0,149.4 666.8,149.5 674.5,149.7 682.2,149.7 690.0,149.8 690.0,150.0" class="b5"/><polyline points="70.0,149.8 77.8,149.7 85.5,149.7 93.2,149.5 101.0,149.4 108.8,149.2 116.5,148.9 124.2,148.5 132.0,148.1 139.8,147.6 147.5,146.9 155.2,146.0 163.0,145.0 170.8,143.7 178.5,142.2 186.2,140.5 194.0,138.4 201.8,135.9 209.5,133.1 217.2,129.9 225.0,126.3 232.8,122.2 240.5,117.7 248.2,112.8 256.0,107.4 263.8,101.8 271.5,95.7 279.2,89.5 287.0,83.0 294.8,76.5 302.5,70.0 310.2,63.6 318.0,57.4 325.8,51.6 333.5,46.3 341.2,41.6 349.0,37.5 356.8,34.3 364.5,31.9 372.2,30.5 380.0,30.0 387.8,30.5 395.5,31.9 403.2,34.3 411.0,37.5 418.8,41.6 426.5,46.3 434.2,51.6 442.0,57.4 449.8,63.6 457.5,70.0 465.2,76.5 473.0,83.0 480.8,89.5 488.5,95.7 496.2,101.8 504.0,107.4 511.8,112.8 519.5,117.7 527.2,122.2 535.0,126.3 542.8,129.9 550.5,133.1 558.2,135.9 566.0,138.4 573.8,140.5 581.5,142.2 589.2,143.7 597.0,145.0 604.8,146.0 612.5,146.9 620.2,147.6 628.0,148.1 635.8,148.5 643.5,148.9 651.2,149.2 659.0,149.4 666.8,149.5 674.5,149.7 682.2,149.7 690.0,149.8" class="s1"/><line x1="60" y1="150" x2="700" y2="150" class="ln"/><line x1="521.653" y1="40" x2="521.653" y2="158" class="ln1 dash"/><text x="380" y="120" font-size="16" text-anchor="middle" class="t">常常發生：可能只是運氣</text><text x="625" y="72" font-size="15" text-anchor="middle" class="t">很少發生：</text><text x="625" y="94" font-size="15" text-anchor="middle" class="t" font-weight="bold">應該真的有差！</text><text x="521.653" y="176" font-size="15" text-anchor="middle" class="t">α（例如 0.05）畫的線</text><text x="200" y="176" font-size="14.5" text-anchor="middle" class="mu">p 比 α 大 → 不能說有差</text></svg><figcaption>圖 1-5　假設檢定：結果落在「很少發生」的區域，才說真的有差（單邊示意圖）</figcaption></figure>
+<p><b>統計推論</b>：看一小部分，猜全部，還要說出「<b>有多大把握</b>」。在機器學習裡，用它來判斷訓練結果穩不穩、兩組是不是真的不一樣、選這個模型有沒有道理。</p>
+<p><b>假設檢定</b>：先設<b>虛無假設</b>（沒差別）和<b>對立假設</b>（有差別），算出 p 值，再跟事先定好的<b>顯著水準 α</b>比較——<b>p ≤ α 就拒絕虛無假設</b>。α 就是「其實沒差、卻誤判為有差」（<b>型一錯誤</b>）的機率上限。</p>
+<p><b>描述統計在機器學習的用途</b>：</p>
+<table>
+<tr><th>統計量</th><th>在機器學習裡的用途</th></tr>
+<tr><td><b>期望值</b></td><td>平均趨勢，常是預測的基準</td></tr>
+<tr><td><b>變異數、標準差</b></td><td>資料散得多開；也用來做標準化</td></tr>
+<tr><td><b>偏態</b>（Skewness）</td><td>資料歪不歪；太歪可能要做對數轉換</td></tr>
+<tr><td><b>峰度</b>（Kurtosis）</td><td>極端值多不多；影響要不要處理離群值</td></tr>
+</table>
+<div class="sup"><b>補充：非學習指引內容，但考過——蒙地卡羅方法（Monte Carlo Method）</b>
+當問題太複雜、<b>算不出公式解</b>時，就用電腦<b>隨機模擬很多很多次</b>，再看結果的分佈。例如：<br>
+・天氣太難預測，就隨機模擬上萬種日照、雲量、溫度的組合，估出<b>太陽能發電量的波動範圍</b>。<br>
+・金融商品太複雜，就模擬大量市場情境，估出投資組合未來 30 天的<b>風險值</b>。<br>
+・擲骰子很多次，用次數比例估出條件機率。<br>
+名字來自摩納哥的賭場「蒙地卡羅」，因為核心就是「靠隨機」。</div>
+<figure class="fig"><svg viewBox="0 0 760 200" role="img" aria-label="蒙地卡羅方法：用很多次隨機，猜出答案"><rect x="20" y="14" width="170" height="170" rx="0" class="b0"/><circle cx="105" cy="99" r="85" class="b1"/><circle cx="42.8419" cy="158.064" r="3" class="d0"/><circle cx="149.842" cy="57.3617" r="3" class="d3"/><circle cx="104.224" cy="90.4135" r="3" class="d3"/><circle cx="130.771" cy="148.083" r="3" class="d3"/><circle cx="35.9561" cy="18.8191" r="3" class="d0"/><circle cx="162.08" cy="87.5704" r="3" class="d3"/><circle cx="149.588" cy="14.358" r="3" class="d0"/><circle cx="95.7158" cy="136.662" r="3" class="d3"/><circle cx="58.8896" cy="174.696" r="3" class="d0"/><circle cx="173.243" cy="19.2003" r="3" class="d0"/><circle cx="24.3258" cy="106.04" r="3" class="d3"/><circle cx="179.655" cy="78.8047" r="3" class="d3"/><circle cx="56.8219" cy="85.7598" r="3" class="d3"/><circle cx="24.9369" cy="51.6876" r="3" class="d0"/><circle cx="94.4409" cy="98.2881" r="3" class="d3"/><circle cx="59.6244" cy="53.2473" r="3" class="d3"/><circle cx="57.1928" cy="92.1326" r="3" class="d3"/><circle cx="69.2629" cy="17.6532" r="3" class="d0"/><circle cx="162.388" cy="108.597" r="3" class="d3"/><circle cx="129.19" cy="45.6041" r="3" class="d3"/><circle cx="188.732" cy="160.191" r="3" class="d0"/><circle cx="40.5513" cy="70.5582" r="3" class="d3"/><circle cx="142.652" cy="134.903" r="3" class="d3"/><circle cx="179.195" cy="85.7582" r="3" class="d3"/><circle cx="161.106" cy="127.952" r="3" class="d3"/><circle cx="71.5726" cy="113.889" r="3" class="d3"/><circle cx="170.021" cy="157.854" r="3" class="d0"/><circle cx="105.898" cy="114.13" r="3" class="d3"/><circle cx="25.8694" cy="55.2658" r="3" class="d0"/><circle cx="155.559" cy="84.4334" r="3" class="d3"/><circle cx="49.4113" cy="107.296" r="3" class="d3"/><circle cx="139.517" cy="128.663" r="3" class="d3"/><circle cx="83.6995" cy="88.6235" r="3" class="d3"/><circle cx="106.433" cy="146.335" r="3" class="d3"/><circle cx="108.56" cy="80.8534" r="3" class="d3"/><circle cx="103.248" cy="19.0277" r="3" class="d3"/><circle cx="27.3928" cy="133.575" r="3" class="d3"/><circle cx="187.142" cy="114.841" r="3" class="d3"/><circle cx="86.9119" cy="42.9594" r="3" class="d3"/><circle cx="105.381" cy="180.953" r="3" class="d3"/><circle cx="150.989" cy="105.735" r="3" class="d3"/><circle cx="166.249" cy="53.4699" r="3" class="d3"/><circle cx="107.341" cy="175.919" r="3" class="d3"/><circle cx="118.225" cy="92.0524" r="3" class="d3"/><circle cx="65.7775" cy="107.159" r="3" class="d3"/><circle cx="182.71" cy="14.9706" r="3" class="d0"/><circle cx="153.221" cy="153.483" r="3" class="d3"/><circle cx="170.651" cy="139.886" r="3" class="d3"/><circle cx="157.554" cy="102.175" r="3" class="d3"/><circle cx="115.431" cy="86.4354" r="3" class="d3"/><circle cx="29.541" cy="161.902" r="3" class="d0"/><circle cx="116.9" cy="47.9727" r="3" class="d3"/><circle cx="105.802" cy="96.4373" r="3" class="d3"/><circle cx="80.6543" cy="72.8332" r="3" class="d3"/><circle cx="111.541" cy="119.993" r="3" class="d3"/><circle cx="124.117" cy="91.885" r="3" class="d3"/><circle cx="24.7557" cy="53.0329" r="3" class="d0"/><circle cx="50.1259" cy="113.358" r="3" class="d3"/><circle cx="166.372" cy="149.735" r="3" class="d3"/><circle cx="155.507" cy="152.794" r="3" class="d3"/><circle cx="63.4" cy="157.097" r="3" class="d3"/><circle cx="134.429" cy="28.1498" r="3" class="d3"/><circle cx="22.8374" cy="16.4752" r="3" class="d0"/><circle cx="148.45" cy="56.4251" r="3" class="d3"/><circle cx="38.6131" cy="120.216" r="3" class="d3"/><circle cx="78.5519" cy="25.8176" r="3" class="d3"/><circle cx="47.1363" cy="103.655" r="3" class="d3"/><circle cx="48.5846" cy="60.3955" r="3" class="d3"/><circle cx="140.97" cy="91.2993" r="3" class="d3"/><circle cx="74.7403" cy="94.5411" r="3" class="d3"/><circle cx="24.0179" cy="79.7147" r="3" class="d3"/><circle cx="91.5562" cy="45.9667" r="3" class="d3"/><circle cx="38.4895" cy="166.969" r="3" class="d0"/><circle cx="106.72" cy="49.5455" r="3" class="d3"/><circle cx="122.96" cy="152.897" r="3" class="d3"/><circle cx="23.5391" cy="17.037" r="3" class="d0"/><circle cx="44.8985" cy="136.202" r="3" class="d3"/><circle cx="47.2387" cy="133.783" r="3" class="d3"/><circle cx="135.29" cy="106.599" r="3" class="d3"/><circle cx="57.502" cy="179.851" r="3" class="d0"/><circle cx="155.628" cy="101.822" r="3" class="d3"/><circle cx="57.9433" cy="124.246" r="3" class="d3"/><circle cx="87.1327" cy="111.894" r="3" class="d3"/><circle cx="74.6118" cy="121.261" r="3" class="d3"/><circle cx="29.9935" cy="64.763" r="3" class="d3"/><circle cx="184.544" cy="162.841" r="3" class="d0"/><circle cx="72.0857" cy="159.947" r="3" class="d3"/><circle cx="72.7618" cy="173.679" r="3" class="d3"/><circle cx="146.453" cy="84.7493" r="3" class="d3"/><circle cx="62.9009" cy="15.4416" r="3" class="d0"/><circle cx="169.382" cy="20.4458" r="3" class="d0"/><circle cx="159.3" cy="177.574" r="3" class="d0"/><circle cx="116.948" cy="43.1579" r="3" class="d3"/><circle cx="167.523" cy="179.542" r="3" class="d0"/><circle cx="139.684" cy="100.509" r="3" class="d3"/><circle cx="84.2547" cy="72.9783" r="3" class="d3"/><circle cx="54.9795" cy="128.606" r="3" class="d3"/><circle cx="93.6015" cy="47.0002" r="3" class="d3"/><circle cx="37.7521" cy="127.213" r="3" class="d3"/><circle cx="70.3324" cy="98.966" r="3" class="d3"/><circle cx="75.3088" cy="162.176" r="3" class="d3"/><circle cx="172.945" cy="17.0758" r="3" class="d0"/><circle cx="54.145" cy="69.7159" r="3" class="d3"/><circle cx="187.798" cy="147.059" r="3" class="d0"/><circle cx="77.6463" cy="50.2151" r="3" class="d3"/><circle cx="134.657" cy="156.409" r="3" class="d3"/><circle cx="178.472" cy="72.4545" r="3" class="d3"/><circle cx="170.007" cy="130.809" r="3" class="d3"/><circle cx="102.365" cy="181.536" r="3" class="d3"/><circle cx="59.8889" cy="137.329" r="3" class="d3"/><circle cx="34.3956" cy="42.848" r="3" class="d0"/><circle cx="174.868" cy="50.2046" r="3" class="d0"/><circle cx="149.05" cy="116.036" r="3" class="d3"/><circle cx="162.992" cy="76.5784" r="3" class="d3"/><circle cx="77.8485" cy="63.5066" r="3" class="d3"/><circle cx="167.461" cy="116.677" r="3" class="d3"/><circle cx="182.232" cy="164.835" r="3" class="d0"/><circle cx="43.0088" cy="107.699" r="3" class="d3"/><circle cx="37.7267" cy="20.6534" r="3" class="d0"/><circle cx="32.4429" cy="161.249" r="3" class="d0"/><circle cx="153.98" cy="154.846" r="3" class="d3"/><circle cx="77.9526" cy="118.582" r="3" class="d3"/><circle cx="152.924" cy="78.2667" r="3" class="d3"/><circle cx="117.033" cy="52.0314" r="3" class="d3"/><circle cx="33.8964" cy="59.343" r="3" class="d3"/><circle cx="171.431" cy="109.956" r="3" class="d3"/><circle cx="177.261" cy="91.8208" r="3" class="d3"/><circle cx="67.1211" cy="147.792" r="3" class="d3"/><circle cx="160.721" cy="16.1049" r="3" class="d0"/><circle cx="133.97" cy="29.5861" r="3" class="d3"/><circle cx="39.5674" cy="164.46" r="3" class="d0"/><circle cx="26.804" cy="54.7377" r="3" class="d0"/><circle cx="187.987" cy="85.5723" r="3" class="d3"/><circle cx="39.6449" cy="42.4552" r="3" class="d0"/><circle cx="61.0414" cy="140.481" r="3" class="d3"/><circle cx="37.4818" cy="168.83" r="3" class="d0"/><circle cx="84.3071" cy="178.945" r="3" class="d3"/><circle cx="174.568" cy="63.984" r="3" class="d3"/><circle cx="63.0797" cy="95.0917" r="3" class="d3"/><circle cx="37.022" cy="124.849" r="3" class="d3"/><circle cx="26.7354" cy="15.786" r="3" class="d0"/><circle cx="187.039" cy="64.2435" r="3" class="d0"/><circle cx="121.417" cy="90.4736" r="3" class="d3"/><circle cx="73.2577" cy="24.704" r="3" class="d3"/><circle cx="175.277" cy="178.868" r="3" class="d0"/><circle cx="184.865" cy="32.9316" r="3" class="d0"/><circle cx="56.5829" cy="119.027" r="3" class="d3"/><circle cx="186.592" cy="106.295" r="3" class="d3"/><circle cx="136.992" cy="126.512" r="3" class="d3"/><circle cx="64.0446" cy="106.072" r="3" class="d3"/><text x="470" y="44" font-size="17" text-anchor="middle" class="t" font-weight="bold">不會算圓的面積？亂丟豆子來數！</text><text x="470" y="80" font-size="16" text-anchor="middle" class="t">丟 150 顆，有 112 顆落在圓裡</text><text x="470" y="110" font-size="16" text-anchor="middle" class="t">圓大約佔正方形的 112÷150 ≈ 75%</text><text x="470" y="140" font-size="15" text-anchor="middle" class="mu">（正確答案約 79%）</text><text x="470" y="174" font-size="16" text-anchor="middle" class="t" font-weight="bold">丟越多顆，猜得越準</text></svg><figcaption>圖 1-6　蒙地卡羅方法：用很多次隨機，猜出答案</figcaption></figure>
+<div class="sup"><b>補充：非學習指引內容，但考過——KL 散度和 JS 散度</b>
+想知道兩張「機率表」差多少時，有兩種算法：<b>KL 散度</b>不對稱（A 比 B 和 B 比 A 算出來不一樣），而且某個類別只出現在一邊時可能變成無限大；<b>JS 散度</b>（Jensen-Shannon Divergence）是對稱的，也一定是有限的數，常用來監控資料漂移。</div>
+<div class="key"><b>重點三句話</b><ol>
+<li>統計推論幫機器學習判斷結果是真的有差，還是隨機波動。</li>
+<li>p ≤ α 拒絕虛無假設；α 是型一錯誤的上限。</li>
+<li>算不出公式解時，用蒙地卡羅方法大量隨機模擬來近似答案。</li>
+</ol></div>
+
+<div class="qs"><h3 id="c1q">第 1 章 考古題練習<button class="bm" data-id="c1q">📌 存檔</button></h3><div class="q"><div class="meta">第 1 題｜出處：iPAS 官方公告試題 114年第二梯次 第 41 題（I-114-2-L23-Q41）</div><div style="white-space:pre-wrap">考慮擲出骰子並採用 Monte Carlo 方法估算條件機率，參考附圖程式碼。事件 A：擲出偶數事件 B：擲出大於 3請問下列何者為條件機率 P(A∣B)的正確值？</div><div><img src="../2_模擬考測試工具/assets/figures/I-114-2-L23-p11-113.png" style="max-width:100%;height:auto" alt="題目附圖" loading="lazy"></div><ol><li>A_and_B.sum() / (A.sum() * B.sum())</li><li>A_and_B.sum() / (A.sum() + B.sum())</li><li>A_and_B.sum() / A.sum()</li><li>A_and_B.sum() / B.sum()</li></ol><details><summary>看答案與解析</summary><div class="ans"><b>答案：（D）A_and_B.sum() / B.sum()</b><br><b>核心觀念：</b>條件機率的定義是兩事件同時發生的次數，除以條件事件發生的次數；以蒙地卡羅模擬估計時，分母必須是條件事件 B 的次數。<br><b>本題判斷：</b>要估計的是在 B 發生的前提下 A 也發生的比例，因此分母取 B 的次數。</div></details></div><div class="q"><div class="meta">第 2 題｜出處：iPAS 官方公告試題 114年第二梯次 第 23 題（I-114-2-L23-Q23）</div><div style="white-space:pre-wrap">一家再生能源公司希望預測未來三個月太陽能發電量的波動範圍。由於氣候條件具有高度隨機性，且輸入變數（如日照時數、雲量、溫度）之間存在不確定關係，工程團隊決定以隨機抽樣方式模擬多種可能情境，以估算整體發電量的機率分佈與風險區間。請問此時所採用的技術最符合下列哪一種方法？</div><ol><li>蒙地卡羅方法（Monte Carlo Method）</li><li>K-means 聚類（K-means Clustering）</li><li>支持向量迴歸（Support Vector Regression, SVR）</li><li>特徵選取（Feature Selection）</li></ol><details><summary>看答案與解析</summary><div class="ans"><b>答案：（A）蒙地卡羅方法（Monte Carlo Method）</b><br><b>核心觀念：</b>蒙地卡羅方法對不確定的輸入反覆隨機抽樣，每次抽樣算出一個結果，累積大量模擬後即可得到輸出的機率分佈與風險區間。<br><b>本題判斷：</b>題目描述的作法是「以隨機抽樣模擬多種可能情境，估算機率分佈與風險區間」。</div></details></div><div class="q"><div class="meta">第 3 題｜出處：iPAS 官方公告試題 115年第一次 第 1 題（I-115-1-L23-Q01）</div><div style="white-space:pre-wrap">某量化投資團隊需估算某投資組合未來 30 日的風險值。由於衍生性金融商品的定價模型過於複雜，無法以解析解直接求得，工程師因此採用隨機模擬方式，產生大量市場情境模擬並估計損失分布。此方法屬於下列哪一種技術框架？</div><ol><li>馬可夫鏈（Markov Chain） ：以狀態轉移機率描述系統演變的隨機過程</li><li>梯度下降最佳化（Gradient Descent） ：透過迭代更新參數以最小化損失函數</li><li>蒙地卡羅方法 （Monte Carlo Method） ：透過大量隨機抽樣近似機率分布或數值結果</li><li>貝氏推論（Bayesian Inference） ：結合先驗分布與資料更新後驗機率</li></ol><details><summary>看答案與解析</summary><div class="ans"><b>答案：（C）蒙地卡羅方法 （Monte Carlo Method） ：透過大量隨機抽樣近似機率分布或數值結果</b><br><b>核心觀念：</b>蒙地卡羅方法在解析解難以求得時，以大量隨機抽樣模擬各種可能情境，再由模擬結果的分布近似出所需的機率或數值，例如風險值。<br><b>本題判斷：</b>題目描述的作法正是「產生大量市場情境模擬並估計損失分布」。</div></details></div><div class="q"><div class="meta">第 4 題｜出處：iPAS 官方公告試題 115年第二次 第 1 題（I-115-2-L23-Q01）</div><div style="white-space:pre-wrap">某再生能源業者運用 AI時間序列模型產生未來電力價格情境，並以蒙地卡羅方法（Monte Carlo Method）估算儲能系統的平均營運收益。現行模擬使用 N次獨立抽樣，收益樣本標準差（Standard Deviation, SD）約為120萬元，平均收益估計值的標準誤（Standard Error, SE）約為 6萬元。若希望在維持相同抽樣分布與演算法的前提下，將標準誤降至約 3萬元，下列調整何者最適當？</div><ol><li>將模擬次數增加至 2N，因為標準誤會隨模擬次數等比例下降</li><li>將模擬次數增加至 4N，因為標準誤約與模擬次數的平方根成反比</li><li>維持N次模擬並更換亂數種子，挑選使樣本標準差降至原來一半的結果，以降低標準誤</li><li>將模擬次數維持為 N，獨立重複執行四次，並以四次所得標準誤的平均值作為新的標準誤</li></ol><details><summary>看答案與解析</summary><div class="ans"><b>答案：（B）將模擬次數增加至 4N，因為標準誤約與模擬次數的平方根成反比</b><br><b>核心觀念：</b>蒙地卡羅估計的標準誤約等於樣本標準差÷√N，與模擬次數的平方根成反比；標準誤要減半，模擬次數要變成 4 倍。<br><b>本題判斷：</b>標準誤由 6 萬降到 3 萬是減半，√N 要變 2 倍，所以 N 要變 4 倍。</div></details></div><div class="q"><div class="meta">第 5 題｜出處：iPAS 官方公告試題 115年第二次 第 2 題（I-115-2-L23-Q02）</div><div style="white-space:pre-wrap">某電商平台推薦系統上線後，MLOps團隊建立資料漂移監控機制。模型訓練期與本週的商品類別點擊資料皆轉換為離散機率分布。團隊希望使用一項指標比較兩期間的分布差異，並要求交換兩個分布的比較順序時結果不變，且即使部分商品類別僅出現在其中一個期間，仍能得到有限的衡量值。下列何種指標最符合需求？</div><ol><li>皮爾森相關係數（Pearson Correlation Coefficient）</li><li>輪廓係數（Silhouette Coefficient）</li><li>KL散度（Kullback-Leibler Divergence）</li><li>詹森-夏農散度（Jensen-Shannon Divergence）</li></ol><details><summary>看答案與解析</summary><div class="ans"><b>答案：（D）詹森-夏農散度（Jensen-Shannon Divergence）</b><br><b>核心觀念：</b>詹森-夏農散度（JS Divergence）是對稱的，交換兩個分布結果不變；它以兩分布的平均作為比較基準，即使某類別只出現在一邊也是有限值。<br><b>本題判斷：</b>需求是「順序對調結果不變」和「某些類別只在一期出現仍有有限值」，正好是 JS 散度的兩個特性。</div></details></div></div>
+</section>
+
+<p class="foot">本講義非 iPAS 官方教材。章節內容整理自經濟部產業發展署 iPAS《AI 應用規劃師（中級）學習指引》科目三，以及《中級學習指引勘誤表 1150410》（檔案位於 2_模擬考測試工具/sources/official）。考古題取自 2_模擬考測試工具/data/questions.json 所收錄的官方公告試題（共 5 題）；題目解析為本工具第 3 版解析，不是官方解析。標示「補充」的段落是依官方評鑑內容範圍與考古題考點整理，不是學習指引原文。考試規則以官方公告為準。</p>
+</div><script>
+function setAll(open){document.querySelectorAll('details').forEach(d=>d.open=open)}
+window.addEventListener('beforeprint',()=>setAll(true));
+// 手動存檔點：按小節旁的「📌 存檔」記下位置，按上方「⏩ 跳到上次看到的地方」回來。
+// 只存在這台電腦、這個瀏覽器（localStorage）；換電腦或清除瀏覽器資料會不見。
+const BM_KEY='ipas-handout-bookmark-mid-L23-3.1';
+function bmGet(){try{return JSON.parse(localStorage.getItem(BM_KEY))}catch(e){return null}}
+function bmShow(){
+  const b=bmGet(),btn=document.getElementById('resume');
+  document.querySelectorAll('.bm').forEach(x=>{const on=b&&x.dataset.id===b.id;x.classList.toggle('on',!!on);x.textContent=on?'📍 上次看到這裡':'📌 存檔'});
+  if(b&&document.getElementById(b.id)){btn.disabled=false;btn.textContent='⏩ 跳到上次看到的地方：'+b.label+'（'+b.time+'）'}
+  else{btn.disabled=true;btn.textContent='⏩ 跳到上次看到的地方（還沒有存檔）'}
+}
+function bmSave(id){
+  const h=document.getElementById(id),label=h.firstChild.textContent.trim(),d=new Date(),p=n=>String(n).padStart(2,'0');
+  try{localStorage.setItem(BM_KEY,JSON.stringify({id,label,time:(d.getMonth()+1)+'/'+d.getDate()+' '+p(d.getHours())+':'+p(d.getMinutes())}))}
+  catch(e){alert('這個瀏覽器不能存檔（可能是隱私模式）。');return}
+  bmShow();
+}
+function bmJump(){const b=bmGet(),h=b&&document.getElementById(b.id);if(h)h.scrollIntoView({behavior:'smooth'})}
+document.addEventListener('click',e=>{if(e.target.classList.contains('bm'))bmSave(e.target.dataset.id)});
+bmShow();
+</script></body></html>

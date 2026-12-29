@@ -1,0 +1,169 @@
+<!doctype html><html lang="zh-Hant-TW"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1"><title>中級科目二 5.3：數據可視化工具｜白話講義</title>
+<style>
+:root{--bg:#fbfaf7;--fg:#1f2328;--muted:#5b6470;--line:#d9d6cf;--card:#fff;
+--eg:#eef6ff;--egb:#3b82f6;--key:#ecfdf3;--keyb:#16a34a;--mix:#fff7e6;--mixb:#d97706;
+--sup:#f5f0ff;--supb:#7c3aed;--err:#fff0f0;--errb:#dc2626;--note:#f3f4f6;--noteb:#6b7280}
+@media screen and (prefers-color-scheme:dark){:root{--bg:#16181c;--fg:#e6e6e6;--muted:#a0a7b1;--line:#353a42;--card:#1e2126;
+--eg:#172437;--key:#132a1d;--mix:#2c2210;--sup:#231a36;--err:#331717;--note:#24272c}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:17px/1.8 "Microsoft JhengHei","Noto Sans TC","PingFang TC",sans-serif}
+.wrap{max-width:900px;margin:0 auto;padding:24px 16px 80px}
+h1{font-size:1.7em;margin:.2em 0}
+h2{font-size:1.4em;margin:0 0 .3em;padding-bottom:.3em;border-bottom:3px solid var(--fg)}
+h3{font-size:1.15em;margin:1.4em 0 .4em}
+.ch{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:20px 22px;margin:28px 0}
+.supch{border:2px dashed var(--supb)}
+.src{color:var(--muted);font-size:.9em;margin-top:0}
+table{border-collapse:collapse;width:100%;margin:.6em 0;font-size:.95em;display:block;overflow-x:auto}
+th,td{border:1px solid var(--line);padding:6px 9px;vertical-align:top;text-align:left}
+th{background:var(--note)}
+.eg,.key,.mix,.sup,.err,.note,.formula{border-left:5px solid;border-radius:8px;padding:10px 14px;margin:14px 0}
+.eg{background:var(--eg);border-color:var(--egb)}
+.key{background:var(--key);border-color:var(--keyb)}
+.mix{background:var(--mix);border-color:var(--mixb)}
+.sup{background:var(--sup);border-color:var(--supb)}
+.err{background:var(--err);border-color:var(--errb)}
+.note{background:var(--note);border-color:var(--noteb);font-size:.92em}
+.formula{background:var(--note);border-color:var(--fg);font-family:Consolas,monospace}
+.eg>b:first-child,.key>b:first-child,.mix>b:first-child,.sup>b:first-child,.err>b:first-child{display:block;margin-bottom:4px}
+.flow{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:10px 0}
+.flow span{background:var(--note);border:1px solid var(--line);border-radius:20px;padding:3px 12px}
+.flow span+span::before{content:"→ ";color:var(--muted)}
+.legend span{display:inline-block;margin:3px 6px 3px 0;padding:1px 10px;border-left:5px solid;border-radius:4px;font-size:.9em}
+nav ul{list-style:none;padding-left:0;columns:2;column-gap:28px}@media(max-width:640px){nav ul{columns:1}}
+nav li{break-inside:avoid}nav .pt{font-weight:bold;margin-top:8px}
+.ch,.part{scroll-margin-top:56px}.part h2{border:none;background:var(--fg);color:var(--bg);padding:8px 16px;border-radius:8px;margin:44px 0 0}
+.tag{display:inline-block;background:var(--note);border:1px solid var(--line);border-radius:10px;padding:0 8px;margin-right:6px;font-size:.9em;color:var(--fg)}
+.qs{margin-top:22px;border-top:2px solid var(--line);padding-top:8px}
+.q{border:1px solid var(--line);border-radius:10px;padding:10px 14px;margin:12px 0}
+.q .meta{color:var(--muted);font-size:.85em}
+.q ol{list-style:upper-alpha;margin:.3em 0}
+details summary{cursor:pointer;color:var(--egb);font-weight:bold}
+.ans{margin:.4em 0 0;padding:8px 12px;background:var(--key);border-radius:6px}
+.toolbar{position:sticky;top:0;background:var(--bg);padding:6px 0;z-index:2;display:flex;gap:8px;flex-wrap:wrap}
+button{font:inherit;font-size:.9em;padding:4px 12px;border:1px solid var(--line);border-radius:6px;background:var(--card);color:var(--fg);cursor:pointer}
+.foot{color:var(--muted);font-size:.85em}
+h3{scroll-margin-top:56px}
+.bm{font-size:.7em;padding:1px 8px;margin-left:10px;vertical-align:middle;color:var(--muted);font-weight:normal}
+.bm.on{background:var(--key);border-color:var(--keyb);color:var(--fg)}
+#resume{background:var(--eg);border-color:var(--egb)}#resume:disabled{opacity:.5;cursor:default}
+.fig{margin:18px 0;overflow-x:auto}.fig svg{display:block;width:100%;min-width:600px;height:auto;font-family:inherit}
+.fig figcaption{text-align:center;color:var(--muted);font-size:.88em;margin-top:4px}
+.fig .t{fill:var(--fg)}.fig .mu{fill:var(--muted)}.fig .tb{fill:var(--egb)}
+.fig .ln{stroke:var(--fg);stroke-width:2;fill:none}.fig .ln1{stroke:var(--muted);stroke-width:1;fill:none}.fig .dash{stroke-dasharray:6 4}
+.fig .b0{fill:var(--card);stroke:var(--line);stroke-width:1.5}.fig .hol{fill:var(--card);stroke:var(--fg);stroke-width:1.5}
+.fig .b1{fill:var(--eg);stroke:var(--egb);stroke-width:1.5}.fig .b2{fill:var(--key);stroke:var(--keyb);stroke-width:1.5}
+.fig .b3{fill:var(--mix);stroke:var(--mixb);stroke-width:1.5}.fig .b4{fill:var(--sup);stroke:var(--supb);stroke-width:1.5}
+.fig .b5{fill:var(--err);stroke:var(--errb);stroke-width:1.5}
+.fig .d0{fill:var(--fg)}.fig .d1{fill:var(--egb)}.fig .d3{fill:var(--mixb)}.fig .d4{fill:var(--supb)}.fig .d5{fill:var(--errb)}
+.fig .s1{stroke:var(--egb);stroke-width:2.5;fill:none}.fig .s2{stroke:var(--keyb);stroke-width:2.5;fill:none}
+.fig .s3{stroke:var(--mixb);stroke-width:2.5;fill:none}.fig .s5{stroke:var(--errb);stroke-width:2.5;fill:none}
+@media print{body{background:#fff;color:#000;font-size:12pt}.toolbar,.bm{display:none}.ch{break-inside:auto;border:1px solid #999}
+ .q,.fig{break-inside:avoid}.fig svg{min-width:0}h2{break-after:avoid}a{color:#000;text-decoration:none}}
+.tw,p,li,summary,b,code{overflow-wrap:anywhere}
+@media screen and (max-width:680px){.fig figcaption::after{content:'👉 圖可以左右滑動';display:block;font-size:.92em}}
+</style></head><body><div class="wrap">
+<div class="toolbar"><button onclick="setAll(true)">展開全部答案</button><button onclick="setAll(false)">收合全部答案</button><button onclick="print()">列印／存成 PDF</button><button id="resume" onclick="bmJump()" disabled>⏩ 跳到上次看到的地方</button></div>
+<h1>中級科目二 5.3：數據可視化工具</h1>
+<p>iPAS AI 應用規劃師（中級）白話講義。內容依官方學習指引整理，並套用官方 1150410 勘誤表；每章最後附 iPAS 官方公告試題。本份對應學習指引科目二 5.3：各種圖表的用途、視覺化工具與 BI 平台、圖表設計原則。學習指引沒涵蓋但考過的內容，會用「補充：非學習指引內容」標出。</p>
+<p class="legend"><span style="border-color:var(--egb)">生活例子</span><span style="border-color:var(--keyb)">重點三句話</span><span style="border-color:var(--mixb)">容易搞混</span><span style="border-color:var(--errb)">官方勘誤</span><span style="border-color:var(--supb)">補充：非學習指引內容</span><span style="border-color:var(--noteb)">講義提醒</span></p>
+<nav><b>目錄</b><ul class="toc"><li><a href="#c9">第 9 章　數據可視化：一張好圖勝過千言萬語</a></li></ul></nav>
+<section class="ch" id="c9">
+<h2>第 9 章　數據可視化：一張好圖勝過千言萬語</h2>
+<p class="src">對應學習指引：科目二 5.3（頁 5-29～5-49）</p>
+
+<h3 id="s9-1">9-1　選對圖表：看你想說什麼<button class="bm" data-id="s9-1">📌 存檔</button></h3>
+<div class="eg"><b>先用一句話懂</b>想看「<b>分佈</b>」用直方圖、「<b>兩個東西有沒有關係</b>」用散佈圖、「<b>誰比較多</b>」用長條圖、「<b>隨時間怎麼變</b>」用折線圖。</div>
+<figure class="fig"><svg viewBox="0 0 760 262" role="img" aria-label="想說什麼，就選什麼圖"><rect x="8" y="6" width="177" height="250" rx="12" class="b1"/><rect x="26" y="166" width="19" height="14" rx="0" class="b0"/><rect x="46" y="146" width="19" height="34" rx="0" class="b0"/><rect x="66" y="110" width="19" height="70" rx="0" class="b0"/><rect x="86" y="72" width="19" height="108" rx="0" class="b0"/><rect x="106" y="96" width="19" height="84" rx="0" class="b0"/><rect x="126" y="140" width="19" height="40" rx="0" class="b0"/><rect x="146" y="162" width="19" height="18" rx="0" class="b0"/><line x1="26" y1="180" x2="168" y2="180" class="ln"/><line x1="26" y1="180" x2="26" y2="60" class="ln"/><text x="96" y="212" font-size="16" text-anchor="middle" class="t" font-weight="bold">直方圖：分佈</text><text x="96" y="238" font-size="14.5" text-anchor="middle" class="t">大家大多幾分？</text><rect x="197" y="6" width="177" height="250" rx="12" class="b3"/><circle cx="221" cy="175.867" r="4.5" class="d3"/><circle cx="229.6" cy="170.439" r="4.5" class="d3"/><circle cx="238.2" cy="157.701" r="4.5" class="d3"/><circle cx="246.8" cy="147.232" r="4.5" class="d3"/><circle cx="255.4" cy="136.009" r="4.5" class="d3"/><circle cx="264" cy="143.256" r="4.5" class="d3"/><circle cx="272.6" cy="133.405" r="4.5" class="d3"/><circle cx="281.2" cy="133.195" r="4.5" class="d3"/><circle cx="289.8" cy="119.463" r="4.5" class="d3"/><circle cx="298.4" cy="121.403" r="4.5" class="d3"/><circle cx="307" cy="105.454" r="4.5" class="d3"/><circle cx="315.6" cy="110.038" r="4.5" class="d3"/><circle cx="324.2" cy="102.596" r="4.5" class="d3"/><circle cx="332.8" cy="90.2801" r="4.5" class="d3"/><circle cx="341.4" cy="86.7661" r="4.5" class="d3"/><circle cx="350" cy="83.641" r="4.5" class="d3"/><line x1="215" y1="180" x2="357" y2="180" class="ln"/><line x1="215" y1="180" x2="215" y2="60" class="ln"/><text x="285" y="212" font-size="16" text-anchor="middle" class="t" font-weight="bold">散佈圖：關係</text><text x="285" y="238" font-size="14.5" text-anchor="middle" class="t">讀越久分數越高？</text><rect x="386" y="6" width="177" height="250" rx="12" class="b2"/><rect x="408" y="80" width="26" height="100" rx="2" class="b0"/><rect x="443" y="116" width="26" height="64" rx="2" class="b0"/><rect x="478" y="96" width="26" height="84" rx="2" class="b0"/><rect x="513" y="144" width="26" height="36" rx="2" class="b0"/><line x1="404" y1="180" x2="546" y2="180" class="ln"/><line x1="404" y1="180" x2="404" y2="60" class="ln"/><text x="474" y="212" font-size="16" text-anchor="middle" class="t" font-weight="bold">長條圖：比多少</text><text x="474" y="238" font-size="14.5" text-anchor="middle" class="t">哪種口味賣最多？</text><rect x="575" y="6" width="177" height="250" rx="12" class="b4"/><polyline points="597.0,160.0 619.0,142.0 641.0,150.0 663.0,118.0 685.0,124.0 707.0,92.0 729.0,74.0" class="s5"/><line x1="593" y1="180" x2="735" y2="180" class="ln"/><line x1="593" y1="180" x2="593" y2="60" class="ln"/><text x="663" y="212" font-size="16" text-anchor="middle" class="t" font-weight="bold">折線圖：隨時間</text><text x="663" y="238" font-size="14.5" text-anchor="middle" class="t">每天變多還變少？</text></svg><figcaption>圖 9-1　想說什麼，就選什麼圖</figcaption></figure>
+<table>
+<tr><th>想看什麼</th><th>圖表</th><th>白話</th><th>要小心</th></tr>
+<tr><td rowspan="3"><b>數值的分佈</b></td><td><b>直方圖</b>（Histogram）</td><td>把數字切成幾個區間，看每區有多少人；看得出偏態、多峰、異常值</td><td>區間（bins）切太多或太少都會看錯</td></tr>
+<tr><td><b>箱型圖</b>（Boxplot）</td><td>中位數、Q1、Q3、鬚、離群值；適合<b>多組比較</b></td><td>看不出雙峰這種細部形狀</td></tr>
+<tr><td><b>KDE 曲線</b></td><td>平滑的分佈曲線，看得出多峰、偏態</td><td>平滑程度（bandwidth）選錯會掩蓋細節</td></tr>
+<tr><td rowspan="3"><b>變數之間的關係</b></td><td><b>散佈圖</b>（Scatter Plot）</td><td>每一點代表一筆資料，看兩個變數的關聯和異常點</td><td>點太多會重疊；高維資料畫不出來</td></tr>
+<tr><td><b>相關係數矩陣</b></td><td>把很多變數兩兩的皮爾森相關係數（−1～1）排成表，常配<b>熱力圖</b>上色</td><td>只看得出<b>直線</b>關係</td></tr>
+<tr><td><b>熱力圖</b>（Heatmap）</td><td>用顏色深淺表示強弱：銷售熱區、點擊熱區、變數關係</td><td>顏色選不好、類別太多會亂</td></tr>
+<tr><td rowspan="3"><b>類別的比較</b></td><td><b>長條圖</b>（Bar Chart）</td><td>比較各類別的數量：各商品銷量、各通路營收</td><td>類別太多會擠</td></tr>
+<tr><td><b>堆疊長條圖</b></td><td>同時看<b>總量</b>和裡面的<b>組成比例</b></td><td>子類別太多難辨認</td></tr>
+<tr><td><b>圓餅圖</b>（Pie Chart）</td><td>看整體的組成比例（市占率），<b>5～6 類以內</b></td><td>類別多或要精細比較就不適合</td></tr>
+<tr><td><b>隨時間的變化</b></td><td><b>折線圖</b>（Line Chart）</td><td>每日銷售額、活躍用戶數、股價、模型推論延遲的趨勢</td><td>太多條線會糊在一起</td></tr>
+</table>
+<div class="eg"><b>生活例子：四檔股票有沒有一起漲跌</b>要一次看 A、B、C、D 四檔股票彼此的相關程度，用<b>相關係數矩陣＋熱力圖</b>：4×4 的格子，顏色越深代表越相關，一眼就看出哪兩檔常常一起動，分散風險就要避開它們。</div>
+<div class="key"><b>重點三句話</b><ol>
+<li>分佈：直方圖、箱型圖、KDE；關係：散佈圖、相關係數矩陣＋熱力圖。</li>
+<li>類別比較：長條圖、堆疊長條圖、圓餅圖（5～6 類以內）。</li>
+<li>時間趨勢：折線圖（監控延遲、銷售趨勢都用它）。</li>
+</ol></div>
+
+<h3 id="s9-2">9-2　視覺化工具：自己寫程式、輕量 BI、商業平台<button class="bm" data-id="s9-2">📌 存檔</button></h3>
+<div class="eg"><b>先用一句話懂</b>畫圖可以用<b>現成的軟體按一按</b>（Excel、Power BI），也可以<b>自己寫程式</b>畫（Python、R、JavaScript），看你的需求和技術能力。</div>
+<figure class="fig"><svg viewBox="0 0 760 128" role="img" aria-label="畫圖工具三大類"><rect x="10" y="6" width="237.333" height="116" rx="12" class="b1"/><text x="128.667" y="50" font-size="34" text-anchor="middle" class="t">🖱️</text><text x="128.667" y="76" font-size="16" text-anchor="middle" class="t" font-weight="bold">按一按就好</text><text x="128.667" y="101" font-size="14" text-anchor="middle" class="t">試算表、Power BI、Tableau</text><rect x="261.333" y="6" width="237.333" height="116" rx="12" class="b3"/><text x="380" y="50" font-size="34" text-anchor="middle" class="t">⌨️</text><text x="380" y="76" font-size="16" text-anchor="middle" class="t" font-weight="bold">自己寫程式</text><text x="380" y="101" font-size="14" text-anchor="middle" class="t">Matplotlib、Seaborn、D3.js</text><rect x="512.667" y="6" width="237.333" height="116" rx="12" class="b2"/><text x="631.333" y="50" font-size="34" text-anchor="middle" class="t">📟</text><text x="631.333" y="76" font-size="16" text-anchor="middle" class="t" font-weight="bold">即時看板</text><text x="631.333" y="101" font-size="14" text-anchor="middle" class="t">Grafana：一直更新，像儀表板</text></svg><figcaption>圖 9-2　畫圖工具三大類</figcaption></figure>
+<table>
+<tr><th>類型</th><th>工具</th><th>特色</th></tr>
+<tr><td>工具內建報表</td><td>試算表、問卷系統內建的圖表</td><td>不用寫程式，但圖表種類少，不適合大資料</td></tr>
+<tr><td rowspan="3">自己寫程式</td><td>Python：<b>Matplotlib</b>（基礎靜態）、<b>Seaborn</b>（統計圖、熱力圖、KDE）、<b>Plotly</b>（互動式）、Altair</td><td rowspan="3">最有彈性，需要寫程式</td></tr>
+<tr><td>R：<b>ggplot2</b>（圖層語法）、<b>Shiny</b>（互動式網頁儀表板）</td></tr>
+<tr><td>JavaScript：<b>D3.js</b>（最靈活）、Vega-Lite、Chart.js（輕量）</td></tr>
+<tr><td>輕量 BI（開源為主）</td><td><b>Metabase</b>、Redash、<b>Apache Superset</b>、<b>Grafana</b>（專長即時監控、時間序列）</td><td>用 SQL 查詢做儀表板</td></tr>
+<tr><td>商業平台</td><td><b>Tableau</b>、<b>Power BI</b>（微軟）、Google Looker、Qlik Sense、SAP Lumira</td><td>功能完整，適合企業報表</td></tr>
+</table>
+<p><b>依呈現方式分</b>：<b>靜態圖表</b>（圖片、PDF，適合正式報告）、<b>動態圖表</b>（用動畫看排名或趨勢變化）、<b>互動式儀表板</b>（可以篩選、點擊深入探索）。</p>
+<div class="sup"><b>補充：非學習指引內容，但考過——用 pandas、seaborn 畫長條圖</b>
+・每個平台的全球銷售總額：<code>data.groupby("Platform")["Global_Sales"].sum().plot(kind="bar")</code><br>
+・北美銷售前五名的遊戲：<code>sns.barplot(x="Name", y="NA_Sales", data=data.nlargest(5, "NA_Sales"))</code><br>
+・比較好幾個地區欄位：先用 <code>pd.melt()</code> 把「寬表」變成「長表」（地區名稱變成一欄 variable、數值變成一欄 value），再交給 <code>sns.barplot(x="variable", y="value", ...)</code>。</div>
+<div class="key"><b>重點三句話</b><ol>
+<li>Python 的 Matplotlib（基礎）、Seaborn（統計圖）、Plotly（互動）；R 的 ggplot2、Shiny；JS 的 D3.js。</li>
+<li>Grafana 專長即時監控；Tableau、Power BI 是商業 BI 平台。</li>
+<li>呈現方式分成靜態、動態、互動式儀表板。</li>
+</ol></div>
+
+<h3 id="s9-3">9-3　好圖表的設計原則：別讓圖說謊<button class="bm" data-id="s9-3">📌 存檔</button></h3>
+<div class="eg"><b>先用一句話懂</b>好的圖表要讓看的人<b>一眼看懂重點</b>，而且<b>不會被騙</b>。</div>
+<table>
+<tr><th>原則</th><th>白話</th></tr>
+<tr><td>① <b>以讀者為中心</b></td><td>給工程師、業務主管、老闆看的圖不一樣</td></tr>
+<tr><td>② <b>圖表要配合資料和目的</b></td><td>想比誰多誰少，畫長條圖；想看一天天怎麼變，畫折線圖；想看各占多少，畫圓餅圖</td></tr>
+<tr><td>③ <b>簡化、去掉多餘的</b></td><td>少用不必要的線條、陰影、<b>3D 效果</b>，避免資訊太多</td></tr>
+<tr><td>④ <b>顏色要有意義</b></td><td>例如紅色＝要注意、藍色＝正常、灰色＝沒有資料；重要的 KPI 要特別標出來</td></tr>
+<tr><td>⑤ <b>支援互動探索</b></td><td>能點擊、篩選；不同角色看到不同內容</td></tr>
+</table>
+<p><b>實務例子（零售電商）</b>：用<b>折線圖</b>看銷售額和庫存的趨勢、<b>長條圖</b>比較商品或地區的銷售、<b>熱力圖</b>看哪個地區賣最好，幫忙選店址或決定廣告投放。</p>
+<div class="sup"><b>補充：非學習指引內容，但考過——Tufte 的原則和「會說謊的圖」</b>
+・<b>Edward Tufte</b> 是資料視覺化大師。他的<b>數據密度</b>（Data Density）原則：在有限的版面裡，呈現<b>盡量多的有效資訊</b>，同時保持清楚好讀。例如把多區域、多產品線的趨勢放在<b>同一張圖</b>，用顏色區分產品線、比例一致、標註清楚，而不是拆成一堆小圖。<br>
+・<b>y 軸截斷</b>（不從 0 開始）：三個管道的轉換率是 3.2%、3.8%、4.0%，如果 y 軸從 3% 開始畫，看起來像差了好幾倍——這會<b>造成視覺誤導、放大差異</b>。</div>
+<figure class="fig"><svg viewBox="0 0 760 226" role="img" aria-label="同樣的數字，畫法不同，感覺就不同"><text x="190" y="22" font-size="15.5" text-anchor="middle" class="t" font-weight="bold">從 3% 開始畫：看起來差好多！</text><line x1="60" y1="176" x2="320" y2="176" class="ln"/><line x1="60" y1="176" x2="60" y2="40" class="ln"/><text x="52" y="180" font-size="14" text-anchor="end" class="t">3%</text><text x="52" y="48" font-size="14" text-anchor="end" class="t">4%</text><rect x="82" y="149.6" width="54" height="26.4" rx="3" class="b5"/><text x="109" y="196" font-size="14.5" text-anchor="middle" class="t">甲 3.2%</text><rect x="164" y="70.4" width="54" height="105.6" rx="3" class="b5"/><text x="191" y="196" font-size="14.5" text-anchor="middle" class="t">乙 3.8%</text><rect x="246" y="44" width="54" height="132" rx="3" class="b5"/><text x="273" y="196" font-size="14.5" text-anchor="middle" class="t">丙 4.0%</text><text x="190" y="222" font-size="16" text-anchor="middle" class="t" font-weight="bold">會騙人 ✘</text><text x="574" y="22" font-size="15.5" text-anchor="middle" class="t" font-weight="bold">從 0% 開始畫：其實差不多</text><line x1="444" y1="176" x2="704" y2="176" class="ln"/><line x1="444" y1="176" x2="444" y2="40" class="ln"/><text x="436" y="180" font-size="14" text-anchor="end" class="t">0%</text><text x="436" y="48" font-size="14" text-anchor="end" class="t">4%</text><rect x="466" y="70.4" width="54" height="105.6" rx="3" class="b2"/><text x="493" y="196" font-size="14.5" text-anchor="middle" class="t">甲 3.2%</text><rect x="548" y="50.6" width="54" height="125.4" rx="3" class="b2"/><text x="575" y="196" font-size="14.5" text-anchor="middle" class="t">乙 3.8%</text><rect x="630" y="44" width="54" height="132" rx="3" class="b2"/><text x="657" y="196" font-size="14.5" text-anchor="middle" class="t">丙 4.0%</text><text x="574" y="222" font-size="16" text-anchor="middle" class="t" font-weight="bold">誠實 ✔</text></svg><figcaption>圖 9-3　同樣的數字，畫法不同，感覺就不同</figcaption></figure>
+<div class="key"><b>重點三句話</b><ol>
+<li>五原則：以讀者為中心、圖表配合目的、簡化去冗餘、顏色有意義、支援互動。</li>
+<li>Tufte 數據密度：有限版面呈現最多有效資訊，同時保持可讀性。</li>
+<li>y 軸刻意不從 0 開始會放大差異、誤導讀者。</li>
+</ol></div>
+
+<div class="qs"><h3 id="c9q">第 9 章 考古題練習<button class="bm" data-id="c9q">📌 存檔</button></h3><div class="q"><div class="meta">第 1 題｜出處：iPAS 官方公告試題 114年第二梯次 第 22 題（I-114-2-L22-Q22）</div><div style="white-space:pre-wrap">某投資研究員希望分析四檔科技類股（A、B、C、D）每日報酬率的變化趨勢，以判斷這些股票之間是否存在高度相關性與共變動性，並評估投資組合分散風險的程度。若研究員希望以單一圖表快速呈現各股票間的關聯強度與方向，下列哪一種視覺化呈現方式最適合？</div><ol><li>為每檔股票各自繪製直方圖（Histogram）以比較報酬率分佈</li><li>針對任兩檔股票繪製散佈圖並加上趨勢線（Regression Line）</li><li>使用雙軸折線圖（Dual-axis Line Chart）同時顯示四檔股價變化</li><li>熱力圖（Heatmap）配合相關係數矩陣（Correlation Matrix）</li></ol><details><summary>看答案與解析</summary><div class="ans"><b>答案：（D）熱力圖（Heatmap）配合相關係數矩陣（Correlation Matrix）</b><br><b>核心觀念：</b>相關係數矩陣一次算出所有配對的相關係數，再以熱力圖用顏色深淺與色系呈現強度與正負方向，能在單一圖表中看完所有兩兩關係。<br><b>本題判斷：</b>題目要的是「單一圖表快速呈現各股票間的關聯強度與方向」。</div></details></div><div class="q"><div class="meta">第 2 題｜出處：iPAS 官方公告試題 115年第一次 第 29 題（I-115-1-L22-Q29）</div><div style="white-space:pre-wrap">某 AI 系統的維運工程師需要在儀表板上呈現「模型推論延遲（ms）隨時間的變化趨勢」 ，以便即時監控 服務水準協議 （Service Level Agreement, SLA） 是否達標 （P99&lt;200ms） 。在資料視覺化的圖表類型選擇上，下列哪種圖表最適合呈現連續數值隨時間變化的趨勢？</div><ol><li>面積圖（Area Chart）</li><li>散佈圖（Scatter Plot）</li><li>長條圖（Bar Chart）</li><li>折線圖（Line Plot）</li></ol><details><summary>看答案與解析</summary><div class="ans"><b>答案：（D）折線圖（Line Plot）</b><br><b>核心觀念：</b>折線圖以連續線段連接依時間排序的觀測點，最能呈現數值沿時間的變化趨勢與轉折，也方便疊上服務水準門檻線做比對。<br><b>本題判斷：</b>題目要呈現的是延遲隨時間的變化趨勢，橫軸是時間、縱軸是連續數值。</div></details></div><div class="q"><div class="meta">第 3 題｜出處：iPAS 官方公告試題 114年第二梯次 第 45 題（I-114-2-L22-Q45）</div><div><img src="../2_模擬考測試工具/assets/figures/I-114-2-L22-p13-ctx303.png" style="max-width:100%;height:auto" alt="題目附圖" loading="lazy"></div><div style="white-space:pre-wrap">為了觀察各遊戲平台的市場表現，分析師想要統計每個平台的全球銷售總額，並以長條圖呈現。請選出最能正確實現此分析的程式碼。</div><ol><li>data.groupby(&quot;Platform&quot;)[&quot;Global_Sales&quot;].sum().plot(kind=&quot;bar&quot;)</li><li>data.groupby(&quot;Platform&quot;)[&quot;Global_Sales&quot;].count().plot(kind=&quot;bar&quot;)</li><li>data[&quot;Platform&quot;].value_counts().plot(kind=&quot;bar&quot;)</li><li>data.groupby(&quot;Platform&quot;)[&quot;Global_Sales&quot;].mean().plot(kind=&quot;bar&quot;)</li></ol><details><summary>看答案與解析</summary><div class="ans"><b>答案：（A）data.groupby(&quot;Platform&quot;)[&quot;Global_Sales&quot;].sum().plot(kind=&quot;bar&quot;)</b><br><b>核心觀念：</b>要統計各平台的銷售「總額」，必須依平台分組後對銷售欄位取總和；計數或平均回答的是不同的問題。<br><b>本題判斷：</b>題目要的是每個平台的全球銷售總額，並以長條圖呈現。</div></details></div><div class="q"><div class="meta">第 4 題｜出處：iPAS 官方公告試題 114年第二梯次 第 46 題（I-114-2-L22-Q46）</div><div><img src="../2_模擬考測試工具/assets/figures/I-114-2-L22-p13-ctx303.png" style="max-width:100%;height:auto" alt="題目附圖" loading="lazy"></div><div style="white-space:pre-wrap">團隊希望比較北美、歐洲、日本及其他地區的整體銷售比例，並使用seaborn 套件以長條圖的形式進行可視化分析。請選出能正確顯示這些地區銷售總額比例的程式碼。</div><ol><li>sns.countplot(x=[&quot;NA_Sales&quot;,&quot;EU_Sales&quot;,&quot;JP_Sales&quot;,&quot;Other_Sales&quot;],data=data)</li><li>sns.lineplot(x=&quot;Platform&quot;,y=[&quot;NA_Sales&quot;,&quot;EU_Sales&quot;,&quot;JP_Sales&quot;,&quot;Other_Sales&quot;],data=data)</li><li>sns.barplot(x=&quot;variable&quot;, y=&quot;value&quot;,data=pd.melt(data,value_vars=[&quot;NA_Sales&quot;,&quot;EU_Sales&quot;,&quot;JP_Sales&quot;,&quot;Other_Sales&quot;]),estimator=sum)</li><li>sns.histplot(data[[&quot;NA_Sales&quot;,&quot;EU_Sales&quot;,&quot;JP_Sales&quot;,&quot;Other_Sales&quot;]])</li></ol><details><summary>看答案與解析</summary><div class="ans"><b>答案：（C）sns.barplot(x=&quot;variable&quot;, y=&quot;value&quot;,data=pd.melt(data,value_vars=[&quot;NA_Sales&quot;,&quot;EU_Sales&quot;,&quot;JP_Sales&quot;,&quot;Other_Sales&quot;]),estimator=sum)</b><br><b>核心觀念：</b>四個地區的銷售額分別存在四個欄位，屬於寬表格式；要放在同一張圖比較，需先把它們融合成長格式的「變數與數值」兩欄，再依變數分組加總繪圖。<br><b>本題判斷：</b>題目要比較四個地區的整體銷售額，資料卻分散在四個欄位中。</div></details></div><div class="q"><div class="meta">第 5 題｜出處：iPAS 官方公告試題 114年第二梯次 第 47 題（I-114-2-L22-Q47）</div><div><img src="../2_模擬考測試工具/assets/figures/I-114-2-L22-p13-ctx303.png" style="max-width:100%;height:auto" alt="題目附圖" loading="lazy"></div><div style="white-space:pre-wrap">研究團隊想要知道在北美地區（NA）銷售成績最好的遊戲前五名，並希望以 seaborn 的條狀圖呈現結果。請選出能正確完成這項分析的程式碼。</div><ol><li>sns.barplot(x=&quot;NA_Sales&quot;, y=&quot;Name&quot;, data=data.head(5))</li><li>sns.barplot(x=&quot;Name&quot;, y=&quot;NA_Sales&quot;, data=data.nlargest(5,&quot;NA_Sales&quot;))</li><li>sns.lineplot(x=&quot;Name&quot;, y=&quot;NA_Sales&quot;, data=data.nlargest(5,&quot;NA_Sales&quot;))</li><li>sns.countplot(x=&quot;Name&quot;, y=&quot;NA_Sales&quot;, data=data)</li></ol><details><summary>看答案與解析</summary><div class="ans"><b>答案：（B）sns.barplot(x=&quot;Name&quot;, y=&quot;NA_Sales&quot;, data=data.nlargest(5,&quot;NA_Sales&quot;))</b><br><b>核心觀念：</b>要取「銷售最好的前五名」必須先依該欄位排序取前五筆，再繪製長條圖；直接取資料集的前五列拿到的是原始順序的前五筆，與銷售高低無關。<br><b>本題判斷：</b>題目要的是北美銷售前五名的遊戲，並以條狀圖呈現。</div></details></div><div class="q"><div class="meta">第 6 題｜出處：iPAS 官方公告試題 114年第二梯次 第 21 題（I-114-2-L22-Q21）</div><div style="white-space:pre-wrap">某資料分析師設計在業務績效報告時，希望單一頁面中同時呈現多區域、不同產品線的銷售趨勢變化，並確保主管能在短時間內掌握整體資料走向。若依據 Edward Rolf Tufte 的數據密度（Data Density） 原則，下列哪一種設計方式最能符合該概念？</div><ol><li>將每個區域的銷售資料分成多張獨立折線圖，以避免資訊重疊</li><li>使用顏色區分產品線，於同一圖表中整合多區域趨勢線，保持比例一致且標註清晰</li><li>移除所有輔助線與標籤，僅保留主要折線以凸顯趨勢</li><li>將資料轉換為表格形式，確保數值精確呈現並取代圖表視覺化</li></ol><details><summary>看答案與解析</summary><div class="ans"><b>答案：（B）使用顏色區分產品線，於同一圖表中整合多區域趨勢線，保持比例一致且標註清晰</b><br><b>核心觀念：</b>數據密度原則主張在有限的版面中盡量承載有意義的資訊，同時保持清晰可讀；重點是提高有效資訊量，而不是單純刪減元素或拆散資料。<br><b>本題判斷：</b>題目要在單一頁面同時呈現多區域與多產品線，並讓主管快速掌握走向。</div></details></div><div class="q"><div class="meta">第 7 題｜出處：iPAS 官方公告試題 115年第一次 第 27 題（I-115-1-L22-Q27）</div><div style="white-space:pre-wrap">某 AI 產品的商業分析師在準備月度報告時，需要在單一頁面上同時呈現 1,000 位使用者的留存率 、 活躍程度與付費轉換率三項指標 ， 以讓決策層快速掌握整體趨勢 。 若依據Edward Tufte 的資料視覺化原則中資料密度（Data Density ）的概念，下列何者最符合此原則的設計方向？</div><ol><li>將 1,000 筆資料分散至多張圖表（每張顯示約 100 筆） ，避免單一圖表資訊過載</li><li>移除所有圖例、軸標籤與輔助線等非資料墨水（Non-data Ink） ，使版面最簡潔</li><li>在圖表中加入大量裝飾性元素（如色塊、陰影、3D 效果） ，使視覺效果更豐富</li><li>在有限頁面空間中呈現盡可能多的有效資料資訊，同時維持可讀性與清楚的視覺層次</li></ol><details><summary>看答案與解析</summary><div class="ans"><b>答案：（D）在有限頁面空間中呈現盡可能多的有效資料資訊，同時維持可讀性與清楚的視覺層次</b><br><b>核心觀念：</b>資料密度原則主張在有限版面中盡可能承載有效的資料資訊，同時維持可讀性與清楚的視覺層次；重點是提高有效資訊的比例，而不是無限制地刪減或堆砌元素。<br><b>本題判斷：</b>題目要在單一頁面同時呈現三項指標並讓決策層快速掌握趨勢。</div></details></div><div class="q"><div class="meta">第 8 題｜出處：iPAS 官方公告試題 115年第一次 第 28 題（I-115-1-L22-Q28）</div><div style="white-space:pre-wrap">行銷團隊比較三種廣告投放管道 （A／B／C） 的轉換率差異 ， 原始數據如下 ，A：3.2%、B：3.8%、C：4.0%。若設計圖表時將 y 軸刻意截斷（不從 0 開始） ，造成視覺差異放大。此做法最可能產生的問題為何？</div><ol><li>提升資料解析效率並減少認知負擔</li><li>增強小幅差異的可視化辨識能力</li><li>造成視覺誤導並放大實際差異感</li><li>提升圖表計算準確性與數據正確性</li></ol><details><summary>看答案與解析</summary><div class="ans"><b>答案：（C）造成視覺誤導並放大實際差異感</b><br><b>核心觀念：</b>長條圖的柱高透過與基線的距離傳達數值大小；若基線不從零開始，柱高比例就不再對應實際數值比例，微小差距會被視覺放大成顯著差異。<br><b>本題判斷：</b>三個管道的轉換率相差不到一個百分點，截斷座標軸會讓這個差距在視覺上被誇大。</div></details></div><div class="q"><div class="meta">第 9 題｜出處：iPAS 官方公告試題 115年第二次 第 32 題（I-115-2-L22-Q32）</div><div style="white-space:pre-wrap">某智慧工廠在建立設備能耗預測模型前，取得 40個數值型感測器特徵。資料科學家希望用一張圖總覽特徵兩兩之間的線性關係，找出可能提供重複資訊的欄位，作為後續共線性檢查與特徵篩選的依據。使用 Python 的Seaborn套件時，下列作法何者最合適？</div><ol><li>以sns.boxplot()並排呈現各特徵的中位數、四分位數與離群值</li><li>以sns.heatmap()呈現各特徵兩兩之間的皮爾森相關係數矩陣（Pearson Correlation Matrix）</li><li>以sns.histplot()疊加呈現各特徵的數值分布與出現頻率</li><li>以sns.lineplot()疊加呈現各特徵隨時間變化的趨勢</li></ol><details><summary>看答案與解析</summary><div class="ans"><b>答案：（B）以sns.heatmap()呈現各特徵兩兩之間的皮爾森相關係數矩陣（Pearson Correlation Matrix）</b><br><b>核心觀念：</b>相關係數熱圖可以一次呈現所有特徵兩兩之間的線性相關程度，適合用來找出提供重複資訊的特徵。<br><b>本題判斷：</b>要總覽 40 個特徵「兩兩之間」的線性關係，熱圖呈現相關係數矩陣最合適。</div></details></div></div>
+</section>
+
+<p class="foot">本講義非 iPAS 官方教材。章節內容整理自經濟部產業發展署 iPAS《AI 應用規劃師（中級）學習指引》科目二，以及《中級學習指引勘誤表 1150410》（檔案位於 2_模擬考測試工具/sources/official）。考古題取自 2_模擬考測試工具/data/questions.json 所收錄的官方公告試題（共 9 題）；題目解析為本工具第 3 版解析，不是官方解析。標示「補充」的段落是依官方評鑑內容範圍與考古題考點整理，不是學習指引原文。考試規則以官方公告為準。</p>
+</div><script>
+function setAll(open){document.querySelectorAll('details').forEach(d=>d.open=open)}
+window.addEventListener('beforeprint',()=>setAll(true));
+// 手動存檔點：按小節旁的「📌 存檔」記下位置，按上方「⏩ 跳到上次看到的地方」回來。
+// 只存在這台電腦、這個瀏覽器（localStorage）；換電腦或清除瀏覽器資料會不見。
+const BM_KEY='ipas-handout-bookmark-mid-L22-5.3';
+function bmGet(){try{return JSON.parse(localStorage.getItem(BM_KEY))}catch(e){return null}}
+function bmShow(){
+  const b=bmGet(),btn=document.getElementById('resume');
+  document.querySelectorAll('.bm').forEach(x=>{const on=b&&x.dataset.id===b.id;x.classList.toggle('on',!!on);x.textContent=on?'📍 上次看到這裡':'📌 存檔'});
+  if(b&&document.getElementById(b.id)){btn.disabled=false;btn.textContent='⏩ 跳到上次看到的地方：'+b.label+'（'+b.time+'）'}
+  else{btn.disabled=true;btn.textContent='⏩ 跳到上次看到的地方（還沒有存檔）'}
+}
+function bmSave(id){
+  const h=document.getElementById(id),label=h.firstChild.textContent.trim(),d=new Date(),p=n=>String(n).padStart(2,'0');
+  try{localStorage.setItem(BM_KEY,JSON.stringify({id,label,time:(d.getMonth()+1)+'/'+d.getDate()+' '+p(d.getHours())+':'+p(d.getMinutes())}))}
+  catch(e){alert('這個瀏覽器不能存檔（可能是隱私模式）。');return}
+  bmShow();
+}
+function bmJump(){const b=bmGet(),h=b&&document.getElementById(b.id);if(h)h.scrollIntoView({behavior:'smooth'})}
+document.addEventListener('click',e=>{if(e.target.classList.contains('bm'))bmSave(e.target.dataset.id)});
+bmShow();
+</script></body></html>

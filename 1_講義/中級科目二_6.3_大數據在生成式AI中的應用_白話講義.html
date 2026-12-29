@@ -1,0 +1,138 @@
+<!doctype html><html lang="zh-Hant-TW"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1"><title>中級科目二 6.3：大數據在生成式AI中的應用｜白話講義</title>
+<style>
+:root{--bg:#fbfaf7;--fg:#1f2328;--muted:#5b6470;--line:#d9d6cf;--card:#fff;
+--eg:#eef6ff;--egb:#3b82f6;--key:#ecfdf3;--keyb:#16a34a;--mix:#fff7e6;--mixb:#d97706;
+--sup:#f5f0ff;--supb:#7c3aed;--err:#fff0f0;--errb:#dc2626;--note:#f3f4f6;--noteb:#6b7280}
+@media screen and (prefers-color-scheme:dark){:root{--bg:#16181c;--fg:#e6e6e6;--muted:#a0a7b1;--line:#353a42;--card:#1e2126;
+--eg:#172437;--key:#132a1d;--mix:#2c2210;--sup:#231a36;--err:#331717;--note:#24272c}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:17px/1.8 "Microsoft JhengHei","Noto Sans TC","PingFang TC",sans-serif}
+.wrap{max-width:900px;margin:0 auto;padding:24px 16px 80px}
+h1{font-size:1.7em;margin:.2em 0}
+h2{font-size:1.4em;margin:0 0 .3em;padding-bottom:.3em;border-bottom:3px solid var(--fg)}
+h3{font-size:1.15em;margin:1.4em 0 .4em}
+.ch{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:20px 22px;margin:28px 0}
+.supch{border:2px dashed var(--supb)}
+.src{color:var(--muted);font-size:.9em;margin-top:0}
+table{border-collapse:collapse;width:100%;margin:.6em 0;font-size:.95em;display:block;overflow-x:auto}
+th,td{border:1px solid var(--line);padding:6px 9px;vertical-align:top;text-align:left}
+th{background:var(--note)}
+.eg,.key,.mix,.sup,.err,.note,.formula{border-left:5px solid;border-radius:8px;padding:10px 14px;margin:14px 0}
+.eg{background:var(--eg);border-color:var(--egb)}
+.key{background:var(--key);border-color:var(--keyb)}
+.mix{background:var(--mix);border-color:var(--mixb)}
+.sup{background:var(--sup);border-color:var(--supb)}
+.err{background:var(--err);border-color:var(--errb)}
+.note{background:var(--note);border-color:var(--noteb);font-size:.92em}
+.formula{background:var(--note);border-color:var(--fg);font-family:Consolas,monospace}
+.eg>b:first-child,.key>b:first-child,.mix>b:first-child,.sup>b:first-child,.err>b:first-child{display:block;margin-bottom:4px}
+.flow{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:10px 0}
+.flow span{background:var(--note);border:1px solid var(--line);border-radius:20px;padding:3px 12px}
+.flow span+span::before{content:"→ ";color:var(--muted)}
+.legend span{display:inline-block;margin:3px 6px 3px 0;padding:1px 10px;border-left:5px solid;border-radius:4px;font-size:.9em}
+nav ul{list-style:none;padding-left:0;columns:2;column-gap:28px}@media(max-width:640px){nav ul{columns:1}}
+nav li{break-inside:avoid}nav .pt{font-weight:bold;margin-top:8px}
+.ch,.part{scroll-margin-top:56px}.part h2{border:none;background:var(--fg);color:var(--bg);padding:8px 16px;border-radius:8px;margin:44px 0 0}
+.tag{display:inline-block;background:var(--note);border:1px solid var(--line);border-radius:10px;padding:0 8px;margin-right:6px;font-size:.9em;color:var(--fg)}
+.qs{margin-top:22px;border-top:2px solid var(--line);padding-top:8px}
+.q{border:1px solid var(--line);border-radius:10px;padding:10px 14px;margin:12px 0}
+.q .meta{color:var(--muted);font-size:.85em}
+.q ol{list-style:upper-alpha;margin:.3em 0}
+details summary{cursor:pointer;color:var(--egb);font-weight:bold}
+.ans{margin:.4em 0 0;padding:8px 12px;background:var(--key);border-radius:6px}
+.toolbar{position:sticky;top:0;background:var(--bg);padding:6px 0;z-index:2;display:flex;gap:8px;flex-wrap:wrap}
+button{font:inherit;font-size:.9em;padding:4px 12px;border:1px solid var(--line);border-radius:6px;background:var(--card);color:var(--fg);cursor:pointer}
+.foot{color:var(--muted);font-size:.85em}
+h3{scroll-margin-top:56px}
+.bm{font-size:.7em;padding:1px 8px;margin-left:10px;vertical-align:middle;color:var(--muted);font-weight:normal}
+.bm.on{background:var(--key);border-color:var(--keyb);color:var(--fg)}
+#resume{background:var(--eg);border-color:var(--egb)}#resume:disabled{opacity:.5;cursor:default}
+.fig{margin:18px 0;overflow-x:auto}.fig svg{display:block;width:100%;min-width:600px;height:auto;font-family:inherit}
+.fig figcaption{text-align:center;color:var(--muted);font-size:.88em;margin-top:4px}
+.fig .t{fill:var(--fg)}.fig .mu{fill:var(--muted)}.fig .tb{fill:var(--egb)}
+.fig .ln{stroke:var(--fg);stroke-width:2;fill:none}.fig .ln1{stroke:var(--muted);stroke-width:1;fill:none}.fig .dash{stroke-dasharray:6 4}
+.fig .b0{fill:var(--card);stroke:var(--line);stroke-width:1.5}.fig .hol{fill:var(--card);stroke:var(--fg);stroke-width:1.5}
+.fig .b1{fill:var(--eg);stroke:var(--egb);stroke-width:1.5}.fig .b2{fill:var(--key);stroke:var(--keyb);stroke-width:1.5}
+.fig .b3{fill:var(--mix);stroke:var(--mixb);stroke-width:1.5}.fig .b4{fill:var(--sup);stroke:var(--supb);stroke-width:1.5}
+.fig .b5{fill:var(--err);stroke:var(--errb);stroke-width:1.5}
+.fig .d0{fill:var(--fg)}.fig .d1{fill:var(--egb)}.fig .d3{fill:var(--mixb)}.fig .d4{fill:var(--supb)}.fig .d5{fill:var(--errb)}
+.fig .s1{stroke:var(--egb);stroke-width:2.5;fill:none}.fig .s2{stroke:var(--keyb);stroke-width:2.5;fill:none}
+.fig .s3{stroke:var(--mixb);stroke-width:2.5;fill:none}.fig .s5{stroke:var(--errb);stroke-width:2.5;fill:none}
+@media print{body{background:#fff;color:#000;font-size:12pt}.toolbar,.bm{display:none}.ch{break-inside:auto;border:1px solid #999}
+ .q,.fig{break-inside:avoid}.fig svg{min-width:0}h2{break-after:avoid}a{color:#000;text-decoration:none}}
+.tw,p,li,summary,b,code{overflow-wrap:anywhere}
+@media screen and (max-width:680px){.fig figcaption::after{content:'👉 圖可以左右滑動';display:block;font-size:.92em}}
+</style></head><body><div class="wrap">
+<div class="toolbar"><button onclick="setAll(true)">展開全部答案</button><button onclick="setAll(false)">收合全部答案</button><button onclick="print()">列印／存成 PDF</button><button id="resume" onclick="bmJump()" disabled>⏩ 跳到上次看到的地方</button></div>
+<h1>中級科目二 6.3：大數據在生成式AI中的應用</h1>
+<p>iPAS AI 應用規劃師（中級）白話講義。內容依官方學習指引整理，並套用官方 1150410 勘誤表；每章最後附 iPAS 官方公告試題。本份對應學習指引科目二 6.3：教生成式 AI 要用什麼樣的資料（種類多、不偏心、品質好、夠新），以及常見的用法。學習指引沒涵蓋但考過的內容，會用「補充：非學習指引內容」標出。</p>
+<p class="legend"><span style="border-color:var(--egb)">生活例子</span><span style="border-color:var(--keyb)">重點三句話</span><span style="border-color:var(--mixb)">容易搞混</span><span style="border-color:var(--errb)">官方勘誤</span><span style="border-color:var(--supb)">補充：非學習指引內容</span><span style="border-color:var(--noteb)">講義提醒</span></p>
+<nav><b>目錄</b><ul class="toc"><li><a href="#c12">第 12 章　大數據在生成式 AI 的應用：吃什麼資料，就長成什麼樣</a></li></ul></nav>
+<section class="ch" id="c12">
+<h2>第 12 章　大數據在生成式 AI 的應用：吃什麼資料，就長成什麼樣</h2>
+<p class="src">對應學習指引：科目二 6.3（頁 6-25～6-29）</p>
+
+<h3 id="s12-1">12-1　生成式 AI 需要什麼樣的資料<button class="bm" data-id="s12-1">📌 存檔</button></h3>
+<div class="eg"><b>先用一句話懂</b>生成式 AI 像一個只靠讀書長大的作家：讀的書<b>種類多不多、公不公平、內容對不對、新不新</b>，決定它寫出來的東西好不好。</div>
+<figure class="fig"><svg viewBox="0 0 760 179" role="img" aria-label="讀什麼書，就變成什麼作家"><rect x="8" y="6" width="356" height="167" rx="12" class="b1"/><text x="48" y="56" font-size="40" text-anchor="middle" class="t">📚</text><text x="80" y="50" font-size="18" text-anchor="start" class="t" font-weight="bold">好書單</text><text x="30" y="88" font-size="15" text-anchor="start" class="t">・各種主題都有，每種人都寫到</text><text x="30" y="111" font-size="15" text-anchor="start" class="t">・內容正確，而且夠新</text><text x="30" y="134" font-size="15" text-anchor="start" class="t">・→ 寫得好、不偏心</text><rect x="396" y="6" width="356" height="167" rx="12" class="b3"/><text x="436" y="56" font-size="40" text-anchor="middle" class="t">📕</text><text x="468" y="50" font-size="18" text-anchor="start" class="t" font-weight="bold">壞書單</text><text x="418" y="88" font-size="15" text-anchor="start" class="t">・只有一種書，還有錯誤</text><text x="418" y="111" font-size="15" text-anchor="start" class="t">・醫師都寫成男生</text><text x="418" y="134" font-size="15" text-anchor="start" class="t">・→ 寫得單調、有偏見</text><text x="380" y="95.5" font-size="16" text-anchor="middle" class="mu" font-weight="bold"></text></svg><figcaption>圖 12-1　讀什麼書，就變成什麼作家</figcaption></figure>
+<table>
+<tr><th>要求</th><th>白話</th><th>沒做好會怎樣</th></tr>
+<tr><td>① <b>資料多樣性</b></td><td>各種主題、文體、語言、風格都要有</td><td>生成內容單調、只會一種說法</td></tr>
+<tr><td>② <b>代表性與偏誤</b></td><td>不同性別、族群、地區、收入的人都要被公平地放進資料</td><td><b>性別偏誤</b>：醫師、工程師一律寫成男性，護士寫成女性<br><b>地區文化偏誤</b>：只學北美英文新聞，不懂台灣用語<br><b>社經偏誤</b>：只看都市高收入用戶的資料<br><b>平台偏誤</b>：只學某個論壇的口氣</td></tr>
+<tr><td>③ <b>品質與正確性</b></td><td>內容要正確、沒有錯誤資訊和不當內容</td><td>模型學到錯的事實，生成時一本正經地說錯話</td></tr>
+<tr><td>④ <b>時效性</b></td><td>資料要定期更新</td><td>不懂新流行語、圖片風格過時、聽不懂新的口語指令</td></tr>
+</table>
+<div class="key"><b>重點三句話</b><ol>
+<li>生成式 AI 的資料四要求：多樣性、代表性、品質正確、時效性。</li>
+<li>代表性不足會造成性別、地區文化、社經地位、來源平台等偏誤。</li>
+<li>資料過時，模型就不懂新詞彙、新風格。</li>
+</ol></div>
+
+<h3 id="s12-2">12-2　生成式 AI 的典型應用<button class="bm" data-id="s12-2">📌 存檔</button></h3>
+<div class="eg"><b>先用一句話懂</b>生成式 AI 會「<b>寫、畫、說、做影片</b>」，還能幫忙<b>做出假的（但有用的）訓練資料</b>。</div>
+<figure class="fig"><svg viewBox="0 0 760 148" role="img" aria-label="生成式 AI 會做什麼"><rect x="10" y="6" width="174.5" height="136" rx="12" class="b1"/><text x="97.25" y="50" font-size="34" text-anchor="middle" class="t">✍️</text><text x="97.25" y="76" font-size="16" text-anchor="middle" class="t" font-weight="bold">寫</text><text x="97.25" y="101" font-size="14" text-anchor="middle" class="t">摘要、商品介紹、程式</text><rect x="198.5" y="6" width="174.5" height="136" rx="12" class="b3"/><text x="285.75" y="50" font-size="34" text-anchor="middle" class="t">🎨</text><text x="285.75" y="76" font-size="16" text-anchor="middle" class="t" font-weight="bold">畫</text><text x="285.75" y="101" font-size="14" text-anchor="middle" class="t">海報、插畫、去背</text><rect x="387" y="6" width="174.5" height="136" rx="12" class="b2"/><text x="474.25" y="50" font-size="34" text-anchor="middle" class="t">🎬</text><text x="474.25" y="76" font-size="16" text-anchor="middle" class="t" font-weight="bold">圖文影音</text><text x="474.25" y="101" font-size="14" text-anchor="middle" class="t">看圖說話、講解影片</text><rect x="575.5" y="6" width="174.5" height="136" rx="12" class="b4"/><text x="662.75" y="50" font-size="34" text-anchor="middle" class="t">🧪</text><text x="662.75" y="76" font-size="16" text-anchor="middle" class="t" font-weight="bold">做假資料</text><text x="662.75" y="101" font-size="14" text-anchor="middle" class="t">補足太少見的情況，拿來</text><text x="662.75" y="120.6" font-size="14" text-anchor="middle" class="t">練習</text></svg><figcaption>圖 12-2　生成式 AI 會做什麼</figcaption></figure>
+<table>
+<tr><th>類型</th><th>應用</th></tr>
+<tr><td><b>語言生成</b></td><td>新聞摘要、商品描述、Email 草稿；智慧客服、虛擬助理；程式碼生成與補全</td></tr>
+<tr><td><b>圖像生成</b></td><td>廣告產品圖、風格轉換、去背；插畫和角色創作；室內設計、穿搭模擬</td></tr>
+<tr><td><b>多模態生成</b></td><td>文字生成圖片（例如 DALL·E）；圖片生成文字描述；講解影片、語音導覽；虛擬分身</td></tr>
+<tr><td><b>合成資料</b>（Synthetic Data）</td><td>補足樣本太少或不平衡的資料；模擬罕見情況（詐欺、感測器故障）；測試模型遇到異常時穩不穩</td></tr>
+</table>
+<div class="sup"><b>補充：非學習指引內容，但考過——位置編碼和 Text-to-SQL</b>
+・<b>位置編碼（Positional Encoding）</b>：Transformer 的自注意力機制本身<b>分不出字的先後順序</b>（「狗咬人」和「人咬狗」看起來一樣）。位置編碼把<b>每個位置的資訊加進詞向量</b>，模型才分得出同一個詞出現在句子的哪裡。<br>
+・<b>Text-to-SQL Agent</b>：讓不會寫程式的行銷人員用<b>自然語言</b>問資料湖（「上個月台北市買 3C 的女性轉換率？」）。做法是由 <b>LLM 把問題翻成 SQL</b>，再交給分散式資料庫<b>精確計算</b>——自然語言的彈性和資料庫的精確都保住了，也能沿用資料庫的權限控管。</div>
+<figure class="fig"><svg viewBox="0 0 760 124" role="img" aria-label="用說的，就能查資料庫"><rect x="8" y="6" width="166.5" height="112" rx="12" class="b1"/><text x="91.25" y="44" font-size="30" text-anchor="middle" class="t">🙋</text><text x="91.25" y="68" font-size="15" text-anchor="middle" class="t" font-weight="bold">你問</text><text x="91.25" y="91" font-size="13" text-anchor="middle" class="mu">上個月台北賣了幾台手機？</text><line x1="177.5" y1="62" x2="188.5" y2="62" class="ln"/><path d="M197.5,62.0 L188.5,66.5 L188.5,57.5 Z" class="d0"/><rect x="200.5" y="6" width="166.5" height="112" rx="12" class="b3"/><text x="283.75" y="44" font-size="30" text-anchor="middle" class="t">🤖</text><text x="283.75" y="68" font-size="15" text-anchor="middle" class="t" font-weight="bold">LLM 翻譯</text><text x="283.75" y="91" font-size="13" text-anchor="middle" class="mu">變成 SQL</text><line x1="370" y1="62" x2="381" y2="62" class="ln"/><path d="M390.0,62.0 L381.0,66.5 L381.0,57.5 Z" class="d0"/><rect x="393" y="6" width="166.5" height="112" rx="12" class="b2"/><text x="476.25" y="44" font-size="30" text-anchor="middle" class="t">🗄️</text><text x="476.25" y="68" font-size="15" text-anchor="middle" class="t" font-weight="bold">資料庫計算</text><text x="476.25" y="91" font-size="13" text-anchor="middle" class="mu">算得很準</text><line x1="562.5" y1="62" x2="573.5" y2="62" class="ln"/><path d="M582.5,62.0 L573.5,66.5 L573.5,57.5 Z" class="d0"/><rect x="585.5" y="6" width="166.5" height="112" rx="12" class="b4"/><text x="668.75" y="44" font-size="30" text-anchor="middle" class="t">💬</text><text x="668.75" y="68" font-size="15" text-anchor="middle" class="t" font-weight="bold">回答</text><text x="668.75" y="91" font-size="13" text-anchor="middle" class="mu">把數字說給你聽</text></svg><figcaption>圖 12-3　用說的，就能查資料庫</figcaption></figure>
+<div class="key"><b>重點三句話</b><ol>
+<li>四類應用：語言生成、圖像生成、多模態生成、合成資料。</li>
+<li>合成資料能補不平衡、模擬罕見情境、測試模型穩健性。</li>
+<li>位置編碼讓 Transformer 分辨字的順序；Text-to-SQL 讓 LLM 把自然語言轉成精確的資料庫查詢。</li>
+</ol></div>
+
+<div class="qs"><h3 id="c12q">第 12 章 考古題練習<button class="bm" data-id="c12q">📌 存檔</button></h3><div class="q"><div class="meta">第 1 題｜出處：iPAS 官方公告試題 115年第一次 第 35 題（I-115-1-L22-Q35）</div><div style="white-space:pre-wrap">某工程師在開發一個以 Transformer 為基礎的文本分類模型時，發現模型對於詞語順序的變化不夠敏感 ， 影響語意判斷效果 。 請問在Transformer 架構中 ， 位置編碼 （PositionalEncoding）的主要作用為何？</div><ol><li>在詞嵌入（Embedding）中加入隨機擾動，以提升模型對輸入變化的泛化能力</li><li>在注意力機制中加入遮罩（Mask） ，限制模型只能關注部分詞語</li><li>將輸入序列轉換為可同時運算的向量表示，以提升計算效率</li><li>在詞的向量表示中加入位置資訊，使模型能區分序列中不同位置的詞語</li></ol><details><summary>看答案與解析</summary><div class="ans"><b>答案：（D）在詞的向量表示中加入位置資訊，使模型能區分序列中不同位置的詞語</b><br><b>核心觀念：</b>自注意力對所有位置一視同仁，本身不含順序資訊；位置編碼把每個位置的資訊加進詞向量中，模型才能分辨同樣的詞出現在句子的不同位置。<br><b>本題判斷：</b>題目的症狀是模型對詞序變化不敏感，正對應位置資訊的注入。</div></details></div><div class="q"><div class="meta">第 2 題｜出處：iPAS 官方公告試題 115年第一次 第 36 題（I-115-1-L22-Q36）</div><div style="white-space:pre-wrap">某 AI 系統架構師正在為一個電子商務資料湖 （Data Lake） 設計系統。該資料湖儲存數百億筆使用者點擊紀錄，並作為企業主要的分析資料來源。系統需讓非技術背景的行銷人員能以自然語言查詢數據洞察（如：上個月台北市購買 3C 產品的女性轉換率為何？） ，同時滿足高精確性、可擴展性，支援資料庫層級的權限控管與查詢審計，並確保查詢結果可由資料庫引擎精確執行。在此情境下，下列何者為最適合的系統架構？</div><ol><li>協同過濾 （Collaborative Filtering） ： 根據歷史查詢推薦相似問題的答案 ， 無法執行新問題的即時計算</li><li>檢索增強生成（RAG） ：讓LLM 檢索相關資料後生成回答，但無法可靠執行大規模數值聚合與精確統計查詢</li><li>生成對抗網路 （GAN） ：用於生成合成資料或模擬數據分佈，可用於資料擴增，但不適合即時查詢與資料庫聚合運算</li><li>Text-to-SQL Agent：由 LLM 將自然語言轉換為 SQL 查詢 ， 交由分散式資料庫執行 ，兼顧自然語言彈性與資料查詢精確性</li></ol><details><summary>看答案與解析</summary><div class="ans"><b>答案：（D）Text-to-SQL Agent：由 LLM 將自然語言轉換為 SQL 查詢 ， 交由分散式資料庫執行 ，兼顧自然語言彈性與資料查詢精確性</b><br><b>核心觀念：</b>把自然語言轉成查詢語句再交由資料庫執行，既保留了自然語言介面的彈性，又讓數值聚合由資料庫引擎精確完成，同時可沿用資料庫既有的權限控管與查詢稽核機制。<br><b>本題判斷：</b>題目的四項要求是自然語言查詢、高精確性、可擴展、以及資料庫層級的權限與稽核。</div></details></div><div class="q"><div class="meta">第 3 題｜出處：iPAS 官方公告試題 115年第二次 第 36 題（I-115-2-L22-Q36）</div><div style="white-space:pre-wrap">某交通局要建立事故通報文字的自動分類模型。危險物品外洩、隧道火災等少見事故類型的真實通報只有數十筆，團隊計畫用大型語言模型仿照這些通報，產生新的通報文字（以下稱生成通報）來補足訓練資料。團隊擔心兩件事：生成通報的內容與事實不符，使模型學到錯誤特徵；以及離線評估結果過度樂觀。下列哪一種作法最能同時避免這兩項問題？</div><ol><li>將少見類別的生成通報補充至與其他類別相同數量；並以未用於生成的真實通報作為最終測試集</li><li>請承辦人員檢核生成通報之內容與類別；並以未用於生成的真實通報作為最終測試集</li><li>以規則比對生成通報之事件要素與類別；再將生成與真實通報合併進行 5折交叉驗證（5-Fold Cross-Validation）</li><li>以現有分類模型篩選預測正確之生成通報；並以未用於生成的真實通報作為最終測試集</li></ol><details><summary>看答案與解析</summary><div class="ans"><b>答案：（B）請承辦人員檢核生成通報之內容與類別；並以未用於生成的真實通報作為最終測試集</b><br><b>核心觀念：</b>用生成資料補充訓練時，要由人工檢核內容與類別是否正確；評估時只用沒參與生成的真實資料當測試集，結果才不會過度樂觀。<br><b>本題判斷：</b>兩個擔心分別是生成內容錯誤與評估過度樂觀，需要人工檢核加上獨立的真實測試集。</div></details></div><div class="q"><div class="meta">第 4 題｜出處：iPAS 官方公告試題 115年第二次 第 37 題（I-115-2-L22-Q37）</div><div style="white-space:pre-wrap">某銀行規劃導入 GPT 類大型語言模型建置內部法規問答助理。系統需求包含：回覆必須標註法規條文與版本出處、法規更新須於 10分鐘內上線，且須解決超過10,000 個詞元（Tokens）長上下文輸入時發生的忽略中段關鍵條文現象。下列哪一種技術架構與處理流程最合適？</div><ol><li>RAG架構：採用語意區塊化（Chunking）並附帶版本元資料（Metadata），異動時進行向量索引增量更新，限制 Top-K檢索區塊長度</li><li>LoRA微調架構：建置 CI/CD 微調管道（Pipeline），法規異動時自動重訓權重，由模型參數化記憶直接生成條文與版本引用</li><li>Long-Context 直通架構：將全量法規直接注入 System Prompt，並提高採樣溫度參數（Temperature）以優化模型對中段上下文的注意力權重</li><li>Agent Tool-Use架構：透過函式呼叫（Function Calling）動態查詢SQL資料庫，將回傳之全量法規原始文件直接拼接至 User Prompt 中</li></ol><details><summary>看答案與解析</summary><div class="ans"><b>答案：（A）RAG架構：採用語意區塊化（Chunking）並附帶版本元資料（Metadata），異動時進行向量索引增量更新，限制 Top-K檢索區塊長度</b><br><b>核心觀念：</b>RAG 可在回答時附上檢索來源與版本、透過增量更新索引快速上線新法規；限制檢索片段長度也能避免長上下文中間內容被忽略。<br><b>本題判斷：</b>三項需求是標註出處版本、10 分鐘內上線更新、避免忽略中段內容，RAG 搭配適當切塊與元資料最能同時滿足。</div></details></div></div>
+</section>
+
+<p class="foot">本講義非 iPAS 官方教材。章節內容整理自經濟部產業發展署 iPAS《AI 應用規劃師（中級）學習指引》科目二，以及《中級學習指引勘誤表 1150410》（檔案位於 2_模擬考測試工具/sources/official）。考古題取自 2_模擬考測試工具/data/questions.json 所收錄的官方公告試題（共 4 題）；題目解析為本工具第 3 版解析，不是官方解析。標示「補充」的段落是依官方評鑑內容範圍與考古題考點整理，不是學習指引原文。考試規則以官方公告為準。</p>
+</div><script>
+function setAll(open){document.querySelectorAll('details').forEach(d=>d.open=open)}
+window.addEventListener('beforeprint',()=>setAll(true));
+// 手動存檔點：按小節旁的「📌 存檔」記下位置，按上方「⏩ 跳到上次看到的地方」回來。
+// 只存在這台電腦、這個瀏覽器（localStorage）；換電腦或清除瀏覽器資料會不見。
+const BM_KEY='ipas-handout-bookmark-mid-L22-6.3';
+function bmGet(){try{return JSON.parse(localStorage.getItem(BM_KEY))}catch(e){return null}}
+function bmShow(){
+  const b=bmGet(),btn=document.getElementById('resume');
+  document.querySelectorAll('.bm').forEach(x=>{const on=b&&x.dataset.id===b.id;x.classList.toggle('on',!!on);x.textContent=on?'📍 上次看到這裡':'📌 存檔'});
+  if(b&&document.getElementById(b.id)){btn.disabled=false;btn.textContent='⏩ 跳到上次看到的地方：'+b.label+'（'+b.time+'）'}
+  else{btn.disabled=true;btn.textContent='⏩ 跳到上次看到的地方（還沒有存檔）'}
+}
+function bmSave(id){
+  const h=document.getElementById(id),label=h.firstChild.textContent.trim(),d=new Date(),p=n=>String(n).padStart(2,'0');
+  try{localStorage.setItem(BM_KEY,JSON.stringify({id,label,time:(d.getMonth()+1)+'/'+d.getDate()+' '+p(d.getHours())+':'+p(d.getMinutes())}))}
+  catch(e){alert('這個瀏覽器不能存檔（可能是隱私模式）。');return}
+  bmShow();
+}
+function bmJump(){const b=bmGet(),h=b&&document.getElementById(b.id);if(h)h.scrollIntoView({behavior:'smooth'})}
+document.addEventListener('click',e=>{if(e.target.classList.contains('bm'))bmSave(e.target.dataset.id)});
+bmShow();
+</script></body></html>

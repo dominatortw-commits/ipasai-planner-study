@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <title>iPAS AI 應用規劃師模擬考</title>
+  <link rel="stylesheet" href="assets/app.css">
+</head>
+<body>
+  <header class="topbar">
+    <div><span class="eyebrow">免費練習工具・非官方</span><h1>iPAS AI 應用規劃師模擬考</h1></div>
+    <div id="timer" class="timer hidden" aria-live="polite"></div>
+  </header>
+  <main>
+    <section id="setup" class="panel setup">
+      <h2>開始一份測驗</h2>
+      <p class="lead">選擇級別、科目與模式。題目只在本機載入，不需要網路。</p>
+      <div class="grid">
+        <label>級別<select id="level"><option>初級</option><option>中級</option></select></label>
+        <label>科目<select id="subject"></select></label>
+        <label>題庫來源<select id="origin"><option value="mixed">混合題庫</option><option value="path">新手路徑｜定義→情境→官方</option><option value="official">官方歷屆題</option><option value="variant">官方考點變形題</option><option value="original">依官方範圍自編題</option></select></label>
+        <label>模式<select id="mode"><option value="learn">學習模式｜逐題看解析・10 題</option><option value="practice">隨機測驗｜10 題・不計時</option><option value="exam">正式模擬考｜50 題</option><option value="wrongOnly">錯題專攻｜只考待複習錯題</option></select></label>
+      </div>
+      <div id="availability" class="notice"></div>
+      <div class="setup-actions"><button id="start" class="primary">開始測驗</button><button id="openConcepts">📖 觀念複習</button><button id="openAnalysis">📊 弱點分析</button></div>
+      <details><summary>資料來源與使用說明</summary><p>「官方歷屆題」取自經濟部產業發展署 iPAS 官網公開試題；「官方考點變形題」保留來源題 ID，並以新情境或語意重述練習相同考點；「依官方範圍自編題」依 115.02 評鑑內容範圍、官方學習資源及勘誤表重新撰寫。變形題與自編題均非官方試題。本工具為非官方練習工具，正式資訊請以 iPAS 官網為準。</p></details>
+    </section>
+
+    <section id="quiz" class="hidden">
+      <div class="quiz-layout">
+        <aside class="panel navigator"><h2>作答進度</h2><div id="progress"></div><div id="numbers" class="numbers"></div><button id="submit" class="danger">送出並批改</button></aside>
+        <article class="panel question">
+          <div id="questionMeta" class="eyebrow"></div>
+          <div id="questionContext"></div><h2 id="questionText"></h2><div id="questionFigures"></div>
+          <div id="options" class="options"></div>
+          <div id="feedback" class="explanation hidden"></div>
+          <div class="actions"><button id="prev">上一題</button><button id="next" class="primary">下一題</button></div>
+        </article>
+      </div>
+    </section>
+
+    <section id="result" class="hidden">
+      <div class="panel result-head"><div><span class="eyebrow">批改完成</span><h2 id="score"></h2><p id="summary"></p><p id="exportStatus" class="export-status hidden" role="status" aria-live="polite"></p></div><div class="result-actions"><button id="exportDocx" class="hidden" title="把這次的成績、答題總覽與逐題解析存成 Word 檔，可自選儲存位置">📄 匯出考試結果（Word）</button><button id="resultAnalysis" class="hidden">📊 看弱點分析</button><button id="restart" class="primary">回到首頁</button></div></div>
+      <div id="review"></div>
+    </section>
+
+    <section id="analysis" class="hidden">
+      <div class="panel">
+        <div class="result-head"><div><span class="eyebrow">弱點分析・初級</span><h2>七部掌握度</h2><p class="lead" id="analysisLead"></p></div><button id="analysisBack" class="primary">回到首頁</button></div>
+        <div class="analysis-grid"><div id="radar" class="radar"></div><div id="partBars"></div></div>
+        <h3>建議下一步</h3>
+        <div id="weakAdvice"></div>
+        <details class="analysis-help"><summary>這個分析怎麼算？</summary>
+          <p>從這個版本開始，每次交卷都會記錄每題的「作答次數／答對次數」（只記有作答的題目，未作答不算）。某一部的正確率＝該部所有作答的答對次數 ÷ 作答次數。某部作答少於 5 次時顯示「資料不足」，避免答 1 錯 1 就被判定為 0%。低於 70% 視為弱點。</p>
+          <p>題目屬於哪一部，記在 data/part_map.js（由 Claude 逐題判斷，可自行修改）。只分析初級題目；中級不走七部結構。紀錄只存在這台電腦的瀏覽器，不會上傳。</p>
+          <p>注意：隨機測驗與學習模式會優先抽錯題，因此正確率會比「完全隨機抽題」略低，這是刻意的保守估計。</p>
+          <button id="resetStats">清除作答紀錄</button>
+        </details>
+      </div>
+    </section>
+
+    <section id="concepts" class="hidden">
+      <div class="panel">
+        <div class="result-head"><div><span class="eyebrow">觀念複習</span><h2 id="conceptsTitle"></h2><p class="lead">彙整自本科目每一題解析的「核心觀念」，可當作迷你講義瀏覽或搜尋。</p></div><button id="conceptsBack" class="primary">回到首頁</button></div>
+        <input id="conceptSearch" type="search" placeholder="搜尋觀念關鍵字，例如：召回率、過擬合、RAG">
+        <div id="conceptList"></div>
+      </div>
+    </section>
+  </main>
+  <footer><a href="../copyright.html">著作權說明</a>・本工具不會上傳答案或個人資料・題庫版本 2026-12-17・解析第 3 版・學習功能 v1・弱點分析 v1（官方題 950 題＋變形題 180 題＋自編題 172 題）</footer>
+  <script src="data/questions.js"></script>
+  <script src="data/variant_questions.js"></script>
+  <script src="data/original_questions.js"></script>
+  <script src="data/part_map.js"></script>
+  <script src="assets/export-docx.js"></script>
+  <script src="assets/app.js"></script>
+</body>
+</html>

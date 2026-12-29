@@ -1,0 +1,233 @@
+<!doctype html><html lang="zh-Hant-TW"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1"><title>中級科目二 3.2：機率分佈與資料分佈模型｜白話講義</title>
+<style>
+:root{--bg:#fbfaf7;--fg:#1f2328;--muted:#5b6470;--line:#d9d6cf;--card:#fff;
+--eg:#eef6ff;--egb:#3b82f6;--key:#ecfdf3;--keyb:#16a34a;--mix:#fff7e6;--mixb:#d97706;
+--sup:#f5f0ff;--supb:#7c3aed;--err:#fff0f0;--errb:#dc2626;--note:#f3f4f6;--noteb:#6b7280}
+@media screen and (prefers-color-scheme:dark){:root{--bg:#16181c;--fg:#e6e6e6;--muted:#a0a7b1;--line:#353a42;--card:#1e2126;
+--eg:#172437;--key:#132a1d;--mix:#2c2210;--sup:#231a36;--err:#331717;--note:#24272c}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:17px/1.8 "Microsoft JhengHei","Noto Sans TC","PingFang TC",sans-serif}
+.wrap{max-width:900px;margin:0 auto;padding:24px 16px 80px}
+h1{font-size:1.7em;margin:.2em 0}
+h2{font-size:1.4em;margin:0 0 .3em;padding-bottom:.3em;border-bottom:3px solid var(--fg)}
+h3{font-size:1.15em;margin:1.4em 0 .4em}
+.ch{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:20px 22px;margin:28px 0}
+.supch{border:2px dashed var(--supb)}
+.src{color:var(--muted);font-size:.9em;margin-top:0}
+table{border-collapse:collapse;width:100%;margin:.6em 0;font-size:.95em;display:block;overflow-x:auto}
+th,td{border:1px solid var(--line);padding:6px 9px;vertical-align:top;text-align:left}
+th{background:var(--note)}
+.eg,.key,.mix,.sup,.err,.note,.formula{border-left:5px solid;border-radius:8px;padding:10px 14px;margin:14px 0}
+.eg{background:var(--eg);border-color:var(--egb)}
+.key{background:var(--key);border-color:var(--keyb)}
+.mix{background:var(--mix);border-color:var(--mixb)}
+.sup{background:var(--sup);border-color:var(--supb)}
+.err{background:var(--err);border-color:var(--errb)}
+.note{background:var(--note);border-color:var(--noteb);font-size:.92em}
+.formula{background:var(--note);border-color:var(--fg);font-family:Consolas,monospace}
+.eg>b:first-child,.key>b:first-child,.mix>b:first-child,.sup>b:first-child,.err>b:first-child{display:block;margin-bottom:4px}
+.flow{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:10px 0}
+.flow span{background:var(--note);border:1px solid var(--line);border-radius:20px;padding:3px 12px}
+.flow span+span::before{content:"→ ";color:var(--muted)}
+.legend span{display:inline-block;margin:3px 6px 3px 0;padding:1px 10px;border-left:5px solid;border-radius:4px;font-size:.9em}
+nav ul{list-style:none;padding-left:0;columns:2;column-gap:28px}@media(max-width:640px){nav ul{columns:1}}
+nav li{break-inside:avoid}nav .pt{font-weight:bold;margin-top:8px}
+.ch,.part{scroll-margin-top:56px}.part h2{border:none;background:var(--fg);color:var(--bg);padding:8px 16px;border-radius:8px;margin:44px 0 0}
+.tag{display:inline-block;background:var(--note);border:1px solid var(--line);border-radius:10px;padding:0 8px;margin-right:6px;font-size:.9em;color:var(--fg)}
+.qs{margin-top:22px;border-top:2px solid var(--line);padding-top:8px}
+.q{border:1px solid var(--line);border-radius:10px;padding:10px 14px;margin:12px 0}
+.q .meta{color:var(--muted);font-size:.85em}
+.q ol{list-style:upper-alpha;margin:.3em 0}
+details summary{cursor:pointer;color:var(--egb);font-weight:bold}
+.ans{margin:.4em 0 0;padding:8px 12px;background:var(--key);border-radius:6px}
+.toolbar{position:sticky;top:0;background:var(--bg);padding:6px 0;z-index:2;display:flex;gap:8px;flex-wrap:wrap}
+button{font:inherit;font-size:.9em;padding:4px 12px;border:1px solid var(--line);border-radius:6px;background:var(--card);color:var(--fg);cursor:pointer}
+.foot{color:var(--muted);font-size:.85em}
+h3{scroll-margin-top:56px}
+.bm{font-size:.7em;padding:1px 8px;margin-left:10px;vertical-align:middle;color:var(--muted);font-weight:normal}
+.bm.on{background:var(--key);border-color:var(--keyb);color:var(--fg)}
+#resume{background:var(--eg);border-color:var(--egb)}#resume:disabled{opacity:.5;cursor:default}
+.fig{margin:18px 0;overflow-x:auto}.fig svg{display:block;width:100%;min-width:600px;height:auto;font-family:inherit}
+.fig figcaption{text-align:center;color:var(--muted);font-size:.88em;margin-top:4px}
+.fig .t{fill:var(--fg)}.fig .mu{fill:var(--muted)}.fig .tb{fill:var(--egb)}
+.fig .ln{stroke:var(--fg);stroke-width:2;fill:none}.fig .ln1{stroke:var(--muted);stroke-width:1;fill:none}.fig .dash{stroke-dasharray:6 4}
+.fig .b0{fill:var(--card);stroke:var(--line);stroke-width:1.5}.fig .hol{fill:var(--card);stroke:var(--fg);stroke-width:1.5}
+.fig .b1{fill:var(--eg);stroke:var(--egb);stroke-width:1.5}.fig .b2{fill:var(--key);stroke:var(--keyb);stroke-width:1.5}
+.fig .b3{fill:var(--mix);stroke:var(--mixb);stroke-width:1.5}.fig .b4{fill:var(--sup);stroke:var(--supb);stroke-width:1.5}
+.fig .b5{fill:var(--err);stroke:var(--errb);stroke-width:1.5}
+.fig .d0{fill:var(--fg)}.fig .d1{fill:var(--egb)}.fig .d3{fill:var(--mixb)}.fig .d4{fill:var(--supb)}.fig .d5{fill:var(--errb)}
+.fig .s1{stroke:var(--egb);stroke-width:2.5;fill:none}.fig .s2{stroke:var(--keyb);stroke-width:2.5;fill:none}
+.fig .s3{stroke:var(--mixb);stroke-width:2.5;fill:none}.fig .s5{stroke:var(--errb);stroke-width:2.5;fill:none}
+@media print{body{background:#fff;color:#000;font-size:12pt}.toolbar,.bm{display:none}.ch{break-inside:auto;border:1px solid #999}
+ .q,.fig{break-inside:avoid}.fig svg{min-width:0}h2{break-after:avoid}a{color:#000;text-decoration:none}}
+.tw,p,li,summary,b,code{overflow-wrap:anywhere}
+@media screen and (max-width:680px){.fig figcaption::after{content:'👉 圖可以左右滑動';display:block;font-size:.92em}}
+</style></head><body><div class="wrap">
+<div class="toolbar"><button onclick="setAll(true)">展開全部答案</button><button onclick="setAll(false)">收合全部答案</button><button onclick="print()">列印／存成 PDF</button><button id="resume" onclick="bmJump()" disabled>⏩ 跳到上次看到的地方</button></div>
+<h1>中級科目二 3.2：機率分佈與資料分佈模型</h1>
+<p>iPAS AI 應用規劃師（中級）白話講義。內容依官方學習指引整理，並套用官方 1150410 勘誤表；每章最後附 iPAS 官方公告試題。本份對應學習指引科目二 3.2：期望值與變異數、PMF／PDF、伯努利、二項、泊松、常態、指數、卡方分佈與分佈擬合。學習指引沒涵蓋但考過的內容，會用「補充：非學習指引內容」標出。</p>
+<p class="legend"><span style="border-color:var(--egb)">生活例子</span><span style="border-color:var(--keyb)">重點三句話</span><span style="border-color:var(--mixb)">容易搞混</span><span style="border-color:var(--errb)">官方勘誤</span><span style="border-color:var(--supb)">補充：非學習指引內容</span><span style="border-color:var(--noteb)">講義提醒</span></p>
+<nav><b>目錄</b><ul class="toc"><li><a href="#c2">第 2 章　機率分佈：猜猜看，每件事「有多常發生」</a></li></ul></nav>
+<section class="ch" id="c2">
+<h2>第 2 章　機率分佈：猜猜看，每件事「有多常發生」</h2>
+<p class="src">對應學習指引：科目二 3.2（頁 3-13～3-22）</p>
+
+<h3 id="s2-1">2-1　機率分佈是什麼：一張「可能結果＋機率」的表<button class="bm" data-id="s2-1">📌 存檔</button></h3>
+<p>擲一顆骰子，可能出現 1、2、3、4、5、6，每個數字出現的機會都是 1/6。把<b>「所有可能的結果」</b>和<b>「每個結果的機率」</b>寫成一張表或一條式子，這就叫做<b>機率分佈（Probability Distribution）</b>。</p>
+<p>「骰子擲出幾點」這種<b>每次結果都不一定、要做了才知道</b>的數字，叫做<b>隨機變數（Random Variable）</b>，通常寫成大寫的 X。</p>
+<div class="eg"><b>生活例子：扭蛋機</b>一台扭蛋機裡，有 50% 是普通款、30% 是稀有款、20% 是超稀有款。這張「款式＋機率」的清單就是一個機率分佈。知道了這張清單，你就能先算出「大概要轉幾次才拿得到超稀有」，不用真的轉到破產。</div>
+<figure class="fig"><svg viewBox="0 0 760 122" role="img" aria-label="扭蛋機的機率分佈：全部加起來是 100%"><text x="72" y="27" font-size="15" text-anchor="end" class="t">普通款</text><rect x="80" y="8" width="285" height="26" rx="4" class="b1"/><text x="373" y="27" font-size="15" text-anchor="start" class="t" font-weight="bold">50%</text><text x="72" y="65" font-size="15" text-anchor="end" class="t">稀有款</text><rect x="80" y="46" width="171" height="26" rx="4" class="b3"/><text x="259" y="65" font-size="15" text-anchor="start" class="t" font-weight="bold">30%</text><text x="72" y="103" font-size="15" text-anchor="end" class="t">超稀有款</text><rect x="80" y="84" width="114" height="26" rx="4" class="b4"/><text x="202" y="103" font-size="15" text-anchor="start" class="t" font-weight="bold">20%</text></svg><figcaption>圖 2-1　扭蛋機的機率分佈：全部加起來是 100%</figcaption></figure>
+<p><b>機率分佈的兩個重要數字</b></p>
+<table>
+<tr><th>名稱</th><th>白話意思</th><th>算法（離散型）</th></tr>
+<tr><td>期望值<br>（Expected Value，E(X)）</td><td>做很多很多次以後，<b>平均會得到多少</b>。也叫「數學期望」</td><td>每個結果 × 它的機率，全部加起來：E(X) ＝ Σ x × P(x)</td></tr>
+<tr><td>變異數<br>（Variance，Var(X)）</td><td>結果<b>離平均有多遠、有多亂跳</b>。越大越亂，越小越集中</td><td>(每個結果 − 期望值)² × 它的機率，全部加起來</td></tr>
+<tr><td>標準差<br>（Standard Deviation）</td><td>變異數開根號。好處是<b>單位和原本的資料一樣</b>，比較好懂</td><td>√Var(X)</td></tr>
+</table>
+<div class="eg"><b>生活例子：擲骰子的期望值</b>(1＋2＋3＋4＋5＋6) × 1/6 ＝ 3.5。你永遠擲不出 3.5 點，但擲一萬次再平均，答案會非常接近 3.5。<b>期望值是「長期平均」，不一定是真的會出現的數字。</b>連續型的隨機變數也有期望值和變異數，只是「加起來」改成用積分算。</div>
+
+<p><b>兩大類：離散型和連續型</b></p>
+<table>
+<tr><th></th><th>離散型（Discrete）</th><th>連續型（Continuous）</th></tr>
+<tr><td>數字長什麼樣</td><td><b>數得出來</b>的整數：0、1、2、3……</td><td>可以<b>無限細分</b>的小數：2.7 公里、2.74 公里……</td></tr>
+<tr><td>例子</td><td>骰子點數、每天訂單數、每小時來電數</td><td>身高、體重、溫度、等待時間</td></tr>
+<tr><td>用什麼描述</td><td><b>機率質量函數（PMF）</b>：直接告訴你「剛好等於某個值」的機率，例如 P(X＝1)＝1/6。全部加起來等於 1</td><td><b>機率密度函數（PDF）</b>：只能算「落在某個範圍內」的機率，例如身高在 160～170 公分之間，就是曲線下面那一塊的面積</td></tr>
+</table>
+<figure class="fig"><svg viewBox="0 0 760 230" role="img" aria-label="左邊是離散型的長條圖，右邊是連續型的曲線與曲線下面積">
+<text x="185" y="22" font-size="15" text-anchor="middle" class="t" font-weight="bold">離散型：PMF（一根一根的柱子）</text>
+<line x1="40" y1="180" x2="330" y2="180" class="ln"/>
+<rect x="60" y="120" width="30" height="60" class="b1"/><rect x="105" y="120" width="30" height="60" class="b1"/><rect x="150" y="120" width="30" height="60" class="b1"/><rect x="195" y="120" width="30" height="60" class="b1"/><rect x="240" y="120" width="30" height="60" class="b1"/><rect x="285" y="120" width="30" height="60" class="b1"/>
+<text x="75" y="198" font-size="13" text-anchor="middle" class="t">1</text><text x="120" y="198" font-size="13" text-anchor="middle" class="t">2</text><text x="165" y="198" font-size="13" text-anchor="middle" class="t">3</text><text x="210" y="198" font-size="13" text-anchor="middle" class="t">4</text><text x="255" y="198" font-size="13" text-anchor="middle" class="t">5</text><text x="300" y="198" font-size="13" text-anchor="middle" class="t">6</text>
+<text x="185" y="110" font-size="12" text-anchor="middle" class="mu">每根柱子高 1/6，6 根加起來＝1</text>
+<text x="185" y="222" font-size="12" text-anchor="middle" class="mu">骰子點數：可以問「剛好擲出 3 的機率」</text>
+<text x="575" y="22" font-size="15" text-anchor="middle" class="t" font-weight="bold">連續型：PDF（一條平滑的曲線）</text>
+<line x1="420" y1="180" x2="730" y2="180" class="ln"/>
+<path d="M535,180 L535,98 C548,72 562,58 575,58 C588,58 602,72 615,98 L615,180 Z" class="b2"/>
+<path d="M430,178 C480,176 505,150 535,98 C548,72 562,58 575,58 C588,58 602,72 615,98 C645,150 670,176 720,178" class="s1"/>
+<text x="575" y="150" font-size="12" text-anchor="middle" class="t">這塊面積</text><text x="575" y="166" font-size="12" text-anchor="middle" class="t">＝機率</text>
+<text x="535" y="198" font-size="12" text-anchor="middle" class="t">160</text><text x="615" y="198" font-size="12" text-anchor="middle" class="t">170</text>
+<text x="575" y="222" font-size="12" text-anchor="middle" class="mu">身高：只能問「在 160～170 之間的機率」</text>
+</svg><figcaption>圖 2-2　PMF 看柱子高度，PDF 看曲線下面的面積（示意圖）</figcaption></figure>
+<div class="sup"><b>補充：非學習指引內容，但考過——累積分佈函數（CDF）</b>
+<b>累積分佈函數（Cumulative Distribution Function，CDF）</b>回答的是「<b>小於或等於某個值</b>」的機率。像排隊一樣從最左邊開始<b>一路累加</b>：連續型就是算「曲線下面、那個點左邊的<b>全部面積</b>」，這個動作叫<b>積分</b>；離散型就是把 PMF 一根一根加起來。所以 CDF 一定從 0 慢慢爬到 1，不會往下掉。</div>
+<div class="mix"><b>容易搞混</b><table>
+<tr><th>A</th><th>B</th><th>怎麼分</th></tr>
+<tr><td>PMF</td><td>PDF</td><td>PMF 給<b>離散型</b>用，看「剛好等於」；PDF 給<b>連續型</b>用，看「一段範圍的面積」</td></tr>
+<tr><td>PDF</td><td>CDF</td><td>PDF 是曲線本身；CDF 是 PDF 的<b>積分</b>（從最左邊累積到某點的面積）</td></tr>
+<tr><td>期望值</td><td>變異數</td><td>期望值看<b>中心在哪</b>；變異數看<b>散得多開</b></td></tr>
+</table></div>
+<p><b>機率分佈拿來做什麼？</b>金融業用它算<b>投資風險</b>、工廠用常態分佈做<b>品質控制</b>、公司用過去的資料<b>預測</b>未來的銷售量或需求量。</p>
+<div class="key"><b>重點三句話</b><ol>
+<li>機率分佈＝所有可能結果＋各自的機率；兩個關鍵數字是期望值（長期平均）和變異數（散得多開）。</li>
+<li>離散型（數得出來）用 PMF；連續型（可以無限細分）用 PDF，看曲線下的面積。</li>
+<li>CDF＝小於或等於某值的機率，連續型是把 PDF 積分起來。</li>
+</ol></div>
+
+<h3 id="s2-2">2-2　離散型三兄弟：伯努利、二項、泊松<button class="bm" data-id="s2-2">📌 存檔</button></h3>
+<figure class="fig"><svg viewBox="0 0 760 128" role="img" aria-label="離散型三兄弟：都在「數次數」"><rect x="10" y="6" width="237.333" height="116" rx="12" class="b1"/><text x="128.667" y="50" font-size="34" text-anchor="middle" class="t">🏀</text><text x="128.667" y="76" font-size="16" text-anchor="middle" class="t" font-weight="bold">伯努利</text><text x="128.667" y="101" font-size="14" text-anchor="middle" class="t">投 1 球，進或沒進</text><rect x="261.333" y="6" width="237.333" height="116" rx="12" class="b3"/><text x="380" y="50" font-size="34" text-anchor="middle" class="t">🏀🏀🏀</text><text x="380" y="76" font-size="16" text-anchor="middle" class="t" font-weight="bold">二項</text><text x="380" y="101" font-size="14" text-anchor="middle" class="t">投 10 球，進了幾球</text><rect x="512.667" y="6" width="237.333" height="116" rx="12" class="b2"/><text x="631.333" y="50" font-size="34" text-anchor="middle" class="t">☎️</text><text x="631.333" y="76" font-size="16" text-anchor="middle" class="t" font-weight="bold">泊松</text><text x="631.333" y="101" font-size="14" text-anchor="middle" class="t">一小時內，電話響幾次</text></svg><figcaption>圖 2-3　離散型三兄弟：都在「數次數」</figcaption></figure>
+<p>這三個分佈都在「<b>數次數</b>」，差別在<b>數的是什麼</b>：</p>
+<table>
+<tr><th>分佈</th><th>白話</th><th>機率公式</th><th>期望值／變異數</th><th>例子</th></tr>
+<tr><td><b>伯努利分佈</b><br>（Bernoulli）</td><td>只做<b>一次</b>，結果只有成功（1）或失敗（0）</td><td>P(X＝1)＝p<br>P(X＝0)＝1−p</td><td>E(X)＝p<br>Var(X)＝p(1−p)</td><td>一個產品合不合格、一位顧客點不點廣告</td></tr>
+<tr><td><b>二項分佈</b><br>（Binomial）</td><td>同樣的事做 <b>n 次</b>，數<b>成功幾次</b></td><td>P(X＝k)＝C(n,k)・p<sup>k</sup>・(1−p)<sup>n−k</sup></td><td>E(X)＝np<br>Var(X)＝np(1−p)</td><td>投放 n 則廣告，有幾則被點擊；n 個產品有幾個合格</td></tr>
+<tr><td><b>泊松分佈</b><br>（Poisson，又譯<b>卜瓦松</b>）</td><td>在<b>一段固定時間（或空間）裡</b>，事情<b>發生幾次</b></td><td>P(X＝k)＝λ<sup>k</sup>・e<sup>−λ</sup> ÷ k!</td><td>E(X)＝λ<br>Var(X)＝λ<br>（兩個一樣大！）</td><td>客服中心每小時來電數、網站每分鐘訪客數、設備故障次數</td></tr>
+</table>
+<div class="eg"><b>生活例子：投籃</b>投<b>一球</b>進不進，是<b>伯努利</b>。投 <b>10 球</b>進了幾球，是<b>二項</b>（伯努利就是二項分佈 n＝1 的特例）。一場球賽<b>整個晚上</b>觀眾席飛來幾顆球——沒有固定要「試」幾次，只知道平均每晚大約 3 顆——這是<b>泊松</b>。</div>
+<figure class="fig"><svg viewBox="0 0 760 224" role="img" aria-label="二項分佈（左）和泊松分佈（右），柱子越高越常發生"><rect x="20" y="179.941" width="25" height="1" rx="2" class="b1"/><text x="32" y="198" font-size="13.5" text-anchor="middle" class="t">0</text><rect x="51" y="179.119" width="25" height="1" rx="2" class="b1"/><text x="63" y="198" font-size="13.5" text-anchor="middle" class="t">1</text><rect x="82" y="174.055" width="25" height="5.94543" rx="2" class="b1"/><text x="94" y="198" font-size="13.5" text-anchor="middle" class="t">2</text><rect x="113" y="156.218" width="25" height="23.7817" rx="2" class="b1"/><text x="125" y="198" font-size="13.5" text-anchor="middle" class="t">3</text><rect x="144" y="117.573" width="25" height="62.427" rx="2" class="b1"/><text x="156" y="198" font-size="13.5" text-anchor="middle" class="t">4</text><rect x="175" y="67.6315" width="25" height="112.369" rx="2" class="b1"/><text x="187" y="198" font-size="13.5" text-anchor="middle" class="t">5</text><rect x="206" y="39.5393" width="25" height="140.461" rx="2" class="b3"/><text x="218" y="198" font-size="13.5" text-anchor="middle" class="t">6</text><rect x="237" y="59.6051" width="25" height="120.395" rx="2" class="b1"/><text x="249" y="198" font-size="13.5" text-anchor="middle" class="t">7</text><rect x="268" y="112.278" width="25" height="67.7221" rx="2" class="b1"/><text x="280" y="198" font-size="13.5" text-anchor="middle" class="t">8</text><rect x="299" y="157.426" width="25" height="22.574" rx="2" class="b1"/><text x="311" y="198" font-size="13.5" text-anchor="middle" class="t">9</text><rect x="330" y="176.614" width="25" height="3.38611" rx="2" class="b1"/><text x="342" y="198" font-size="13.5" text-anchor="middle" class="t">10</text><text x="190" y="24" font-size="15.5" text-anchor="middle" class="t" font-weight="bold">投 10 球，每球 60% 會進</text><text x="190" y="218" font-size="14.5" text-anchor="middle" class="mu">最常進 6 球（10 × 0.6）</text><rect x="410" y="152.119" width="27" height="27.8808" rx="2" class="b2"/><text x="423" y="198" font-size="13.5" text-anchor="middle" class="t">0</text><rect x="443" y="96.3577" width="27" height="83.6423" rx="2" class="b2"/><text x="456" y="198" font-size="13.5" text-anchor="middle" class="t">1</text><rect x="476" y="54.5366" width="27" height="125.463" rx="2" class="b3"/><text x="489" y="198" font-size="13.5" text-anchor="middle" class="t">2</text><rect x="509" y="54.5366" width="27" height="125.463" rx="2" class="b3"/><text x="522" y="198" font-size="13.5" text-anchor="middle" class="t">3</text><rect x="542" y="85.9024" width="27" height="94.0976" rx="2" class="b2"/><text x="555" y="198" font-size="13.5" text-anchor="middle" class="t">4</text><rect x="575" y="123.541" width="27" height="56.4585" rx="2" class="b2"/><text x="588" y="198" font-size="13.5" text-anchor="middle" class="t">5</text><rect x="608" y="151.771" width="27" height="28.2293" rx="2" class="b2"/><text x="621" y="198" font-size="13.5" text-anchor="middle" class="t">6</text><rect x="641" y="167.902" width="27" height="12.0983" rx="2" class="b2"/><text x="654" y="198" font-size="13.5" text-anchor="middle" class="t">7</text><rect x="674" y="175.463" width="27" height="4.53685" rx="2" class="b2"/><text x="687" y="198" font-size="13.5" text-anchor="middle" class="t">8</text><rect x="707" y="178.488" width="27" height="1.51228" rx="2" class="b2"/><text x="720" y="198" font-size="13.5" text-anchor="middle" class="t">9</text><text x="575" y="24" font-size="15.5" text-anchor="middle" class="t" font-weight="bold">平均一小時響 3 次</text><text x="575" y="218" font-size="14.5" text-anchor="middle" class="mu">大多 2、3 次，偶爾 7 次也正常</text><line x1="380" y1="10" x2="380" y2="216" class="ln1 dash"/></svg><figcaption>圖 2-4　二項分佈（左）和泊松分佈（右），柱子越高越常發生</figcaption></figure>
+<p>公式裡的符號：<b>n</b>＝做幾次；<b>p</b>＝每次成功的機率（0 到 1）；<b>k</b>＝成功（或發生）幾次；<b>C(n,k)</b>＝從 n 次裡挑 k 次成功的方法數＝n! ÷ [k!(n−k)!]；<b>λ</b>（唸 lambda）＝<b>平均</b>每段時間發生幾次；<b>e</b>≈2.71828。</p>
+<p><b>每個分佈都有「使用條件」，條件不合就不能用：</b></p>
+<ul>
+<li><b>伯努利</b>：只能描述<b>一次</b>試驗。</li>
+<li><b>二項</b>：每次試驗要<b>彼此獨立</b>，而且成功機率 p <b>固定不變</b>。</li>
+<li><b>泊松</b>：事件<b>彼此獨立</b>，而且平均發生率 λ <b>固定不變</b>；如果發生率會隨時間改變（例如中午來電特別多），就不適用。</li>
+</ul>
+<div class="sup"><b>補充：非學習指引內容，但考過——用程式算泊松機率</b>
+Python 的 scipy 套件裡：<code>poisson.pmf(k, λ)</code> 算「<b>剛好</b>發生 k 次」的機率；<code>poisson.cdf(k, λ)</code> 算「<b>小於或等於</b> k 次」的機率。要算「大於或等於 10 次」，要用 1 − <code>poisson.cdf(9, λ)</code>。另外，λ＝5 的意思是「<b>平均</b>每小時 5 個」，<b>不是</b>「最多 5 個」——某個小時出現 8 個也很正常。</div>
+<div class="sup"><b>補充：非學習指引內容，但考過——變異數比平均大很多怎麼辦？</b>
+泊松分佈有個特色：<b>平均數＝變異數</b>（都是 λ）。如果真實資料算出來<b>變異數明顯大於平均數</b>，叫做<b>過度離散（Overdispersion）</b>，代表資料比泊松想的還要「忽多忽少」，這時要改用<b>負二項分佈（Negative Binomial）</b>，它多了一個參數可以吸收多出來的離散程度。只增加樣本數是修不好的。</div>
+<div class="sup"><b>補充：非學習指引內容，但考過——二項分佈什麼時候可以用常態分佈來近似</b>
+n 很大的時候，二項分佈的柱狀圖會長得越來越像鐘形曲線，可以改用常態分佈來近似，計算比較快。經驗法則是：<b>np 和 n(1−p) 都要大於 5</b>（有些教材用 10）。<b>兩個都要檢查</b>：p 太接近 0 或 1 時，就算 n 很大也可能不行。例：n＝5,000、p＝0.4，np＝2,000、n(1−p)＝3,000，都遠大於 5，可以近似。</div>
+<div class="mix"><b>容易搞混</b><table>
+<tr><th>A</th><th>B</th><th>怎麼分</th></tr>
+<tr><td>二項分佈</td><td>泊松分佈</td><td>二項有<b>固定的試驗次數 n</b>（投 10 球進幾球）；泊松<b>沒有 n</b>，只有一段時間或空間（一小時來幾通電話）</td></tr>
+<tr><td>泊松分佈</td><td>指數分佈（下一節）</td><td>泊松數<b>「發生幾次」</b>（離散）；指數量<b>「要等多久」</b>（連續）。同一個客服中心，每分鐘幾通電話是泊松，兩通電話隔多久是指數</td></tr>
+</table></div>
+<div class="key"><b>重點三句話</b><ol>
+<li>伯努利＝一次成功或失敗；二項＝n 次裡成功幾次（E＝np）；泊松＝一段時間內發生幾次（E＝Var＝λ）。</li>
+<li>二項要「獨立＋p 固定」；泊松要「獨立＋發生率 λ 固定」。</li>
+<li>變異數遠大於平均數（過度離散）時，泊松改用負二項分佈。</li>
+</ol></div>
+
+<h3 id="s2-3">2-3　連續型三兄弟：常態、指數、卡方<button class="bm" data-id="s2-3">📌 存檔</button></h3>
+<figure class="fig"><svg viewBox="0 0 760 196" role="img" aria-label="連續型三兄弟的形狀（卡方以自由度 3 為例）"><polyline points="20.0,149.5 22.8,149.4 25.5,149.2 28.2,149.0 31.0,148.7 33.8,148.3 36.5,147.8 39.2,147.3 42.0,146.6 44.8,145.8 47.5,144.9 50.2,143.7 53.0,142.4 55.8,140.8 58.5,139.0 61.2,136.9 64.0,134.5 66.8,131.8 69.5,128.8 72.2,125.5 75.0,121.8 77.8,117.8 80.5,113.5 83.2,108.9 86.0,104.0 88.8,98.8 91.5,93.5 94.2,88.1 97.0,82.6 99.8,77.1 102.5,71.7 105.2,66.5 108.0,61.5 110.8,56.9 113.5,52.7 116.2,49.0 119.0,45.8 121.8,43.3 124.5,41.5 127.2,40.4 130.0,40.0 132.8,40.4 135.5,41.5 138.2,43.3 141.0,45.8 143.8,49.0 146.5,52.7 149.2,56.9 152.0,61.5 154.8,66.5 157.5,71.7 160.2,77.1 163.0,82.6 165.8,88.1 168.5,93.5 171.2,98.8 174.0,104.0 176.8,108.9 179.5,113.5 182.2,117.8 185.0,121.8 187.8,125.5 190.5,128.8 193.2,131.8 196.0,134.5 198.8,136.9 201.5,139.0 204.2,140.8 207.0,142.4 209.8,143.7 212.5,144.9 215.2,145.8 218.0,146.6 220.8,147.3 223.5,147.8 226.2,148.3 229.0,148.7 231.8,149.0 234.5,149.2 237.2,149.4 240.0,149.5" class="s1"/><line x1="15" y1="150" x2="245" y2="150" class="ln"/><text x="130" y="176" font-size="16" text-anchor="middle" class="t" font-weight="bold">常態：中間最多</text><polyline points="275.0,38.0 277.2,43.0 279.4,47.7 281.6,52.3 283.8,56.6 286.0,60.8 288.2,64.7 290.4,68.5 292.6,72.1 294.8,75.6 297.0,78.9 299.2,82.1 301.4,85.1 303.6,88.0 305.8,90.7 308.0,93.4 310.2,95.9 312.4,98.3 314.6,100.6 316.8,102.8 319.0,104.9 321.2,106.9 323.4,108.8 325.6,110.6 327.8,112.4 330.0,114.0 332.2,115.6 334.4,117.2 336.6,118.6 338.8,120.0 341.0,121.4 343.2,122.6 345.4,123.8 347.6,125.0 349.8,126.1 352.0,127.2 354.2,128.2 356.4,129.2 358.6,130.1 360.8,131.0 363.0,131.8 365.2,132.6 367.4,133.4 369.6,134.1 371.8,134.8 374.0,135.5 376.2,136.2 378.4,136.8 380.6,137.4 382.8,137.9 385.0,138.5 387.2,139.0 389.4,139.5 391.6,139.9 393.8,140.4 396.0,140.8 398.2,141.2 400.4,141.6 402.6,142.0 404.8,142.3 407.0,142.7 409.2,143.0 411.4,143.3 413.6,143.6 415.8,143.9 418.0,144.2 420.2,144.4 422.4,144.7 424.6,144.9 426.8,145.1 429.0,145.4 431.2,145.6 433.4,145.8 435.6,145.9 437.8,146.1 440.0,146.3 442.2,146.5 444.4,146.6 446.6,146.8 448.8,146.9 451.0,147.0 453.2,147.2 455.4,147.3 457.6,147.4 459.8,147.5 462.0,147.6 464.2,147.8 466.4,147.9 468.6,147.9 470.8,148.0 473.0,148.1 475.2,148.2 477.4,148.3 479.6,148.4 481.8,148.4 484.0,148.5 486.2,148.6 488.4,148.6 490.6,148.7 492.8,148.8 495.0,148.8" class="s3"/><line x1="270" y1="150" x2="495" y2="150" class="ln"/><text x="382" y="176" font-size="16" text-anchor="middle" class="t" font-weight="bold">指數：短的等待最常見</text><polyline points="525.0,150.0 527.2,90.8 529.4,71.2 531.6,59.1 533.8,51.2 536.0,45.9 538.2,42.6 540.4,40.8 542.6,40.0 544.8,40.2 547.0,41.0 549.2,42.3 551.4,44.1 553.6,46.2 555.8,48.5 558.0,51.1 560.2,53.8 562.4,56.6 564.6,59.5 566.8,62.4 569.0,65.4 571.2,68.3 573.4,71.3 575.6,74.2 577.8,77.1 580.0,79.9 582.2,82.7 584.4,85.4 586.6,88.0 588.8,90.6 591.0,93.1 593.2,95.5 595.4,97.9 597.6,100.2 599.8,102.4 602.0,104.5 604.2,106.5 606.4,108.5 608.6,110.4 610.8,112.2 613.0,114.0 615.2,115.6 617.4,117.2 619.6,118.8 621.8,120.3 624.0,121.7 626.2,123.0 628.4,124.3 630.6,125.6 632.8,126.8 635.0,127.9 637.2,129.0 639.4,130.0 641.6,131.0 643.8,131.9 646.0,132.8 648.2,133.7 650.4,134.5 652.6,135.3 654.8,136.0 657.0,136.7 659.2,137.4 661.4,138.0 663.6,138.6 665.8,139.2 668.0,139.7 670.2,140.3 672.4,140.8 674.6,141.2 676.8,141.7 679.0,142.1 681.2,142.5 683.4,142.9 685.6,143.3 687.8,143.6 690.0,144.0 692.2,144.3 694.4,144.6 696.6,144.9 698.8,145.1 701.0,145.4 703.2,145.6 705.4,145.8 707.6,146.1 709.8,146.3 712.0,146.5 714.2,146.7 716.4,146.8 718.6,147.0 720.8,147.2 723.0,147.3 725.2,147.5 727.4,147.6 729.6,147.7 731.8,147.8 734.0,148.0 736.2,148.1 738.4,148.2 740.6,148.3 742.8,148.4 745.0,148.4" class="s2"/><line x1="520" y1="150" x2="745" y2="150" class="ln"/><text x="632" y="176" font-size="16" text-anchor="middle" class="t" font-weight="bold">卡方：從 0 開始，歪一邊</text><text x="130" y="194" font-size="14" text-anchor="middle" class="mu">身高</text><text x="382" y="194" font-size="14" text-anchor="middle" class="mu">等公車</text><text x="632" y="194" font-size="14" text-anchor="middle" class="mu">做檢定用</text></svg><figcaption>圖 2-5　連續型三兄弟的形狀（卡方以自由度 3 為例）</figcaption></figure>
+<table>
+<tr><th>分佈</th><th>白話</th><th>期望值／變異數</th><th>例子</th><th>不適用的時候</th></tr>
+<tr><td><b>常態分佈</b><br>（Normal）</td><td>左右對稱的<b>鐘形曲線</b>，大部分人擠在中間，越極端越少。由<b>平均數 μ</b>（中心在哪）和<b>標準差 σ</b>（多胖多瘦）決定</td><td>E(X)＝μ<br>Var(X)＝σ²</td><td>身高、體重；股票的日收益（近似）；t 檢定、z 檢定的基礎</td><td>資料<b>歪一邊（偏態）</b>或<b>長尾、極端值很多</b></td></tr>
+<tr><td><b>指數分佈</b><br>（Exponential）</td><td><b>要等多久</b>事情才會發生：等待時間、壽命</td><td>E(X)＝1/λ<br>Var(X)＝1/λ²</td><td>兩通客服電話隔多久、機器多久會壞、排隊理論</td><td>發生率會變（例如機器越老越容易壞）→ 改用 <b>Weibull 分佈</b></td></tr>
+<tr><td><b>卡方分佈</b><br>（Chi-square，χ²）</td><td>把好幾個常態分佈的數字<b>平方再加起來</b>得到的分佈，專門拿來做<b>檢定</b></td><td>E(X)＝k<br>Var(X)＝2k<br>（k＝自由度）</td><td>適配度檢定、獨立性檢定、齊一性檢定</td><td>自由度 k 太小時，檢定比較不準</td></tr>
+</table>
+<div class="eg"><b>生活例子：指數分佈的「沒有記憶」</b>指數分佈有個奇怪的性質叫<b>無記憶性（Memoryless）</b>：你已經在公車站等了 10 分鐘，「再等 5 分鐘公車會來」的機率，跟你剛到站時一模一樣——<b>過去等了多久，不影響未來</b>。這只在「事情隨時都可能發生、而且發生率固定」時才成立。</div>
+<p><b>中央極限定理（Central Limit Theorem）</b>是常態分佈這麼重要的原因：<b>不管原本的資料長什麼樣子</b>，只要樣本夠多，把很多獨立又同分佈的數字<b>加起來或取平均</b>，結果的分佈就會越來越像常態分佈。</p>
+<div class="eg"><b>生活例子：擲很多顆骰子</b>擲<b>一顆</b>骰子，1～6 機會一樣，是平平的。擲 <b>10 顆</b>再把點數加起來，總和 35 左右最常出現，很小或很大的總和很少見——畫出來就變成鐘形了。</div>
+<figure class="fig"><svg viewBox="0 0 760 214" role="img" aria-label="中央極限定理：很多骰子加起來，就變成鐘形"><rect x="16" y="46" width="30.8" height="120" rx="1" class="b1"/><rect x="52.6667" y="46" width="30.8" height="120" rx="1" class="b1"/><rect x="89.3333" y="46" width="30.8" height="120" rx="1" class="b1"/><rect x="126" y="46" width="30.8" height="120" rx="1" class="b1"/><rect x="162.667" y="46" width="30.8" height="120" rx="1" class="b1"/><rect x="199.333" y="46" width="30.8" height="120" rx="1" class="b1"/><line x1="12" y1="166" x2="238" y2="166" class="ln"/><text x="126" y="24" font-size="15.5" text-anchor="middle" class="t" font-weight="bold">擲 1 顆：平平的</text><text x="16" y="184" font-size="13.5" text-anchor="start" class="mu">1</text><text x="234" y="184" font-size="13.5" text-anchor="end" class="mu">6</text><rect x="266" y="146" width="16.8" height="20" rx="1" class="b3"/><rect x="286" y="126" width="16.8" height="40" rx="1" class="b3"/><rect x="306" y="106" width="16.8" height="60" rx="1" class="b3"/><rect x="326" y="86" width="16.8" height="80" rx="1" class="b3"/><rect x="346" y="66" width="16.8" height="100" rx="1" class="b3"/><rect x="366" y="46" width="16.8" height="120" rx="1" class="b3"/><rect x="386" y="66" width="16.8" height="100" rx="1" class="b3"/><rect x="406" y="86" width="16.8" height="80" rx="1" class="b3"/><rect x="426" y="106" width="16.8" height="60" rx="1" class="b3"/><rect x="446" y="126" width="16.8" height="40" rx="1" class="b3"/><rect x="466" y="146" width="16.8" height="20" rx="1" class="b3"/><line x1="262" y1="166" x2="488" y2="166" class="ln"/><text x="376" y="24" font-size="15.5" text-anchor="middle" class="t" font-weight="bold">擲 2 顆相加：三角形</text><text x="266" y="184" font-size="13.5" text-anchor="start" class="mu">2</text><text x="484" y="184" font-size="13.5" text-anchor="end" class="mu">12</text><rect x="516" y="166" width="3.62353" height="2.73009e-05" rx="1" class="b2"/><rect x="520.314" y="166" width="3.62353" height="0.000273009" rx="1" class="b2"/><rect x="524.627" y="165.998" width="3.62353" height="0.00150155" rx="1" class="b2"/><rect x="528.941" y="165.994" width="3.62353" height="0.0060062" rx="1" class="b2"/><rect x="533.255" y="165.98" width="3.62353" height="0.0195202" rx="1" class="b2"/><rect x="537.569" y="165.945" width="3.62353" height="0.0546564" rx="1" class="b2"/><rect x="541.882" y="165.864" width="3.62353" height="0.136368" rx="1" class="b2"/><rect x="546.196" y="165.69" width="3.62353" height="0.309592" rx="1" class="b2"/><rect x="550.51" y="165.351" width="3.62353" height="0.64867" rx="1" class="b2"/><rect x="554.824" y="164.733" width="3.62353" height="1.26731" rx="1" class="b2"/><rect x="559.137" y="163.673" width="3.62353" height="2.3268" rx="1" class="b2"/><rect x="563.451" y="161.961" width="3.62353" height="4.0389" rx="1" class="b2"/><rect x="567.765" y="159.341" width="3.62353" height="6.65938" rx="1" class="b2"/><rect x="572.078" y="155.531" width="3.62353" height="10.4691" rx="1" class="b2"/><rect x="576.392" y="150.259" width="3.62353" height="15.7408" rx="1" class="b2"/><rect x="580.706" y="143.307" width="3.62353" height="22.6926" rx="1" class="b2"/><rect x="585.02" y="134.567" width="3.62353" height="31.4335" rx="1" class="b2"/><rect x="589.333" y="124.092" width="3.62353" height="41.908" rx="1" class="b2"/><rect x="593.647" y="112.145" width="3.62353" height="53.8546" rx="1" class="b2"/><rect x="597.961" y="99.2138" width="3.62353" height="66.7862" rx="1" class="b2"/><rect x="602.275" y="85.9959" width="3.62353" height="80.0041" rx="1" class="b2"/><rect x="606.588" y="73.3513" width="3.62353" height="92.6487" rx="1" class="b2"/><rect x="610.902" y="62.2146" width="3.62353" height="103.785" rx="1" class="b2"/><rect x="615.216" y="53.4858" width="3.62353" height="112.514" rx="1" class="b2"/><rect x="619.529" y="47.9151" width="3.62353" height="118.085" rx="1" class="b2"/><rect x="623.843" y="46" width="3.62353" height="120" rx="1" class="b2"/><rect x="628.157" y="47.9151" width="3.62353" height="118.085" rx="1" class="b2"/><rect x="632.471" y="53.4858" width="3.62353" height="112.514" rx="1" class="b2"/><rect x="636.784" y="62.2146" width="3.62353" height="103.785" rx="1" class="b2"/><rect x="641.098" y="73.3513" width="3.62353" height="92.6487" rx="1" class="b2"/><rect x="645.412" y="85.9959" width="3.62353" height="80.0041" rx="1" class="b2"/><rect x="649.725" y="99.2138" width="3.62353" height="66.7862" rx="1" class="b2"/><rect x="654.039" y="112.145" width="3.62353" height="53.8546" rx="1" class="b2"/><rect x="658.353" y="124.092" width="3.62353" height="41.908" rx="1" class="b2"/><rect x="662.667" y="134.567" width="3.62353" height="31.4335" rx="1" class="b2"/><rect x="666.98" y="143.307" width="3.62353" height="22.6926" rx="1" class="b2"/><rect x="671.294" y="150.259" width="3.62353" height="15.7408" rx="1" class="b2"/><rect x="675.608" y="155.531" width="3.62353" height="10.4691" rx="1" class="b2"/><rect x="679.922" y="159.341" width="3.62353" height="6.65938" rx="1" class="b2"/><rect x="684.235" y="161.961" width="3.62353" height="4.0389" rx="1" class="b2"/><rect x="688.549" y="163.673" width="3.62353" height="2.3268" rx="1" class="b2"/><rect x="692.863" y="164.733" width="3.62353" height="1.26731" rx="1" class="b2"/><rect x="697.176" y="165.351" width="3.62353" height="0.64867" rx="1" class="b2"/><rect x="701.49" y="165.69" width="3.62353" height="0.309592" rx="1" class="b2"/><rect x="705.804" y="165.864" width="3.62353" height="0.136368" rx="1" class="b2"/><rect x="710.118" y="165.945" width="3.62353" height="0.0546564" rx="1" class="b2"/><rect x="714.431" y="165.98" width="3.62353" height="0.0195202" rx="1" class="b2"/><rect x="718.745" y="165.994" width="3.62353" height="0.0060062" rx="1" class="b2"/><rect x="723.059" y="165.998" width="3.62353" height="0.00150155" rx="1" class="b2"/><rect x="727.373" y="166" width="3.62353" height="0.000273009" rx="1" class="b2"/><rect x="731.686" y="166" width="3.62353" height="2.73009e-05" rx="1" class="b2"/><line x1="512" y1="166" x2="738" y2="166" class="ln"/><text x="626" y="24" font-size="15.5" text-anchor="middle" class="t" font-weight="bold">擲 10 顆相加：變成鐘形</text><text x="516" y="184" font-size="13.5" text-anchor="start" class="mu">10</text><text x="734" y="184" font-size="13.5" text-anchor="end" class="mu">60</text><text x="380" y="208" font-size="15" text-anchor="middle" class="mu">加的骰子越多，形狀越像一座山</text></svg><figcaption>圖 2-6　中央極限定理：很多骰子加起來，就變成鐘形</figcaption></figure>
+<p><b>自由度（Degrees of Freedom，df）</b>：有幾個數字可以<b>隨你高興亂選</b>。例如 3 個數的平均已經知道是 10，前兩個數你隨便選，第三個數就被決定了——自由度只剩 2。卡方分佈的形狀由自由度決定：<b>自由度小，歪得很明顯</b>；<b>自由度越大，越接近常態分佈</b>。</p>
+<div class="sup"><b>補充：非學習指引內容，但考過——Z 分數（Z-score）</b>
+Z 分數告訴你「這個數字離平均有<b>幾個標準差</b>」：<b>Z ＝（觀測值 − 平均）÷ 標準差</b>。Z＝−2 就是<b>比平均低 2 個標準差</b>；Z＝＋2 就是比平均高 2 個標準差；Z＝0 就是剛好等於平均。負號只代表「在平均的左邊」，<b>不代表</b>超出常態分佈的範圍。模型上線後常用「|Z| ≥ 2 或 3 就發警示」來抓異常的輸入資料。</div>
+<div class="mix"><b>容易搞混</b><table>
+<tr><th>A</th><th>B</th><th>怎麼分</th></tr>
+<tr><td>常態分佈</td><td>卡方分佈</td><td>常態<b>左右對稱</b>、可以有負數；卡方由平方加總而來，<b>只有 0 以上</b>，而且<b>歪向一邊</b>（自由度大才變對稱）</td></tr>
+<tr><td>指數分佈</td><td>Weibull 分佈</td><td>指數假設<b>發生率固定</b>（無記憶）；發生率會隨時間變化時改用 Weibull</td></tr>
+<tr><td>中央極限定理</td><td>「所有資料都是常態」</td><td>中央極限定理說的是<b>「很多數的總和或平均」</b>會趨近常態，<b>不是</b>原始資料本身會變常態</td></tr>
+</table></div>
+<div class="key"><b>重點三句話</b><ol>
+<li>常態＝對稱鐘形（μ、σ 決定），中央極限定理讓樣本平均趨近常態；偏態或長尾的資料不適合硬套常態。</li>
+<li>指數＝等待時間，E＝1/λ，有無記憶性；發生率會變就改用 Weibull。</li>
+<li>卡方＝常態的平方和，用於檢定，E＝k、Var＝2k；自由度越大越像常態。</li>
+</ol></div>
+
+<h3 id="s2-4">2-4　分佈擬合與資料建模：幫資料找到合身的衣服<button class="bm" data-id="s2-4">📌 存檔</button></h3>
+<p><b>分佈擬合（Distribution Fitting）</b>就是「<b>幫手上的資料，找一個最像它的分佈</b>」：先判斷它比較像鐘形（常態），還是稀少事件（泊松）……選好之後，再用數學方法（例如<b>最大似然估計</b>）算出最貼合資料的參數。</p>
+<p><b>資料建模</b>則是把找好的分佈<b>拿去用</b>：預測未來的網站流量、算出異常情況發生的機率、做風險分析，或幫機器學習模型準備更好的特徵。</p>
+<div class="eg"><b>生活例子：買衣服</b>分佈擬合像在試穿：S、M、L、XL 一件一件比，找出最合身的那件（選分佈），再請店員修褲長（調參數）。資料建模就是穿著這件衣服出門做事。</div>
+<figure class="fig"><svg viewBox="0 0 760 124" role="img" aria-label="幫資料找合身的衣服"><rect x="8" y="6" width="166.5" height="112" rx="12" class="b1"/><text x="91.25" y="44" font-size="30" text-anchor="middle" class="t">🔎</text><text x="91.25" y="68" font-size="15" text-anchor="middle" class="t" font-weight="bold">看資料型態</text><text x="91.25" y="91" font-size="13" text-anchor="middle" class="mu">數得出來？還是量出來的？</text><line x1="177.5" y1="62" x2="188.5" y2="62" class="ln"/><path d="M197.5,62.0 L188.5,66.5 L188.5,57.5 Z" class="d0"/><rect x="200.5" y="6" width="166.5" height="112" rx="12" class="b3"/><text x="283.75" y="44" font-size="30" text-anchor="middle" class="t">👕</text><text x="283.75" y="68" font-size="15" text-anchor="middle" class="t" font-weight="bold">挑幾件試穿</text><text x="283.75" y="91" font-size="13" text-anchor="middle" class="mu">鐘形？長尾？稀少事件？</text><line x1="370" y1="62" x2="381" y2="62" class="ln"/><path d="M390.0,62.0 L381.0,66.5 L381.0,57.5 Z" class="d0"/><rect x="393" y="6" width="166.5" height="112" rx="12" class="b2"/><text x="476.25" y="44" font-size="30" text-anchor="middle" class="t">📏</text><text x="476.25" y="68" font-size="15" text-anchor="middle" class="t" font-weight="bold">修一修</text><text x="476.25" y="91" font-size="13" text-anchor="middle" class="mu">調整參數，讓它更貼</text><line x1="562.5" y1="62" x2="573.5" y2="62" class="ln"/><path d="M582.5,62.0 L573.5,66.5 L573.5,57.5 Z" class="d0"/><rect x="585.5" y="6" width="166.5" height="112" rx="12" class="b4"/><text x="668.75" y="44" font-size="30" text-anchor="middle" class="t">🚶</text><text x="668.75" y="68" font-size="15" text-anchor="middle" class="t" font-weight="bold">穿出門</text><text x="668.75" y="91" font-size="13" text-anchor="middle" class="mu">拿去預測、算風險</text></svg><figcaption>圖 2-7　幫資料找合身的衣服</figcaption></figure>
+<p><b>擬合的步驟和要注意的地方：</b></p>
+<table>
+<tr><th>步驟</th><th>要做什麼</th><th>例子</th></tr>
+<tr><td>① 確認資料型態</td><td>先分清楚是<b>離散</b>（計數）還是<b>連續</b>（測量）</td><td>每日故障次數 → 離散；病患等待時間、交易金額 → 連續</td></tr>
+<tr><td>② 挑候選分佈</td><td>依資料的特性挑幾個可能的分佈</td><td>收入資料<b>很歪、尾巴很長</b>（偏度 2.5）→ 對數常態或重尾分佈（如 t 分佈）；<b>稀少又獨立</b>的事件（每小時客訴）→ 泊松</td></tr>
+<tr><td>③ 檢查假設</td><td>二項、泊松都要求<b>獨立</b>和<b>機率（發生率）固定</b>；可用<b>自相關（Autocorrelation）</b>分析檢查是否獨立</td><td>促銷活動讓購買機率變了，二項分佈就可能失效，要改用能隨時間變化的動態模型</td></tr>
+</table>
+<div class="key"><b>重點三句話</b><ol>
+<li>分佈擬合＝幫資料選一個最像它的分佈，再用最大似然估計等方法算參數。</li>
+<li>資料建模＝把擬合好的分佈拿來預測、算風險、幫機器學習準備特徵。</li>
+<li>先看離散或連續 → 依特性挑候選（長尾用對數常態、稀少事件用泊松）→ 檢查獨立與固定率假設。</li>
+</ol></div>
+
+<div class="qs"><h3 id="c2q">第 2 章 考古題練習<button class="bm" data-id="c2q">📌 存檔</button></h3><div class="q"><div class="meta">第 1 題｜出處：iPAS 官方公告試題 114年第二梯次 第 4 題（I-114-2-L22-Q04）</div><div style="white-space:pre-wrap">累積分佈函數（Cumulative Distribution Function, CDF）可用於描述隨機變數的機率分佈特性，其數學定義為下列何者？</div><ol><li>機率密度函數（Probability Density Function, PDF）的平均值</li><li>機率密度函數（Probability Density Function, PDF）的積分</li><li>機率密度函數（Probability Density Function, PDF）的離散總和</li><li>機率密度函數（Probability Density Function, PDF）的標準差</li></ol><details><summary>看答案與解析</summary><div class="ans"><b>答案：（B）機率密度函數（Probability Density Function, PDF）的積分</b><br><b>核心觀念：</b>累積分佈函數在某點的值，等於隨機變數小於或等於該點的機率；對連續型隨機變數而言，就是機率密度函數從負無窮積分到該點的結果。<br><b>本題判斷：</b>要挑出正確描述累積分佈函數與機率密度函數之間數學關係的敘述。</div></details></div><div class="q"><div class="meta">第 2 題｜出處：iPAS 官方公告試題 114年第二梯次 第 15 題（I-114-2-L22-Q15）</div><div style="white-space:pre-wrap">某家客服中心統計資料發現，平均每小時會接到約 20 通顧客來電，但每分鐘的來電數量不固定，可能為 0、1、2 通不等。這些來電事件彼此獨立，且在短時間內，發生的機率與時間長短成正比。若要以機率模型描述「每分鐘接到幾通來電」的機率分佈，下列哪一種最適合使用？</div><ol><li>均勻分佈（Uniform distribution）</li><li>指數分佈（Exponential distribution）</li><li>卜瓦松分佈（Poisson distribution）</li><li>常態分佈（Normal distribution）</li></ol><details><summary>看答案與解析</summary><div class="ans"><b>答案：（C）卜瓦松分佈（Poisson distribution）</b><br><b>核心觀念：</b>卜瓦松分佈描述在固定時間或空間區間內，獨立且以固定平均速率發生的事件次數，適用條件正是事件彼此獨立、短區間內發生機率與區間長度成正比。<br><b>本題判斷：</b>題目要模型化的是「每分鐘接到幾通來電」這個計數，且明講事件獨立、機率與時間長短成正比。</div></details></div><div class="q"><div class="meta">第 3 題｜出處：iPAS 官方公告試題 114年第二梯次 第 42 題（I-114-2-L22-Q42）</div><div style="white-space:pre-wrap">考慮某生產線每小時出現瑕疵品的個數符合卜瓦松分佈（PoissonDistribution） ，已知平均每小時產生5 個瑕疵品，附圖程式碼展示資料處理，請問下列敘述何者正確？</div><div><img src="../2_模擬考測試工具/assets/figures/I-114-2-L22-p13-133.png" style="max-width:100%;height:auto" alt="題目附圖" loading="lazy"></div><ol><li>lambda_poisson = 5 表示每小時最多 5 個瑕疵品</li><li>poisson.pmf(5, lambda_poisson) 表示小於 5 個瑕疵品的機率</li><li>卜瓦松分佈的適用條件為事件彼此獨立，且平均發生率固定</li><li>poisson.cdf(10, 5) 表示大於或等於 10 個瑕疵品的機率</li></ol><details><summary>看答案與解析</summary><div class="ans"><b>答案：（C）卜瓦松分佈的適用條件為事件彼此獨立，且平均發生率固定</b><br><b>核心觀念：</b>卜瓦松分佈以參數 λ 表示單位時間內事件發生的平均次數；pmf 給的是恰好發生 k 次的機率，cdf 給的是小於或等於 k 次的累積機率。適用前提是事件彼此獨立且平均發生率固定。<br><b>本題判斷：</b>四個敘述中只有一個正確描述了卜瓦松分佈的性質或函式意義。</div></details></div><div class="q"><div class="meta">第 4 題｜出處：iPAS 官方公告試題 115年第一次 第 3 題（I-115-1-L22-Q03）</div><div style="white-space:pre-wrap">某物流平台要預測「每小時客服來電數量」 ，資料顯示平均每小時12 通，且來電事件彼此獨立 ， 並在固定時間區間內發生率穩定 。 工程師在選擇機率模型時 ， 應優先考慮哪個分布？若實際資料的變異數明顯大於平均數，應如何調整？</div><ol><li>使用常態分布（Normal Distribution） ；變異數偏大時改用t 分布</li><li>使用卜瓦松分布 （Poisson Distribution） ； 變異數&gt;平均數時改用負二項分布 （NegativeBinomial）</li><li>使用卜瓦松分布（Poisson Distribution） ；變異數偏大時增加樣本數即可修正</li><li>使用二項分布（ Binomial Distribution ） ；變異數偏大時改用卜瓦松分布（ PoissonDstribution）</li></ol><details><summary>看答案與解析</summary><div class="ans"><b>答案：（B）使用卜瓦松分布 （Poisson Distribution） ； 變異數&gt;平均數時改用負二項分布 （NegativeBinomial）</b><br><b>核心觀念：</b>單位時間內獨立事件的計數適用卜瓦松分布，其變異數理論上等於平均數；若實際資料的變異數明顯大於平均數，屬於過度離散，應改用能額外容納離散程度的負二項分布。<br><b>本題判斷：</b>題目分兩段：先選計數資料的基本分布，再處理變異數大於平均數的情形。</div></details></div><div class="q"><div class="meta">第 5 題｜出處：iPAS 官方公告試題 114年第二梯次 第 31 題（I-114-2-L22-Q31）</div><div style="white-space:pre-wrap">某電商團隊觀察到，每位顧客對廣告推播的點擊行為可視為一次伯努利試驗（Bernoulli Trial） ，單次點擊成功機率為p=0.4。當推播對象擴增至5,000 位顧客時，團隊想快速預估「成功點擊總數」的分佈情形，以進行模型效能模擬與預測。若希望以常態分佈（Normal Distribution）近似原始分佈，下列哪一項判斷最為合理？</div><ol><li>因樣本數極大，可直接以常態分佈近似二項分佈（BinomialDistribution）</li><li>只有當 np 與 n(1-p) 皆大於 5 時，才能以常態分佈作近似</li><li>常態近似只適用於 p=0.5 的情況</li><li>無論樣本數多大，二項分佈都不能以常態分佈近似</li></ol><details><summary>看答案與解析</summary><div class="ans"><b>答案：（B）只有當 np 與 n(1-p) 皆大於 5 時，才能以常態分佈作近似</b><br><b>核心觀念：</b>二項分佈可用常態分佈近似，但須樣本數夠大且成功機率不過度偏極端；常用的經驗判準是 np 與 n(1−p) 皆大於 5（有些教材用 10）。<br><b>本題判斷：</b>本題 n=5000、p=0.4，np=2000、n(1−p)=3000，皆遠大於 5，可以近似；但判準本身仍須同時檢查這兩個量。</div></details></div><div class="q"><div class="meta">第 6 題｜出處：iPAS 官方公告試題 115年第一次 第 5 題（I-115-1-L22-Q05）</div><div style="white-space:pre-wrap">某 AI 團隊在模型上線後，透過監控系統持續追蹤輸入特徵的分布變化，系統使用 Z-score（Z）作為異常判斷依據，並設定當|Z| ≥ 2 時需觸發警示。假設該特徵近似常態分布，某次監控中發現某特徵值的 Z-score 為-2，請問就實務判讀而言，此數值最可能代表什麼意義？</div><ol><li>該特徵值低於該特徵歷史平均值 2 個標準差</li><li>該特徵值高於該特徵歷史平均值 2 個標準差</li><li>該特徵值等於該特徵的歷史平均值</li><li>Z-score 為負值代表該數值位於母體分布之外，無法以常態分布解釋</li></ol><details><summary>看答案與解析</summary><div class="ans"><b>答案：（A）該特徵值低於該特徵歷史平均值 2 個標準差</b><br><b>核心觀念：</b>Z 分數等於觀測值減歷史平均再除以標準差，負值代表低於平均，絕對值代表相差幾個標準差。<br><b>本題判斷：</b>Z 分數為 −2，依定義即為低於歷史平均 2 個標準差。</div></details></div><div class="q"><div class="meta">第 7 題｜出處：iPAS 官方公告試題 114年第二梯次 第 1 題（I-114-2-L22-Q01）</div><div style="white-space:pre-wrap">若某數據點的 Z 分數（Z-Score）= 2，請問代表下列哪一種意涵？</div><ol><li>代表該數據點之原始數值為 2</li><li>該數據點比平均值低 2 個標準差</li><li>代表數據為異常值</li><li>該數據點比平均值高 2 個標準差</li></ol><details><summary>看答案與解析</summary><div class="ans"><b>答案：（D）該數據點比平均值高 2 個標準差</b><br><b>核心觀念：</b>Z 分數等於「原始值減平均值再除以標準差」，衡量的是該數值距離平均幾個標準差；正值代表在平均之上，負值代表在平均之下。<br><b>本題判斷：</b>Z 分數為 2，代入定義即得該點高於平均 2 個標準差。</div></details></div><div class="q"><div class="meta">第 8 題｜出處：iPAS 官方公告試題 115年第二次 第 3 題（I-115-2-L22-Q03）</div><div style="white-space:pre-wrap">某半導體廠以光學感測器量測晶圓薄膜厚度，所得資料為連續型的奈米（nm）實數數值，規格要求為 48nm 至52nm。工程師利用近 3個月5,000片的量測資料建立模型，經 Q-Q圖（Quantile-Quantile Plot）檢視，資料符合常態分配，平均數為50.6nm、標準差為 0.8nm。主管希望據此估算良率，並決定製程改善的優先方向。下列敘述何者最正確？</div><ol><li>規格寬度4nm 約為 5個標準差，依常態分配±2.5σ 涵蓋約98.8%估算，良率約為 98.8%</li><li>依常態累積分布函數（Cumulative Distribution Function, CDF）計算，良率約95.9%，不良品多超出規格上限，應優先將平均值調整回 50nm</li><li>依常態累積分布函數（Cumulative Distribution Function, CDF）計算，良率約95.9%，上下限兩側不良率各約占一半，應優先降低製程變異</li><li>機率密度函數（Probability Density Function, PDF）在平均值50.6nm 處的數值約為 0.5，表示約有一半晶圓的厚度恰好為 50.6nm</li></ol><details><summary>看答案與解析</summary><div class="ans"><b>答案：（B）依常態累積分布函數（Cumulative Distribution Function, CDF）計算，良率約95.9%，不良品多超出規格上限，應優先將平均值調整回 50nm</b><br><b>核心觀念：</b>良率要用常態累積分布函數算出落在規格內的機率；平均偏離規格中心時，不良品會集中在靠近平均的那一側，優先把平均調回中心最有效。<br><b>本題判斷：</b>平均 50.6 偏向上限 52，上限距離約 1.75σ、下限約 3.25σ，良率約 95.9%，不良幾乎都在上限側。</div></details></div><div class="q"><div class="meta">第 9 題｜出處：iPAS 官方公告試題 115年第二次 第 4 題（I-115-2-L22-Q04）</div><div style="white-space:pre-wrap">某銀行以 AI客服機器人處理大量客戶詢問。歷史資料顯示，在系統與服務條件穩定時，每通對話由機器人獨立完成、無需轉接真人的機率約為 0.8，各通對話可視為彼此獨立。品管主管每日隨機抽查 12 通對話，規定「需要轉接真人的對話不超過 2通」才算當日抽檢通過。若要估算系統在目前服務水準下的抽檢通過機率，下列計算方式何者最適當？</div><ol><li>令X為機器人獨立完成通數，X~Binomial(12,0.8)，計算 P(X≤2)</li><li>令X為機器人獨立完成的通數，X~Binomial(12,0.8)，計算 P(X≥10)</li><li>令Y為轉接真人通數，Y~Poisson(2.4)，計算P(Y≤2)</li><li>令Y為轉接真人通數，Y~Binomial(12,0.8)，計算P(Y≤2)</li></ol><details><summary>看答案與解析</summary><div class="ans"><b>答案：（B）令X為機器人獨立完成的通數，X~Binomial(12,0.8)，計算 P(X≥10)</b><br><b>核心觀念：</b>固定次數、每次獨立、只有成功與失敗兩種結果，成功次數服從二項分配；「轉接不超過 2 通」等同於「機器人完成至少 10 通」。<br><b>本題判斷：</b>12 通中轉接 ≤2 通，就是機器人獨立完成 ≥10 通，X~Binomial(12,0.8)，計算 P(X≥10)。</div></details></div></div>
+</section>
+
+<p class="foot">本講義非 iPAS 官方教材。章節內容整理自經濟部產業發展署 iPAS《AI 應用規劃師（中級）學習指引》科目二，以及《中級學習指引勘誤表 1150410》（檔案位於 2_模擬考測試工具/sources/official）。考古題取自 2_模擬考測試工具/data/questions.json 所收錄的官方公告試題（共 9 題）；題目解析為本工具第 3 版解析，不是官方解析。標示「補充」的段落是依官方評鑑內容範圍與考古題考點整理，不是學習指引原文。考試規則以官方公告為準。</p>
+</div><script>
+function setAll(open){document.querySelectorAll('details').forEach(d=>d.open=open)}
+window.addEventListener('beforeprint',()=>setAll(true));
+// 手動存檔點：按小節旁的「📌 存檔」記下位置，按上方「⏩ 跳到上次看到的地方」回來。
+// 只存在這台電腦、這個瀏覽器（localStorage）；換電腦或清除瀏覽器資料會不見。
+const BM_KEY='ipas-handout-bookmark-mid-L22-3.2';
+function bmGet(){try{return JSON.parse(localStorage.getItem(BM_KEY))}catch(e){return null}}
+function bmShow(){
+  const b=bmGet(),btn=document.getElementById('resume');
+  document.querySelectorAll('.bm').forEach(x=>{const on=b&&x.dataset.id===b.id;x.classList.toggle('on',!!on);x.textContent=on?'📍 上次看到這裡':'📌 存檔'});
+  if(b&&document.getElementById(b.id)){btn.disabled=false;btn.textContent='⏩ 跳到上次看到的地方：'+b.label+'（'+b.time+'）'}
+  else{btn.disabled=true;btn.textContent='⏩ 跳到上次看到的地方（還沒有存檔）'}
+}
+function bmSave(id){
+  const h=document.getElementById(id),label=h.firstChild.textContent.trim(),d=new Date(),p=n=>String(n).padStart(2,'0');
+  try{localStorage.setItem(BM_KEY,JSON.stringify({id,label,time:(d.getMonth()+1)+'/'+d.getDate()+' '+p(d.getHours())+':'+p(d.getMinutes())}))}
+  catch(e){alert('這個瀏覽器不能存檔（可能是隱私模式）。');return}
+  bmShow();
+}
+function bmJump(){const b=bmGet(),h=b&&document.getElementById(b.id);if(h)h.scrollIntoView({behavior:'smooth'})}
+document.addEventListener('click',e=>{if(e.target.classList.contains('bm'))bmSave(e.target.dataset.id)});
+bmShow();
+</script></body></html>

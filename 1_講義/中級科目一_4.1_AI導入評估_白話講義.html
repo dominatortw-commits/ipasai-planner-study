@@ -1,0 +1,257 @@
+<!doctype html><html lang="zh-Hant-TW"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1"><title>中級科目一 4.1：AI導入評估｜白話講義</title>
+<style>
+:root{--bg:#fbfaf7;--fg:#1f2328;--muted:#5b6470;--line:#d9d6cf;--card:#fff;
+--eg:#eef6ff;--egb:#3b82f6;--key:#ecfdf3;--keyb:#16a34a;--mix:#fff7e6;--mixb:#d97706;
+--sup:#f5f0ff;--supb:#7c3aed;--err:#fff0f0;--errb:#dc2626;--note:#f3f4f6;--noteb:#6b7280}
+@media screen and (prefers-color-scheme:dark){:root{--bg:#16181c;--fg:#e6e6e6;--muted:#a0a7b1;--line:#353a42;--card:#1e2126;
+--eg:#172437;--key:#132a1d;--mix:#2c2210;--sup:#231a36;--err:#331717;--note:#24272c}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:17px/1.8 "Microsoft JhengHei","Noto Sans TC","PingFang TC",sans-serif}
+.wrap{max-width:900px;margin:0 auto;padding:24px 16px 80px}
+h1{font-size:1.7em;margin:.2em 0}
+h2{font-size:1.4em;margin:0 0 .3em;padding-bottom:.3em;border-bottom:3px solid var(--fg)}
+h3{font-size:1.15em;margin:1.4em 0 .4em}
+.ch{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:20px 22px;margin:28px 0}
+.supch{border:2px dashed var(--supb)}
+.src{color:var(--muted);font-size:.9em;margin-top:0}
+table{border-collapse:collapse;width:100%;margin:.6em 0;font-size:.95em;display:block;overflow-x:auto}
+th,td{border:1px solid var(--line);padding:6px 9px;vertical-align:top;text-align:left}
+th{background:var(--note)}
+.eg,.key,.mix,.sup,.err,.note,.formula{border-left:5px solid;border-radius:8px;padding:10px 14px;margin:14px 0}
+.eg{background:var(--eg);border-color:var(--egb)}
+.key{background:var(--key);border-color:var(--keyb)}
+.mix{background:var(--mix);border-color:var(--mixb)}
+.sup{background:var(--sup);border-color:var(--supb)}
+.err{background:var(--err);border-color:var(--errb)}
+.note{background:var(--note);border-color:var(--noteb);font-size:.92em}
+.formula{background:var(--note);border-color:var(--fg);font-family:Consolas,monospace}
+.eg>b:first-child,.key>b:first-child,.mix>b:first-child,.sup>b:first-child,.err>b:first-child{display:block;margin-bottom:4px}
+.flow{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:10px 0}
+.flow span{background:var(--note);border:1px solid var(--line);border-radius:20px;padding:3px 12px}
+.flow span+span::before{content:"→ ";color:var(--muted)}
+.legend span{display:inline-block;margin:3px 6px 3px 0;padding:1px 10px;border-left:5px solid;border-radius:4px;font-size:.9em}
+nav ul{list-style:none;padding-left:0;columns:2;column-gap:28px}@media(max-width:640px){nav ul{columns:1}}
+nav li{break-inside:avoid}nav .pt{font-weight:bold;margin-top:8px}
+.ch,.part{scroll-margin-top:56px}.part h2{border:none;background:var(--fg);color:var(--bg);padding:8px 16px;border-radius:8px;margin:44px 0 0}
+.tag{display:inline-block;background:var(--note);border:1px solid var(--line);border-radius:10px;padding:0 8px;margin-right:6px;font-size:.9em;color:var(--fg)}
+.qs{margin-top:22px;border-top:2px solid var(--line);padding-top:8px}
+.q{border:1px solid var(--line);border-radius:10px;padding:10px 14px;margin:12px 0}
+.q .meta{color:var(--muted);font-size:.85em}
+.q ol{list-style:upper-alpha;margin:.3em 0}
+details summary{cursor:pointer;color:var(--egb);font-weight:bold}
+.ans{margin:.4em 0 0;padding:8px 12px;background:var(--key);border-radius:6px}
+.toolbar{position:sticky;top:0;background:var(--bg);padding:6px 0;z-index:2;display:flex;gap:8px;flex-wrap:wrap}
+button{font:inherit;font-size:.9em;padding:4px 12px;border:1px solid var(--line);border-radius:6px;background:var(--card);color:var(--fg);cursor:pointer}
+.foot{color:var(--muted);font-size:.85em}
+h3{scroll-margin-top:56px}
+.bm{font-size:.7em;padding:1px 8px;margin-left:10px;vertical-align:middle;color:var(--muted);font-weight:normal}
+.bm.on{background:var(--key);border-color:var(--keyb);color:var(--fg)}
+#resume{background:var(--eg);border-color:var(--egb)}#resume:disabled{opacity:.5;cursor:default}
+.fig{margin:18px 0;overflow-x:auto}.fig svg{display:block;width:100%;min-width:600px;height:auto;font-family:inherit}
+.fig figcaption{text-align:center;color:var(--muted);font-size:.88em;margin-top:4px}
+.fig .t{fill:var(--fg)}.fig .mu{fill:var(--muted)}.fig .tb{fill:var(--egb)}
+.fig .ln{stroke:var(--fg);stroke-width:2;fill:none}.fig .ln1{stroke:var(--muted);stroke-width:1;fill:none}.fig .dash{stroke-dasharray:6 4}
+.fig .b0{fill:var(--card);stroke:var(--line);stroke-width:1.5}.fig .hol{fill:var(--card);stroke:var(--fg);stroke-width:1.5}
+.fig .b1{fill:var(--eg);stroke:var(--egb);stroke-width:1.5}.fig .b2{fill:var(--key);stroke:var(--keyb);stroke-width:1.5}
+.fig .b3{fill:var(--mix);stroke:var(--mixb);stroke-width:1.5}.fig .b4{fill:var(--sup);stroke:var(--supb);stroke-width:1.5}
+.fig .b5{fill:var(--err);stroke:var(--errb);stroke-width:1.5}
+.fig .d0{fill:var(--fg)}.fig .d1{fill:var(--egb)}.fig .d3{fill:var(--mixb)}.fig .d4{fill:var(--supb)}.fig .d5{fill:var(--errb)}
+.fig .s1{stroke:var(--egb);stroke-width:2.5;fill:none}.fig .s2{stroke:var(--keyb);stroke-width:2.5;fill:none}
+.fig .s3{stroke:var(--mixb);stroke-width:2.5;fill:none}.fig .s5{stroke:var(--errb);stroke-width:2.5;fill:none}
+@media print{body{background:#fff;color:#000;font-size:12pt}.toolbar,.bm{display:none}.ch{break-inside:auto;border:1px solid #999}
+ .q,.fig{break-inside:avoid}.fig svg{min-width:0}h2{break-after:avoid}a{color:#000;text-decoration:none}}
+.tw,p,li,summary,b,code{overflow-wrap:anywhere}
+@media screen and (max-width:680px){.fig figcaption::after{content:'👉 圖可以左右滑動';display:block;font-size:.92em}}
+</style></head><body><div class="wrap">
+<div class="toolbar"><button onclick="setAll(true)">展開全部答案</button><button onclick="setAll(false)">收合全部答案</button><button onclick="print()">列印／存成 PDF</button><button id="resume" onclick="bmJump()" disabled>⏩ 跳到上次看到的地方</button></div>
+<h1>中級科目一 4.1：AI導入評估</h1>
+<p>iPAS AI 應用規劃師（中級）白話講義。內容依官方學習指引整理，並套用官方 1150410 勘誤表；每章最後附 iPAS 官方公告試題。本份對應學習指引科目一 4.1：可行性評估、成本效益（ROI、NPV、回收期）、組織成熟度、早期風險、風險矩陣與 POC。學習指引沒涵蓋但考過的內容，會用「補充：非學習指引內容」標出。</p>
+<p class="legend"><span style="border-color:var(--egb)">生活例子</span><span style="border-color:var(--keyb)">重點三句話</span><span style="border-color:var(--mixb)">容易搞混</span><span style="border-color:var(--errb)">官方勘誤</span><span style="border-color:var(--supb)">補充：非學習指引內容</span><span style="border-color:var(--noteb)">講義提醒</span></p>
+<nav><b>目錄</b><ul class="toc"><li><a href="#c5">第 5 章　AI 導入評估：先想清楚「值不值得、做不做得到」</a></li></ul></nav>
+<section class="ch" id="c5">
+<h2>第 5 章　AI 導入評估：先想清楚「值不值得、做不做得到」</h2>
+<p class="src">對應學習指引：科目一 4.1（頁 4-3～4-14）</p>
+
+<h3 id="s5-1">5-1　為什麼要先評估？三個可行性面向<button class="bm" data-id="s5-1">📌 存檔</button></h3>
+<figure class="fig"><svg viewBox="0 0 760 124" role="img" aria-label="導入 AI 之前，要過三道關卡"><rect x="8" y="6" width="166.5" height="112" rx="12" class="b1"/><text x="91.25" y="44" font-size="30" text-anchor="middle" class="t">🤔</text><text x="91.25" y="68" font-size="15" text-anchor="middle" class="t" font-weight="bold">第一關：真的需要嗎？</text><text x="91.25" y="91" font-size="13" text-anchor="middle" class="mu">哪件事最煩、最花時間？</text><line x1="177.5" y1="62" x2="188.5" y2="62" class="ln"/><path d="M197.5,62.0 L188.5,66.5 L188.5,57.5 Z" class="d0"/><rect x="200.5" y="6" width="166.5" height="112" rx="12" class="b3"/><text x="283.75" y="44" font-size="30" text-anchor="middle" class="t">🔧</text><text x="283.75" y="68" font-size="15" text-anchor="middle" class="t" font-weight="bold">第二關：做得到嗎？</text><text x="283.75" y="91" font-size="13" text-anchor="middle" class="mu">有資料嗎？電腦跟得上嗎？</text><line x1="370" y1="62" x2="381" y2="62" class="ln"/><path d="M390.0,62.0 L381.0,66.5 L381.0,57.5 Z" class="d0"/><rect x="393" y="6" width="166.5" height="112" rx="12" class="b2"/><text x="476.25" y="44" font-size="30" text-anchor="middle" class="t">💰</text><text x="476.25" y="68" font-size="15" text-anchor="middle" class="t" font-weight="bold">第三關：划得來嗎？</text><text x="476.25" y="91" font-size="13" text-anchor="middle" class="mu">花多少錢？省多少時間？</text><line x1="562.5" y1="62" x2="573.5" y2="62" class="ln"/><path d="M582.5,62.0 L573.5,66.5 L573.5,57.5 Z" class="d0"/><rect x="585.5" y="6" width="166.5" height="112" rx="12" class="b4"/><text x="668.75" y="44" font-size="30" text-anchor="middle" class="t">✅</text><text x="668.75" y="68" font-size="15" text-anchor="middle" class="t" font-weight="bold">三關都過</text><text x="668.75" y="91" font-size="13" text-anchor="middle" class="mu">才開始做</text></svg><figcaption>圖 5-1　導入 AI 之前，要過三道關卡</figcaption></figure>
+<p>看到別人用 AI，就跟著花大錢，很容易浪費。<b>導入評估</b>就是先想清楚：這件事<b>值不值得做</b>、<b>做不做得到</b>。要從三個方向檢查：</p>
+<table>
+<tr><th>面向</th><th>要問的問題</th><th>重點</th></tr>
+<tr><td>業務需求與痛點分析</td><td>哪些流程適合 AI？有沒有瓶頸或服務缺口？想提升哪個 KPI？</td><td>去問相關的人（利害關係人 Stakeholders）、看大家怎麼做事，比一比「<b>現在怎麼做（As-Is）</b>」和「<b>希望變成怎樣（To-Be）</b>」。適合 AI 的流程：<b>重複性高、決策規則清楚、靠數據做決定</b></td></tr>
+<tr><td>技術可行性初探</td><td>資料夠好嗎？IT 撐得住嗎？這題適合哪種 AI？</td><td><b>資料品質</b>（完整、一致、有代表性、已標註）；<b>IT 能力與系統整合性</b>（伺服器、頻寬、雲端、資料倉儲）；<b>AI 適配性</b>（監督式、非監督式、強化式、生成式哪條路線）</td></tr>
+<tr><td>成本與效益初步評估</td><td>花多少？賺回多少？先做哪個？</td><td>成本組成、效益量化（ROI、NPV、回收期）、資源有限時排優先順序</td></tr>
+</table>
+<p>如果現在還做不到：先<b>排進以後的計畫</b>，把資料整理好、電腦設備補好，同時挑一件簡單的事<b>小小地試一次</b>。</p>
+<div class="eg"><b>生活例子：班上要不要買掃地機器人</b>先問「現在掃地哪裡最花時間？」（業務痛點），再問「教室有插座嗎？地板平不平？」（技術可行性），最後問「班費夠嗎？能省多少時間？」（成本效益）。三個都過關才買。</div>
+<div class="sup"><b>補充：非學習指引內容，但考過——資源有限時怎麼規劃第一階段</b>
+情境：瑕疵樣本只有約 800 張、地端伺服器沒有 GPU、每片要在 100 毫秒內檢測完、預算中等。合適的規劃是：用<b>預訓練模型做遷移學習（Transfer Learning）＋微調</b>解決樣本少，再用<b>量化（Quantization）或蒸餾（Distillation）</b>壓縮模型以符合延遲，並<b>部署在地端</b>。</div>
+<div class="key"><b>重點三句話</b><ol>
+<li>評估的第一步是「業務痛點與需求辨識」，不是先選演算法。</li>
+<li>三面向：業務需求（As-Is vs To-Be）、技術可行性（資料品質、IT、AI 適配性）、成本效益。</li>
+<li>技術還不成熟就先補資料與 IT 基礎，並做小範圍試點。</li>
+</ol></div>
+
+<h3 id="s5-2">5-2　成本效益怎麼算：ROI、NPV、回收期<button class="bm" data-id="s5-2">📌 存檔</button></h3>
+<p><b>成本組成</b>：要付薪水、教員工新技術、整理資料、做模型、把模型裝進原本的系統，還有請顧問或租平台的錢。<b>效益</b>則要先訂好看得到的目標（KPI），再用下面的公式算划不划算：</p>
+<table>
+<tr><th>指標</th><th>公式</th><th>怎麼解讀</th></tr>
+<tr><td>投資報酬率 ROI（Return on Investment）</td><td>（投資回報 − 投資成本）÷ 投資成本 × 100%</td><td>愈高代表每一塊錢賺回愈多</td></tr>
+<tr><td>淨現值 NPV（Net Present Value）</td><td>Σ（每期現金流 ÷（1 + 折現率）^期數）− 初期投資</td><td><b>NPV 為正</b>＝帶來的價值超過投入，值得做；有考慮「錢的時間價值」</td></tr>
+<tr><td>回收期（Payback Period）</td><td>初期投資成本 ÷ 每年淨現金流</td><td>愈短風險愈低；但<b>沒考慮時間價值</b>，要和 NPV 搭配看</td></tr>
+</table>
+<div class="eg"><b>生活例子：算算看</b>花 100 萬導入 AI，之後 3 年每年多賺 50 萬，折現率 10%。<br>
+ROI ＝（150 − 100）÷ 100 ＝ <b>50%</b>。<br>
+回收期 ＝ 100 ÷ 50 ＝ <b>2 年</b>。<br>
+NPV ＝ 50÷1.1 ＋ 50÷1.1² ＋ 50÷1.1³ − 100 ＝ 45.45 ＋ 41.32 ＋ 37.57 − 100 ≈ <b>24.3 萬</b>（為正，值得做）。<br>
+注意：明年的 50 萬不等於今天的 50 萬，所以要「折現」。</div>
+<figure class="fig"><svg viewBox="0 0 760 258" role="img" aria-label="淨現值 NPV：把未來的錢換算成今天的錢"><text x="200" y="22" font-size="16" text-anchor="middle" class="t" font-weight="bold">每年多賺 50 萬，換算成「今天的錢」</text><rect x="40" y="70" width="76" height="140" rx="4" class="b0"/><rect x="40" y="82.74" width="76" height="127.26" rx="4" class="b2"/><text x="78" y="140.37" font-size="17" text-anchor="middle" class="t" font-weight="bold">45.45</text><text x="78" y="232" font-size="15" text-anchor="middle" class="t">明年</text><rect x="160" y="70" width="76" height="140" rx="4" class="b0"/><rect x="160" y="94.304" width="76" height="115.696" rx="4" class="b2"/><text x="198" y="146.152" font-size="17" text-anchor="middle" class="t" font-weight="bold">41.32</text><text x="198" y="232" font-size="15" text-anchor="middle" class="t">後年</text><rect x="280" y="70" width="76" height="140" rx="4" class="b0"/><rect x="280" y="104.804" width="76" height="105.196" rx="4" class="b2"/><text x="318" y="151.402" font-size="17" text-anchor="middle" class="t" font-weight="bold">37.57</text><text x="318" y="232" font-size="15" text-anchor="middle" class="t">第 3 年</text><text x="200" y="253" font-size="14" text-anchor="middle" class="mu">白色少掉的部分，就是「等待的代價」</text><rect x="420" y="40" width="330" height="180" rx="12" class="b1"/><text x="585" y="72" font-size="15.5" text-anchor="middle" class="t">今天的 100 元，可以馬上買東西；三年後</text><text x="585" y="93.7" font-size="15.5" text-anchor="middle" class="t">的 100 元，要等三年。所以未來的錢要打</text><text x="585" y="115.4" font-size="15.5" text-anchor="middle" class="t">折，這叫「折現」。</text><text x="585" y="176" font-size="16" text-anchor="middle" class="t">45.45＋41.32＋37.57 − 100</text><text x="585" y="202" font-size="17" text-anchor="middle" class="t" font-weight="bold">≈ 24.3 萬 → 有賺</text></svg><figcaption>圖 5-2　淨現值 NPV：把未來的錢換算成今天的錢</figcaption></figure>
+<p><b>資源有限時的優先順序</b>：錢不夠時，先做<b>技術已經很成熟、很快看得到效果、其他部門以後也能用</b>的。</p>
+<div class="mix"><b>容易搞混</b><table>
+<tr><th>A</th><th>B</th><th>怎麼分</th></tr>
+<tr><td>ROI</td><td>NPV</td><td>ROI 是<b>百分比</b>（賺幾成）；NPV 是<b>金額</b>，而且把未來的錢<b>折現</b>回今天</td></tr>
+<tr><td>NPV</td><td>回收期</td><td>NPV 有算時間價值；回收期只看「<b>幾年回本</b>」，簡單但不看時間價值</td></tr>
+</table></div>
+<div class="key"><b>重點三句話</b><ol>
+<li>ROI＝（回報 − 成本）÷ 成本；NPV＝未來現金流折現總和 − 初期投資；回收期＝初期投資 ÷ 每年淨現金流。</li>
+<li>NPV 為正代表值得投資；回收期愈短風險愈低，但不考慮時間價值。</li>
+<li>資源有限先做：技術成熟、效益快驗證、可跨部門擴展的項目。</li>
+</ol></div>
+
+<h3 id="s5-3">5-3　組織準備好了嗎：成熟度盤點<button class="bm" data-id="s5-3">📌 存檔</button></h3>
+<figure class="fig"><svg viewBox="0 0 760 148" role="img" aria-label="蓋房子要先打好三塊地基"><rect x="10" y="6" width="237.333" height="136" rx="12" class="b1"/><text x="128.667" y="50" font-size="34" text-anchor="middle" class="t">🗃️</text><text x="128.667" y="76" font-size="16" text-anchor="middle" class="t" font-weight="bold">資料地基</text><text x="128.667" y="101" font-size="14" text-anchor="middle" class="t">資料都存進電腦了嗎？有人管嗎？</text><rect x="261.333" y="6" width="237.333" height="136" rx="12" class="b3"/><text x="380" y="50" font-size="34" text-anchor="middle" class="t">👥</text><text x="380" y="76" font-size="16" text-anchor="middle" class="t" font-weight="bold">團隊地基</text><text x="380" y="101" font-size="14" text-anchor="middle" class="t">有會做 AI 的人嗎？各部門願意幫</text><text x="380" y="120.6" font-size="14" text-anchor="middle" class="t">忙嗎？</text><rect x="512.667" y="6" width="237.333" height="136" rx="12" class="b2"/><text x="631.333" y="50" font-size="34" text-anchor="middle" class="t">🪙</text><text x="631.333" y="76" font-size="16" text-anchor="middle" class="t" font-weight="bold">資源地基</text><text x="631.333" y="101" font-size="14" text-anchor="middle" class="t">有錢、有時間、有地方可以試嗎？</text></svg><figcaption>圖 5-3　蓋房子要先打好三塊地基</figcaption></figure>
+<table>
+<tr><th>面向</th><th>檢查項目</th><th>說明</th></tr>
+<tr><td rowspan="3">數位與資料成熟度</td><td>數位成熟度（Digital Maturity）</td><td>流程是否已數位化？ERP、CRM、資料倉儲建好了嗎？</td></tr>
+<tr><td>資料治理（Data Governance）</td><td>資料的<b>正確性、可追溯性、權限控管</b>；有沒有資料標準、管理制度與負責單位</td></tr>
+<tr><td>資料取得流程</td><td>系統間資料能否整合？有沒有 <b>API、ETL</b> 或自動化資料流</td></tr>
+<tr><td rowspan="3">團隊能力與跨部門協作</td><td>組織能力（Organizational Capability）</td><td>有沒有 AI、資料分析、系統整合人才？沒有的話有培訓或外部合作計畫嗎</td></tr>
+<tr><td>跨部門協作（Cross-functional Collaboration）</td><td>有沒有<b>統一窗口與專案負責人</b>整合需求與進度</td></tr>
+<tr><td>導入推動責任單位</td><td>公司裡專門負責 AI 的小組，或老闆指定的部門</td></tr>
+<tr><td rowspan="3">資源與預算支持</td><td>資源盤點（Resource Inventory）</td><td>有沒有預留資金、人力、時間，能否靈活調度</td></tr>
+<tr><td>預算與來源規劃</td><td>年度編列？補助計畫？內部提案機制？</td></tr>
+<tr><td>導入條件（Implementation Conditions）</td><td>能否提供<b>試辦環境、測試資料、專責團隊</b></td></tr>
+</table>
+<div class="eg"><b>生活例子</b>如果公司的訂單還是用紙本記錄（數位成熟度低），直接上 AI 就像還不會加減法就想學微積分——要先把資料電子化、把基礎補起來。</div>
+<div class="key"><b>重點三句話</b><ol>
+<li>組織成熟度看三件事：數位與資料成熟度、團隊與跨部門協作、資源與預算。</li>
+<li>資料治理重點：正確性、可追溯性、權限控管。</li>
+<li>即使技術可行，資源或部門不配合，專案也做不起來。</li>
+</ol></div>
+
+<h3 id="s5-4">5-4　一開始就要看的風險與法規<button class="bm" data-id="s5-4">📌 存檔</button></h3>
+<figure class="fig"><svg viewBox="0 0 760 128" role="img" aria-label="一開始就要小心的三種麻煩"><rect x="10" y="6" width="237.333" height="116" rx="12" class="b1"/><text x="128.667" y="50" font-size="34" text-anchor="middle" class="t">⚖️</text><text x="128.667" y="76" font-size="16" text-anchor="middle" class="t" font-weight="bold">法規和隱私</text><text x="128.667" y="101" font-size="14" text-anchor="middle" class="t">沒問過就用別人的資料</text><rect x="261.333" y="6" width="237.333" height="116" rx="12" class="b3"/><text x="380" y="50" font-size="34" text-anchor="middle" class="t">📉</text><text x="380" y="76" font-size="16" text-anchor="middle" class="t" font-weight="bold">技術不穩</text><text x="380" y="101" font-size="14" text-anchor="middle" class="t">換個環境就不準，又說不出理由</text><rect x="512.667" y="6" width="237.333" height="116" rx="12" class="b2"/><text x="631.333" y="50" font-size="34" text-anchor="middle" class="t">🙅</text><text x="631.333" y="76" font-size="16" text-anchor="middle" class="t" font-weight="bold">人不想改變</text><text x="631.333" y="101" font-size="14" text-anchor="middle" class="t">怕被取代、習慣舊方法</text></svg><figcaption>圖 5-4　一開始就要小心的三種麻煩</figcaption></figure>
+<table>
+<tr><th>類別</th><th>風險</th><th>重點</th></tr>
+<tr><td rowspan="4">法規遵循與資料隱私</td><td>法規遵循（Legal Compliance）</td><td>《個人資料保護法》（台灣）、GDPR（歐盟）；資料要有合法來源與處理依據</td></tr>
+<tr><td>資料隱私（Data Privacy）</td><td>把名字遮起來、先問過才使用、規定誰可以看</td></tr>
+<tr><td>資料跨境傳輸與外包</td><td>資料放海外雲端或交給第三方，要注意跨境規範與契約保障</td></tr>
+<tr><td>侵權與版權</td><td>生成式 AI 的產出可能侵犯著作權或專利；訓練資料要合法且有授權</td></tr>
+<tr><td rowspan="4">技術風險與模型穩定性</td><td>資料缺口與品質不足</td><td>資料不完整、格式混亂、量不夠</td></tr>
+<tr><td>模型穩定性（Model Stability）</td><td>對輸入敏感、情境一變就不準；要定期檢測與監控</td></tr>
+<tr><td>黑箱風險與可解釋性</td><td>像黑色的箱子，看不到裡面怎麼想，大家不敢相信 → 用<b>可解釋 AI（Explainable AI, XAI）</b></td></tr>
+<tr><td>產出內容的不確定性</td><td>生成式 AI 可能產生帶偏見或不符預期的內容，要審查</td></tr>
+<tr><td rowspan="3">組織文化與變革阻力</td><td>組織變革（Organizational Change）</td><td>AI 可能取代部分人力，員工會抗拒 → 溝通、變革管理、培訓</td></tr>
+<tr><td>決策文化與數據信任度</td><td>從「靠經驗」改成「看數據」，要建立數據文化</td></tr>
+<tr><td>跨部門配合</td><td>資料、業務、IT 的協作成熟度</td></tr>
+</table>
+<h4>可解釋 AI（XAI）</h4>
+<p>XAI 是讓使用者<b>理解模型怎麼做出預測或決策</b>的方法與工具。三個目標：讓人<b>放心</b>、找出模型是不是<b>偷偷偏心</b>、有人來<b>檢查</b>時說得出理由。</p>
+<table>
+<tr><th>應用情境</th><th>為什麼需要</th></tr>
+<tr><td>醫療診斷</td><td>醫師要知道模型判斷的依據</td></tr>
+<tr><td>金融風控</td><td>要向主管機關說明風險評分怎麼組成</td></tr>
+<tr><td>人才招聘／教育</td><td>避免模型因歷史偏見做出歧視性決策</td></tr>
+<tr><td>公部門／法務</td><td>AI 判斷要能被法律審查與問責</td></tr>
+</table>
+<div class="sup"><b>補充：非學習指引內容，但考過——兩個常見的 XAI 工具</b>
+<table>
+<tr><th>工具</th><th>用在哪</th><th>怎麼讀</th></tr>
+<tr><td>SHAP</td><td>表格資料模型（例如 XGBoost 信用評分）</td><td>每個原因有一個 SHAP 值，表示<b>從平均的起點（base value）開始，把答案往上推或往下拉多少</b>。例：「月收入」SHAP ＝ −2.3，表示月收入把輸出往<b>負方向</b>推 2.3 個單位，也就是降低違約風險；「負債比率」＝ +1.8 則是推高風險</td></tr>
+<tr><td>Grad-CAM</td><td>CNN 影像模型（例如醫療影像）</td><td>倒回去算，畫出「<b>模型在看哪裡</b>」的熱圖；<b>算得很快</b>，適合近即時、要用影像區域呈現的解釋</td></tr>
+</table></div>
+<figure class="fig"><svg viewBox="0 0 760 196" role="img" aria-label="SHAP：每個原因把答案往哪邊推、推多少"><text x="380" y="22" font-size="16" text-anchor="middle" class="t" font-weight="bold">為什麼 AI 覺得這個人「可能還不出錢」？</text><line x1="380" y1="38" x2="380" y2="168" class="ln1 dash"/><rect x="196" y="44" width="184" height="30" rx="3" class="b2"/><text x="188" y="65" font-size="15.5" text-anchor="end" class="t">月收入高 -2.3</text><rect x="380" y="86" width="144" height="30" rx="3" class="b5"/><text x="532" y="107" font-size="15.5" text-anchor="start" class="t">負債比率高 +1.8</text><rect x="308" y="128" width="72" height="30" rx="3" class="b2"/><text x="300" y="149" font-size="15.5" text-anchor="end" class="t">準時繳費 -0.9</text><text x="190" y="190" font-size="14.5" text-anchor="middle" class="mu">← 往安全推</text><text x="570" y="190" font-size="14.5" text-anchor="middle" class="mu">往危險推 →</text></svg><figcaption>圖 5-5　SHAP：每個原因把答案往哪邊推、推多少</figcaption></figure>
+<figure class="fig"><svg viewBox="0 0 760 172" role="img" aria-label="Grad-CAM：畫出 AI 的眼睛看哪裡（示意圖）"><rect x="60" y="10" width="250" height="130" rx="10" class="b0"/><text x="185" y="108" font-size="92" text-anchor="middle" class="t">🐕</text><text x="185" y="162" font-size="15" text-anchor="middle" class="t">原本的照片</text><line x1="330" y1="76" x2="411" y2="76" class="ln"/><path d="M420.0,76.0 L411.0,80.5 L411.0,71.5 Z" class="d0"/><rect x="440" y="10" width="250" height="130" rx="10" class="b0"/><circle cx="540" cy="62" r="44" class="b5" opacity=".9"/><circle cx="548" cy="66" r="70" class="b3" opacity=".35"/><text x="565" y="108" font-size="92" text-anchor="middle" class="t">🐕</text><text x="565" y="162" font-size="15" text-anchor="middle" class="t">紅紅的地方＝AI 最認真看的地方</text></svg><figcaption>圖 5-6　Grad-CAM：畫出 AI 的眼睛看哪裡（示意圖）</figcaption></figure>
+<div class="key"><b>重點三句話</b><ol>
+<li>早期風險三類：法規與隱私、技術與模型穩定性、組織文化與變革阻力。</li>
+<li>黑箱問題用 XAI 處理；XAI 的目標是信任、看出偏誤、支援合規審核。</li>
+<li>生成式 AI 另外要注意侵權與產出內容的不確定性。</li>
+</ol></div>
+
+<h3 id="s5-5">5-5　風險矩陣與初步應對<button class="bm" data-id="s5-5">📌 存檔</button></h3>
+<p><b>風險矩陣（Risk Matrix）</b>問兩個問題：<b>常不常發生（Likelihood）？發生了嚴不嚴重（Impact）？</b>畫成一張表格（常見 3×3 或 5×5），就知道先處理哪一個。</p>
+<figure class="fig"><svg viewBox="0 0 760 250" role="img" aria-label="3 乘 3 風險矩陣：發生機率乘以影響程度"><text x="158" y="63.0" font-size="13" text-anchor="end" class="t">高（Likely）</text><rect x="170" y="30" width="150" height="56" class="b3"/><text x="245.0" y="64.0" font-size="16" text-anchor="middle" class="t" font-weight="bold">中風險</text><rect x="320" y="30" width="150" height="56" class="b5"/><text x="395.0" y="64.0" font-size="16" text-anchor="middle" class="t" font-weight="bold">高風險</text><rect x="470" y="30" width="150" height="56" class="b5"/><text x="545.0" y="64.0" font-size="16" text-anchor="middle" class="t" font-weight="bold">高風險</text><text x="158" y="119.0" font-size="13" text-anchor="end" class="t">中（Possible）</text><rect x="170" y="86" width="150" height="56" class="b2"/><text x="245.0" y="120.0" font-size="16" text-anchor="middle" class="t" font-weight="bold">低風險</text><rect x="320" y="86" width="150" height="56" class="b3"/><text x="395.0" y="120.0" font-size="16" text-anchor="middle" class="t" font-weight="bold">中風險</text><rect x="470" y="86" width="150" height="56" class="b5"/><text x="545.0" y="120.0" font-size="16" text-anchor="middle" class="t" font-weight="bold">高風險</text><text x="158" y="175.0" font-size="13" text-anchor="end" class="t">低（Rare）</text><rect x="170" y="142" width="150" height="56" class="b2"/><text x="245.0" y="176.0" font-size="16" text-anchor="middle" class="t" font-weight="bold">低風險</text><rect x="320" y="142" width="150" height="56" class="b2"/><text x="395.0" y="176.0" font-size="16" text-anchor="middle" class="t" font-weight="bold">低風險</text><rect x="470" y="142" width="150" height="56" class="b3"/><text x="545.0" y="176.0" font-size="16" text-anchor="middle" class="t" font-weight="bold">中風險</text><text x="245.0" y="218" font-size="13" text-anchor="middle" class="t">輕微（Minor）</text><text x="395.0" y="218" font-size="13" text-anchor="middle" class="t">重大（Major）</text><text x="545.0" y="218" font-size="13" text-anchor="middle" class="t">災難性（Critical）</text><text x="395.0" y="240" font-size="13" text-anchor="middle" class="mu">影響程度（Impact）→</text><text x="24" y="114.0" font-size="13" class="mu" transform="rotate(-90 24 114.0)" text-anchor="middle">發生機率（Probability）→</text><text x="640" y="70" font-size="13" class="t">高風險：優先處理，</text><text x="640" y="88" font-size="13" class="t">必要時迴避或延後</text><text x="640" y="122" font-size="13" class="t">中風險：規劃對策</text><text x="640" y="156" font-size="13" class="t">低風險：可接受、</text><text x="640" y="174" font-size="13" class="t">持續監控</text></svg><figcaption>圖 5-7　3×3 風險矩陣：風險等級＝發生機率 × 影響程度（示意圖）</figcaption></figure>
+<div class="formula">風險等級（Risk Level）＝ 發生機率（Probability）× 影響程度（Impact）</div>
+<table>
+<tr><th>等級</th><th>怎麼處理</th></tr>
+<tr><td>低風險（Low Risk）</td><td>可接受，持續監控</td></tr>
+<tr><td>中風險（Medium Risk）</td><td>需規劃因應對策</td></tr>
+<tr><td>高風險（High Risk）</td><td>先處理這個；真的太危險，就<b>先不要做或晚點再做</b></td></tr>
+</table>
+<p>早期可以先做的預防措施：</p>
+<ul>
+<li><b>風險緩解策略（Risk Mitigation）</b>：簽有保固責任的委外合約、找 AI 專業顧問、先做資料清理。</li>
+<li><b>保障機制與風險轉移</b>：保險、第三方協力，或先做<b>概念驗證（Proof of Concept, POC）</b>，避免一次全部投入。</li>
+</ul>
+<div class="eg"><b>生活例子：遠足前的風險表</b>「下大雨」機率中、影響大 → 要準備雨備方案；「有人忘記帶水壺」機率高、影響小 → 提醒一下就好；「遊覽車拋錨」機率低、影響大 → 先問好備用車。這就是風險矩陣的想法。</div>
+<div class="key"><b>重點三句話</b><ol>
+<li>風險等級＝發生機率 × 影響程度；風險矩陣常見 3×3 或 5×5。</li>
+<li>低風險可接受並監控、中風險要有對策、高風險優先處理或迴避。</li>
+<li>POC 也是一種降低風險的手段：先小範圍試，不要一次全押。</li>
+</ol></div>
+
+<h3 id="s5-6">5-6　POC（概念驗證）怎麼設計<button class="bm" data-id="s5-6">📌 存檔</button></h3>
+<figure class="fig"><svg viewBox="0 0 760 142" role="img" aria-label="POC 就像新菜先試賣"><rect x="8" y="6" width="128" height="130" rx="12" class="b1"/><text x="72" y="44" font-size="30" text-anchor="middle" class="t">🎯</text><text x="72" y="68" font-size="15" text-anchor="middle" class="t" font-weight="bold">先選一家店</text><text x="72" y="91" font-size="13" text-anchor="middle" class="mu">範圍小，失敗也不</text><text x="72" y="109.2" font-size="13" text-anchor="middle" class="mu">怕</text><line x1="139" y1="71" x2="150" y2="71" class="ln"/><path d="M159.0,71.0 L150.0,75.5 L150.0,66.5 Z" class="d0"/><rect x="162" y="6" width="128" height="130" rx="12" class="b3"/><text x="226" y="44" font-size="30" text-anchor="middle" class="t">🍜</text><text x="226" y="68" font-size="15" text-anchor="middle" class="t" font-weight="bold">試賣兩週</text><text x="226" y="91" font-size="13" text-anchor="middle" class="mu">真的給客人吃</text><line x1="293" y1="71" x2="304" y2="71" class="ln"/><path d="M313.0,71.0 L304.0,75.5 L304.0,66.5 Z" class="d0"/><rect x="316" y="6" width="128" height="130" rx="12" class="b2"/><text x="380" y="44" font-size="30" text-anchor="middle" class="t">🔢</text><text x="380" y="68" font-size="15" text-anchor="middle" class="t" font-weight="bold">算數字</text><text x="380" y="91" font-size="13" text-anchor="middle" class="mu">賣幾碗？要等多久？</text><line x1="447" y1="71" x2="458" y2="71" class="ln"/><path d="M467.0,71.0 L458.0,75.5 L458.0,66.5 Z" class="d0"/><rect x="470" y="6" width="128" height="130" rx="12" class="b4"/><text x="534" y="44" font-size="30" text-anchor="middle" class="t">💬</text><text x="534" y="68" font-size="15" text-anchor="middle" class="t" font-weight="bold">問感覺</text><text x="534" y="91" font-size="13" text-anchor="middle" class="mu">客人喜歡嗎？廚師</text><text x="534" y="109.2" font-size="13" text-anchor="middle" class="mu">順手嗎？</text><line x1="601" y1="71" x2="612" y2="71" class="ln"/><path d="M621.0,71.0 L612.0,75.5 L612.0,66.5 Z" class="d0"/><rect x="624" y="6" width="128" height="130" rx="12" class="b5"/><text x="688" y="44" font-size="30" text-anchor="middle" class="t">🚦</text><text x="688" y="68" font-size="15" text-anchor="middle" class="t" font-weight="bold">做決定</text><text x="688" y="91" font-size="13" text-anchor="middle" class="mu">全面推出、修改，</text><text x="688" y="109.2" font-size="13" text-anchor="middle" class="mu">或停止</text></svg><figcaption>圖 5-8　POC 就像新菜先試賣</figcaption></figure>
+<p>POC（Proof of Concept）就是正式做之前，先<b>小小地試一次</b>，看看 AI 是不是真的有用、真的做得到。</p>
+<table>
+<tr><th>設計條件</th><th>說明</th></tr>
+<tr><td>範圍清晰、風險可控</td><td>挑小範圍的單位、部門或資料集，出問題不影響整體營運</td></tr>
+<tr><td>具代表性的業務流程</td><td>要能代表未來擴大後的情境，有延展價值</td></tr>
+<tr><td>手上已經有一些資料和工具，可以開始試</td><td>資料格式、存取權限、基礎 IT 支援先準備好</td></tr>
+<tr><td>利害關係人支持度高</td><td>選有共識、願意配合的業務單位</td></tr>
+</table>
+<table>
+<tr><th>評估方式</th><th>內容</th></tr>
+<tr><td>量化：效能指標（Performance Metrics）</td><td>答對多少、做得多快、錯了幾次、省了多少錢；再和以前的成績比一比</td></tr>
+<tr><td>質性：使用者回饋（User Feedback）</td><td>問卷、訪談、使用日誌；注意使用障礙、文化抗拒、流程磨合</td></tr>
+</table>
+<p>POC 結束後看四件事決定要不要往下走：<b>技術適配性</b>（能否和現有系統整合）、<b>預期效益驗證</b>、<b>組織接受度</b>、<b>問題與瓶頸辨識</b>。</p>
+<div class="eg"><b>生活例子：新菜先試賣</b>餐廳想推新菜，不會一次全台 100 家店都上，而是先在一家店試賣兩週（範圍小），看賣幾份（量化）、客人怎麼說（質性），再決定要不要全面推出。</div>
+<div class="mix"><b>容易搞混</b><table>
+<tr><th>A</th><th>B</th><th>怎麼分</th></tr>
+<tr><td>效能指標</td><td>使用者回饋</td><td>效能指標是<b>數字</b>（量化）；使用者回饋是<b>感受與意見</b>（質性）。兩個都要收</td></tr>
+<tr><td>POC</td><td>全面導入</td><td>POC 是<b>小範圍、可控、驗證假設</b>；通過了才擴大</td></tr>
+</table></div>
+<div class="key"><b>重點三句話</b><ol>
+<li>POC 要選：範圍清晰、有代表性、資料與技術有基本條件、利害關係人支持的情境。</li>
+<li>評估要量化（效能指標）和質性（使用者回饋）並重。</li>
+<li>POC 後看技術適配性、效益、組織接受度、瓶頸四點，再決定是否擴大。</li>
+</ol></div>
+
+<div class="qs"><h3 id="c5q">第 5 章 考古題練習<button class="bm" data-id="c5q">📌 存檔</button></h3><div class="q"><div class="meta">第 1 題｜出處：iPAS 官方公告試題 115年第一次 第 23 題（I-115-1-L21-Q23）</div><div style="white-space:pre-wrap">某製造業公司計劃將 AI 導入生產線瑕疵檢測流程，目前瑕疵樣本約 800 張（含各類瑕疵類型） 、 正常樣本約15,000 張 ， 現有IT 基礎設施為地端伺服器且無 GPU，且生產線環境需於地端即時完成推論，檢測需求為每片零件須在100 毫秒內完成檢測，且預算為中等、無法於短期內大規模採購硬體。工程師正在規劃第一階段的 AI 導入方案，請問下列哪一種規劃最為合適？</div><ol><li>從零訓練一個大型 CNN 模型 ， 並採購高階GPU 伺服器以滿足推論速度需求</li><li>採用預訓練模型進行 Transfer Learning，針對瑕疵樣本進行 Fine-tuning，並使用模型量化（Quantization） 或蒸餾 （Distillation） 技術壓縮模型以符合延遲需求，部署於地端</li><li>因樣本數不足，建議先暫緩 AI 導入，待蒐集至少 10 萬筆瑕疵樣本後再啟動專案</li><li>將所有影像上傳至雲端 ， 使用第三方AutoML 平台自動訓練並部署 ， 以節省開發時間</li></ol><details><summary>看答案與解析</summary><div class="ans"><b>答案：（B）採用預訓練模型進行 Transfer Learning，針對瑕疵樣本進行 Fine-tuning，並使用模型量化（Quantization） 或蒸餾 （Distillation） 技術壓縮模型以符合延遲需求，部署於地端</b><br><b>核心觀念：</b>在瑕疵樣本有限、沒有 GPU 又要地端百毫秒推論的條件下，合理路徑是以預訓練模型做遷移學習解決樣本不足，再以量化或蒸餾壓縮模型以滿足延遲，最後部署在地端。<br><b>本題判斷：</b>題目的四個限制是：瑕疵樣本僅 800 張、無 GPU、需地端即時推論、預算中等。</div></details></div><div class="q"><div class="meta">第 2 題｜出處：iPAS 官方公告試題 115年第一次 第 28 題（I-115-1-L21-Q28）</div><div style="white-space:pre-wrap">一位資料科學家使用 XGBoost 建立信用風險評分模型，並使用 SHAP 解釋模型對某申請人的預測結果 。SHAP summary plot顯示該樣本中 「月收入」 的SHAP 值為-2.3， 「負債比率」為+1.8，其中 SHAP 值代表各特徵對模型輸出值的影響程度與方向。關於對 SHAP 值的解讀，下列敘述何者正確？</div><ol><li>「月收入」 的SHAP 值-2.3 代表該特徵使此申請人的違約預測機率降低了 2.3%</li><li>「月收入」的 SHAP 值-2.3 代表相對於基準值（base value） ，此特徵將模型輸出值往負方向推移了 2.3 個單位 ， 表示月收入對該申請人有降低違約風險的貢獻</li><li>SHAP 值為負代表該特徵對模型整體來說是不重要的特徵 ， 應考慮從模型中移除</li><li>負債比率」SHAP 值+1.8 代表負債比率是整個訓練集中對違約影響最大的特徵</li></ol><details><summary>看答案與解析</summary><div class="ans"><b>答案：（B）「月收入」的 SHAP 值-2.3 代表相對於基準值（base value） ，此特徵將模型輸出值往負方向推移了 2.3 個單位 ， 表示月收入對該申請人有降低違約風險的貢獻</b><br><b>核心觀念：</b>SHAP 值是相對於基準值的加性貢獻：正值代表把模型輸出往上推，負值代表往下拉，單位與模型輸出一致（常為對數勝算），並非直接的機率百分點，也不是全域重要性。<br><b>本題判斷：</b>要挑出正確理解「相對基準值的貢獻量」與「單位不是機率百分比」的敘述。</div></details></div><div class="q"><div class="meta">第 3 題｜出處：iPAS 官方公告試題 115年第一次 第 29 題（I-115-1-L21-Q29）</div><div style="white-space:pre-wrap">某工程師為一套卷積神經網路 （CNN） 的醫療影像輔助診斷系統設計模型可解釋性機制。該系統需滿足下列需求：1.能向醫師說明影像被判定為異常的原因2.支援近即時推論，每次解釋須於 200 毫秒內完成，且不可進行大量重複採樣計算3.解釋結果須以影像中具代表性的視覺化像素區域呈現在此情境下，下列何種方法最為適合？</div><ol><li>使用 LIME，透過超像素擾動取樣分析影像區塊對預測的影響</li><li>使用 SHAP KernelExplainer，計算各像素的 Shapley 值並疊加於原始影像</li><li>使用 Grad-CAM（Class Activation Map ） ，透過梯度反向傳播生成類別關注區域</li><li>使用 SHAP TreeExplainer，計算特徵貢獻並以熱力圖呈現</li></ol><details><summary>看答案與解析</summary><div class="ans"><b>答案：（C）使用 Grad-CAM（Class Activation Map ） ，透過梯度反向傳播生成類別關注區域</b><br><b>核心觀念：</b>Grad-CAM 只需一次前向與一次反向傳播，就能用梯度加權特徵圖產生類別關注熱圖，計算成本低且輸出本來就是可疊在影像上的區域圖，適合近即時的視覺化解釋。<br><b>本題判斷：</b>題目的三個限制是：要能說明判定原因、200 毫秒內完成且不可大量重複採樣、輸出須為視覺化像素區域。</div></details></div><div class="q"><div class="meta">第 4 題｜出處：iPAS 官方公告試題 115年第二次 第 19 題（I-115-2-L21-Q19）</div><div style="white-space:pre-wrap">某電力公司評估導入 AI系統，分析無人機拍攝的輸電鐵塔影像，自動找出零件鏽蝕與破損。供應商僅提供實驗室準確率，但尚未證明逆光、陰雨天候及不同無人機相機下的效能，也沒有模型版本復原（Rollback）流程。若要判斷能否進入正式採購試辦，下列哪一種驗證規劃最能提供決策依據？</div><ol><li>請供應商以原實驗室資料集重新測試，並補充平均精確率均值（Mean Average Precision, mAP）、混淆矩陣（Confusion Matrix）等更完整的效能報告</li><li>蒐集電力公司逆光與陰雨天候的巡檢影像，交由供應商自行挑選代表性樣本測試後回報</li><li>以各型無人機在不同光線與天候的實拍影像建立獨立驗證集進行分組評估，並實測模型版本復原機制</li><li>以資料增強（Data Augmentation）模擬逆光與陰雨效果擴充原測試集，並要求供應商於合約中承諾建立復原機制</li></ol><details><summary>看答案與解析</summary><div class="ans"><b>答案：（C）以各型無人機在不同光線與天候的實拍影像建立獨立驗證集進行分組評估，並實測模型版本復原機制</b><br><b>核心觀念：</b>導入前的驗證要在真實使用條件下進行：用自己場域的資料建立獨立驗證集、依情境分組評估，並實際演練復原機制，結果才能作為決策依據。<br><b>本題判斷：</b>缺的資訊是逆光、雨天、不同相機的實際表現，以及復原流程是否真的可行，必須親自實測。</div></details></div><div class="q"><div class="meta">第 5 題｜出處：iPAS 官方公告試題 115年第二次 第 20 題（I-115-2-L21-Q20）</div><div style="white-space:pre-wrap">某電商平台以最近購買天數、購買頻率與累積消費金額 3項特徵，用 K-Means 將百萬名會員分成 5群，並為各群規劃不同的行銷活動。由於會員原本沒有顧客類型標籤，主管要求在年底購物季全面推行前，先驗證「依分群設計活動」本身是否比現行統一活動更能提升營收。下列哪一種驗證規劃最合適？</div><ol><li>以分群中消費力最高的一群作為實驗組、其餘 4群作為對照組，比較兩組活動期間的營收</li><li>先對全體會員推行分群活動 1個月，再與推行前 1個月的營收比較，計算營收成長幅度</li><li>在每一群內隨機分出實驗組與對照組，分別給予專屬與統一活動，並使兩組優惠成本相當</li><li>隨機將全體會員分成 2 組，實驗組收到分群專屬活動並加碼折扣，對照組維持原統一活動再比較營收</li></ol><details><summary>看答案與解析</summary><div class="ans"><b>答案：（C）在每一群內隨機分出實驗組與對照組，分別給予專屬與統一活動，並使兩組優惠成本相當</b><br><b>核心觀念：</b>要證明「某做法」本身有效，必須隨機分組並控制其他條件，讓兩組只差在這個做法；在每一群內隨機分組，就能比較專屬活動與統一活動。<br><b>本題判斷：</b>要驗證的是「依分群設計活動」的效果，所以兩組必須只差在活動是專屬或統一，其他如優惠成本要相當。</div></details></div></div>
+</section>
+
+<p class="foot">本講義非 iPAS 官方教材。章節內容整理自經濟部產業發展署 iPAS《AI 應用規劃師（中級）學習指引》科目一，以及《中級學習指引勘誤表 1150410》（檔案位於 2_模擬考測試工具/sources/official）。考古題取自 2_模擬考測試工具/data/questions.json 所收錄的官方公告試題（共 5 題）；題目解析為本工具第 3 版解析，不是官方解析。標示「補充」的段落是依官方評鑑內容範圍與考古題考點整理，不是學習指引原文。考試規則以官方公告為準。</p>
+</div><script>
+function setAll(open){document.querySelectorAll('details').forEach(d=>d.open=open)}
+window.addEventListener('beforeprint',()=>setAll(true));
+// 手動存檔點：按小節旁的「📌 存檔」記下位置，按上方「⏩ 跳到上次看到的地方」回來。
+// 只存在這台電腦、這個瀏覽器（localStorage）；換電腦或清除瀏覽器資料會不見。
+const BM_KEY='ipas-handout-bookmark-mid-L21-4.1';
+function bmGet(){try{return JSON.parse(localStorage.getItem(BM_KEY))}catch(e){return null}}
+function bmShow(){
+  const b=bmGet(),btn=document.getElementById('resume');
+  document.querySelectorAll('.bm').forEach(x=>{const on=b&&x.dataset.id===b.id;x.classList.toggle('on',!!on);x.textContent=on?'📍 上次看到這裡':'📌 存檔'});
+  if(b&&document.getElementById(b.id)){btn.disabled=false;btn.textContent='⏩ 跳到上次看到的地方：'+b.label+'（'+b.time+'）'}
+  else{btn.disabled=true;btn.textContent='⏩ 跳到上次看到的地方（還沒有存檔）'}
+}
+function bmSave(id){
+  const h=document.getElementById(id),label=h.firstChild.textContent.trim(),d=new Date(),p=n=>String(n).padStart(2,'0');
+  try{localStorage.setItem(BM_KEY,JSON.stringify({id,label,time:(d.getMonth()+1)+'/'+d.getDate()+' '+p(d.getHours())+':'+p(d.getMinutes())}))}
+  catch(e){alert('這個瀏覽器不能存檔（可能是隱私模式）。');return}
+  bmShow();
+}
+function bmJump(){const b=bmGet(),h=b&&document.getElementById(b.id);if(h)h.scrollIntoView({behavior:'smooth'})}
+document.addEventListener('click',e=>{if(e.target.classList.contains('bm'))bmSave(e.target.dataset.id)});
+bmShow();
+</script></body></html>

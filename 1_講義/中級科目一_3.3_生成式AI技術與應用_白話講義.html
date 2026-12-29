@@ -1,0 +1,345 @@
+<!doctype html><html lang="zh-Hant-TW"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1"><title>中級科目一 3.3：生成式AI技術與應用｜白話講義</title>
+<style>
+:root{--bg:#fbfaf7;--fg:#1f2328;--muted:#5b6470;--line:#d9d6cf;--card:#fff;
+--eg:#eef6ff;--egb:#3b82f6;--key:#ecfdf3;--keyb:#16a34a;--mix:#fff7e6;--mixb:#d97706;
+--sup:#f5f0ff;--supb:#7c3aed;--err:#fff0f0;--errb:#dc2626;--note:#f3f4f6;--noteb:#6b7280}
+@media screen and (prefers-color-scheme:dark){:root{--bg:#16181c;--fg:#e6e6e6;--muted:#a0a7b1;--line:#353a42;--card:#1e2126;
+--eg:#172437;--key:#132a1d;--mix:#2c2210;--sup:#231a36;--err:#331717;--note:#24272c}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:17px/1.8 "Microsoft JhengHei","Noto Sans TC","PingFang TC",sans-serif}
+.wrap{max-width:900px;margin:0 auto;padding:24px 16px 80px}
+h1{font-size:1.7em;margin:.2em 0}
+h2{font-size:1.4em;margin:0 0 .3em;padding-bottom:.3em;border-bottom:3px solid var(--fg)}
+h3{font-size:1.15em;margin:1.4em 0 .4em}
+.ch{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:20px 22px;margin:28px 0}
+.supch{border:2px dashed var(--supb)}
+.src{color:var(--muted);font-size:.9em;margin-top:0}
+table{border-collapse:collapse;width:100%;margin:.6em 0;font-size:.95em;display:block;overflow-x:auto}
+th,td{border:1px solid var(--line);padding:6px 9px;vertical-align:top;text-align:left}
+th{background:var(--note)}
+.eg,.key,.mix,.sup,.err,.note,.formula{border-left:5px solid;border-radius:8px;padding:10px 14px;margin:14px 0}
+.eg{background:var(--eg);border-color:var(--egb)}
+.key{background:var(--key);border-color:var(--keyb)}
+.mix{background:var(--mix);border-color:var(--mixb)}
+.sup{background:var(--sup);border-color:var(--supb)}
+.err{background:var(--err);border-color:var(--errb)}
+.note{background:var(--note);border-color:var(--noteb);font-size:.92em}
+.formula{background:var(--note);border-color:var(--fg);font-family:Consolas,monospace}
+.eg>b:first-child,.key>b:first-child,.mix>b:first-child,.sup>b:first-child,.err>b:first-child{display:block;margin-bottom:4px}
+.flow{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:10px 0}
+.flow span{background:var(--note);border:1px solid var(--line);border-radius:20px;padding:3px 12px}
+.flow span+span::before{content:"→ ";color:var(--muted)}
+.legend span{display:inline-block;margin:3px 6px 3px 0;padding:1px 10px;border-left:5px solid;border-radius:4px;font-size:.9em}
+nav ul{list-style:none;padding-left:0;columns:2;column-gap:28px}@media(max-width:640px){nav ul{columns:1}}
+nav li{break-inside:avoid}nav .pt{font-weight:bold;margin-top:8px}
+.ch,.part{scroll-margin-top:56px}.part h2{border:none;background:var(--fg);color:var(--bg);padding:8px 16px;border-radius:8px;margin:44px 0 0}
+.tag{display:inline-block;background:var(--note);border:1px solid var(--line);border-radius:10px;padding:0 8px;margin-right:6px;font-size:.9em;color:var(--fg)}
+.qs{margin-top:22px;border-top:2px solid var(--line);padding-top:8px}
+.q{border:1px solid var(--line);border-radius:10px;padding:10px 14px;margin:12px 0}
+.q .meta{color:var(--muted);font-size:.85em}
+.q ol{list-style:upper-alpha;margin:.3em 0}
+details summary{cursor:pointer;color:var(--egb);font-weight:bold}
+.ans{margin:.4em 0 0;padding:8px 12px;background:var(--key);border-radius:6px}
+.toolbar{position:sticky;top:0;background:var(--bg);padding:6px 0;z-index:2;display:flex;gap:8px;flex-wrap:wrap}
+button{font:inherit;font-size:.9em;padding:4px 12px;border:1px solid var(--line);border-radius:6px;background:var(--card);color:var(--fg);cursor:pointer}
+.foot{color:var(--muted);font-size:.85em}
+h3{scroll-margin-top:56px}
+.bm{font-size:.7em;padding:1px 8px;margin-left:10px;vertical-align:middle;color:var(--muted);font-weight:normal}
+.bm.on{background:var(--key);border-color:var(--keyb);color:var(--fg)}
+#resume{background:var(--eg);border-color:var(--egb)}#resume:disabled{opacity:.5;cursor:default}
+.fig{margin:18px 0;overflow-x:auto}.fig svg{display:block;width:100%;min-width:600px;height:auto;font-family:inherit}
+.fig figcaption{text-align:center;color:var(--muted);font-size:.88em;margin-top:4px}
+.fig .t{fill:var(--fg)}.fig .mu{fill:var(--muted)}.fig .tb{fill:var(--egb)}
+.fig .ln{stroke:var(--fg);stroke-width:2;fill:none}.fig .ln1{stroke:var(--muted);stroke-width:1;fill:none}.fig .dash{stroke-dasharray:6 4}
+.fig .b0{fill:var(--card);stroke:var(--line);stroke-width:1.5}.fig .hol{fill:var(--card);stroke:var(--fg);stroke-width:1.5}
+.fig .b1{fill:var(--eg);stroke:var(--egb);stroke-width:1.5}.fig .b2{fill:var(--key);stroke:var(--keyb);stroke-width:1.5}
+.fig .b3{fill:var(--mix);stroke:var(--mixb);stroke-width:1.5}.fig .b4{fill:var(--sup);stroke:var(--supb);stroke-width:1.5}
+.fig .b5{fill:var(--err);stroke:var(--errb);stroke-width:1.5}
+.fig .d0{fill:var(--fg)}.fig .d1{fill:var(--egb)}.fig .d3{fill:var(--mixb)}.fig .d4{fill:var(--supb)}.fig .d5{fill:var(--errb)}
+.fig .s1{stroke:var(--egb);stroke-width:2.5;fill:none}.fig .s2{stroke:var(--keyb);stroke-width:2.5;fill:none}
+.fig .s3{stroke:var(--mixb);stroke-width:2.5;fill:none}.fig .s5{stroke:var(--errb);stroke-width:2.5;fill:none}
+@media print{body{background:#fff;color:#000;font-size:12pt}.toolbar,.bm{display:none}.ch{break-inside:auto;border:1px solid #999}
+ .q,.fig{break-inside:avoid}.fig svg{min-width:0}h2{break-after:avoid}a{color:#000;text-decoration:none}}
+.tw,p,li,summary,b,code{overflow-wrap:anywhere}
+@media screen and (max-width:680px){.fig figcaption::after{content:'👉 圖可以左右滑動';display:block;font-size:.92em}}
+</style></head><body><div class="wrap">
+<div class="toolbar"><button onclick="setAll(true)">展開全部答案</button><button onclick="setAll(false)">收合全部答案</button><button onclick="print()">列印／存成 PDF</button><button id="resume" onclick="bmJump()" disabled>⏩ 跳到上次看到的地方</button></div>
+<h1>中級科目一 3.3：生成式AI技術與應用</h1>
+<p>iPAS AI 應用規劃師（中級）白話講義。內容依官方學習指引整理，並套用官方 1150410 勘誤表；每章最後附 iPAS 官方公告試題。本份對應學習指引科目一 3.3：生成式 AI 的定義、演進、文本／圖像／語音生成的工具與指標、風險與趨勢。學習指引沒涵蓋但考過的內容，會用「補充：非學習指引內容」標出。</p>
+<p class="legend"><span style="border-color:var(--egb)">生活例子</span><span style="border-color:var(--keyb)">重點三句話</span><span style="border-color:var(--mixb)">容易搞混</span><span style="border-color:var(--errb)">官方勘誤</span><span style="border-color:var(--supb)">補充：非學習指引內容</span><span style="border-color:var(--noteb)">講義提醒</span></p>
+<nav><b>目錄</b><ul class="toc"><li><a href="#c3">第 3 章　生成式 AI：會「創作」的 AI</a></li></ul></nav>
+<section class="ch" id="c3">
+<h2>第 3 章　生成式 AI：會「創作」的 AI</h2>
+<p class="src">對應學習指引：科目一 3.3（頁 3-59～3-72）</p>
+
+<h3 id="s3-1">3-1　生成式 AI 是什麼？和鑑別式 AI 差在哪<button class="bm" data-id="s3-1">📌 存檔</button></h3>
+<figure class="fig"><svg viewBox="0 0 760 179" role="img" aria-label="評審和畫家：兩種 AI 的工作不一樣"><rect x="8" y="6" width="356" height="167" rx="12" class="b1"/><text x="48" y="56" font-size="40" text-anchor="middle" class="t">🧐</text><text x="80" y="50" font-size="18" text-anchor="start" class="t" font-weight="bold">鑑別式 AI：評審</text><text x="30" y="88" font-size="15" text-anchor="start" class="t">・看一張圖，說「這是貓」</text><text x="30" y="111" font-size="15" text-anchor="start" class="t">・工作：分類、辨識、預測</text><text x="30" y="134" font-size="15" text-anchor="start" class="t">・代表：SVM、決策樹、隨機森林</text><rect x="396" y="6" width="356" height="167" rx="12" class="b3"/><text x="436" y="56" font-size="40" text-anchor="middle" class="t">🎨</text><text x="468" y="50" font-size="18" text-anchor="start" class="t" font-weight="bold">生成式 AI：畫家</text><text x="418" y="88" font-size="15" text-anchor="start" class="t">・你說「畫一隻貓」，它畫一張新的</text><text x="418" y="111" font-size="15" text-anchor="start" class="t">・工作：做出新的文字、圖、聲音</text><text x="418" y="134" font-size="15" text-anchor="start" class="t">・代表：GPT、VAE、GAN、擴散模型</text><text x="380" y="95.5" font-size="16" text-anchor="middle" class="mu" font-weight="bold"></text></svg><figcaption>圖 3-1　評審和畫家：兩種 AI 的工作不一樣</figcaption></figure>
+<p>生成式 AI（Generative AI）是能<b>根據輸入產生全新內容</b>的 AI，內容可以是文字、圖像、音訊、影片、程式碼。它先看過很多很多例子，學會「這類東西通常長什麼樣子」（<b>學習資料的分佈</b>），再照著造出新的。2022 年 OpenAI 推出 ChatGPT 後，生成式 AI 開始被大規模使用。</p>
+<p>NVIDIA 執行長黃仁勳在 2025 年 CES 說，AI 會走過四個階段：</p>
+<div class="flow"><span>感知 AI：看懂、聽懂</span><span>生成式 AI：主動產生內容</span><span>代理式 AI：會推理與計畫</span><span>物理 AI：在真實世界行動</span></div>
+<table>
+<tr><th></th><th>生成式 AI（Generative AI）</th><th>鑑別式 AI（Discriminative AI）</th></tr>
+<tr><td>目標</td><td><b>生成新的資料樣本</b>（文本、圖像、音訊）</td><td><b>分類、辨識或預測</b>，把資料歸類或貼標籤</td></tr>
+<tr><td>工作方式</td><td>學習資料的<b>分佈</b>並生成新樣本</td><td>學習資料的<b>特徵</b>，依此預測或分類</td></tr>
+<tr><td>主要應用</td><td>內容創作（文本生成、圖像生成、語音合成）</td><td>分類問題（圖像分類、語音辨識、疾病預測）</td></tr>
+<tr><td>模型例子</td><td>GPT、VAE、GAN、Diffusion Models</td><td>SVM、決策樹、隨機森林、Logistic 迴歸</td></tr>
+<tr><td>輸出</td><td>新的資料點或內容（圖像、文字）</td><td>類別標籤或數值預測</td></tr>
+<tr><td>例子</td><td>ChatGPT（文本生成）、DALL·E（圖像生成）</td><td>ResNet（圖像分類）、HMM（語音辨識）</td></tr>
+</table>
+<table>
+<tr><th>生成類型</th><th>代表</th></tr>
+<tr><td>文本生成（Text Generation）</td><td>ChatGPT、Claude：對話、摘要、寫文章、翻譯</td></tr>
+<tr><td>圖像生成（Image Generation）</td><td>DALL·E、Midjourney、Stable Diffusion</td></tr>
+<tr><td>語音與音樂生成（Audio Generation）</td><td>ElevenLabs、MusicLM</td></tr>
+<tr><td>影片生成（Video Generation）</td><td>Runway、Sora</td></tr>
+<tr><td>多模態生成（Multimodal Generation）</td><td>Gemini、GPT-4V、CLIP</td></tr>
+</table>
+<div class="eg"><b>生活例子：美術老師 vs 評審</b>鑑別式 AI 像<b>評審</b>：看到一張圖，說「這是貓」。生成式 AI 像<b>畫家</b>：你說「畫一隻貓」，它畫出一張世界上原本沒有的貓。</div>
+<div class="sup"><b>補充：非學習指引內容，但考過——兩種路線怎麼選、怎麼比</b>
+<ul>
+<li>既要<b>預測</b>（顧客會不會流失）又要<b>生成虛擬樣本</b>做模擬測試：選生成模型，如 <b>VAE 或 GAN</b>。</li>
+<li>生成式路徑（先學語意結構再接分類器）和鑑別式路徑（BERT Classifier 直接學標籤）要公平比較「資料利用效率」，最能看出差別的實驗是<b>低資源情境</b>：把標註比例逐步降到 100%、50%、10% 比較 F1。</li>
+<li>鑑別式模型上線後，輸入資料分佈變了（資料漂移）：可用 <b>VAE 監控潛在空間分佈</b>來偵測輸入偏移。</li>
+</ul></div>
+<div class="key"><b>重點三句話</b><ol>
+<li>生成式 AI 學「資料分佈」來創造新內容；鑑別式 AI 學「特徵」來分類或預測。</li>
+<li>生成式代表：GPT、VAE、GAN、Diffusion；鑑別式代表：SVM、決策樹、隨機森林、Logistic 迴歸。</li>
+<li>AI 四階段：感知 → 生成式 → 代理式 → 物理 AI。</li>
+</ol></div>
+
+<h3 id="s3-2">3-2　技術演進五階段<button class="bm" data-id="s3-2">📌 存檔</button></h3>
+<figure class="fig"><svg viewBox="0 0 760 142" role="img" aria-label="生成式 AI 五個階段"><rect x="8" y="6" width="128" height="130" rx="12" class="b1"/><text x="72" y="44" font-size="30" text-anchor="middle" class="t">🌫️</text><text x="72" y="68" font-size="15" text-anchor="middle" class="t" font-weight="bold">VAE、RNN</text><text x="72" y="91" font-size="13" text-anchor="middle" class="mu">2013 起，畫得模模</text><text x="72" y="109.2" font-size="13" text-anchor="middle" class="mu">糊糊</text><line x1="139" y1="71" x2="150" y2="71" class="ln"/><path d="M159.0,71.0 L150.0,75.5 L150.0,66.5 Z" class="d0"/><rect x="162" y="6" width="128" height="130" rx="12" class="b3"/><text x="226" y="44" font-size="30" text-anchor="middle" class="t">🥊</text><text x="226" y="68" font-size="15" text-anchor="middle" class="t" font-weight="bold">GAN</text><text x="226" y="91" font-size="13" text-anchor="middle" class="mu">2014 起，兩個 AI</text><text x="226" y="109.2" font-size="13" text-anchor="middle" class="mu">互相比賽</text><line x1="293" y1="71" x2="304" y2="71" class="ln"/><path d="M313.0,71.0 L304.0,75.5 L304.0,66.5 Z" class="d0"/><rect x="316" y="6" width="128" height="130" rx="12" class="b2"/><text x="380" y="44" font-size="30" text-anchor="middle" class="t">👀</text><text x="380" y="68" font-size="15" text-anchor="middle" class="t" font-weight="bold">Transformer</text><text x="380" y="91" font-size="13" text-anchor="middle" class="mu">2017 起，會抓重點</text><line x1="447" y1="71" x2="458" y2="71" class="ln"/><path d="M467.0,71.0 L458.0,75.5 L458.0,66.5 Z" class="d0"/><rect x="470" y="6" width="128" height="130" rx="12" class="b4"/><text x="534" y="44" font-size="30" text-anchor="middle" class="t">🧽</text><text x="534" y="68" font-size="15" text-anchor="middle" class="t" font-weight="bold">擴散模型</text><text x="534" y="91" font-size="13" text-anchor="middle" class="mu">2020 起，把雜訊擦</text><text x="534" y="109.2" font-size="13" text-anchor="middle" class="mu">成圖</text><line x1="601" y1="71" x2="612" y2="71" class="ln"/><path d="M621.0,71.0 L612.0,75.5 L612.0,66.5 Z" class="d0"/><rect x="624" y="6" width="128" height="130" rx="12" class="b5"/><text x="688" y="44" font-size="30" text-anchor="middle" class="t">🤖</text><text x="688" y="68" font-size="15" text-anchor="middle" class="t" font-weight="bold">Agent 化</text><text x="688" y="91" font-size="13" text-anchor="middle" class="mu">2023 起，會用工具</text><text x="688" y="109.2" font-size="13" text-anchor="middle" class="mu">做事</text></svg><figcaption>圖 3-2　生成式 AI 五個階段</figcaption></figure>
+<table>
+<tr><th>階段</th><th>時間</th><th>核心技術</th><th>代表模型</th><th>特色／限制</th></tr>
+<tr><td>初期階段</td><td>2013–2015</td><td>編碼器-解碼器、VAE、RNN</td><td>VAE</td><td>畫得<b>模糊</b>，而且很難教會</td></tr>
+<tr><td>GAN 時代</td><td>2014–2020</td><td>對抗訓練</td><td>DCGAN、CycleGAN、StyleGAN</td><td><b>很像真的</b>，但訓練<b>不穩定</b>（模式崩潰：一直畫同一種）</td></tr>
+<tr><td>Transformer 崛起</td><td>2017 年起</td><td>自注意力機制</td><td>BERT、GPT 系列、T5</td><td>很會看前後文，後來長成大型語言模型（LLM）</td></tr>
+<tr><td>擴散與多模態</td><td>2020 年起</td><td>擴散模型、多模態對齊</td><td>Stable Diffusion、DALL·E、Flamingo、Gemini</td><td><b>高品質</b>、多模態整合</td></tr>
+<tr><td>巨型模型與 Agent 化</td><td>2023 年起</td><td>巨型參數、工具整合</td><td>GPT-4、Claude 2、Gemini 1.5</td><td>自主性、任務導向</td></tr>
+</table>
+<figure class="fig"><svg viewBox="0 0 760 290" role="img" aria-label="GAN 的對抗訓練與擴散模型的逐步去噪"><text x="20" y="24" font-size="15" class="t" font-weight="bold">GAN：兩個模型互相較勁</text><rect x="20" y="40" width="110" height="50" rx="8" class="b0"/><text x="75.0" y="70" font-size="14" text-anchor="middle" class="t">隨機噪聲</text><line x1="130" y1="65" x2="170" y2="65" class="ln"/><path d="M170,65 L161.9,61.1 L161.9,68.9 Z" class="d0"/><rect x="170" y="40" width="150" height="50" rx="8" class="b1"/><text x="245.0" y="61" font-size="14" text-anchor="middle" class="t" font-weight="bold">生成器 Generator</text><text x="245.0" y="79" font-size="12" text-anchor="middle" class="mu">做假資料騙過對方</text><line x1="320" y1="65" x2="360" y2="65" class="ln"/><path d="M360,65 L351.9,61.1 L351.9,68.9 Z" class="d0"/><text x="340.0" y="58.0" font-size="12" text-anchor="middle" class="mu">假資料</text><rect x="360" y="40" width="150" height="50" rx="8" class="b3"/><text x="435.0" y="61" font-size="14" text-anchor="middle" class="t" font-weight="bold">判別器 Discriminator</text><text x="435.0" y="79" font-size="12" text-anchor="middle" class="mu">分辨真的還是假的</text><line x1="510" y1="65" x2="550" y2="65" class="ln"/><path d="M550,65 L541.9,61.1 L541.9,68.9 Z" class="d0"/><rect x="550" y="40" width="110" height="50" rx="8" class="b0"/><text x="605.0" y="70" font-size="14" text-anchor="middle" class="t">真／假？</text><rect x="360" y="112" width="150" height="34" rx="8" class="b2"/><text x="435.0" y="134" font-size="14" text-anchor="middle" class="t">真實資料</text><line x1="435" y1="112" x2="435" y2="92" class="ln"/><path d="M435,92 L431.1,100.1 L438.9,100.1 Z" class="d0"/><text x="605" y="112" font-size="12" text-anchor="middle" class="mu">判斷結果回饋給兩邊，</text><text x="605" y="130" font-size="12" text-anchor="middle" class="mu">生成器與判別器一起進步</text><line x1="20" y1="165" x2="740" y2="165" class="ln1 dash"/><text x="20" y="192" font-size="15" class="t" font-weight="bold">擴散模型：從一團雜訊一步步去噪</text><rect x="20" y="206" width="130" height="44" rx="8" class="b0"/><text x="85.0" y="233" font-size="14" text-anchor="middle" class="t">純雜訊</text><line x1="150" y1="228" x2="200" y2="228" class="ln"/><path d="M200,228 L191.9,224.1 L191.9,231.9 Z" class="d0"/><text x="175.0" y="221.0" font-size="12" text-anchor="middle" class="mu">去噪</text><rect x="200" y="206" width="130" height="44" rx="8" class="b4"/><text x="265.0" y="233" font-size="14" text-anchor="middle" class="t">有點輪廓</text><line x1="330" y1="228" x2="380" y2="228" class="ln"/><path d="M380,228 L371.9,224.1 L371.9,231.9 Z" class="d0"/><text x="355.0" y="221.0" font-size="12" text-anchor="middle" class="mu">去噪</text><rect x="380" y="206" width="130" height="44" rx="8" class="b4"/><text x="445.0" y="233" font-size="14" text-anchor="middle" class="t">更清楚</text><line x1="510" y1="228" x2="560" y2="228" class="ln"/><path d="M560,228 L551.9,224.1 L551.9,231.9 Z" class="d0"/><text x="535.0" y="221.0" font-size="12" text-anchor="middle" class="mu">去噪</text><rect x="560" y="206" width="130" height="44" rx="8" class="b2"/><text x="625.0" y="233" font-size="14" text-anchor="middle" class="t">成品影像</text><text x="380" y="276" font-size="13" text-anchor="middle" class="mu">步數太少 → 去噪不完全 → 顆粒、模糊；增加取樣步數可還原更多細節</text></svg><figcaption>圖 3-3　GAN 與擴散模型的生成方式（示意圖）</figcaption></figure>
+<ul>
+<li><b>VAE（Variational Autoencoder，變分自編碼器）</b>：先把圖<b>壓縮成幾個重點</b>（<b>潛在分佈 Latent Distribution</b>），再從重點把圖畫回來；最有名的練習是畫手寫數字（MNIST）。</li>
+<li><b>GAN（Generative Adversarial Network）</b>：2014 年 Ian Goodfellow 提出。<b>生成器（Generator）</b>負責造假，<b>判別器（Discriminator）</b>負責抓假，兩邊一直比賽，直到真假分不出來。三個有名的成員：DCGAN 加上了擅長看圖的卷積層；CycleGAN 會換風格（把馬變成斑馬）；StyleGAN 會畫出超像真人的臉。</li>
+<li><b>Transformer</b>：2017 年 Google 提出，靠<b>自注意力（Self-Attention）</b>一次看完整句話，記得遠處的詞，也算得快。BERT＝雙向理解、GPT＝自迴歸生成、T5＝文本到文本。</li>
+<li><b>擴散模型（Diffusion Models）</b>：從一片雜訊開始，<b>一步一步擦乾淨（去噪 Denoising）</b>，圖就慢慢出現，如 DDPM、Stable Diffusion；多模態模型靠<b>跨模態對齊</b>（如 CLIP 的圖文對應）。</li>
+<li><b>巨型模型與 Agent 化</b>：模型學會聽指令做事（Instruction Tuning），還會用工具：叫別的程式幫忙（API）、先查資料再回答（<b>RAG</b>）、記住之前聊過什麼。目標是變成「自己會規劃、自己會動手的助理（自主代理人，Autonomous Agent）」。</li>
+</ul>
+<div class="eg"><b>生活例子：GAN 像「做假鈔的人」和「警察」</b>做假鈔的人（生成器）一直練習做得更像，警察（判別器）一直練習看得更準。兩個人互相逼對方進步，最後假鈔像到分不出來。擴散模型則像「把一張被噴滿雜訊的照片，一步一步擦乾淨」。</div>
+<figure class="fig"><svg viewBox="0 0 760 162" role="img" aria-label="GAN 的練習方式：騙子和警察一起進步"><rect x="8" y="6" width="166.5" height="150" rx="12" class="b1"/><text x="91.25" y="44" font-size="30" text-anchor="middle" class="t">🖌️</text><text x="91.25" y="68" font-size="15" text-anchor="middle" class="t" font-weight="bold">生成器 Generator</text><text x="91.25" y="111" font-size="13" text-anchor="middle" class="mu">畫一張假的</text><line x1="177.5" y1="81" x2="188.5" y2="81" class="ln"/><path d="M197.5,81.0 L188.5,85.5 L188.5,76.5 Z" class="d0"/><rect x="200.5" y="6" width="166.5" height="150" rx="12" class="b3"/><text x="283.75" y="44" font-size="30" text-anchor="middle" class="t">🕵️</text><text x="283.75" y="68" font-size="15" text-anchor="middle" class="t" font-weight="bold">判別器 </text><text x="283.75" y="87.5" font-size="15" text-anchor="middle" class="t" font-weight="bold">Discriminator</text><text x="283.75" y="111" font-size="13" text-anchor="middle" class="mu">猜：真的還是假的？</text><line x1="370" y1="81" x2="381" y2="81" class="ln"/><path d="M390.0,81.0 L381.0,85.5 L381.0,76.5 Z" class="d0"/><rect x="393" y="6" width="166.5" height="150" rx="12" class="b2"/><text x="476.25" y="44" font-size="30" text-anchor="middle" class="t">📣</text><text x="476.25" y="68" font-size="15" text-anchor="middle" class="t" font-weight="bold">告訴兩邊結果</text><text x="476.25" y="111" font-size="13" text-anchor="middle" class="mu">被抓到，畫得更像；被騙</text><text x="476.25" y="129.2" font-size="13" text-anchor="middle" class="mu">到，看得更準</text><line x1="562.5" y1="81" x2="573.5" y2="81" class="ln"/><path d="M582.5,81.0 L573.5,85.5 L573.5,76.5 Z" class="d0"/><rect x="585.5" y="6" width="166.5" height="150" rx="12" class="b4"/><text x="668.75" y="44" font-size="30" text-anchor="middle" class="t">🔁</text><text x="668.75" y="68" font-size="15" text-anchor="middle" class="t" font-weight="bold">再來一次</text><text x="668.75" y="111" font-size="13" text-anchor="middle" class="mu">練很多次，假的像到分不</text><text x="668.75" y="129.2" font-size="13" text-anchor="middle" class="mu">出來</text></svg><figcaption>圖 3-4　GAN 的練習方式：騙子和警察一起進步</figcaption></figure>
+<div class="sup"><b>補充：非學習指引內容，但考過</b>
+<table>
+<tr><th>考點</th><th>要記的事</th></tr>
+<tr><td>模式崩潰（Mode Collapse）怎麼解</td><td>GAN 只會生成少數幾種樣子時，最常見的解法是改用 <b>Wasserstein 距離（WGAN 損失）</b>取代原始 GAN 損失，讓生成器仍拿得到有意義的梯度</td></tr>
+<tr><td>Stable Diffusion 圖片有顆粒、模糊</td><td>只能在生成階段調整時：<b>增加取樣步數、選高品質取樣器</b>，讓去噪更完整</td></tr>
+</table></div>
+<div class="mix"><b>容易搞混</b><table>
+<tr><th>A</th><th>B</th><th>怎麼分</th></tr>
+<tr><td>VAE</td><td>GAN</td><td>VAE 靠<b>機率／潛在分佈</b>，結果偏模糊但訓練穩；GAN 靠<b>對抗訓練</b>，結果寫實但訓練不穩（模式崩潰）</td></tr>
+<tr><td>GAN</td><td>擴散模型</td><td>GAN 一次生成、靠生成器與判別器對抗；擴散模型<b>逐步去噪</b>，穩定且品質高，是 2020 年後影像生成主流</td></tr>
+<tr><td>DCGAN</td><td>CycleGAN／StyleGAN</td><td>DCGAN＝深度卷積 GAN；CycleGAN＝<b>風格轉換</b>（油畫↔照片）；StyleGAN＝<b>高品質人臉</b></td></tr>
+</table></div>
+<div class="key"><b>重點三句話</b><ol>
+<li>五階段：VAE／RNN 初期 → GAN → Transformer → 擴散與多模態 → 巨型模型與 Agent 化。</li>
+<li>GAN＝生成器 vs 判別器；缺點是訓練不穩定、會模式崩潰。</li>
+<li>擴散模型靠逐步去噪，品質高且穩定；Agent 化靠工具整合（API、RAG、記憶）。</li>
+</ol></div>
+
+<h3 id="s3-3">3-3　文本生成：工具、應用與評估指標<button class="bm" data-id="s3-3">📌 存檔</button></h3>
+<figure class="fig"><svg viewBox="0 0 760 182" role="img" aria-label="語言模型每次都在猜下一個字：「今天天氣很＿＿」（示意）"><text x="27" y="27" font-size="15" text-anchor="end" class="t">好</text><rect x="35" y="8" width="615" height="26" rx="4" class="b1"/><text x="658" y="27" font-size="15" text-anchor="start" class="t" font-weight="bold">60%</text><text x="27" y="65" font-size="15" text-anchor="end" class="t">熱</text><rect x="35" y="46" width="256.25" height="26" rx="4" class="b3"/><text x="299.25" y="65" font-size="15" text-anchor="start" class="t" font-weight="bold">25%</text><text x="27" y="103" font-size="15" text-anchor="end" class="t">冷</text><rect x="35" y="84" width="123" height="26" rx="4" class="b2"/><text x="166" y="103" font-size="15" text-anchor="start" class="t" font-weight="bold">12%</text><text x="27" y="141" font-size="15" text-anchor="end" class="t">香</text><rect x="35" y="122" width="30.75" height="26" rx="4" class="b4"/><text x="73.75" y="141" font-size="15" text-anchor="start" class="t" font-weight="bold">3%</text><text x="380" y="174" font-size="13.5" text-anchor="middle" class="mu">挑一個接上去，再猜下一個，就寫成一篇文章</text></svg><figcaption>圖 3-5　語言模型每次都在猜下一個字：「今天天氣很＿＿」（示意）</figcaption></figure>
+<p>文本生成是生成式 AI 最早突破、目前最成熟的領域：依使用者的<b>提示（Prompt）</b>產生通順、合理的文字。</p>
+<table>
+<tr><th>工具／模型</th><th>開發者</th><th>特色</th></tr>
+<tr><td>GPT 系列</td><td>OpenAI</td><td>從 GPT-2 起展現強大生成能力；GPT-3、GPT-4 支援對話、摘要、翻譯、程式碼生成</td></tr>
+<tr><td>ChatGPT</td><td>OpenAI</td><td>最廣為人知的對話式 AI 應用，基於 GPT 架構</td></tr>
+<tr><td>Claude</td><td>Anthropic</td><td>最有名的是<b>安全</b>和<b>一次能讀很長的文章</b>；很重視讓 AI 的行為符合人類認為對的事（對齊）</td></tr>
+<tr><td>Gemini</td><td>Google DeepMind</td><td>整合語言、圖像與工具調用，具<b>跨模態</b>生成特性</td></tr>
+<tr><td>開源模型</td><td>LLaMA（Meta AI）、Mistral、Command-R（Cohere）</td><td>高效能、靈活，適合社群研究與<b>企業內部部署</b></td></tr>
+</table>
+<p>應用情境：自動化客服、電子郵件撰寫、法律／醫療文書草擬、程式碼補全（如 GitHub Copilot）、教學內容生成。</p>
+<p>主要挑戰：一是會不會<b>亂編</b>（幻覺 Hallucination）、前後說法<b>有沒有打架</b>；二是文章一長，會不會寫到後面忘了前面。</p>
+<table>
+<tr><th>指標</th><th>在量什麼</th><th>優點</th><th>缺點</th><th>常用於</th></tr>
+<tr><td>BLEU</td><td>你寫的字和標準答案<b>重複多少（n-gram 重疊）</b>；寫太短會被扣分（<b>簡短懲罰 Brevity Penalty</b>）；0～1，愈高愈像</td><td>自動化、計算快</td><td>忽略語意與流暢性</td><td><b>機器翻譯</b>、文本生成</td></tr>
+<tr><td>ROUGE</td><td>摘要資訊的<b>召回率（Recall）</b>；變體 ROUGE-N（n-gram）、ROUGE-L（最長公共子序列 LCS）、ROUGE-S（跳躍詞對）</td><td>關注關鍵內容有沒有涵蓋</td><td>無法衡量創新性</td><td><b>自動摘要</b>、問答</td></tr>
+<tr><td>人工評估</td><td>流暢性（Fluency）與準確性（Accuracy），常用 1–5 分或排序</td><td>能捕捉語意與語用</td><td>主觀性強、成本高</td><td>對話、創意寫作</td></tr>
+</table>
+<div class="eg"><b>生活例子：改作文</b>BLEU 像「對答案」：看你寫的字和標準答案<b>重複多少</b>，適合翻譯。ROUGE 像檢查「重點有沒有<b>都寫到</b>」，適合摘要。人工評估就是老師親自讀，最準但最花時間。</div>
+<figure class="fig"><svg viewBox="0 0 760 250" role="img" aria-label="BLEU 和 ROUGE：兩種改作文的方法"><text x="14" y="24" font-size="16" text-anchor="start" class="t" font-weight="bold">BLEU：你寫的字，有多少出現在標準答案裡？（適合翻譯）</text><text x="70" y="62" font-size="15" text-anchor="middle" class="t">標準答案</text><text x="70" y="100" font-size="15" text-anchor="middle" class="t">你的翻譯</text><rect x="140" y="40" width="88" height="34" rx="8" class="b0"/><text x="184" y="63" font-size="16" text-anchor="middle" class="t">我</text><rect x="236" y="40" width="88" height="34" rx="8" class="b0"/><text x="280" y="63" font-size="16" text-anchor="middle" class="t">喜歡</text><rect x="332" y="40" width="88" height="34" rx="8" class="b0"/><text x="376" y="63" font-size="16" text-anchor="middle" class="t">吃</text><rect x="428" y="40" width="88" height="34" rx="8" class="b0"/><text x="472" y="63" font-size="16" text-anchor="middle" class="t">蘋果</text><rect x="140" y="78" width="88" height="34" rx="8" class="b2"/><text x="184" y="101" font-size="16" text-anchor="middle" class="t">我</text><rect x="236" y="78" width="88" height="34" rx="8" class="b5"/><text x="280" y="101" font-size="16" text-anchor="middle" class="t">愛</text><rect x="332" y="78" width="88" height="34" rx="8" class="b2"/><text x="376" y="101" font-size="16" text-anchor="middle" class="t">吃</text><rect x="428" y="78" width="88" height="34" rx="8" class="b2"/><text x="472" y="101" font-size="16" text-anchor="middle" class="t">蘋果</text><text x="652" y="64" font-size="14.5" text-anchor="middle" class="t">4 個字對 3 個。「愛」意思</text><text x="652" y="84.3" font-size="14.5" text-anchor="middle" class="t">對，但字不同，所以被扣分。</text><line x1="14" y1="128" x2="746" y2="128" class="ln1 dash"/><text x="14" y="156" font-size="16" text-anchor="start" class="t" font-weight="bold">ROUGE：標準答案的重點，你寫到幾個？（適合摘要）</text><rect x="14" y="172" width="120" height="40" rx="8" class="b2"/><text x="74" y="197" font-size="15" text-anchor="middle" class="t">誰得獎 ✔</text><rect x="144" y="172" width="120" height="40" rx="8" class="b2"/><text x="204" y="197" font-size="15" text-anchor="middle" class="t">什麼獎 ✔</text><rect x="274" y="172" width="120" height="40" rx="8" class="b5"/><text x="334" y="197" font-size="15" text-anchor="middle" class="t">在哪裡 ✘</text><rect x="404" y="172" width="120" height="40" rx="8" class="b2"/><text x="464" y="197" font-size="15" text-anchor="middle" class="t">什麼時候 ✔</text><text x="545" y="197" font-size="15" text-anchor="start" class="t">4 個重點寫到 3 個</text><text x="380" y="240" font-size="13.5" text-anchor="middle" class="mu">（示意：真正的算法是比對連續的字，也就是 n-gram）</text></svg><figcaption>圖 3-6　BLEU 和 ROUGE：兩種改作文的方法</figcaption></figure>
+<div class="mix"><b>容易搞混</b><table>
+<tr><th>A</th><th>B</th><th>怎麼分</th></tr>
+<tr><td>BLEU</td><td>ROUGE</td><td>BLEU 偏<b>精確</b>（n-gram 重疊＋簡短懲罰）→ <b>翻譯</b>；ROUGE 偏<b>召回</b>（重點有沒有涵蓋）→ <b>摘要</b></td></tr>
+<tr><td>ROUGE-N</td><td>ROUGE-L</td><td>N 看 n-gram 重疊；L 看<b>最長公共子序列</b></td></tr>
+</table></div>
+<div class="key"><b>重點三句話</b><ol>
+<li>Claude 強調安全與長上下文；Gemini 強調跨模態；LLaMA、Mistral 是開源，適合企業內部部署。</li>
+<li>BLEU 用於翻譯（n-gram 重疊）、ROUGE 用於摘要（召回率）、人工評估最準但成本高。</li>
+<li>文本生成最大的挑戰是幻覺與長文連貫性。</li>
+</ol></div>
+
+<h3 id="s3-4">3-4　補充：把 LLM 變成自家助理——微調、RAG、Agent<button class="bm" data-id="s3-4">📌 存檔</button></h3>
+<p>要讓 ChatGPT 這種大模型（LLM）懂你家的事，不一定要重新訓練。有四種做法：</p>
+<figure class="fig"><svg viewBox="0 0 760 148" role="img" aria-label="四種教 LLM 新本領的方法"><rect x="10" y="6" width="174.5" height="136" rx="12" class="b1"/><text x="97.25" y="50" font-size="34" text-anchor="middle" class="t">📖</text><text x="97.25" y="76" font-size="16" text-anchor="middle" class="t" font-weight="bold">傳統微調</text><text x="97.25" y="101" font-size="14" text-anchor="middle" class="t">整本課本重寫。花錢，還</text><text x="97.25" y="120.6" font-size="14" text-anchor="middle" class="t">可能忘了舊的</text><rect x="198.5" y="6" width="174.5" height="136" rx="12" class="b3"/><text x="285.75" y="50" font-size="34" text-anchor="middle" class="t">📝</text><text x="285.75" y="76" font-size="16" text-anchor="middle" class="t" font-weight="bold">LoRA</text><text x="285.75" y="101" font-size="14" text-anchor="middle" class="t">課本不動，旁邊貼便利貼</text><rect x="387" y="6" width="174.5" height="136" rx="12" class="b2"/><text x="474.25" y="50" font-size="34" text-anchor="middle" class="t">🎫</text><text x="474.25" y="76" font-size="16" text-anchor="middle" class="t" font-weight="bold">提示微調</text><text x="474.25" y="101" font-size="14" text-anchor="middle" class="t">課本不動，考前給一張提</text><text x="474.25" y="120.6" font-size="14" text-anchor="middle" class="t">示卡</text><rect x="575.5" y="6" width="174.5" height="136" rx="12" class="b4"/><text x="662.75" y="50" font-size="34" text-anchor="middle" class="t">🔎</text><text x="662.75" y="76" font-size="16" text-anchor="middle" class="t" font-weight="bold">RAG</text><text x="662.75" y="101" font-size="14" text-anchor="middle" class="t">課本不動，考試時可以翻</text><text x="662.75" y="120.6" font-size="14" text-anchor="middle" class="t">書</text></svg><figcaption>圖 3-7　四種教 LLM 新本領的方法</figcaption></figure>
+<div class="sup"><b>補充：非學習指引內容，但考過</b>
+這一節學習指引講得很少，但近兩次考試考了不少，所以集中整理在這裡。</div>
+<table>
+<tr><th>做法</th><th>改了什麼</th><th>重點</th></tr>
+<tr><td>傳統微調（Fine-Tuning）</td><td><b>更新模型參數</b></td><td>把新知識寫進權重；成本高，可能發生<b>災難性遺忘（Catastrophic Forgetting）</b>——學了新的、忘了舊的</td></tr>
+<tr><td>LoRA（Low-Rank Adaptation）</td><td><b>原本的大腦不動</b>（凍結原始權重），只在旁邊加上小小的「低秩」矩陣來練習</td><td>可訓練參數量與 GPU 記憶體需求大幅下降；因為只動一小部分，也能<b>緩解災難性遺忘</b></td></tr>
+<tr><td>提示微調（Prompt Tuning）</td><td>模型不動，只在輸入端加一段可學習的<b>軟提示（Soft Prompt）</b></td><td>靠<b>調整輸入表示</b>來影響模型行為，不更新模型參數</td></tr>
+<tr><td>RAG（檢索增強生成）</td><td>模型不動，回答前先去資料庫<b>檢索</b>相關內容</td><td>減少知識過時與幻覺</td></tr>
+</table>
+<ul>
+<li><b>RAG 檢索階段最難的事</b>：向量檢索找的是「語意相似」，但<b>相似不等於切題</b>；要避免取回「看起來像、其實答非所問」的段落。</li>
+<li><b>RAG 省 token 成本</b>：成本集中在輸入端時，把每次都重複的 System Prompt 改用 <b>Prompt Caching（靜態前綴重用）</b>，並把很長的對話歷史做<b>摘要壓縮</b>。</li>
+<li><b>ReAct Agent</b>：流程是「想（Thought）→ 做（Action，呼叫工具）→ 看結果」。如果 System Prompt 沒要求「即時性問題要先用搜尋工具查證」，Agent 會直接憑舊知識回答而產生<b>幻覺</b>。</li>
+<li><b>多代理人（Multi-Agent）</b>：Orchestrator 分派任務給多個 Worker。要可靠，Orchestrator 必須<b>能評估結果</b>，不合格就<b>重試或改派</b>，並記錄失敗原因。</li>
+</ul>
+<figure class="fig"><svg viewBox="0 0 760 142" role="img" aria-label="ReAct Agent 回答問題的步驟"><rect x="8" y="6" width="128" height="130" rx="12" class="b1"/><text x="72" y="44" font-size="30" text-anchor="middle" class="t">💭</text><text x="72" y="68" font-size="15" text-anchor="middle" class="t" font-weight="bold">想 Thought</text><text x="72" y="91" font-size="13" text-anchor="middle" class="mu">「今天的天氣，我</text><text x="72" y="109.2" font-size="13" text-anchor="middle" class="mu">不知道」</text><line x1="139" y1="71" x2="150" y2="71" class="ln"/><path d="M159.0,71.0 L150.0,75.5 L150.0,66.5 Z" class="d0"/><rect x="162" y="6" width="128" height="130" rx="12" class="b3"/><text x="226" y="44" font-size="30" text-anchor="middle" class="t">🛠️</text><text x="226" y="68" font-size="15" text-anchor="middle" class="t" font-weight="bold">做 Action</text><text x="226" y="91" font-size="13" text-anchor="middle" class="mu">用工具上網查</text><line x1="293" y1="71" x2="304" y2="71" class="ln"/><path d="M313.0,71.0 L304.0,75.5 L304.0,66.5 Z" class="d0"/><rect x="316" y="6" width="128" height="130" rx="12" class="b2"/><text x="380" y="44" font-size="30" text-anchor="middle" class="t">👀</text><text x="380" y="68" font-size="15" text-anchor="middle" class="t" font-weight="bold">看結果</text><text x="380" y="91" font-size="13" text-anchor="middle" class="mu">查到：下午會下雨</text><line x1="447" y1="71" x2="458" y2="71" class="ln"/><path d="M467.0,71.0 L458.0,75.5 L458.0,66.5 Z" class="d0"/><rect x="470" y="6" width="128" height="130" rx="12" class="b4"/><text x="534" y="44" font-size="30" text-anchor="middle" class="t">🔁</text><text x="534" y="68" font-size="15" text-anchor="middle" class="t" font-weight="bold">夠了嗎？</text><text x="534" y="91" font-size="13" text-anchor="middle" class="mu">不夠就再想、再查</text><line x1="601" y1="71" x2="612" y2="71" class="ln"/><path d="M621.0,71.0 L612.0,75.5 L612.0,66.5 Z" class="d0"/><rect x="624" y="6" width="128" height="130" rx="12" class="b5"/><text x="688" y="44" font-size="30" text-anchor="middle" class="t">💬</text><text x="688" y="68" font-size="15" text-anchor="middle" class="t" font-weight="bold">回答</text><text x="688" y="91" font-size="13" text-anchor="middle" class="mu">「記得帶傘！」</text></svg><figcaption>圖 3-8　ReAct Agent 回答問題的步驟</figcaption></figure>
+<div class="eg"><b>生活例子</b>傳統微調像<b>把整本課本重寫</b>；LoRA 像在課本旁邊<b>貼便利貼</b>，課本原文不動；Prompt Tuning 像每次考試前先<b>給一張提示卡</b>；RAG 像<b>開書考</b>，先翻書再作答。</div>
+<div class="mix"><b>容易搞混</b><table>
+<tr><th>A</th><th>B</th><th>怎麼分</th></tr>
+<tr><td>Fine-Tuning</td><td>Prompt Tuning</td><td>前者<b>改模型參數</b>；後者模型凍結，只學<b>輸入端的軟提示</b></td></tr>
+<tr><td>LoRA</td><td>RAG</td><td>LoRA 是<b>訓練</b>方法（加小矩陣微調）；RAG 是<b>推論時查資料</b>，完全不訓練</td></tr>
+</table></div>
+<div class="sup"><b>補充：非學習指引內容，但考過——KV 快取與 GQA</b>
+LLM 回答時，要把前面讀過的內容存成 <b>KV 快取</b>（Key/Value Cache）。文件越長、同時使用的人越多，就越吃顯示記憶體。<b>分組查詢注意力</b>（Grouped-Query Attention, GQA）讓好幾個查詢頭共用一組 Key/Value，快取變小，同一張 GPU 就能服務更多人。</div>
+<div class="sup"><b>補充：非學習指引內容，但考過——DPO 偏好對齊</b>
+有些事很難寫出標準答案，但大家很容易說出「哪一個比較好」。<b>DPO</b>（Direct Preference Optimization）就是拿「A 比 B 好」這種比較資料來訓練模型，讓回答更符合人的偏好。要小心：如果被選中的回答總是比較長，模型會學成「越長越好」。</div>
+<div class="sup"><b>補充：非學習指引內容，但考過——Agent Skills 的資料夾怎麼放</b>
+<b>Agent Skills</b> 是一個資料夾：<b>SKILL.md</b> 放精簡的使用說明，name 用小寫加連字號（例如 analyzing-spreadsheets），description 用第三人稱寫「做什麼、什麼時候用」；大量參考資料放 <b>references/</b>，需要時才讀；要算得準的步驟寫成 <b>scripts/</b> 裡的程式，讓 Agent 執行後拿結果，不要讓它自己心算。</div>
+<div class="key"><b>重點三句話</b><ol>
+<li>LoRA＝凍結原權重＋訓練低秩小矩陣，省記憶體，也能減輕災難性遺忘。</li>
+<li>Prompt Tuning 不改模型參數，只學軟提示；傳統微調會更新參數。</li>
+<li>RAG 檢索要「相似又切題」；Agent 遇到即時性問題要先用工具查證再回答。</li>
+</ol></div>
+
+<h3 id="s3-5">3-5　圖像生成：模型、工具與應用<button class="bm" data-id="s3-5">📌 存檔</button></h3>
+<figure class="fig"><svg viewBox="0 0 760 196" role="img" aria-label="ControlNet：可以指定姿勢和構圖"><circle cx="90" cy="48" r="15" class="b3"/><line x1="90" y1="63" x2="90" y2="115" class="s3"/><line x1="90" y1="78" x2="50" y2="50" class="s3"/><line x1="90" y1="78" x2="130" y2="50" class="s3"/><line x1="90" y1="115" x2="62" y2="160" class="s3"/><line x1="90" y1="115" x2="118" y2="160" class="s3"/><text x="90" y="186" font-size="15" text-anchor="middle" class="t">① 給一張姿勢圖</text><text x="185" y="104" font-size="26" text-anchor="middle" class="t">＋</text><rect x="215" y="66" width="190" height="66" rx="12" class="b1"/><text x="310" y="94" font-size="15" text-anchor="middle" class="t">「穿太空衣的人，在月球</text><text x="310" y="115" font-size="15" text-anchor="middle" class="t">上」</text><text x="310" y="186" font-size="15" text-anchor="middle" class="t">② 再給一句話</text><line x1="415" y1="100" x2="456" y2="100" class="ln"/><path d="M465.0,100.0 L456.0,104.5 L456.0,95.5 Z" class="d0"/><rect x="480" y="14" width="264" height="150" rx="12" class="b4"/><text x="612" y="108" font-size="84" text-anchor="middle" class="t">🧑‍🚀</text><text x="612" y="186" font-size="15" text-anchor="middle" class="t">③ 姿勢照你的，內容照文字</text></svg><figcaption>圖 3-9　ControlNet：可以指定姿勢和構圖</figcaption></figure>
+<table>
+<tr><th>模型</th><th>例子</th><th>做法</th></tr>
+<tr><td>Diffusion Models（擴散模型）</td><td>Stable Diffusion、DALL·E 2、Imagen</td><td>「<b>逐步降噪</b>」生成圖像，自由度高、真實感強</td></tr>
+<tr><td>GAN</td><td>StyleGAN、BigGAN</td><td><b>對抗訓練</b>生成逼真人臉、風景、藝術風格圖</td></tr>
+<tr><td>ControlNet／InstructPix2Pix</td><td>—</td><td>可以<b>指定</b>人物擺什麼姿勢、照著線稿畫，或只重畫圖中的一小塊（遮罩）</td></tr>
+</table>
+<table>
+<tr><th>工具／平台</th><th>特色</th></tr>
+<tr><td>Midjourney</td><td>雲端服務，可透過 <b>Discord</b> 指令或官網操作；以<b>高美學風格</b>聞名</td></tr>
+<tr><td>Stable Diffusion WebUI</td><td><b>開源、可本地部署</b>，有圖形介面；支援 <b>LoRA</b> 微調與 <b>ControlNet</b> 邊緣控制，彈性最高</td></tr>
+<tr><td>Adobe Firefly</td><td>為設計師打造，整合進 <b>Photoshop、Illustrator</b></td></tr>
+<tr><td>Canva AI</td><td>內建於 Canva，降低創作門檻，<b>非專業者</b>也能用，適合輕量設計</td></tr>
+</table>
+<p>應用情境：品牌視覺設計、社群圖文素材、遊戲角色與場景、影片預視化（Pre-Visualization）、藝術風格模仿。</p>
+<div class="mix"><b>容易搞混</b><table>
+<tr><th>A</th><th>B</th><th>怎麼分</th></tr>
+<tr><td>Midjourney</td><td>Stable Diffusion WebUI</td><td>Midjourney 是<b>雲端商業服務</b>（Discord）；SD WebUI 是<b>開源、裝在自己電腦</b>，可用 LoRA、ControlNet 客製</td></tr>
+<tr><td>Adobe Firefly</td><td>Canva AI</td><td>Firefly 給<b>專業設計師</b>（接 Photoshop）；Canva AI 給<b>一般人</b>快速做圖</td></tr>
+<tr><td>ControlNet</td><td>LoRA</td><td>ControlNet 管「<b>構圖</b>」（姿態、邊緣）；LoRA 管「<b>風格或特定主題</b>」的微調</td></tr>
+</table></div>
+<div class="key"><b>重點三句話</b><ol>
+<li>圖像生成兩大模型：擴散模型（逐步降噪）與 GAN（對抗訓練）；ControlNet 用來控制構圖。</li>
+<li>Midjourney 走 Discord、美感強；Stable Diffusion WebUI 開源可本地部署、支援 LoRA 與 ControlNet。</li>
+<li>Adobe Firefly 整合 Photoshop／Illustrator；Canva AI 強調易用。</li>
+</ol></div>
+
+<h3 id="s3-6">3-6　語音合成（TTS）：模型、工具與指標<button class="bm" data-id="s3-6">📌 存檔</button></h3>
+<figure class="fig"><svg viewBox="0 0 760 176" role="img" aria-label="TTS 和語音辨識，方向剛好相反"><rect x="8" y="6" width="364" height="162" rx="12" class="b1"/><text x="190" y="36" font-size="17" text-anchor="middle" class="t" font-weight="bold">TTS 語音合成：AI 幫你唸</text><text x="88" y="104" font-size="46" text-anchor="middle" class="t">📄</text><text x="88" y="142" font-size="16" text-anchor="middle" class="t">文字</text><line x1="138" y1="92" x2="231" y2="92" class="ln"/><path d="M240.0,92.0 L231.0,96.5 L231.0,87.5 Z" class="d0"/><text x="292" y="104" font-size="46" text-anchor="middle" class="t">🔊</text><text x="292" y="142" font-size="16" text-anchor="middle" class="t">聲音</text><rect x="388" y="6" width="364" height="162" rx="12" class="b3"/><text x="570" y="36" font-size="17" text-anchor="middle" class="t" font-weight="bold">語音辨識（Whisper）：AI 幫你寫</text><text x="468" y="104" font-size="46" text-anchor="middle" class="t">🎤</text><text x="468" y="142" font-size="16" text-anchor="middle" class="t">聲音</text><line x1="518" y1="92" x2="611" y2="92" class="ln"/><path d="M620.0,92.0 L611.0,96.5 L611.0,87.5 Z" class="d0"/><text x="672" y="104" font-size="46" text-anchor="middle" class="t">📄</text><text x="672" y="142" font-size="16" text-anchor="middle" class="t">文字</text></svg><figcaption>圖 3-10　TTS 和語音辨識，方向剛好相反</figcaption></figure>
+<p>語音合成（Voice Synthesis，又稱文字轉語音 Text-to-Speech, TTS）把文字變成自然的語音，用在虛擬助理、有聲書、配音、教育與智慧設備。</p>
+<table>
+<tr><th>模型</th><th>做法</th><th>特徵</th></tr>
+<tr><td>Tacotron 2</td><td>先把文字變成聲音的「樂譜」（頻譜），再由 <b>WaveNet</b> 照樂譜發出聲音</td><td>語調、節奏自然</td></tr>
+<tr><td>FastSpeech 2</td><td>整句一起產生，不用一個音等一個音（<b>非自迴歸 Non-Autoregressive</b>）</td><td>生成<b>速度快</b>、音質穩定</td></tr>
+<tr><td>VITS</td><td>把 <b>VAE 與 GAN</b> 合起來，從文字直接變成聲音（端到端）</td><td>音質細膩、訓練效率高，適合多語者</td></tr>
+<tr><td>Whisper（OpenAI）</td><td>其實是<b>語音辨識</b>（Speech-to-Text）模型，常和 TTS 搭配（先辨識再合成）</td><td>跨模態支援</td></tr>
+</table>
+<table>
+<tr><th>平台</th><th>特色</th><th>應用</th></tr>
+<tr><td>ElevenLabs</td><td>會說很多種語言、<b>說話有感情</b>，還能調整聲音的感覺</td><td>遊戲配音、Podcast</td></tr>
+<tr><td>Microsoft Azure TTS</td><td>穩定、企業級擴展</td><td>商業客服系統、語音導航</td></tr>
+<tr><td>Google Cloud TTS</td><td>可擴展的 API、語音客製化</td><td>客服機器人、智慧助理</td></tr>
+<tr><td>Amazon Polly</td><td>多語言、多語者，適合大規模部署</td><td>虛擬語音助理、有聲書</td></tr>
+</table>
+<p><b>挑戰</b>：情感表達自然度、多語言適應性、<b>倫理風險</b>（語音複製 Clone 涉及隱私與偽造）。</p>
+<table>
+<tr><th>指標</th><th>意思</th></tr>
+<tr><td>MOS（Mean Opinion Score）</td><td><b>人</b>來聽，替自然度打 1–5 分後取平均</td></tr>
+<tr><td>WER（Word Error Rate）</td><td>語音內容的<b>字詞錯誤率</b>，量準確性</td></tr>
+<tr><td>生成延遲</td><td>從打完字到聽見聲音要等多久；等太久就不能拿來即時對話</td></tr>
+</table>
+<div class="mix"><b>容易搞混</b><table>
+<tr><th>A</th><th>B</th><th>怎麼分</th></tr>
+<tr><td>TTS（語音合成）</td><td>語音辨識（Speech-to-Text）</td><td>TTS 是<b>文字 → 聲音</b>；語音辨識是<b>聲音 → 文字</b>。Whisper 屬於後者</td></tr>
+<tr><td>Tacotron 2</td><td>FastSpeech 2</td><td>Tacotron 2 搭配 WaveNet、自然；FastSpeech 2 <b>非自迴歸</b>、快</td></tr>
+<tr><td>MOS</td><td>WER</td><td>MOS 是人打分看「<b>自然不自然</b>」；WER 是算「<b>錯了多少字</b>」</td></tr>
+</table></div>
+<div class="key"><b>重點三句話</b><ol>
+<li>TTS＝文字轉語音；Whisper 是語音辨識，方向相反。</li>
+<li>FastSpeech 2 非自迴歸所以快；VITS 結合 VAE 與 GAN、端到端。</li>
+<li>語音評估看 MOS（自然度）、WER（錯誤率）、生成延遲。</li>
+</ol></div>
+
+<h3 id="s3-7">3-7　生成式 AI 的風險與發展趨勢<button class="bm" data-id="s3-7">📌 存檔</button></h3>
+<figure class="fig"><svg viewBox="0 0 760 148" role="img" aria-label="生成式 AI 的五個危險"><rect x="10" y="6" width="136.8" height="136" rx="12" class="b1"/><text x="78.4" y="50" font-size="34" text-anchor="middle" class="t">📰</text><text x="78.4" y="76" font-size="16" text-anchor="middle" class="t" font-weight="bold">假消息</text><text x="78.4" y="101" font-size="14" text-anchor="middle" class="t">編得像真的一樣</text><rect x="160.8" y="6" width="136.8" height="136" rx="12" class="b3"/><text x="229.2" y="50" font-size="34" text-anchor="middle" class="t">©️</text><text x="229.2" y="76" font-size="16" text-anchor="middle" class="t" font-weight="bold">侵權</text><text x="229.2" y="101" font-size="14" text-anchor="middle" class="t">拿別人的作品來學</text><rect x="311.6" y="6" width="136.8" height="136" rx="12" class="b2"/><text x="380" y="50" font-size="34" text-anchor="middle" class="t">⚖️</text><text x="380" y="76" font-size="16" text-anchor="middle" class="t" font-weight="bold">偏心</text><text x="380" y="101" font-size="14" text-anchor="middle" class="t">資料偏心，答案也</text><text x="380" y="120.6" font-size="14" text-anchor="middle" class="t">偏心</text><rect x="462.4" y="6" width="136.8" height="136" rx="12" class="b4"/><text x="530.8" y="50" font-size="34" text-anchor="middle" class="t">🎭</text><text x="530.8" y="76" font-size="16" text-anchor="middle" class="t" font-weight="bold">深偽</text><text x="530.8" y="101" font-size="14" text-anchor="middle" class="t">假的臉、假的聲音</text><rect x="613.2" y="6" width="136.8" height="136" rx="12" class="b5"/><text x="681.6" y="50" font-size="34" text-anchor="middle" class="t">🎲</text><text x="681.6" y="76" font-size="16" text-anchor="middle" class="t" font-weight="bold">不受控</text><text x="681.6" y="101" font-size="14" text-anchor="middle" class="t">每次答的都不一樣</text></svg><figcaption>圖 3-11　生成式 AI 的五個危險</figcaption></figure>
+<table>
+<tr><th>風險</th><th>說明</th></tr>
+<tr><td>內容真偽與資訊可信度</td><td>假新聞、改造的人物影像、合成語音，可能誤導社會，影響選舉、金融與個人名譽</td></tr>
+<tr><td>智慧財產權與授權爭議</td><td>訓練資料可能含受著作權保護的內容，未經授權使用會有糾紛</td></tr>
+<tr><td>偏見放大與倫理風險</td><td>訓練資料有性別、種族、文化偏見時，模型會延續甚至強化</td></tr>
+<tr><td>深偽（Deepfake）技術濫用</td><td>圖像生成＋語音合成做出的假影片，成為詐騙與假訊息工具</td></tr>
+<tr><td>可控性與輸出不確定性</td><td>每次結果都不太一樣；提示沒說清楚，就可能答非所問，或說出不該說的話</td></tr>
+</table>
+<table>
+<tr><th>趨勢</th><th>說明</th></tr>
+<tr><td>多模態生成的崛起</td><td>整合語音、圖像、影片、3D 場景</td></tr>
+<tr><td>可控生成與提示工程深化</td><td>可調語氣、風格、長度、格式；提示工程成為關鍵技能</td></tr>
+<tr><td>小型化與邊緣部署</td><td>可在手機、個人電腦、IoT 設備<b>地端執行</b>，兼顧運算資源與資料隱私</td></tr>
+<tr><td>模型對齊與安全防護</td><td>重視<b>對齊性（Alignment）</b>與防濫用：<b>RLHF</b>（人類回饋強化學習）、<b>紅隊測試（Red Teaming）</b></td></tr>
+<tr><td>法規與全球治理</td><td>歐盟 AI 法案（EU AI Act）、美國 AI 政策框架、國際技術標準</td></tr>
+</table>
+<div class="sup"><b>補充：非學習指引內容，但考過——怎麼預防著作權侵權</b>
+生成內容被質疑侵權時，最能<b>預防</b>的做法是從源頭下手：<b>建立訓練資料篩選與授權驗證機制，排除未授權或高風險資料來源</b>。輸出端的比對或加註只能事後發現。</div>
+<div class="mix"><b>容易搞混</b><table>
+<tr><th>A</th><th>B</th><th>怎麼分</th></tr>
+<tr><td>幻覺（Hallucination）</td><td>深偽（Deepfake）</td><td>幻覺是模型<b>自己無意間</b>講錯；深偽是<b>人故意</b>用生成技術造假</td></tr>
+<tr><td>RLHF</td><td>紅隊測試</td><td>RLHF 是用人類回饋<b>訓練</b>模型更守規矩；紅隊測試是找人<b>故意攻擊</b>模型來找漏洞</td></tr>
+</table></div>
+<div class="key"><b>重點三句話</b><ol>
+<li>五大風險：內容真偽、智慧財產權、偏見放大、深偽濫用、可控性不足。</li>
+<li>五大趨勢：多模態、可控生成、小型化與邊緣部署、對齊與安全（RLHF、紅隊測試）、法規治理（EU AI Act）。</li>
+<li>著作權風險要從訓練資料的授權驗證做起。</li>
+</ol></div>
+
+<div class="qs"><h3 id="c3q">第 3 章 考古題練習<button class="bm" data-id="c3q">📌 存檔</button></h3><div class="q"><div class="meta">第 1 題｜出處：iPAS 官方公告試題 114年第二梯次 第 43 題（I-114-2-L21-Q43）</div><div style="white-space:pre-wrap">某金融科技公司欲導入 AI 模型協助客服郵件自動分類（投訴、詢問、表揚） 。團隊同時考慮兩種模型設計：方案 A（生成式路徑） ：採用VAE 建構潛在語意空間，再結合下游分類器進行標籤預測；方案 B（鑑別式路徑） ：採用BERT Classifier 直接根據輸入文本進行監督式分類。現有標註資料約 2,000 筆，資料分佈均勻但擴充成本高。若團隊希望公平比較兩種模型的資料利用效率與泛化能力，下列哪一種實驗設計最能突顯兩者的本質差異？</div><ol><li>在完整資料集上分別訓練兩者，並比較其分類準確率（Accuracy）與推論時間</li><li>在低資源情境（Low-resource Setting）下，逐步減少標註比例（100%、50%、10%） ，比較其F1-score</li><li>使用 GAN 自動生成文本樣本補足資料，觀察兩模型在資料增強後的精確率（Precision）差異</li><li>在相同訓練資料上固定輸入維度，僅調整模型參數量，比較其對過擬合的敏感度</li></ol><details><summary>看答案與解析</summary><div class="ans"><b>答案：（B）在低資源情境（Low-resource Setting）下，逐步減少標註比例（100%、50%、10%） ，比較其F1-score</b><br><b>核心觀念：</b>生成式路徑先學語意結構再接分類器，理論上能借助未標註資料；鑑別式路徑直接以標籤學決策邊界。兩者的差異在標註稀缺時最明顯，因此以不同標註比例做低資源實驗最能突顯本質差別。<br><b>本題判斷：</b>題目要比較的是「資料利用效率與泛化能力」，且標註擴充成本高。</div></details></div><div class="q"><div class="meta">第 2 題｜出處：iPAS 官方公告試題 114年第二梯次 第 44 題（I-114-2-L21-Q44）</div><div style="white-space:pre-wrap">某電信公司希望建立一個模型來預測顧客是否即將流失，並進一步模擬不同促銷或服務策略下顧客的行為變化，以生成多樣化的虛擬樣本資料進行 A/B 測試與行銷策略評估。若要同時兼顧預測與資料生成的需求，最適合採用下列哪一種方法？</div><ol><li>使用傳統隨機森林（Random Forest）</li><li>使用邏輯迴歸（Logistic Regression）模型</li><li>使用變分自編碼器（Variational Autoencoder, VAE）或生成對抗網路（Generative Adversarial Network, GAN）</li><li>使用強化學習代理（Reinforcement Learning Agent）</li></ol><details><summary>看答案與解析</summary><div class="ans"><b>答案：（C）使用變分自編碼器（Variational Autoencoder, VAE）或生成對抗網路（Generative Adversarial Network, GAN）</b><br><b>核心觀念：</b>題目同時要「預測流失」與「生成多樣化的虛擬樣本」。生成模型學到資料的分布後，既可用其潛在表示支援預測，也能取樣產生新的虛擬顧客資料供模擬使用。<br><b>本題判斷：</b>兩項需求中，第二項要求產生新樣本，這一點只有生成模型做得到。</div></details></div><div class="q"><div class="meta">第 3 題｜出處：iPAS 官方公告試題 114年第二梯次 第 42 題（I-114-2-L21-Q42）</div><div style="white-space:pre-wrap">若部署一個深度學習模型至金融風控系統，該模型採用鑑別式架構（如 Transformer Classifier） 。然而上線後，模型對新樣本的分類錯誤率顯著上升，經檢查發現，輸入資料分佈已與原訓練集明顯不同。針對此情形，下列哪一種應對策略最為適合？</div><ol><li>改用生成對抗網路（GAN）生成新樣本並混入訓練集</li><li>改用邏輯迴歸模型（Logistic Regression）以提升穩定性</li><li>增加模型容量（Model Capacity） ，以學習更多樣本差異</li><li>使用變分自編碼器（VAE）監控潛在空間分佈，偵測輸入資料偏移</li></ol><details><summary>看答案與解析</summary><div class="ans"><b>答案：（D）使用變分自編碼器（VAE）監控潛在空間分佈，偵測輸入資料偏移</b><br><b>核心觀念：</b>面對輸入分布偏移，第一步是要能持續察覺它。以變分自編碼器學習訓練資料的潛在分布，再監控新樣本在潛在空間中的位置與重建誤差，即可在效能明顯下滑前偵測到偏移。<br><b>本題判斷：</b>題目已確認問題是輸入分布與訓練集明顯不同，因此應對策略要能監測並預警這種偏移。</div></details></div><div class="q"><div class="meta">第 4 題｜出處：iPAS 官方公告試題 114年第二梯次 第 20 題（I-114-2-L21-Q20）</div><div style="white-space:pre-wrap">在使用生成對抗網路（GAN）進行人臉影像生成時，若出現「模式崩潰」 （Mode Collapse）現象，下列哪一種方法最常被用來有效解決此問題？</div><ol><li>在鑑別器中加入梯度懲罰（Gradient Penalty）以穩定訓練過程</li><li>採用 Wasserstein 距離（WGAN 損失）替代原始的 GAN 損失函數</li><li>對生成器輸入的潛在向量加入隨機擾動</li><li>使用多尺度鑑別器架構以提高對多樣性的判別能力</li></ol><details><summary>看答案與解析</summary><div class="ans"><b>答案：（B）採用 Wasserstein 距離（WGAN 損失）替代原始的 GAN 損失函數</b><br><b>核心觀念：</b>原始 GAN 損失在生成分布與真實分布幾乎不重疊時會使生成器梯度趨近於零，模型因而退回少數幾種輸出。改用 Wasserstein 距離作為損失，即使兩分布不重疊仍能提供有意義的梯度，是針對模式崩潰的根本改法。<br><b>本題判斷：</b>要挑出直接針對造成模式崩潰的梯度問題所做的改動。</div></details></div><div class="q"><div class="meta">第 5 題｜出處：iPAS 官方公告試題 114年第二梯次 第 38 題（I-114-2-L21-Q38）</div><div style="white-space:pre-wrap">某影像設計團隊在使用 Stable Diffusion 生成 4K 級產品圖時，發現影像邊緣與細節存在顆粒化與模糊現象。若僅能在生成階段進行調整，希望提升畫面清晰度與紋理層次，同時避免過度平滑，下列哪一項作法最適合？</div><ol><li>降低取樣步數，以縮短生成時間</li><li>增加取樣步數並選擇高品質取樣器，以強化細節還原度</li><li>提高 CFG（Classifier-Free Guidance）值，使生成結果更具創意與多樣性</li><li>改用低解析度輸入以降低計算成本</li></ol><details><summary>看答案與解析</summary><div class="ans"><b>答案：（B）增加取樣步數並選擇高品質取樣器，以強化細節還原度</b><br><b>核心觀念：</b>擴散模型的成像品質取決於去噪步數與取樣器：步數太少時去噪不完全，就會留下顆粒與模糊；增加步數並改用收斂較好的取樣器，可在不引入過度平滑的前提下還原細節。<br><b>本題判斷：</b>題目限定只能在生成階段調整，且要提升清晰度與紋理層次又不能過度平滑。</div></details></div><div class="q"><div class="meta">第 6 題｜出處：iPAS 官方公告試題 115年第一次 第 2 題（I-115-1-L21-Q02）</div><div style="white-space:pre-wrap">一家新創公司希望對 Llama3 70B 模型進行領域微調（Domain Fine-Tuning）以建立企業專用助理，但GPU 記憶體有限，無法支撐完整模型的反向傳播梯度計算。工程師希望凍結 （freeze） 原模型權重、僅訓練少量額外參數的前提下，評估採用LoRA（Low-Rank Adaptation）方案。請問 LoRA 在此場景下的主要優勢為何？</div><ol><li>透過知識蒸餾（Knowledge Distillation）將 70B 模型壓縮為較小的學生模型</li><li>對原始模型各層權重進行剪枝（Pruning） ，移除低重要性參數後再進行微調</li><li>凍結原始預訓練權重 ， 僅在各層加入低秩分解的可訓練矩陣 ， 大幅降低可訓練參數量與 GPU 記憶體需求</li><li>將模型中的注意力機制改為稀疏注意力（ Sparse Attention） ，以降低長序列計算成本</li></ol><details><summary>看答案與解析</summary><div class="ans"><b>答案：（C）凍結原始預訓練權重 ， 僅在各層加入低秩分解的可訓練矩陣 ， 大幅降低可訓練參數量與 GPU 記憶體需求</b><br><b>核心觀念：</b>低秩適配凍結原始權重不動，只在各層旁邊插入兩個維度很低的可訓練矩陣；可訓練參數量因此大幅下降，反向傳播與優化器狀態所需的顯示記憶體也隨之減少。<br><b>本題判斷：</b>題目的兩個條件是「凍結原模型權重」與「僅訓練少量額外參數」，答案必須同時符合。</div></details></div><div class="q"><div class="meta">第 7 題｜出處：iPAS 官方公告試題 115年第一次 第 13 題（I-115-1-L21-Q13）</div><div style="white-space:pre-wrap">某公司評估兩種方案， 將大型語言模型客製化為內部客服助理：方案A 為提示微調（Prompt Tuning） ，在輸入端加入可學習的軟提示（Soft Prompt） ；方案B 為傳統微調（Fine-Tuning） ，以標註問答資料調整模型。兩方案最本質的技術差異為何？</div><ol><li>提示微調主要用於降低推論延遲，而傳統微調則用於提升模型容量</li><li>兩者技術本質相同，差別僅在於學習率（Learning Rate）設定不同</li><li>傳統微調通常需要更新模型參數 ， 而提示微調主要透過調整輸入表示來影響模型行為</li><li>提示微調與傳統微調的差異僅在於是否使用預訓練模型</li></ol><details><summary>看答案與解析</summary><div class="ans"><b>答案：（C）傳統微調通常需要更新模型參數 ， 而提示微調主要透過調整輸入表示來影響模型行為</b><br><b>核心觀念：</b>傳統微調直接更新模型權重，把新知識寫進參數裡；提示微調凍結模型不動，只學一組附加在輸入端的連續向量，藉由改變輸入表示來引導模型行為。<br><b>本題判斷：</b>兩者最本質的差別在於「有沒有更新模型參數」。</div></details></div><div class="q"><div class="meta">第 8 題｜出處：iPAS 官方公告試題 115年第一次 第 14 題（I-115-1-L21-Q14）</div><div style="white-space:pre-wrap">某工程師計 劃將通用 LLM 在醫療問答語料上進行監督微調（ Supervised Fine -Tuning, SFT） ，但發生了災難性遺忘（Catastrophic Forgetting）問題。在計算資源有限的情況下，工程師希望透過調整微調策略來緩解此問題。下列哪一種訓練設計最能有效率地學習新任務的同時保留原有能力？</div><ol><li>凍結大部分預訓練參數，僅對少量新增模組 （如LoRA 層） 進行微調，並控制更新範圍以減少對原有知識的干擾</li><li>提高學習率（Learning Rate）並縮短訓練步數，使模型快速收斂至新任務，避免長時間訓練造成遺忘</li><li>僅使用醫療語料進行多輪訓練，強化模型對新任務的專注程度</li><li>增加批次大小（Batch Size ）以穩定梯度更新，使模型同時保留舊知識與學習新知識</li></ol><details><summary>看答案與解析</summary><div class="ans"><b>答案：（A）凍結大部分預訓練參數，僅對少量新增模組 （如LoRA 層） 進行微調，並控制更新範圍以減少對原有知識的干擾</b><br><b>核心觀念：</b>災難性遺忘來自大量原有權重被新任務的梯度改寫。凍結絕大部分預訓練參數、只訓練少量新增的低秩模組，等於把更新侷限在很小的子空間裡，既能學會新任務又不大幅擾動原有知識，且計算成本低。<br><b>本題判斷：</b>題目的三個條件是計算資源有限、要學會新任務、且要保留原有能力。</div></details></div><div class="q"><div class="meta">第 9 題｜出處：iPAS 官方公告試題 114年第二梯次 第 17 題（I-114-2-L21-Q17）</div><div style="white-space:pre-wrap">在自然語言處理中，檢索增強生成（Retrieval-AugmentedGeneration, RAG）是一種結合語言模型與向量搜尋的技術，可有效減少模型知識過時與產生幻覺的問題。若要建立一套高效能的 RAG 系統，下列何者為在「檢索階段」最關鍵的挑戰？</div><ol><li>確保檢索到的文件能被完整納入語言模型的上下文視窗（ContextWindow）中進行生成</li><li>選擇使用 Faiss 或ScaNN 等近似最近鄰搜尋函式庫</li><li>降低嵌入模型（Embedding Model）在高維空間中的計算成本與記憶體占用</li><li>避免向量檢索結果僅具語意相似但與查詢意圖無實質關聯的情況</li></ol><details><summary>看答案與解析</summary><div class="ans"><b>答案：（D）避免向量檢索結果僅具語意相似但與查詢意圖無實質關聯的情況</b><br><b>核心觀念：</b>向量檢索比對的是嵌入空間中的相似度，語意相近的段落未必回答得了使用者真正的問題；檢索階段最難的就是讓取回的內容既相似又切題。<br><b>本題判斷：</b>題目限定在「檢索階段」的最關鍵挑戰，因此不能是生成階段或純工程層面的問題。</div></details></div><div class="q"><div class="meta">第 10 題｜出處：iPAS 官方公告試題 115年第一次 第 21 題（I-115-1-L21-Q21）</div><div style="white-space:pre-wrap">一位機器學習工程師正在優化公司內部的 RAG 法律文件問答系統。近期因營運成本壓力，公司要求在不更換模型且不影響回答品質的前提下，將整體 token 成本降低至目前的 60%， 且目前成本主要集中於輸入tokens。 工程師在檢查系統後 ，盤點出目前的使用情況如下：◆使用模型：GPT-4o（輸入$5／1M tokens、輸出 $15／1M tokens）◆每次查詢：將前 10 筆檢索文件區塊全部加入 Prompt（每塊約 600 tokens）◆System Prompt：每次請求均包含約 500tokens 的公司背景說明◆對話機制：保留完整對話歷史，平均累積約 8,000tokens◆每日查詢量：約 5,000 次◆平均輸出：約 300tokens／次在上述限制與系統現況下，請問下列哪一項優化組合，最能在維持回答品質的前提下有效降低 token 成本？</div><ol><li>將輸出 max_tokens 從 1,000 壓縮至 200，強制模型給出更短的回答，以降低輸出費用</li><li>將 System Prompt 改為 Prompt Caching 或靜態前綴重用，並對對話歷史實作摘要壓縮，以保留語意而非完整對話</li><li>將所有查詢改為 Batch API 模式送出，透過非同步處理降低單次費用</li><li>在 Prompt 中明確要求模型 「回答時盡量簡短」 ， 透過指令引導模型自行縮減輸出長度</li></ol><details><summary>看答案與解析</summary><div class="ans"><b>答案：（B）將 System Prompt 改為 Prompt Caching 或靜態前綴重用，並對對話歷史實作摘要壓縮，以保留語意而非完整對話</b><br><b>核心觀念：</b>成本既然集中在輸入端，就要從輸入的兩大來源著手：每次都重複送出的固定前綴可用快取重用，不斷累積的對話歷史則以摘要壓縮保留語意但縮短長度。<br><b>本題判斷：</b>題目明確指出成本主要來自輸入 tokens，且必須維持回答品質。</div></details></div><div class="q"><div class="meta">第 11 題｜出處：iPAS 官方公告試題 115年第一次 第 16 題（I-115-1-L21-Q16）</div><div style="white-space:pre-wrap">一位工程師正在實作一個 ReAct 框架的 AI Agent，該 Agent 需要回答「台灣目前最大的電動車充電站營運商是哪間公司，以及其充電樁總數」 。Agent 的工具清單如下：•web_search(query)：回傳搜尋結果摘要•get_webpage(url)：回傳網頁內文•calculator(expression)：回傳計算結果•get_current_date()：回傳今日日期工程師設計了以下的 System Prompt 與 ReAct Loop，請問此 Agent 設計存在哪些問題？應如何改善？[System Prompt]你是一個資料查詢助理。每次只能使用一個工具。當你知道答案時，直接輸出最終答案。[第一輪 Agent 輸出]Thought: 我已經知道台灣電動車市場的概況，不需要搜尋，可以直接回答。Action: 無Answer: 台灣最大充電站營運商是 XX 公司，共有 500 個充電樁。</div><ol><li>System Prompt 未要求 Agent 在回答前使用工具驗證，導致直接依賴既有知識產生幻覺（Hallucination） ；應明確規定即時性問題需先執行web_search</li><li>工具清單提供了 calculator 與 get_current_date， 屬於多餘工具 ， 可能增加Agent的選擇複雜度</li><li>ReAct 框架的核心問題在於 Thought 步驟佔用過多 token，應移除 Thought 欄位，直接讓 Agent 輸出 Action，以提升推理效率</li><li>Agent 應在第一輪就呼叫所有可用工具並彙整結果，避免多輪 Loop 造成的延遲</li></ol><details><summary>看答案與解析</summary><div class="ans"><b>答案：（A）System Prompt 未要求 Agent 在回答前使用工具驗證，導致直接依賴既有知識產生幻覺（Hallucination） ；應明確規定即時性問題需先執行web_search</b><br><b>核心觀念：</b>代理式框架的價值在於「先查證再回答」。若系統提示沒有強制要求即時性問題必須先呼叫檢索工具，模型就會依內部既有知識直接作答，產出無法查證甚至過時的內容。<br><b>本題判斷：</b>題目給的執行紀錄顯示代理在第一輪就跳過工具直接給答案，問題出在系統提示未強制查證。</div></details></div><div class="q"><div class="meta">第 12 題｜出處：iPAS 官方公告試題 115年第一次 第 15 題（I-115-1-L21-Q15）</div><div style="white-space:pre-wrap">某企業建置一套多代理人（Multi-Agent）系統，由一個Orchestrator Agent 負責任務分配，多個 Worker Agent 分別執行網路搜尋、程式撰寫與結果彙整。若Orchestrator 發現某 Worker Agent 回傳結果品質不符合預期，從系統容錯與任務可靠性角度，下列哪一項機制最能確保整體任務仍能正確完成？</div><ol><li>直接採用該 Worker Agent 的輸出，避免重試機制造成延遲</li><li>Orchestrator 具備結果評估能力，對不合格結果觸發重試（Retry）或重新分配給不同 Worker，並記錄失敗原因供後續改善</li><li>強制所有 Worker Agent 統一使用相同的 LLM 模型，以減少輸出差異</li><li>當任何一個 Worker 失敗時，整個 Multi-Agent 任務直接中止並通知使用者重新啟動</li></ol><details><summary>看答案與解析</summary><div class="ans"><b>答案：（B）Orchestrator 具備結果評估能力，對不合格結果觸發重試（Retry）或重新分配給不同 Worker，並記錄失敗原因供後續改善</b><br><b>核心觀念：</b>多代理系統的容錯關鍵在於協調者要能檢驗子任務的產出品質，並在不合格時採取補救動作：重試、改派其他執行者，並把失敗原因記錄下來供後續改進。<br><b>本題判斷：</b>題目的情境是協調者已經發現某個執行者的結果不符預期，要處理的是後續補救機制。</div></details></div><div class="q"><div class="meta">第 13 題｜出處：iPAS 官方公告試題 114年第二梯次 第 25 題（I-114-2-L21-Q25）</div><div style="white-space:pre-wrap">某企業部署生成式 AI 系統協助行銷與內容產出，但近期遭質疑部分生成內容可能涉及著作權侵權。為降低企業在法律層面的潛在責任與風險，下列哪一項策略最能有效預防侵權問題產生？</div><ol><li>對生成內容進行語意相似度比對，自動標註可能涉及既有著作的輸出結果，以降低侵權風險</li><li>建立訓練資料篩選與授權驗證機制，排除未授權或高風險資料來源</li><li>在訓練與微調過程中採用差分隱私技術，避免模型記憶特定受著作權保護的樣本</li><li>在模型輸出端嵌入浮水印（Watermarking）或數位指紋（DigitalFingerprint）技術，以確保生成內容可追溯</li></ol><details><summary>看答案與解析</summary><div class="ans"><b>答案：（B）建立訓練資料篩選與授權驗證機制，排除未授權或高風險資料來源</b><br><b>核心觀念：</b>生成內容若涉及侵權，源頭在訓練資料是否取得合法授權。從資料端建立來源篩選與授權驗證，才能真正降低風險；輸出端的比對或標記只能事後發現，法律責任已經產生。<br><b>本題判斷：</b>題目要的是「最能有效預防侵權問題產生」，重點在預防而非事後補救。</div></details></div><div class="q"><div class="meta">第 14 題｜出處：iPAS 官方公告試題 115年第二次 第 8 題（I-115-2-L21-Q08）</div><div style="white-space:pre-wrap">某金融控股公司的 RAG法遵問答系統，已依條文切塊並標註所屬法規名稱與條號。員工以情境描述提問時（如「客戶資料外洩須在多久內通報」），檢索結果相當準確；但直接以條號或函令字號提問時（如「銀行法第 33條之 3」），常取回條號相近的其他條文，檢查後發現正確條文經常不在向量檢索的前 20 筆結果中。下列哪一項調整最能改善此問題？</div><ol><li>改用參數量更大、語意理解能力更強的嵌入模型，重新建立所有條文的向量索引</li><li>在向量檢索後加入重新排序（Reranker）模型，對前 20筆結果重新評分後再輸出</li><li>將條文再細分為以「項」或「款」為單位的更小區塊，以提高每筆向量的精確度</li><li>在向量檢索之外加入關鍵字檢索，並將兩種檢索結果合併排序後輸出</li></ol><details><summary>看答案與解析</summary><div class="ans"><b>答案：（D）在向量檢索之外加入關鍵字檢索，並將兩種檢索結果合併排序後輸出</b><br><b>核心觀念：</b>向量檢索擅長找「意思相近」的內容，對條號、字號這種必須一字不差的精確詞反而不擅長；加上關鍵字檢索做混合檢索，可以補足精確比對。<br><b>本題判斷：</b>情境式提問很準，條號提問卻找不到，且正確條文根本不在前 20 筆，表示要補一條能精確比對字串的檢索路線。</div></details></div><div class="q"><div class="meta">第 15 題｜出處：iPAS 官方公告試題 115年第二次 第 9 題（I-115-2-L21-Q09）</div><div style="white-space:pre-wrap">某面板廠以 AI進行AOI瑕疵檢測，但刮痕、壞點等瑕疵類型每類不到 50張，模型對這些類別的召回率偏低。團隊希望擴充訓練資料，新增影像須細節清晰、接近真實產線影像，並呈現現有樣本中沒有的瑕疵形態；已確認僅靠幾何與亮度變換無法涵蓋這些新形態，且團隊無足夠資料從頭訓練生成模型。下列哪一種作法最合適？</div><ol><li>對現有瑕疵影像進行旋轉、翻轉、裁切與亮度調整，以擴增各類樣本數量</li><li>對同類別瑕疵影像逐像素進行線性內插，產生介於兩張影像之間的合成樣本</li><li>以各類不到 50張的瑕疵影像從頭訓練類別條件生成模型，再依類別生成新影像</li><li>以少量瑕疵影像微調預訓練擴散模型，依類別提示生成新影像，並由專家抽檢合理性</li></ol><details><summary>看答案與解析</summary><div class="ans"><b>答案：（D）以少量瑕疵影像微調預訓練擴散模型，依類別提示生成新影像，並由專家抽檢合理性</b><br><b>核心觀念：</b>預訓練擴散模型已學過大量影像，只要用少量樣本微調，就能依類別提示生成細節清楚、又有新形態的影像；生成結果仍要由專家檢查是否合理。<br><b>本題判斷：</b>幾何與亮度變換已確認不夠、又無法從頭訓練生成模型，最可行的是微調現成的擴散模型並加上人工抽檢。</div></details></div><div class="q"><div class="meta">第 16 題｜出處：iPAS 官方公告試題 115年第二次 第 10 題（I-115-2-L21-Q10）</div><div style="white-space:pre-wrap">某企業要在內部 GPU伺服器部署開源大型語言模型，提供員工長文件問答服務。模型推論時須為每位使用者保留 Key/Value快取，且快取會隨文件長度增加。預估尖峰時段有大量員工同時使用。候選模型甲採用標準多頭注意力（Multi-Head Attention, MHA），模型乙採用分組查詢注意力（Grouped-Query Attention, GQA），兩者參數量與問答準確率相近。在GPU 記憶體（VRAM）有限的情況下，團隊希望支援最多同時使用者。下列選型評估何者最合理？</div><ol><li>選模型甲，各查詢頭具有獨立的 Key/Value頭，單一使用者的注意力資訊較完整，因此可支援較多同時使用者</li><li>選模型乙，多個查詢頭共用較少的 Key/Value頭，單一使用者的快取記憶體較小，因此可支援較多同時使用者</li><li>兩者差異不大，模型參數量相近時權重記憶體用量也相近，因此可支援的同時使用者數大致相同</li><li>兩者差異不大，同時使用者數主要受到 GPU運算速度限制，因此可支援的同時使用者數大致相同</li></ol><details><summary>看答案與解析</summary><div class="ans"><b>答案：（B）選模型乙，多個查詢頭共用較少的 Key/Value頭，單一使用者的快取記憶體較小，因此可支援較多同時使用者</b><br><b>核心觀念：</b>KV 快取的大小與 Key/Value 頭的數量成正比；GQA 讓多個查詢頭共用一組 Key/Value 頭，快取明顯變小，同樣的 VRAM 能容納更多使用者。<br><b>本題判斷：</b>兩模型參數與準確率相近，瓶頸在每位使用者的 KV 快取，快取越小能同時服務的人越多。</div></details></div><div class="q"><div class="meta">第 17 題｜出處：iPAS 官方公告試題 115年第二次 第 11 題（I-115-2-L21-Q11）</div><div style="white-space:pre-wrap">某產險公司已以 RAG（Retrieval-Augmented Generation）建置客服問答助理。評估發現：當檢索結果包含正確條款時，回答正確率超過 95%；但約三成提問的前 5筆檢索結果都不含正確條款，這類提問多為口語說法，例如顧客問「車子停路邊被刮到」，條款則寫「車體損失」。目前每次提問的推論（Inference）成本已接近預算上限。下列哪一種改善方式最合適？</div><ol><li>以口語問句與對應條款的配對資料微調嵌入（Embedding）模型，提升口語提問檢索到正確條款的比例</li><li>以歷史客服問答對生成模型進行 LoRA（Low-Rank Adaptation）微調，讓模型學會口語說法與條款用語之間的對應</li><li>將每次檢索的段落數由 5筆增加到30 筆，提高正確條款被納入模型上下文（Context）的機率</li><li>改用推理能力更強、上下文（Context）更長的大型語言模型作為生成模型，以提升整體回答正確率</li></ol><details><summary>看答案與解析</summary><div class="ans"><b>答案：（A）以口語問句與對應條款的配對資料微調嵌入（Embedding）模型，提升口語提問檢索到正確條款的比例</b><br><b>核心觀念：</b>RAG 的效果取決於「找得到」與「答得對」兩段；如果正確資料常常沒被找回來，就要改善檢索，例如用口語與條款的配對資料微調嵌入模型。<br><b>本題判斷：</b>找到正確條款時正確率已超過 95%，問題出在三成提問根本找不到條款，而且推論成本已接近上限。</div></details></div><div class="q"><div class="meta">第 18 題｜出處：iPAS 官方公告試題 115年第二次 第 12 題（I-115-2-L21-Q12）</div><div style="white-space:pre-wrap">某報關行為內部 AI代理（AI Agent）建置「報關文件檢核」Skill，檢核時需參考約 300頁的關稅法規與範例，並依稅則與匯率計算應納稅額。初版將法規、範例與稅額計算步驟全部寫入 SKILL.md，結果每次啟用都占用大量上下文、回應變慢，且 Agent 依文字步驟自行推算的稅額常有誤差。依 Agent Skills的載入與執行機制，下列調整何者最合適？</div><ol><li>法規與範例移至 references/，稅額計算步驟另寫成說明文件一併放入，供 Agent查閱後自行計算</li><li>法規與範例移至 references/，稅額計算寫成 scripts/中的程式，由 Agent 執行並取回計算結果</li><li>法規重點濃縮寫入 description，稅額計算寫成 scripts/中的程式，由 Agent 執行並取回計算結果</li><li>法規與範例移至 references/，稅額計算的程式碼直接寫入 SKILL.md，供Agent啟用時參照執行</li></ol><details><summary>看答案與解析</summary><div class="ans"><b>答案：（B）法規與範例移至 references/，稅額計算寫成 scripts/中的程式，由 Agent 執行並取回計算結果</b><br><b>核心觀念：</b>Agent Skills 採漸進式載入：SKILL.md 只放精簡指示，大量參考資料放 references/ 需要時再讀，精確計算寫成 scripts/ 的程式交給 Agent 執行。<br><b>本題判斷：</b>兩個問題是上下文占用太多與自行推算稅額出錯，分別用「資料移到 references/」與「計算改由程式執行」解決。</div></details></div><div class="q"><div class="meta">第 19 題｜出處：iPAS 官方公告試題 115年第二次 第 13 題（I-115-2-L21-Q13）</div><div style="white-space:pre-wrap">某醫療器材公司以開源 LLM 建置客服助理，已用數千筆「問題—標準回答」資料完成監督式微調，回答內容大致正確。但客服主管們審閱後認為，模型常回答過長、語氣過於肯定，也不會適時建議客戶聯繫專人；改寫系統提示後效果仍不穩定。主管們各自撰寫的示範回答風格差異很大，但抽樣檢視模型回答時，對「哪一則較恰當」的看法相當一致。下一步最合適的訓練做法為何？</div><ol><li>蒐集產品手冊、技術文件與歷年客服紀錄等大量文本，對模型進行持續預訓練</li><li>請客服主管們針對常見問題撰寫更多示範回答，擴充標註資料後再次進行監督式微調</li><li>讓模型對同一問題產生多個回答，由客服主管們標示偏好後，以 DPO（Direct Preference Optimization）進行偏好對齊</li><li>以強化學習搭配 BLEU（Bilingual Evaluation Understudy）等自動評分指標，獎勵與標準回答用詞相似度較高的輸出</li></ol><details><summary>看答案與解析</summary><div class="ans"><b>答案：（C）讓模型對同一問題產生多個回答，由客服主管們標示偏好後，以 DPO（Direct Preference Optimization）進行偏好對齊</b><br><b>核心觀念：</b>偏好對齊（如 DPO）用「兩個回答哪個比較好」的比較資料訓練模型，適合「很難寫出標準答案，但大家判斷好壞很一致」的情況。<br><b>本題判斷：</b>主管們寫的示範風格差很大，但挑出較好回答的看法一致，所以應該收集偏好比較而不是更多示範。</div></details></div><div class="q"><div class="meta">第 20 題｜出處：iPAS 官方公告試題 115年第二次 第 43 題（I-115-2-L21-Q43）</div><div style="white-space:pre-wrap">某科技公司建置內部 RAG知識問答系統，不同部門員工只能查閱各自有權限的文件。請將以下步驟排出最合理的執行順序：
+(1)將文件片段向量化並建立索引
+(2)查詢時依使用者身分設定可存取文件的過濾條件
+(3)文件清理與切分
+(4)由大型語言模型依檢索片段生成回答
+(5)標示引用來源並記錄使用者回饋
+(6)檢索與問題相關的文件片段</div><ol><li>(3)→(1)→(2)→(6)→(4)→(5)</li><li>(3)→(1)→(6)→(4)→(2)→(5)</li><li>(1)→(3)→(2)→(6)→(4)→(5)</li><li>(3)→(2)→(6)→(1)→(4)→(5)</li></ol><details><summary>看答案與解析</summary><div class="ans"><b>答案：（A）(3)→(1)→(2)→(6)→(4)→(5)</b><br><b>核心觀念：</b>權限控制的 RAG 流程：先清理切分文件、向量化建索引；查詢時先依使用者身分設定過濾條件，再檢索、生成回答，最後標示來源與收集回饋。<br><b>本題判斷：</b>權限過濾必須在檢索之前設定，避免把無權限的文件找出來交給模型。</div></details></div><div class="q"><div class="meta">第 21 題｜出處：iPAS 官方公告試題 115年第二次 第 50 題（I-115-2-L21-Q50）</div><div style="white-space:pre-wrap">某工程師為新 Skill 命名為 claude-helper，並將 description 欄位寫成「I can help you analyze spreadsheets.」。依 Agent Skills 命名與 description 撰寫慣例，下列檢討何者最合理？</div><ol><li>name過於籠統，宜改為如 analyzing-spreadsheets；description 應以第三人稱撰寫，並說明功能與使用時機</li><li>name應改為大寫駝峰式如 ClaudeHelper以利系統辨識；description 應以第一人稱撰寫，維持與使用者對話的親切語氣</li><li>name合規但應加上版本號如 claude-helper-v1；description 只需描述功能，不需說明使用時機</li><li>name應改用底線格式如 claude_helper；description 應盡量精簡至 10個字以內，以節省上下文 token</li></ol><details><summary>看答案與解析</summary><div class="ans"><b>答案：（A）name過於籠統，宜改為如 analyzing-spreadsheets；description 應以第三人稱撰寫，並說明功能與使用時機</b><br><b>核心觀念：</b>Agent Skills 的名稱宜用小寫加連字號，清楚描述做什麼（常用動名詞形式）；description 要用第三人稱寫，說明功能與使用時機，方便 Agent 判斷何時啟用。<br><b>本題判斷：</b>claude-helper 太籠統，看不出用途；description 用第一人稱「I can help you」且沒寫何時使用。</div></details></div></div>
+</section>
+
+<p class="foot">本講義非 iPAS 官方教材。章節內容整理自經濟部產業發展署 iPAS《AI 應用規劃師（中級）學習指引》科目一，以及《中級學習指引勘誤表 1150410》（檔案位於 2_模擬考測試工具/sources/official）。考古題取自 2_模擬考測試工具/data/questions.json 所收錄的官方公告試題（共 21 題）；題目解析為本工具第 3 版解析，不是官方解析。標示「補充」的段落是依官方評鑑內容範圍與考古題考點整理，不是學習指引原文。考試規則以官方公告為準。</p>
+</div><script>
+function setAll(open){document.querySelectorAll('details').forEach(d=>d.open=open)}
+window.addEventListener('beforeprint',()=>setAll(true));
+// 手動存檔點：按小節旁的「📌 存檔」記下位置，按上方「⏩ 跳到上次看到的地方」回來。
+// 只存在這台電腦、這個瀏覽器（localStorage）；換電腦或清除瀏覽器資料會不見。
+const BM_KEY='ipas-handout-bookmark-mid-L21-3.3';
+function bmGet(){try{return JSON.parse(localStorage.getItem(BM_KEY))}catch(e){return null}}
+function bmShow(){
+  const b=bmGet(),btn=document.getElementById('resume');
+  document.querySelectorAll('.bm').forEach(x=>{const on=b&&x.dataset.id===b.id;x.classList.toggle('on',!!on);x.textContent=on?'📍 上次看到這裡':'📌 存檔'});
+  if(b&&document.getElementById(b.id)){btn.disabled=false;btn.textContent='⏩ 跳到上次看到的地方：'+b.label+'（'+b.time+'）'}
+  else{btn.disabled=true;btn.textContent='⏩ 跳到上次看到的地方（還沒有存檔）'}
+}
+function bmSave(id){
+  const h=document.getElementById(id),label=h.firstChild.textContent.trim(),d=new Date(),p=n=>String(n).padStart(2,'0');
+  try{localStorage.setItem(BM_KEY,JSON.stringify({id,label,time:(d.getMonth()+1)+'/'+d.getDate()+' '+p(d.getHours())+':'+p(d.getMinutes())}))}
+  catch(e){alert('這個瀏覽器不能存檔（可能是隱私模式）。');return}
+  bmShow();
+}
+function bmJump(){const b=bmGet(),h=b&&document.getElementById(b.id);if(h)h.scrollIntoView({behavior:'smooth'})}
+document.addEventListener('click',e=>{if(e.target.classList.contains('bm'))bmSave(e.target.dataset.id)});
+bmShow();
+</script></body></html>

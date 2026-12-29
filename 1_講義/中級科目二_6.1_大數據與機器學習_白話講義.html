@@ -1,0 +1,172 @@
+<!doctype html><html lang="zh-Hant-TW"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1"><title>中級科目二 6.1：大數據與機器學習｜白話講義</title>
+<style>
+:root{--bg:#fbfaf7;--fg:#1f2328;--muted:#5b6470;--line:#d9d6cf;--card:#fff;
+--eg:#eef6ff;--egb:#3b82f6;--key:#ecfdf3;--keyb:#16a34a;--mix:#fff7e6;--mixb:#d97706;
+--sup:#f5f0ff;--supb:#7c3aed;--err:#fff0f0;--errb:#dc2626;--note:#f3f4f6;--noteb:#6b7280}
+@media screen and (prefers-color-scheme:dark){:root{--bg:#16181c;--fg:#e6e6e6;--muted:#a0a7b1;--line:#353a42;--card:#1e2126;
+--eg:#172437;--key:#132a1d;--mix:#2c2210;--sup:#231a36;--err:#331717;--note:#24272c}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:17px/1.8 "Microsoft JhengHei","Noto Sans TC","PingFang TC",sans-serif}
+.wrap{max-width:900px;margin:0 auto;padding:24px 16px 80px}
+h1{font-size:1.7em;margin:.2em 0}
+h2{font-size:1.4em;margin:0 0 .3em;padding-bottom:.3em;border-bottom:3px solid var(--fg)}
+h3{font-size:1.15em;margin:1.4em 0 .4em}
+.ch{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:20px 22px;margin:28px 0}
+.supch{border:2px dashed var(--supb)}
+.src{color:var(--muted);font-size:.9em;margin-top:0}
+table{border-collapse:collapse;width:100%;margin:.6em 0;font-size:.95em;display:block;overflow-x:auto}
+th,td{border:1px solid var(--line);padding:6px 9px;vertical-align:top;text-align:left}
+th{background:var(--note)}
+.eg,.key,.mix,.sup,.err,.note,.formula{border-left:5px solid;border-radius:8px;padding:10px 14px;margin:14px 0}
+.eg{background:var(--eg);border-color:var(--egb)}
+.key{background:var(--key);border-color:var(--keyb)}
+.mix{background:var(--mix);border-color:var(--mixb)}
+.sup{background:var(--sup);border-color:var(--supb)}
+.err{background:var(--err);border-color:var(--errb)}
+.note{background:var(--note);border-color:var(--noteb);font-size:.92em}
+.formula{background:var(--note);border-color:var(--fg);font-family:Consolas,monospace}
+.eg>b:first-child,.key>b:first-child,.mix>b:first-child,.sup>b:first-child,.err>b:first-child{display:block;margin-bottom:4px}
+.flow{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:10px 0}
+.flow span{background:var(--note);border:1px solid var(--line);border-radius:20px;padding:3px 12px}
+.flow span+span::before{content:"→ ";color:var(--muted)}
+.legend span{display:inline-block;margin:3px 6px 3px 0;padding:1px 10px;border-left:5px solid;border-radius:4px;font-size:.9em}
+nav ul{list-style:none;padding-left:0;columns:2;column-gap:28px}@media(max-width:640px){nav ul{columns:1}}
+nav li{break-inside:avoid}nav .pt{font-weight:bold;margin-top:8px}
+.ch,.part{scroll-margin-top:56px}.part h2{border:none;background:var(--fg);color:var(--bg);padding:8px 16px;border-radius:8px;margin:44px 0 0}
+.tag{display:inline-block;background:var(--note);border:1px solid var(--line);border-radius:10px;padding:0 8px;margin-right:6px;font-size:.9em;color:var(--fg)}
+.qs{margin-top:22px;border-top:2px solid var(--line);padding-top:8px}
+.q{border:1px solid var(--line);border-radius:10px;padding:10px 14px;margin:12px 0}
+.q .meta{color:var(--muted);font-size:.85em}
+.q ol{list-style:upper-alpha;margin:.3em 0}
+details summary{cursor:pointer;color:var(--egb);font-weight:bold}
+.ans{margin:.4em 0 0;padding:8px 12px;background:var(--key);border-radius:6px}
+.toolbar{position:sticky;top:0;background:var(--bg);padding:6px 0;z-index:2;display:flex;gap:8px;flex-wrap:wrap}
+button{font:inherit;font-size:.9em;padding:4px 12px;border:1px solid var(--line);border-radius:6px;background:var(--card);color:var(--fg);cursor:pointer}
+.foot{color:var(--muted);font-size:.85em}
+h3{scroll-margin-top:56px}
+.bm{font-size:.7em;padding:1px 8px;margin-left:10px;vertical-align:middle;color:var(--muted);font-weight:normal}
+.bm.on{background:var(--key);border-color:var(--keyb);color:var(--fg)}
+#resume{background:var(--eg);border-color:var(--egb)}#resume:disabled{opacity:.5;cursor:default}
+.fig{margin:18px 0;overflow-x:auto}.fig svg{display:block;width:100%;min-width:600px;height:auto;font-family:inherit}
+.fig figcaption{text-align:center;color:var(--muted);font-size:.88em;margin-top:4px}
+.fig .t{fill:var(--fg)}.fig .mu{fill:var(--muted)}.fig .tb{fill:var(--egb)}
+.fig .ln{stroke:var(--fg);stroke-width:2;fill:none}.fig .ln1{stroke:var(--muted);stroke-width:1;fill:none}.fig .dash{stroke-dasharray:6 4}
+.fig .b0{fill:var(--card);stroke:var(--line);stroke-width:1.5}.fig .hol{fill:var(--card);stroke:var(--fg);stroke-width:1.5}
+.fig .b1{fill:var(--eg);stroke:var(--egb);stroke-width:1.5}.fig .b2{fill:var(--key);stroke:var(--keyb);stroke-width:1.5}
+.fig .b3{fill:var(--mix);stroke:var(--mixb);stroke-width:1.5}.fig .b4{fill:var(--sup);stroke:var(--supb);stroke-width:1.5}
+.fig .b5{fill:var(--err);stroke:var(--errb);stroke-width:1.5}
+.fig .d0{fill:var(--fg)}.fig .d1{fill:var(--egb)}.fig .d3{fill:var(--mixb)}.fig .d4{fill:var(--supb)}.fig .d5{fill:var(--errb)}
+.fig .s1{stroke:var(--egb);stroke-width:2.5;fill:none}.fig .s2{stroke:var(--keyb);stroke-width:2.5;fill:none}
+.fig .s3{stroke:var(--mixb);stroke-width:2.5;fill:none}.fig .s5{stroke:var(--errb);stroke-width:2.5;fill:none}
+@media print{body{background:#fff;color:#000;font-size:12pt}.toolbar,.bm{display:none}.ch{break-inside:auto;border:1px solid #999}
+ .q,.fig{break-inside:avoid}.fig svg{min-width:0}h2{break-after:avoid}a{color:#000;text-decoration:none}}
+.tw,p,li,summary,b,code{overflow-wrap:anywhere}
+@media screen and (max-width:680px){.fig figcaption::after{content:'👉 圖可以左右滑動';display:block;font-size:.92em}}
+</style></head><body><div class="wrap">
+<div class="toolbar"><button onclick="setAll(true)">展開全部答案</button><button onclick="setAll(false)">收合全部答案</button><button onclick="print()">列印／存成 PDF</button><button id="resume" onclick="bmJump()" disabled>⏩ 跳到上次看到的地方</button></div>
+<h1>中級科目二 6.1：大數據與機器學習</h1>
+<p>iPAS AI 應用規劃師（中級）白話講義。內容依官方學習指引整理，並套用官方 1150410 勘誤表；每章最後附 iPAS 官方公告試題。本份對應學習指引科目二 6.1：大數據的 6V 挑戰、分散式訓練、從資料到部署與監控的 MLOps 流程。學習指引沒涵蓋但考過的內容，會用「補充：非學習指引內容」標出。</p>
+<p class="legend"><span style="border-color:var(--egb)">生活例子</span><span style="border-color:var(--keyb)">重點三句話</span><span style="border-color:var(--mixb)">容易搞混</span><span style="border-color:var(--errb)">官方勘誤</span><span style="border-color:var(--supb)">補充：非學習指引內容</span><span style="border-color:var(--noteb)">講義提醒</span></p>
+<nav><b>目錄</b><ul class="toc"><li><a href="#c10">第 10 章　大數據與機器學習：資料一多，訓練方法也要升級</a></li></ul></nav>
+<section class="ch" id="c10">
+<h2>第 10 章　大數據與機器學習：資料一多，訓練方法也要升級</h2>
+<p class="src">對應學習指引：科目二 6.1（頁 6-2～6-13）</p>
+
+<h3 id="s10-1">10-1　大數據的六個 V 給機器學習出的難題<button class="bm" data-id="s10-1">📌 存檔</button></h3>
+<div class="eg"><b>先用一句話懂</b>大數據有「<b>多、雜、髒、快、亂、稀</b>」六個麻煩，每一個都要用不同的招式對付。</div>
+<figure class="fig"><svg viewBox="0 0 760 258" role="img" aria-label="大數據的六個麻煩"><rect x="10" y="6" width="237.333" height="116" rx="12" class="b1"/><text x="128.667" y="50" font-size="34" text-anchor="middle" class="t">🐘</text><text x="128.667" y="76" font-size="16" text-anchor="middle" class="t" font-weight="bold">Volume 多</text><text x="128.667" y="101" font-size="14" text-anchor="middle" class="t">一台電腦裝不下</text><rect x="261.333" y="6" width="237.333" height="116" rx="12" class="b3"/><text x="380" y="50" font-size="34" text-anchor="middle" class="t">🌈</text><text x="380" y="76" font-size="16" text-anchor="middle" class="t" font-weight="bold">Variety 雜</text><text x="380" y="101" font-size="14" text-anchor="middle" class="t">文字、照片、聲音都有</text><rect x="512.667" y="6" width="237.333" height="116" rx="12" class="b2"/><text x="631.333" y="50" font-size="34" text-anchor="middle" class="t">⚖️</text><text x="631.333" y="76" font-size="16" text-anchor="middle" class="t" font-weight="bold">不平衡 髒</text><text x="631.333" y="101" font-size="14" text-anchor="middle" class="t">有的很多，有的很少</text><rect x="10" y="136" width="237.333" height="116" rx="12" class="b4"/><text x="128.667" y="180" font-size="34" text-anchor="middle" class="t">🏃</text><text x="128.667" y="206" font-size="16" text-anchor="middle" class="t" font-weight="bold">Velocity 快</text><text x="128.667" y="231" font-size="14" text-anchor="middle" class="t">一直湧進來</text><rect x="261.333" y="136" width="237.333" height="116" rx="12" class="b5"/><text x="380" y="180" font-size="34" text-anchor="middle" class="t">🧩</text><text x="380" y="206" font-size="16" text-anchor="middle" class="t" font-weight="bold">Veracity 亂</text><text x="380" y="231" font-size="14" text-anchor="middle" class="t">不知道哪個可信</text><rect x="512.667" y="136" width="237.333" height="116" rx="12" class="b1"/><text x="631.333" y="180" font-size="34" text-anchor="middle" class="t">⛏️</text><text x="631.333" y="206" font-size="16" text-anchor="middle" class="t" font-weight="bold">Value 稀</text><text x="631.333" y="231" font-size="14" text-anchor="middle" class="t">一堆沙，只有幾粒金</text></svg><figcaption>圖 10-1　大數據的六個麻煩</figcaption></figure>
+<table>
+<tr><th>特性</th><th>白話</th><th>對策</th></tr>
+<tr><td><b>Volume</b>（規模大）</td><td>資料<b>太多</b>，一台電腦訓練不完</td><td><b>Spark MLlib</b> 分散式訓練；<b>Horovod</b> 多 GPU／多節點同步訓練；TensorFlow MultiWorker Strategy</td></tr>
+<tr><td><b>Variety</b>（型態多）</td><td>文字、圖片、聲音、感測器資料<b>都有</b></td><td>文字用<b>詞嵌入</b>（Word2Vec、GloVe）；圖片用 <b>CNN</b>；聲音、感測器用時序方法（頻譜圖、RNN）；混在一起用多模態融合</td></tr>
+<tr><td><b>品質與偏態</b></td><td>資料<b>不平衡</b>、有雜訊、標註不齊</td><td><b>類別加權</b>；<b>欠抽樣／過抽樣</b>；弱標註與<b>主動學習</b>；標準化的清理流程</td></tr>
+<tr><td><b>Velocity</b>（流動快）</td><td>資料<b>一直湧進來</b>，模型很快就過時</td><td>串流處理；近即時模型更新；小批次更新、微調、<b>增量學習</b>。工具：<b>Kafka</b>（訊息中介）、<b>Flink、Spark Streaming</b>（串流處理）、雲端的 Kinesis、Pub/Sub、Event Hub</td></tr>
+<tr><td><b>Veracity</b>（來源異質）</td><td>不同來源的資料<b>可不可信、對不對得起來</b></td><td><b>資料編目</b>（Data Catalog，資料清單）；<b>資料血緣</b>（Data Lineage，追蹤每一步）；版本控制（Delta Lake、LakeFS）</td></tr>
+<tr><td><b>Value</b>（價值密度低）</td><td>一大堆資料裡，<b>有用的很少</b>；重要的少數樣本被淹沒</td><td><b>特徵選擇、降維</b>；挑資訊量高的樣本；自動化 EDA（Sweetviz 等）；主動學習把人力花在最有價值的標註上</td></tr>
+</table>
+<div class="eg"><b>生活例子：主動學習</b>老師沒空改完一萬份考卷，就讓電腦先改，<b>只把電腦最拿不準的幾百份交給老師改</b>。人力花在刀口上，這就是主動學習（Active Learning）。</div>
+<div class="sup"><b>補充：非學習指引內容，但考過——IoT 的「邊緣＋串流＋雲端」架構</b>
+上萬台感測器要<b>毫秒級</b>回應異常，又要保留完整資料給 AI 訓練：<b>感測器 → 邊緣運算節點 → 串流處理框架 → 雲端資料湖 → 模型推論</b>。邊緣先快速過濾和即時判斷，雲端負責完整保存和訓練。</div>
+<figure class="fig"><svg viewBox="0 0 760 142" role="img" aria-label="工廠感測器的資料旅行"><rect x="8" y="6" width="128" height="130" rx="12" class="b1"/><text x="72" y="44" font-size="30" text-anchor="middle" class="t">🌡️</text><text x="72" y="68" font-size="15" text-anchor="middle" class="t" font-weight="bold">感測器</text><text x="72" y="91" font-size="13" text-anchor="middle" class="mu">量溫度</text><line x1="139" y1="71" x2="150" y2="71" class="ln"/><path d="M159.0,71.0 L150.0,75.5 L150.0,66.5 Z" class="d0"/><rect x="162" y="6" width="128" height="130" rx="12" class="b3"/><text x="226" y="44" font-size="30" text-anchor="middle" class="t">📟</text><text x="226" y="68" font-size="15" text-anchor="middle" class="t" font-weight="bold">邊緣</text><text x="226" y="91" font-size="13" text-anchor="middle" class="mu">就近先檢查，太燙</text><text x="226" y="109.2" font-size="13" text-anchor="middle" class="mu">馬上停</text><line x1="293" y1="71" x2="304" y2="71" class="ln"/><path d="M313.0,71.0 L304.0,75.5 L304.0,66.5 Z" class="d0"/><rect x="316" y="6" width="128" height="130" rx="12" class="b2"/><text x="380" y="44" font-size="30" text-anchor="middle" class="t">🌊</text><text x="380" y="68" font-size="15" text-anchor="middle" class="t" font-weight="bold">串流處理</text><text x="380" y="91" font-size="13" text-anchor="middle" class="mu">一直送、一直算</text><line x1="447" y1="71" x2="458" y2="71" class="ln"/><path d="M467.0,71.0 L458.0,75.5 L458.0,66.5 Z" class="d0"/><rect x="470" y="6" width="128" height="130" rx="12" class="b4"/><text x="534" y="44" font-size="30" text-anchor="middle" class="t">☁️</text><text x="534" y="68" font-size="15" text-anchor="middle" class="t" font-weight="bold">雲端資料湖</text><text x="534" y="91" font-size="13" text-anchor="middle" class="mu">全部存起來</text><line x1="601" y1="71" x2="612" y2="71" class="ln"/><path d="M621.0,71.0 L612.0,75.5 L612.0,66.5 Z" class="d0"/><rect x="624" y="6" width="128" height="130" rx="12" class="b5"/><text x="688" y="44" font-size="30" text-anchor="middle" class="t">🧠</text><text x="688" y="68" font-size="15" text-anchor="middle" class="t" font-weight="bold">AI 模型</text><text x="688" y="91" font-size="13" text-anchor="middle" class="mu">越學越會猜</text></svg><figcaption>圖 10-2　工廠感測器的資料旅行</figcaption></figure>
+<div class="key"><b>重點三句話</b><ol>
+<li>規模大用分散式訓練（Spark MLlib、Horovod）；型態多用詞嵌入、CNN、時序方法。</li>
+<li>資料快用 Kafka＋Flink／Spark Streaming 與增量學習；不平衡用類別加權與重抽樣。</li>
+<li>來源異質靠資料編目、血緣與版本控制；價值密度低靠特徵選擇、降維、主動學習。</li>
+</ol></div>
+
+<h3 id="s10-2">10-2　分散式訓練：一個人搬不動，就大家一起搬<button class="bm" data-id="s10-2">📌 存檔</button></h3>
+<div class="eg"><b>先用一句話懂</b>作業太多→<b>分給好幾個人各寫一部分題目</b>（資料並行）；一本書太厚→<b>拆成好幾章各自負責</b>（模型並行）。</div>
+<figure class="fig"><svg viewBox="0 0 760 214" role="img" aria-label="兩種一起搬的方法"><text x="185" y="22" font-size="15.5" text-anchor="middle" class="t" font-weight="bold">資料並行：題目分給大家寫</text><line x1="380" y1="8" x2="380" y2="206" class="ln1 dash"/><text x="570" y="22" font-size="15.5" text-anchor="middle" class="t" font-weight="bold">模型並行：一本書拆章負責</text><rect x="14" y="38" width="112" height="92" rx="10" class="b1"/><text x="70" y="62" font-size="14.5" text-anchor="middle" class="t" font-weight="bold">完整的模型</text><rect x="28" y="76" width="84" height="40" rx="8" class="b0"/><text x="70" y="101" font-size="12.5" text-anchor="middle" class="t">題目 1～10</text><line x1="70" y1="132" x2="160.34" y2="157.551" class="ln"/><path d="M169.0,160.0 L159.1,161.9 L161.6,153.2 Z" class="d0"/><rect x="396" y="38" width="112" height="92" rx="10" class="b3"/><text x="452" y="62" font-size="14.5" text-anchor="middle" class="t" font-weight="bold">電腦 1</text><rect x="410" y="76" width="84" height="40" rx="8" class="b0"/><text x="452" y="101" font-size="13.5" text-anchor="middle" class="t">第 1～4 層</text><rect x="136" y="38" width="112" height="92" rx="10" class="b1"/><text x="192" y="62" font-size="14.5" text-anchor="middle" class="t" font-weight="bold">完整的模型</text><rect x="150" y="76" width="84" height="40" rx="8" class="b0"/><text x="192" y="101" font-size="12.5" text-anchor="middle" class="t">題目 11～20</text><line x1="192" y1="132" x2="187.183" y2="151.269" class="ln"/><path d="M185.0,160.0 L182.8,150.2 L191.5,152.4 Z" class="d0"/><rect x="518" y="38" width="112" height="92" rx="10" class="b3"/><text x="574" y="62" font-size="14.5" text-anchor="middle" class="t" font-weight="bold">電腦 2</text><rect x="532" y="76" width="84" height="40" rx="8" class="b0"/><text x="574" y="101" font-size="13.5" text-anchor="middle" class="t">第 5～8 層</text><rect x="258" y="38" width="112" height="92" rx="10" class="b1"/><text x="314" y="62" font-size="14.5" text-anchor="middle" class="t" font-weight="bold">完整的模型</text><rect x="272" y="76" width="84" height="40" rx="8" class="b0"/><text x="314" y="101" font-size="12.5" text-anchor="middle" class="t">題目 21～30</text><line x1="314" y1="132" x2="209.736" y2="157.835" class="ln"/><path d="M201.0,160.0 L208.7,153.5 L210.8,162.2 Z" class="d0"/><rect x="640" y="38" width="112" height="92" rx="10" class="b3"/><text x="696" y="62" font-size="14.5" text-anchor="middle" class="t" font-weight="bold">電腦 3</text><rect x="654" y="76" width="84" height="40" rx="8" class="b0"/><text x="696" y="101" font-size="13.5" text-anchor="middle" class="t">第 9～12 層</text><rect x="75" y="164" width="220" height="40" rx="8" class="b2"/><text x="185" y="189" font-size="15.5" text-anchor="middle" class="t" font-weight="bold">把學到的合起來</text><line x1="400" y1="150" x2="731" y2="150" class="ln"/><path d="M740.0,150.0 L731.0,154.5 L731.0,145.5 Z" class="d0"/><text x="570" y="176" font-size="14.5" text-anchor="middle" class="t">第 1 台算完，交給第 2 台、第 3 台</text></svg><figcaption>圖 10-3　兩種一起搬的方法</figcaption></figure>
+<table>
+<tr><th>方式</th><th>怎麼做</th><th>適合</th></tr>
+<tr><td><b>資料並行</b>（Data Parallelism）</td><td>每台機器都有<b>完整模型</b>，各自訓練<b>不同批資料</b>，再把梯度合併、更新</td><td>資料很多、模型中等（影像分類、NLP）</td></tr>
+<tr><td><b>模型並行</b>（Model Parallelism）</td><td>模型<b>太大放不進一台</b>，把不同層拆給不同機器</td><td>GPT、BERT 等超大模型</td></tr>
+<tr><td><b>混合式並行</b></td><td>兩種一起用</td><td>資料又多、模型又大</td></tr>
+</table>
+<p><b>讓訓練更快更省的方法</b></p>
+<ul>
+<li><b>用更快的機器</b>：GPU、TPU；也可以跟雲端租（AWS SageMaker、Google Vertex AI），用多少付多少。</li>
+<li><b>混合精度訓練</b>：FP32 和 <b>FP16</b> 混著用，速度更快、省記憶體。</li>
+<li><b>梯度累積</b>：桌子太小，一次放不下 64 題，就分 4 次各寫 16 題，全部寫完再一起訂正；<b>梯度壓縮</b>：減少機器之間傳梯度的量。</li>
+<li><b>Early Stopping</b>（驗證表現不再進步就停，避免過擬合）和 <b>Checkpointing</b>（定期存檔，當機也能接著跑）。</li>
+</ul>
+<p><b>進階挑戰</b>：資料前處理跟不上訓練速度（要非同步讀資料）；用<b>預訓練＋微調</b>節省資源；環境一直變就用<b>持續學習</b>（Continual Learning）。</p>
+<div class="sup"><b>補充：非學習指引內容，但考過——批次大小的取捨</b>
+大批次（例如 4096）每次估的梯度比較<b>穩</b>、訓練比較快，但容易停在<b>尖銳的極小值</b>，<b>泛化能力比較差</b>；小批次（例如 32）比較吵，卻常常泛化比較好。</div>
+<div class="key"><b>重點三句話</b><ol>
+<li>資料並行：每台都有完整模型、分資料訓練再合併梯度；模型並行：模型太大拆給多台。</li>
+<li>加速：GPU／TPU、混合精度（FP16＋FP32）、梯度累積與壓縮。</li>
+<li>Early Stopping 防過擬合、Checkpointing 定期存檔；大批次快但泛化可能較差。</li>
+</ol></div>
+
+<h3 id="s10-3">10-3　從資料到上線：機器學習的完整流程（MLOps）<button class="bm" data-id="s10-3">📌 存檔</button></h3>
+<div class="eg"><b>先用一句話懂</b>做好一道菜不算完，還要<b>端上桌</b>（部署）、<b>注意客人反應</b>（監控）、<b>不好吃就改食譜</b>（重訓）。</div>
+<figure class="fig"><svg viewBox="0 0 760 124" role="img" aria-label="從資料到上線，像開餐廳"><rect x="8" y="6" width="128" height="112" rx="12" class="b1"/><text x="72" y="44" font-size="30" text-anchor="middle" class="t">🥬</text><text x="72" y="68" font-size="15" text-anchor="middle" class="t" font-weight="bold">備料</text><text x="72" y="91" font-size="13" text-anchor="middle" class="mu">資料整合、清理</text><line x1="139" y1="62" x2="150" y2="62" class="ln"/><path d="M159.0,62.0 L150.0,66.5 L150.0,57.5 Z" class="d0"/><rect x="162" y="6" width="128" height="112" rx="12" class="b3"/><text x="226" y="44" font-size="30" text-anchor="middle" class="t">👨‍🍳</text><text x="226" y="68" font-size="15" text-anchor="middle" class="t" font-weight="bold">試菜</text><text x="226" y="91" font-size="13" text-anchor="middle" class="mu">訓練與驗證</text><line x1="293" y1="62" x2="304" y2="62" class="ln"/><path d="M313.0,62.0 L304.0,66.5 L304.0,57.5 Z" class="d0"/><rect x="316" y="6" width="128" height="112" rx="12" class="b2"/><text x="380" y="44" font-size="30" text-anchor="middle" class="t">🍽️</text><text x="380" y="68" font-size="15" text-anchor="middle" class="t" font-weight="bold">上桌</text><text x="380" y="91" font-size="13" text-anchor="middle" class="mu">部署上線</text><line x1="447" y1="62" x2="458" y2="62" class="ln"/><path d="M467.0,62.0 L458.0,66.5 L458.0,57.5 Z" class="d0"/><rect x="470" y="6" width="128" height="112" rx="12" class="b4"/><text x="534" y="44" font-size="30" text-anchor="middle" class="t">👀</text><text x="534" y="68" font-size="15" text-anchor="middle" class="t" font-weight="bold">看客人反應</text><text x="534" y="91" font-size="13" text-anchor="middle" class="mu">監控</text><line x1="601" y1="62" x2="612" y2="62" class="ln"/><path d="M621.0,62.0 L612.0,66.5 L612.0,57.5 Z" class="d0"/><rect x="624" y="6" width="128" height="112" rx="12" class="b5"/><text x="688" y="44" font-size="30" text-anchor="middle" class="t">📖</text><text x="688" y="68" font-size="15" text-anchor="middle" class="t" font-weight="bold">改食譜</text><text x="688" y="91" font-size="13" text-anchor="middle" class="mu">重新訓練</text></svg><figcaption>圖 10-4　從資料到上線，像開餐廳</figcaption></figure>
+<table>
+<tr><th>階段</th><th>做什麼</th><th>工具舉例</th></tr>
+<tr><td>① <b>資料整合與處理</b></td><td>把 IoT、日誌、CRM、交易資料整合進資料湖；自動化前處理；記錄資料版本</td><td>Spark、Airflow、Kubeflow；Delta Lake、MLflow Tracking</td></tr>
+<tr><td>② <b>訓練與驗證</b></td><td>自動化訓練流程；追蹤每次實驗的參數和結果；多個模型可以串接</td><td>SageMaker Pipeline、Vertex AI；<b>MLflow</b>、Weights &amp; Biases</td></tr>
+<tr><td>③ <b>部署上線</b></td><td><b>Batch Serving</b>（定期批次產出預測，例如每日報表）<br><b>Online／API Serving</b>（RESTful API、gRPC 即時查詢）<br><b>Streaming Inference</b>（Kafka、Flink 事件一來就預測）</td><td>Docker 容器化＋Kubernetes 擴充</td></tr>
+<tr><td>④ <b>監控與維運</b></td><td>監控準確率、延遲、錯誤率，偵測<b>資料漂移</b>；表現掉到門檻以下就<b>自動重訓</b>，搭配 CI/CD</td><td>MLOps 整合資料工程、模型開發、平台維運</td></tr>
+</table>
+<div class="sup"><b>補充：非學習指引內容，但考過——驗證方法和流程順序</b>
+・<b>分層交叉驗證（Stratified K-Fold）</b>：資料不平衡（例如 80% 良性）時，讓每一折的類別比例都和全體一樣。<br>
+・<b>留一交叉驗證（LOOCV）</b>：每次只留<b>一筆</b>當測試、其他全部拿來訓練，重複 n 次。看到「for 每一筆資料：拿掉它訓練、再用它測試」的流程就是它。<br>
+・正確的建模順序：<b>先切訓練／測試集 → 只用訓練集訓練 → 用測試集評估</b>；不能用測試集訓練或調參數。<br>
+・<b>ROC 曲線</b>：橫軸是偽陽率（FPR）、縱軸是真陽率（TPR）。曲線<b>越往左上角靠</b>（曲線下面積 AUC 越大）模型越好；貼著對角線就跟亂猜一樣。</div>
+<figure class="fig"><svg viewBox="0 0 760 224" role="img" aria-label="ROC 曲線（示意圖）"><line x1="60" y1="190" x2="271" y2="190" class="ln"/><path d="M280.0,190.0 L271.0,194.5 L271.0,185.5 Z" class="d0"/><line x1="60" y1="190" x2="60" y2="23" class="ln"/><path d="M60.0,14.0 L64.5,23.0 L55.5,23.0 Z" class="d0"/><polyline points="60.0,190.0 60.0,190.0 63.3,179.6 66.7,169.7 70.0,160.3 73.3,151.4 76.7,143.0 80.0,135.0 83.3,127.4 86.7,120.3 90.0,113.5 93.3,107.2 96.7,101.2 100.0,95.5 103.3,90.2 106.7,85.3 110.0,80.6 113.3,76.3 116.7,72.2 120.0,68.4 123.3,64.9 126.7,61.6 130.0,58.6 133.3,55.7 136.7,53.1 140.0,50.7 143.3,48.5 146.7,46.5 150.0,44.6 153.3,42.9 156.7,41.4 160.0,40.0 163.3,38.7 166.7,37.6 170.0,36.6 173.3,35.6 176.7,34.8 180.0,34.1 183.3,33.5 186.7,32.9 190.0,32.4 193.3,32.0 196.7,31.6 200.0,31.3 203.3,31.0 206.7,30.8 210.0,30.6 213.3,30.5 216.7,30.4 220.0,30.3 223.3,30.2 226.7,30.1 230.0,30.1 233.3,30.1 236.7,30.0 240.0,30.0 243.3,30.0 246.7,30.0 250.0,30.0 253.3,30.0 256.7,30.0 260.0,30.0" class="s2"/><line x1="60" y1="190" x2="260" y2="30" class="ln1 dash"/><polyline points="60.0,190.0 63.3,185.5 66.7,181.0 70.0,176.6 73.3,172.3 76.7,168.0 80.0,163.8 83.3,159.6 86.7,155.4 90.0,151.4 93.3,147.4 96.7,143.4 100.0,139.5 103.3,135.6 106.7,131.8 110.0,128.1 113.3,124.4 116.7,120.8 120.0,117.3 123.3,113.8 126.7,110.3 130.0,106.9 133.3,103.6 136.7,100.3 140.0,97.1 143.3,94.0 146.7,90.9 150.0,87.9 153.3,85.0 156.7,82.1 160.0,79.2 163.3,76.5 166.7,73.8 170.0,71.2 173.3,68.6 176.7,66.1 180.0,63.7 183.3,61.3 186.7,59.1 190.0,56.9 193.3,54.7 196.7,52.7 200.0,50.7 203.3,48.8 206.7,46.9 210.0,45.2 213.3,43.5 216.7,41.9 220.0,40.4 223.3,38.9 226.7,37.6 230.0,36.4 233.3,35.2 236.7,34.1 240.0,33.2 243.3,32.3 246.7,31.6 250.0,31.0 253.3,30.5 256.7,30.2 260.0,30.0" class="s3"/><text x="170" y="214" font-size="14" text-anchor="middle" class="mu">冤枉好人的比例（FPR）→</text><line x1="330" y1="56" x2="372" y2="56" class="s2"/><text x="384" y="61" font-size="16" text-anchor="start" class="t">很厲害：往左上角靠</text><line x1="330" y1="96" x2="372" y2="96" class="s3"/><text x="384" y="101" font-size="16" text-anchor="start" class="t">普通</text><line x1="330" y1="136" x2="372" y2="136" class="ln1 dash"/><text x="384" y="141" font-size="16" text-anchor="start" class="t">亂猜：對角線</text><text x="330" y="180" font-size="14.5" text-anchor="start" class="mu">直的那條軸：抓到壞人的比例（TPR）</text></svg><figcaption>圖 10-5　ROC 曲線（示意圖）</figcaption></figure>
+<figure class="fig"><svg viewBox="0 0 760 128" role="img" aria-label="上菜的三種方式"><rect x="10" y="6" width="237.333" height="116" rx="12" class="b1"/><text x="128.667" y="50" font-size="34" text-anchor="middle" class="t">🍱</text><text x="128.667" y="76" font-size="16" text-anchor="middle" class="t" font-weight="bold">Batch Serving</text><text x="128.667" y="101" font-size="14" text-anchor="middle" class="t">每天早上一次做好 100 個便當</text><rect x="261.333" y="6" width="237.333" height="116" rx="12" class="b3"/><text x="380" y="50" font-size="34" text-anchor="middle" class="t">🙋</text><text x="380" y="76" font-size="16" text-anchor="middle" class="t" font-weight="bold">Online／API</text><text x="380" y="101" font-size="14" text-anchor="middle" class="t">客人點了才做</text><rect x="512.667" y="6" width="237.333" height="116" rx="12" class="b2"/><text x="631.333" y="50" font-size="34" text-anchor="middle" class="t">🍣</text><text x="631.333" y="76" font-size="16" text-anchor="middle" class="t" font-weight="bold">Streaming</text><text x="631.333" y="101" font-size="14" text-anchor="middle" class="t">像迴轉壽司，來一盤處理一盤</text></svg><figcaption>圖 10-6　上菜的三種方式</figcaption></figure>
+<div class="key"><b>重點三句話</b><ol>
+<li>流程：資料整合 → 訓練與驗證（MLflow 追蹤）→ 部署 → 監控與自動重訓。</li>
+<li>部署三種：Batch Serving（定期批次）、Online／API Serving（即時查詢）、Streaming Inference（事件驅動）。</li>
+<li>不平衡資料用分層交叉驗證；ROC 曲線越靠左上角越好。</li>
+</ol></div>
+
+<div class="qs"><h3 id="c10q">第 10 章 考古題練習<button class="bm" data-id="c10q">📌 存檔</button></h3><div class="q"><div class="meta">第 1 題｜出處：iPAS 官方公告試題 114年第二梯次 第 19 題（I-114-2-L22-Q19）</div><div style="white-space:pre-wrap">某製造企業導入上萬台物聯網（IoT）感測器以進行設備健康監測。系統需在毫秒級回應異常事件，並同時將完整資料保留於雲端供後續 AI 模型訓練與分析。若企業希望兼顧即時性、資料完整性與可擴展性，下列哪一種資料流程設計最符合此目標？</div><ol><li>感測器 → 雲端 API Gateway → 分散式資料庫→ 批次特徵工程（→模型推論</li><li>感測器 → MQTT Broker → 雲端資料倉儲→ 即時儀表板→ 模型再訓練</li><li>感測器 → 邊緣運算節點→ 流式資料處理框架（Stream ProcessingFramework）→ 雲端資料湖→ 模型推論</li><li>感測器 → 本地快取層→ RESTful API → 雲端報表系統）→ 模型批次更新</li></ol><details><summary>看答案與解析</summary><div class="ans"><b>答案：（C）感測器 → 邊緣運算節點→ 流式資料處理框架（Stream ProcessingFramework）→ 雲端資料湖→ 模型推論</b><br><b>核心觀念：</b>要同時滿足毫秒級反應與完整保存，標準架構是在邊緣先做初步處理以壓低延遲，再由串流框架持續處理事件流，同時把原始資料落到資料湖供後續訓練使用。<br><b>本題判斷：</b>題目的三個目標是即時性、資料完整性與可擴展性，缺一不可。</div></details></div><div class="q"><div class="meta">第 2 題｜出處：iPAS 官方公告試題 115年第一次 第 30 題（I-115-1-L22-Q30）</div><div style="white-space:pre-wrap">訓練資料共 5,000 萬筆，工程師比較 Batch Size=32 與 Batch Size = 4096 的訓練表現，發現大批次（Large Batch）雖然訓練較快，但模型泛化能力較差。從最佳化理論角度，下列何者為此現象最合理的解釋？</div><ol><li>大批次（Large Batch）計算量過大，GPU 無法有效處理</li><li>大批次 （Large Batch） 梯度估計更穩定，但容易收斂至局部極小值 （Local Minima），導致泛化能力較差</li><li>小批次（Small Batch）因隨機性高，更容易發生梯度爆炸（Gradient Explosion）</li><li>批次大小（Batch Size）與泛化能力無關，問題出在學習率（Learning Rate）設定</li></ol><details><summary>看答案與解析</summary><div class="ans"><b>答案：（B）大批次 （Large Batch） 梯度估計更穩定，但容易收斂至局部極小值 （Local Minima），導致泛化能力較差</b><br><b>核心觀念：</b>小批次的梯度帶有較多雜訊，這種隨機擾動有助於跳出狹窄的極小值、走向較平坦的區域；大批次的梯度估計穩定但缺少擾動，容易停在泛化較差的尖銳極小值。<br><b>本題判斷：</b>題目的現象是大批次訓練較快但泛化較差，要從最佳化角度解釋。</div></details></div><div class="q"><div class="meta">第 3 題｜出處：iPAS 官方公告試題 114年第二梯次 第 39 題（I-114-2-L22-Q39）</div><div style="white-space:pre-wrap">若評估一個新開發的腫瘤分類模型，其資料集中有 80%的樣本來自良性病例。若直接使用 5-fold 交叉驗證（Cross-Validation） 進行模型評估，可能導致模型效能評估出現偏差，為避免此問題，下列哪一種作法最合適？</div><ol><li>降低 K 值以減少交叉驗證次數</li><li>改為使用拔靴法（Bootstrap）</li><li>調整測試集使良性樣本比例更高，以模擬真實分佈</li><li>使用分層交叉驗證（Stratified K-Fold Cross-Validation） ，以確保每折類別比例一致</li></ol><details><summary>看答案與解析</summary><div class="ans"><b>答案：（D）使用分層交叉驗證（Stratified K-Fold Cross-Validation） ，以確保每折類別比例一致</b><br><b>核心觀念：</b>類別比例懸殊時，隨機切分可能讓某些折的少數類樣本過少甚至為零，各折表現差異極大。分層交叉驗證在切分時維持每折的類別比例與整體一致，估計因此穩定得多。<br><b>本題判斷：</b>題目的問題是 80% 樣本集中在良性類別，直接做交叉驗證會造成評估偏差。</div></details></div><div class="q"><div class="meta">第 4 題｜出處：iPAS 官方公告試題 114年第二梯次 第 40 題（I-114-2-L22-Q40）</div><div style="white-space:pre-wrap">請參考附圖，下列虛擬程式碼（pseudocode）最可能是在描述何種驗證法？</div><div><img src="../2_模擬考測試工具/assets/figures/I-114-2-L22-p11-498.png" style="max-width:100%;height:auto" alt="題目附圖" loading="lazy"></div><ol><li>Hold-out 驗證（Hold-out Validation）</li><li>留一交叉驗證 LOOCV（ Leave-One-Out Cross Validation）</li><li>K-fold 交叉驗證（K-fold Cross Validation）</li><li>拔靴法（Bootstrap）驗證</li></ol><details><summary>看答案與解析</summary><div class="ans"><b>答案：（B）留一交叉驗證 LOOCV（ Leave-One-Out Cross Validation）</b><br><b>核心觀念：</b>留一交叉驗證是折數等於樣本數的極端情形：每次只留一筆當驗證、其餘全部訓練，重複與樣本數相同的次數後取平均，計算成本最高但估計偏差最小。<br><b>本題判斷：</b>本題須對照附圖虛擬碼；依官方答案，該段虛擬碼的迴圈次數等於樣本數，且每次只保留一筆作為驗證資料。</div></details></div><div class="q"><div class="meta">第 5 題｜出處：iPAS 官方公告試題 115年第一次 第 49 題（I-115-1-L22-Q49）</div><div><img src="../2_模擬考測試工具/assets/figures/I-115-1-L22-p16-ctx117.png" style="max-width:100%;height:auto" alt="題目附圖" loading="lazy"></div><div style="white-space:pre-wrap">在進行機器學習建模前，資料分析師已完成資料前處理（包含遺漏值處理與特徵標準化） ，並準備建立分類模型。已知資料流程如下：1. 將資料區分為訓練集與測試集2. 建立羅吉斯迴歸（Logistic Regression）模型3. 使用訓練資料進行模型擬合（fit）請問下列哪一組 Pandas / Scikit-learn 程式碼流程最為正確？</div><div><b>程式碼 A</b><br><img src="../2_模擬考測試工具/assets/figures/I-115-1-L22-p17-163.png" style="max-width:100%;height:auto" alt="程式碼 A" loading="lazy"></div><div><b>程式碼 B</b><br><img src="../2_模擬考測試工具/assets/figures/I-115-1-L22-p17-235.png" style="max-width:100%;height:auto" alt="程式碼 B" loading="lazy"></div><div><b>程式碼 C</b><br><img src="../2_模擬考測試工具/assets/figures/I-115-1-L22-p17-309.png" style="max-width:100%;height:auto" alt="程式碼 C" loading="lazy"></div><div><b>程式碼 D</b><br><img src="../2_模擬考測試工具/assets/figures/I-115-1-L22-p17-380.png" style="max-width:100%;height:auto" alt="程式碼 D" loading="lazy"></div><ol><li>程式碼 A（見題目附圖）</li><li>程式碼 B（見題目附圖）</li><li>程式碼 C（見題目附圖）</li><li>程式碼 D（見題目附圖）</li></ol><details><summary>看答案與解析</summary><div class="ans"><b>答案：（B）程式碼 B（見題目附圖）</b><br><b>核心觀念：</b>train_test_split 的參數順序是先特徵 X、後標籤 y；此題組的鳶尾花資料有三個類別，羅吉斯迴歸宜使用可直接處理多類別的 lbfgs 求解器，liblinear 對多類別只能以一對多方式處理。<br><b>本題判斷：</b>四段程式碼的差別只有兩處：train_test_split 的參數順序，以及 solver 選用 liblinear 或 lbfgs。參數順序反過來的直接排除，剩下兩段依官方答案以 lbfgs 那段為正解（四段的 train_size 都是 0.2，不是區分依據）。</div></details></div><div class="q"><div class="meta">第 6 題｜出處：iPAS 官方公告試題 115年第一次 第 23 題（I-115-1-L22-Q23）</div><div style="white-space:pre-wrap">Receiver Operating Characteristic（ROC） 曲線係由單一分類模型在不同決策閾值下形成 ，並以真陽率（True Positive Rate, TPR）為縱軸、假陽率（False Positive Rate, FPR）為橫軸。請問下圖中四條曲線，何者最不可能是 ROC 曲線？</div><div><img src="../2_模擬考測試工具/assets/figures/I-115-1-L22-p07-437.png" style="max-width:100%;height:auto" alt="題目附圖" loading="lazy"></div><ol><li>水平線 A</li><li>曲線 B</li><li>曲線 C</li><li>斜直線 D</li></ol><details><summary>看答案與解析</summary><div class="ans"><b>答案：（C）曲線 C</b><br><b>核心觀念：</b>ROC 曲線由同一模型在各種門檻下的真陽率與假陽率描出，必然從原點連到右上角，且隨著門檻放寬兩個比率都只會遞增，因此曲線單調不遞減、不會回頭下降。<br><b>本題判斷：</b>本題須對照附圖的四條線；依官方答案，其中一條違反了單調不遞減的必要性質，因此不可能是 ROC 曲線。</div></details></div><div class="q"><div class="meta">第 7 題｜出處：iPAS 官方公告試題 115年第二次 第 35 題（I-115-2-L22-Q35）</div><div style="white-space:pre-wrap">某影音平台目前依「過去 30天觀看次數」排序推薦影片。半年後發現，前 1%的熱門影片占據了 80%的推薦版位，新上架影片幾乎沒有點擊紀錄。團隊準備利用過去的推薦點擊紀錄訓練點擊率預測模型，但這些紀錄僅包含曾被推薦過的影片，且目前同一時段所有用戶看到的推薦清單皆相同。若要讓新影片獲得推薦機會，並能可靠評估新推薦策略的實質效果，下列哪一種處置架構最合適？</div><ol><li>將從未被推薦過的影片補標為未點擊樣本，訓練模型後，以隨機切分的歷史紀錄評估新策略</li><li>提高新片點擊樣本的訓練權重，訓練模型後，以同一批歷史點擊紀錄比較新舊策略的點擊率</li><li>依影片過去被推薦次數的倒數進行訓練加權，並直接將此權重作為推薦機率倒數進行離線評估</li><li>保留部分流量進行隨機推薦並記錄各影片的推薦機率，再透過線上 A/B 測試評估點擊率與多樣性</li></ol><details><summary>看答案與解析</summary><div class="ans"><b>答案：（D）保留部分流量進行隨機推薦並記錄各影片的推薦機率，再透過線上 A/B 測試評估點擊率與多樣性</b><br><b>核心觀念：</b>推薦紀錄只來自被推薦過的影片，存在曝光偏誤；保留部分流量隨機推薦並記錄推薦機率，能收集無偏資料，再用線上 A/B 測試評估新策略。<br><b>本題判斷：</b>歷史資料只包含熱門影片的曝光結果，新影片沒有資料，必須主動製造探索機會並用實驗評估。</div></details></div></div>
+</section>
+
+<p class="foot">本講義非 iPAS 官方教材。章節內容整理自經濟部產業發展署 iPAS《AI 應用規劃師（中級）學習指引》科目二，以及《中級學習指引勘誤表 1150410》（檔案位於 2_模擬考測試工具/sources/official）。考古題取自 2_模擬考測試工具/data/questions.json 所收錄的官方公告試題（共 7 題）；題目解析為本工具第 3 版解析，不是官方解析。標示「補充」的段落是依官方評鑑內容範圍與考古題考點整理，不是學習指引原文。考試規則以官方公告為準。</p>
+</div><script>
+function setAll(open){document.querySelectorAll('details').forEach(d=>d.open=open)}
+window.addEventListener('beforeprint',()=>setAll(true));
+// 手動存檔點：按小節旁的「📌 存檔」記下位置，按上方「⏩ 跳到上次看到的地方」回來。
+// 只存在這台電腦、這個瀏覽器（localStorage）；換電腦或清除瀏覽器資料會不見。
+const BM_KEY='ipas-handout-bookmark-mid-L22-6.1';
+function bmGet(){try{return JSON.parse(localStorage.getItem(BM_KEY))}catch(e){return null}}
+function bmShow(){
+  const b=bmGet(),btn=document.getElementById('resume');
+  document.querySelectorAll('.bm').forEach(x=>{const on=b&&x.dataset.id===b.id;x.classList.toggle('on',!!on);x.textContent=on?'📍 上次看到這裡':'📌 存檔'});
+  if(b&&document.getElementById(b.id)){btn.disabled=false;btn.textContent='⏩ 跳到上次看到的地方：'+b.label+'（'+b.time+'）'}
+  else{btn.disabled=true;btn.textContent='⏩ 跳到上次看到的地方（還沒有存檔）'}
+}
+function bmSave(id){
+  const h=document.getElementById(id),label=h.firstChild.textContent.trim(),d=new Date(),p=n=>String(n).padStart(2,'0');
+  try{localStorage.setItem(BM_KEY,JSON.stringify({id,label,time:(d.getMonth()+1)+'/'+d.getDate()+' '+p(d.getHours())+':'+p(d.getMinutes())}))}
+  catch(e){alert('這個瀏覽器不能存檔（可能是隱私模式）。');return}
+  bmShow();
+}
+function bmJump(){const b=bmGet(),h=b&&document.getElementById(b.id);if(h)h.scrollIntoView({behavior:'smooth'})}
+document.addEventListener('click',e=>{if(e.target.classList.contains('bm'))bmSave(e.target.dataset.id)});
+bmShow();
+</script></body></html>

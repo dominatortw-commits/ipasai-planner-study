@@ -1,0 +1,217 @@
+<!doctype html><html lang="zh-Hant-TW"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1"><title>中級科目二 4.2：數據儲存與管理｜白話講義</title>
+<style>
+:root{--bg:#fbfaf7;--fg:#1f2328;--muted:#5b6470;--line:#d9d6cf;--card:#fff;
+--eg:#eef6ff;--egb:#3b82f6;--key:#ecfdf3;--keyb:#16a34a;--mix:#fff7e6;--mixb:#d97706;
+--sup:#f5f0ff;--supb:#7c3aed;--err:#fff0f0;--errb:#dc2626;--note:#f3f4f6;--noteb:#6b7280}
+@media screen and (prefers-color-scheme:dark){:root{--bg:#16181c;--fg:#e6e6e6;--muted:#a0a7b1;--line:#353a42;--card:#1e2126;
+--eg:#172437;--key:#132a1d;--mix:#2c2210;--sup:#231a36;--err:#331717;--note:#24272c}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:17px/1.8 "Microsoft JhengHei","Noto Sans TC","PingFang TC",sans-serif}
+.wrap{max-width:900px;margin:0 auto;padding:24px 16px 80px}
+h1{font-size:1.7em;margin:.2em 0}
+h2{font-size:1.4em;margin:0 0 .3em;padding-bottom:.3em;border-bottom:3px solid var(--fg)}
+h3{font-size:1.15em;margin:1.4em 0 .4em}
+.ch{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:20px 22px;margin:28px 0}
+.supch{border:2px dashed var(--supb)}
+.src{color:var(--muted);font-size:.9em;margin-top:0}
+table{border-collapse:collapse;width:100%;margin:.6em 0;font-size:.95em;display:block;overflow-x:auto}
+th,td{border:1px solid var(--line);padding:6px 9px;vertical-align:top;text-align:left}
+th{background:var(--note)}
+.eg,.key,.mix,.sup,.err,.note,.formula{border-left:5px solid;border-radius:8px;padding:10px 14px;margin:14px 0}
+.eg{background:var(--eg);border-color:var(--egb)}
+.key{background:var(--key);border-color:var(--keyb)}
+.mix{background:var(--mix);border-color:var(--mixb)}
+.sup{background:var(--sup);border-color:var(--supb)}
+.err{background:var(--err);border-color:var(--errb)}
+.note{background:var(--note);border-color:var(--noteb);font-size:.92em}
+.formula{background:var(--note);border-color:var(--fg);font-family:Consolas,monospace}
+.eg>b:first-child,.key>b:first-child,.mix>b:first-child,.sup>b:first-child,.err>b:first-child{display:block;margin-bottom:4px}
+.flow{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:10px 0}
+.flow span{background:var(--note);border:1px solid var(--line);border-radius:20px;padding:3px 12px}
+.flow span+span::before{content:"→ ";color:var(--muted)}
+.legend span{display:inline-block;margin:3px 6px 3px 0;padding:1px 10px;border-left:5px solid;border-radius:4px;font-size:.9em}
+nav ul{list-style:none;padding-left:0;columns:2;column-gap:28px}@media(max-width:640px){nav ul{columns:1}}
+nav li{break-inside:avoid}nav .pt{font-weight:bold;margin-top:8px}
+.ch,.part{scroll-margin-top:56px}.part h2{border:none;background:var(--fg);color:var(--bg);padding:8px 16px;border-radius:8px;margin:44px 0 0}
+.tag{display:inline-block;background:var(--note);border:1px solid var(--line);border-radius:10px;padding:0 8px;margin-right:6px;font-size:.9em;color:var(--fg)}
+.qs{margin-top:22px;border-top:2px solid var(--line);padding-top:8px}
+.q{border:1px solid var(--line);border-radius:10px;padding:10px 14px;margin:12px 0}
+.q .meta{color:var(--muted);font-size:.85em}
+.q ol{list-style:upper-alpha;margin:.3em 0}
+details summary{cursor:pointer;color:var(--egb);font-weight:bold}
+.ans{margin:.4em 0 0;padding:8px 12px;background:var(--key);border-radius:6px}
+.toolbar{position:sticky;top:0;background:var(--bg);padding:6px 0;z-index:2;display:flex;gap:8px;flex-wrap:wrap}
+button{font:inherit;font-size:.9em;padding:4px 12px;border:1px solid var(--line);border-radius:6px;background:var(--card);color:var(--fg);cursor:pointer}
+.foot{color:var(--muted);font-size:.85em}
+h3{scroll-margin-top:56px}
+.bm{font-size:.7em;padding:1px 8px;margin-left:10px;vertical-align:middle;color:var(--muted);font-weight:normal}
+.bm.on{background:var(--key);border-color:var(--keyb);color:var(--fg)}
+#resume{background:var(--eg);border-color:var(--egb)}#resume:disabled{opacity:.5;cursor:default}
+.fig{margin:18px 0;overflow-x:auto}.fig svg{display:block;width:100%;min-width:600px;height:auto;font-family:inherit}
+.fig figcaption{text-align:center;color:var(--muted);font-size:.88em;margin-top:4px}
+.fig .t{fill:var(--fg)}.fig .mu{fill:var(--muted)}.fig .tb{fill:var(--egb)}
+.fig .ln{stroke:var(--fg);stroke-width:2;fill:none}.fig .ln1{stroke:var(--muted);stroke-width:1;fill:none}.fig .dash{stroke-dasharray:6 4}
+.fig .b0{fill:var(--card);stroke:var(--line);stroke-width:1.5}.fig .hol{fill:var(--card);stroke:var(--fg);stroke-width:1.5}
+.fig .b1{fill:var(--eg);stroke:var(--egb);stroke-width:1.5}.fig .b2{fill:var(--key);stroke:var(--keyb);stroke-width:1.5}
+.fig .b3{fill:var(--mix);stroke:var(--mixb);stroke-width:1.5}.fig .b4{fill:var(--sup);stroke:var(--supb);stroke-width:1.5}
+.fig .b5{fill:var(--err);stroke:var(--errb);stroke-width:1.5}
+.fig .d0{fill:var(--fg)}.fig .d1{fill:var(--egb)}.fig .d3{fill:var(--mixb)}.fig .d4{fill:var(--supb)}.fig .d5{fill:var(--errb)}
+.fig .s1{stroke:var(--egb);stroke-width:2.5;fill:none}.fig .s2{stroke:var(--keyb);stroke-width:2.5;fill:none}
+.fig .s3{stroke:var(--mixb);stroke-width:2.5;fill:none}.fig .s5{stroke:var(--errb);stroke-width:2.5;fill:none}
+@media print{body{background:#fff;color:#000;font-size:12pt}.toolbar,.bm{display:none}.ch{break-inside:auto;border:1px solid #999}
+ .q,.fig{break-inside:avoid}.fig svg{min-width:0}h2{break-after:avoid}a{color:#000;text-decoration:none}}
+.tw,p,li,summary,b,code{overflow-wrap:anywhere}
+@media screen and (max-width:680px){.fig figcaption::after{content:'👉 圖可以左右滑動';display:block;font-size:.92em}}
+</style></head><body><div class="wrap">
+<div class="toolbar"><button onclick="setAll(true)">展開全部答案</button><button onclick="setAll(false)">收合全部答案</button><button onclick="print()">列印／存成 PDF</button><button id="resume" onclick="bmJump()" disabled>⏩ 跳到上次看到的地方</button></div>
+<h1>中級科目二 4.2：數據儲存與管理</h1>
+<p>iPAS AI 應用規劃師（中級）白話講義。內容依官方學習指引整理，並套用官方 1150410 勘誤表；每章最後附 iPAS 官方公告試題。本份對應學習指引科目二 4.2：結構化與非結構化資料的儲存、分散式儲存、資料湖、查詢加速、ACID 與存取控管。學習指引沒涵蓋但考過的內容，會用「補充：非學習指引內容」標出。</p>
+<p class="legend"><span style="border-color:var(--egb)">生活例子</span><span style="border-color:var(--keyb)">重點三句話</span><span style="border-color:var(--mixb)">容易搞混</span><span style="border-color:var(--errb)">官方勘誤</span><span style="border-color:var(--supb)">補充：非學習指引內容</span><span style="border-color:var(--noteb)">講義提醒</span></p>
+<nav><b>目錄</b><ul class="toc"><li><a href="#c5">第 5 章　數據儲存與管理：資料要放哪、怎麼放才好找</a></li></ul></nav>
+<section class="ch" id="c5">
+<h2>第 5 章　數據儲存與管理：資料要放哪、怎麼放才好找</h2>
+<p class="src">對應學習指引：科目二 4.2（頁 4-9～4-19）</p>
+
+<h3 id="s5-1">5-1　三種資料，三種倉庫<button class="bm" data-id="s5-1">📌 存檔</button></h3>
+<div class="eg"><b>先用一句話懂</b>整齊的文具放抽屜格子（結構化），形狀不一的玩具放收納箱（半結構化），照片、影片放相簿（非結構化）。不同的資料要放進不同的「倉庫」。</div>
+<figure class="fig"><svg viewBox="0 0 760 148" role="img" aria-label="三種資料，三種家"><rect x="10" y="6" width="237.333" height="136" rx="12" class="b1"/><text x="128.667" y="50" font-size="34" text-anchor="middle" class="t">📊</text><text x="128.667" y="76" font-size="16" text-anchor="middle" class="t" font-weight="bold">結構化</text><text x="128.667" y="101" font-size="14" text-anchor="middle" class="t">整齊的表格 → 關聯式資料庫</text><rect x="261.333" y="6" width="237.333" height="136" rx="12" class="b3"/><text x="380" y="50" font-size="34" text-anchor="middle" class="t">🧾</text><text x="380" y="76" font-size="16" text-anchor="middle" class="t" font-weight="bold">半結構化</text><text x="380" y="101" font-size="14" text-anchor="middle" class="t">JSON，每筆長得不太一樣 → </text><text x="380" y="120.6" font-size="14" text-anchor="middle" class="t">NoSQL</text><rect x="512.667" y="6" width="237.333" height="136" rx="12" class="b2"/><text x="631.333" y="50" font-size="34" text-anchor="middle" class="t">📸</text><text x="631.333" y="76" font-size="16" text-anchor="middle" class="t" font-weight="bold">非結構化</text><text x="631.333" y="101" font-size="14" text-anchor="middle" class="t">照片、影片、錄音 → 物件儲存</text></svg><figcaption>圖 5-1　三種資料，三種家</figcaption></figure>
+<table>
+<tr><th>資料類型</th><th>長什麼樣</th><th>放在哪裡</th><th>優點</th><th>缺點</th></tr>
+<tr><td><b>結構化</b></td><td>整整齊齊的表格，每欄都固定</td><td><b>關聯式資料庫（RDBMS）</b></td><td>能用 <b>SQL</b> 查詢；支援 <b>ACID</b> 交易一致性</td><td>欄位固定，資料格式常變動時不靈活</td></tr>
+<tr><td><b>半結構化</b></td><td>有標籤、但每筆欄位不一定一樣，例如 JSON</td><td><b>文件型 NoSQL</b>（例如 MongoDB）、全文搜尋系統（例如 Elasticsearch）</td><td>格式彈性高，適合整合各種不同的資料</td><td>沒有固定結構，查詢和檢查規則要自己定</td></tr>
+<tr><td><b>非結構化</b></td><td>圖片、影片、聲音、長文字</td><td><b>物件儲存</b>（例如 Amazon S3、MinIO）</td><td>什麼檔案都能放，容量大</td><td>很難直接搜尋，要靠 <b>metadata</b>、標籤和索引</td></tr>
+</table>
+<div class="sup"><b>補充：非學習指引內容，但考過——還有兩種特別的資料庫</b>
+・<b>圖形資料庫（Graph Database）</b>：用<b>節點</b>（人、貼文）和<b>邊</b>（按讚、追蹤）存資料。「按讚」的時間、裝置這些資訊，直接存成<b>邊的屬性</b>。<b>知識圖譜</b>常用 <b>RDF 三元組</b>（主詞－謂詞－受詞，例如「小明－任職於－A 公司」）來表達知識，方便語意查詢和推理。<br>
+・<b>向量資料庫</b>：專門存 AI 產生的高維向量（例如 1,536 維），做「找最像的」相似度搜尋。<br>
+實務上常<b>依需求混搭</b>：商品資料放文件型資料庫、推薦用的向量放向量資料庫、要求強一致的庫存扣減放關聯式資料庫。</div>
+<div class="key"><b>重點三句話</b><ol>
+<li>結構化→關聯式資料庫（SQL、ACID）；半結構化→文件型 NoSQL；非結構化→物件儲存（S3）。</li>
+<li>非結構化資料要靠 metadata、標籤與索引才找得到。</li>
+<li>關係資料用圖形資料庫，知識圖譜用 RDF 三元組，相似度搜尋用向量資料庫。</li>
+</ol></div>
+
+<h3 id="s5-2">5-2　分散式儲存與資料湖：一台放不下，就分給很多台<button class="bm" data-id="s5-2">📌 存檔</button></h3>
+<div class="eg"><b>先用一句話懂</b>一個書櫃放不下全部的書，就買很多個書櫃一起放，而且重要的書多放幾本備份——這就是分散式儲存。</div>
+<p><b>分散式儲存</b>的四個特色：</p>
+<ul>
+<li><b>橫向擴充</b>（Scalability）：容量不夠就<b>加機器（節點）</b>。</li>
+<li><b>容錯容災</b>：資料存<b>好幾份副本</b>，一台壞了還有別台。</li>
+<li><b>高並行、分散存取</b>：很多程式可以同時讀寫。</li>
+<li><b>資料本地性</b>（Data Locality）：把運算送到資料所在的機器上做，不用搬大量資料。</li>
+</ul>
+<p>常見系統：<b>HDFS</b>（Hadoop 分散式檔案系統）、<b>Amazon S3</b>、<b>Google Cloud Storage</b>、開源的 <b>Ceph、GlusterFS</b>。</p>
+<div class="sup"><b>補充：非學習指引內容，但考過——分片（Sharding）</b>
+資料量大到一台資料庫扛不住時，把同一張表的資料依某個欄位（例如用戶 ID）<b>水平切開</b>，分給好幾台機器，每台只管一部分。目的是<b>提升擴展性、平均分攤負載</b>。</div>
+<figure class="fig"><svg viewBox="0 0 760 214" role="img" aria-label="分片和副本不一樣"><text x="189" y="22" font-size="16" text-anchor="middle" class="t" font-weight="bold">分片：切開，各放一塊</text><rect x="14" y="36" width="108" height="126" rx="10" class="b0"/><text x="68" y="60" font-size="14" text-anchor="middle" class="mu">1 號電腦</text><rect x="28" y="78" width="80" height="58" rx="8" class="b1"/><text x="68" y="113" font-size="17" text-anchor="middle" class="t" font-weight="bold">A～H</text><rect x="134" y="36" width="108" height="126" rx="10" class="b0"/><text x="188" y="60" font-size="14" text-anchor="middle" class="mu">2 號電腦</text><rect x="148" y="78" width="80" height="58" rx="8" class="b3"/><text x="188" y="113" font-size="17" text-anchor="middle" class="t" font-weight="bold">I～P</text><rect x="254" y="36" width="108" height="126" rx="10" class="b0"/><text x="308" y="60" font-size="14" text-anchor="middle" class="mu">3 號電腦</text><rect x="268" y="78" width="80" height="58" rx="8" class="b2"/><text x="308" y="113" font-size="17" text-anchor="middle" class="t" font-weight="bold">Q～Z</text><text x="189" y="192" font-size="15" text-anchor="middle" class="mu">裝得下更多</text><text x="573" y="22" font-size="16" text-anchor="middle" class="t" font-weight="bold">副本：同一份，多放幾本</text><rect x="398" y="36" width="108" height="126" rx="10" class="b0"/><text x="452" y="60" font-size="14" text-anchor="middle" class="mu">1 號電腦</text><rect x="412" y="78" width="80" height="58" rx="8" class="b4"/><text x="452" y="113" font-size="17" text-anchor="middle" class="t" font-weight="bold">A～Z</text><rect x="518" y="36" width="108" height="126" rx="10" class="b0"/><text x="572" y="60" font-size="14" text-anchor="middle" class="mu">2 號電腦</text><rect x="532" y="78" width="80" height="58" rx="8" class="b4"/><text x="572" y="113" font-size="17" text-anchor="middle" class="t" font-weight="bold">A～Z</text><rect x="638" y="36" width="108" height="126" rx="10" class="b0"/><text x="692" y="60" font-size="14" text-anchor="middle" class="mu">3 號電腦</text><rect x="652" y="78" width="80" height="58" rx="8" class="b4"/><text x="692" y="113" font-size="17" text-anchor="middle" class="t" font-weight="bold">A～Z</text><text x="573" y="192" font-size="15" text-anchor="middle" class="mu">壞一台也不怕</text><line x1="382" y1="10" x2="382" y2="200" class="ln1 dash"/></svg><figcaption>圖 5-2　分片和副本不一樣</figcaption></figure>
+<p><b>資料湖（Data Lake）</b>像一個大湖，什麼水都先倒進去：</p>
+<table>
+<tr><th>特色</th><th>白話</th></tr>
+<tr><td>保留原始資料</td><td>還沒清洗、還沒轉換的資料也先存起來，保留最大彈性</td></tr>
+<tr><td>支援多種格式</td><td>CSV、JSON、Avro、Parquet、圖片、影片、聲音都可以</td></tr>
+<tr><td><b>Schema-on-Read</b></td><td>存進去時<b>不規定格式</b>，要用的時候才套上格式</td></tr>
+<tr><td>走向<b>資料湖倉（Data Lakehouse）</b></td><td>結合資料湖的<b>彈性</b>和資料倉儲的<b>結構化管理</b></td></tr>
+</table>
+<p>常見工具：<b>Hadoop＋HDFS＋Hive</b>（經典資料湖）；<b>Delta Lake、Apache Iceberg、Apache Hudi</b>（在資料湖上支援 ACID、版本控制）；雲端的 AWS Lake Formation、Azure Data Lake 等。訓練生成式 AI 時，常把文字、圖片、表格先放進資料湖，再用 <b>Apache Spark 或 Ray</b> 分散式處理、抽特徵，接到訓練流程。</p>
+<figure class="fig"><svg viewBox="0 0 760 156" role="img" aria-label="資料湖和資料倉儲"><rect x="8" y="6" width="356" height="144" rx="12" class="b1"/><text x="48" y="56" font-size="40" text-anchor="middle" class="t">🌊</text><text x="80" y="50" font-size="18" text-anchor="start" class="t" font-weight="bold">資料湖：先存再說</text><text x="30" y="88" font-size="15" text-anchor="start" class="t">・什麼都先倒進來</text><text x="30" y="111" font-size="15" text-anchor="start" class="t">・要用的時候才整理</text><rect x="396" y="6" width="356" height="144" rx="12" class="b3"/><text x="436" y="56" font-size="40" text-anchor="middle" class="t">🗄️</text><text x="468" y="50" font-size="18" text-anchor="start" class="t" font-weight="bold">資料倉儲：先整理才存</text><text x="418" y="88" font-size="15" text-anchor="start" class="t">・貼好標籤、排整齊</text><text x="418" y="111" font-size="15" text-anchor="start" class="t">・做報表很快</text><text x="380" y="84" font-size="16" text-anchor="middle" class="mu" font-weight="bold"></text></svg><figcaption>圖 5-3　資料湖和資料倉儲</figcaption></figure>
+<div class="mix"><b>容易搞混</b><table>
+<tr><th>A</th><th>B</th><th>怎麼分</th></tr>
+<tr><td>資料湖</td><td>資料倉儲</td><td>資料湖<b>先存再說</b>（Schema-on-Read），什麼格式都收；資料倉儲<b>先整理好才存</b>，結構固定、方便報表</td></tr>
+<tr><td>分片（Sharding）</td><td>副本（Replication）</td><td>分片是把資料<b>切開分給不同機器</b>（擴充容量）；副本是<b>同一份資料存好幾份</b>（防壞）</td></tr>
+</table></div>
+<div class="key"><b>重點三句話</b><ol>
+<li>分散式儲存：加節點擴充、多副本容錯、資料本地性；代表有 HDFS、S3。</li>
+<li>資料湖保留原始資料、支援多格式、Schema-on-Read；資料湖倉結合湖的彈性與倉的管理。</li>
+<li>Sharding＝把資料水平切到多台機器，提升擴展性與負載平衡。</li>
+</ol></div>
+
+<h3 id="s5-3">5-3　讓查詢變快：存得聰明、查得聰明<button class="bm" data-id="s5-3">📌 存檔</button></h3>
+<div class="eg"><b>先用一句話懂</b>圖書館把書<b>分區擺放</b>、常借的書放<b>門口</b>、熱門排行榜<b>先印好</b>貼在牆上——找書就變快了。</div>
+<figure class="fig"><svg viewBox="0 0 760 204" role="img" aria-label="我想找三月的訂單"><text x="185" y="22" font-size="16" text-anchor="middle" class="t" font-weight="bold">沒分區：翻完一整年</text><rect x="20" y="38" width="50" height="54" rx="6" class="b5"/><text x="45" y="71" font-size="14.5" text-anchor="middle" class="t">1月</text><rect x="76" y="38" width="50" height="54" rx="6" class="b5"/><text x="101" y="71" font-size="14.5" text-anchor="middle" class="t">2月</text><rect x="132" y="38" width="50" height="54" rx="6" class="b5"/><text x="157" y="71" font-size="14.5" text-anchor="middle" class="t">3月</text><rect x="188" y="38" width="50" height="54" rx="6" class="b5"/><text x="213" y="71" font-size="14.5" text-anchor="middle" class="t">4月</text><rect x="244" y="38" width="50" height="54" rx="6" class="b5"/><text x="269" y="71" font-size="14.5" text-anchor="middle" class="t">5月</text><rect x="300" y="38" width="50" height="54" rx="6" class="b5"/><text x="325" y="71" font-size="14.5" text-anchor="middle" class="t">6月</text><rect x="20" y="100" width="50" height="54" rx="6" class="b5"/><text x="45" y="133" font-size="14.5" text-anchor="middle" class="t">7月</text><rect x="76" y="100" width="50" height="54" rx="6" class="b5"/><text x="101" y="133" font-size="14.5" text-anchor="middle" class="t">8月</text><rect x="132" y="100" width="50" height="54" rx="6" class="b5"/><text x="157" y="133" font-size="14.5" text-anchor="middle" class="t">9月</text><rect x="188" y="100" width="50" height="54" rx="6" class="b5"/><text x="213" y="133" font-size="14.5" text-anchor="middle" class="t">10月</text><rect x="244" y="100" width="50" height="54" rx="6" class="b5"/><text x="269" y="133" font-size="14.5" text-anchor="middle" class="t">11月</text><rect x="300" y="100" width="50" height="54" rx="6" class="b5"/><text x="325" y="133" font-size="14.5" text-anchor="middle" class="t">12月</text><text x="185" y="190" font-size="15.5" text-anchor="middle" class="t" font-weight="bold">要讀 12 格</text><text x="569" y="22" font-size="16" text-anchor="middle" class="t" font-weight="bold">有分區：只翻三月</text><rect x="404" y="38" width="50" height="54" rx="6" class="b0"/><text x="429" y="71" font-size="14.5" text-anchor="middle" class="t">1月</text><rect x="460" y="38" width="50" height="54" rx="6" class="b0"/><text x="485" y="71" font-size="14.5" text-anchor="middle" class="t">2月</text><rect x="516" y="38" width="50" height="54" rx="6" class="b2"/><text x="541" y="71" font-size="14.5" text-anchor="middle" class="t">3月</text><rect x="572" y="38" width="50" height="54" rx="6" class="b0"/><text x="597" y="71" font-size="14.5" text-anchor="middle" class="t">4月</text><rect x="628" y="38" width="50" height="54" rx="6" class="b0"/><text x="653" y="71" font-size="14.5" text-anchor="middle" class="t">5月</text><rect x="684" y="38" width="50" height="54" rx="6" class="b0"/><text x="709" y="71" font-size="14.5" text-anchor="middle" class="t">6月</text><rect x="404" y="100" width="50" height="54" rx="6" class="b0"/><text x="429" y="133" font-size="14.5" text-anchor="middle" class="t">7月</text><rect x="460" y="100" width="50" height="54" rx="6" class="b0"/><text x="485" y="133" font-size="14.5" text-anchor="middle" class="t">8月</text><rect x="516" y="100" width="50" height="54" rx="6" class="b0"/><text x="541" y="133" font-size="14.5" text-anchor="middle" class="t">9月</text><rect x="572" y="100" width="50" height="54" rx="6" class="b0"/><text x="597" y="133" font-size="14.5" text-anchor="middle" class="t">10月</text><rect x="628" y="100" width="50" height="54" rx="6" class="b0"/><text x="653" y="133" font-size="14.5" text-anchor="middle" class="t">11月</text><rect x="684" y="100" width="50" height="54" rx="6" class="b0"/><text x="709" y="133" font-size="14.5" text-anchor="middle" class="t">12月</text><text x="569" y="190" font-size="15.5" text-anchor="middle" class="t" font-weight="bold">只要讀 1 格</text></svg><figcaption>圖 5-4　我想找三月的訂單</figcaption></figure>
+<figure class="fig"><svg viewBox="0 0 760 190" role="img" aria-label="橘色是電腦要讀的地方"><rect x="14" y="28" width="110" height="30" rx="2" class="b1"/><text x="69" y="48" font-size="14.5" text-anchor="middle" class="t" font-weight="bold">名字</text><rect x="124" y="28" width="110" height="30" rx="2" class="b1"/><text x="179" y="48" font-size="14.5" text-anchor="middle" class="t" font-weight="bold">地址</text><rect x="234" y="28" width="110" height="30" rx="2" class="b1"/><text x="289" y="48" font-size="14.5" text-anchor="middle" class="t" font-weight="bold">金額</text><rect x="14" y="58" width="110" height="30" rx="2" class="b3"/><text x="69" y="78" font-size="14.5" text-anchor="middle" class="t">小明</text><rect x="124" y="58" width="110" height="30" rx="2" class="b3"/><text x="179" y="78" font-size="14.5" text-anchor="middle" class="t">台北</text><rect x="234" y="58" width="110" height="30" rx="2" class="b3"/><text x="289" y="78" font-size="14.5" text-anchor="middle" class="t">120</text><rect x="14" y="88" width="110" height="30" rx="2" class="b3"/><text x="69" y="108" font-size="14.5" text-anchor="middle" class="t">小華</text><rect x="124" y="88" width="110" height="30" rx="2" class="b3"/><text x="179" y="108" font-size="14.5" text-anchor="middle" class="t">台中</text><rect x="234" y="88" width="110" height="30" rx="2" class="b3"/><text x="289" y="108" font-size="14.5" text-anchor="middle" class="t">80</text><rect x="14" y="118" width="110" height="30" rx="2" class="b3"/><text x="69" y="138" font-size="14.5" text-anchor="middle" class="t">小美</text><rect x="124" y="118" width="110" height="30" rx="2" class="b3"/><text x="179" y="138" font-size="14.5" text-anchor="middle" class="t">台南</text><rect x="234" y="118" width="110" height="30" rx="2" class="b3"/><text x="289" y="138" font-size="14.5" text-anchor="middle" class="t">60</text><text x="179" y="18" font-size="15.5" text-anchor="middle" class="t" font-weight="bold">列一列存</text><text x="179" y="176" font-size="14.5" text-anchor="middle" class="mu">想加總「金額」，也要讀過名字和地址</text><rect x="398" y="28" width="110" height="30" rx="2" class="b1"/><text x="453" y="48" font-size="14.5" text-anchor="middle" class="t" font-weight="bold">名字</text><rect x="508" y="28" width="110" height="30" rx="2" class="b1"/><text x="563" y="48" font-size="14.5" text-anchor="middle" class="t" font-weight="bold">地址</text><rect x="618" y="28" width="110" height="30" rx="2" class="b1"/><text x="673" y="48" font-size="14.5" text-anchor="middle" class="t" font-weight="bold">金額</text><rect x="398" y="58" width="110" height="30" rx="2" class="b0"/><text x="453" y="78" font-size="14.5" text-anchor="middle" class="t">小明</text><rect x="508" y="58" width="110" height="30" rx="2" class="b0"/><text x="563" y="78" font-size="14.5" text-anchor="middle" class="t">台北</text><rect x="618" y="58" width="110" height="30" rx="2" class="b3"/><text x="673" y="78" font-size="14.5" text-anchor="middle" class="t">120</text><rect x="398" y="88" width="110" height="30" rx="2" class="b0"/><text x="453" y="108" font-size="14.5" text-anchor="middle" class="t">小華</text><rect x="508" y="88" width="110" height="30" rx="2" class="b0"/><text x="563" y="108" font-size="14.5" text-anchor="middle" class="t">台中</text><rect x="618" y="88" width="110" height="30" rx="2" class="b3"/><text x="673" y="108" font-size="14.5" text-anchor="middle" class="t">80</text><rect x="398" y="118" width="110" height="30" rx="2" class="b0"/><text x="453" y="138" font-size="14.5" text-anchor="middle" class="t">小美</text><rect x="508" y="118" width="110" height="30" rx="2" class="b0"/><text x="563" y="138" font-size="14.5" text-anchor="middle" class="t">台南</text><rect x="618" y="118" width="110" height="30" rx="2" class="b3"/><text x="673" y="138" font-size="14.5" text-anchor="middle" class="t">60</text><text x="563" y="18" font-size="15.5" text-anchor="middle" class="t" font-weight="bold">列式儲存（Parquet）</text><text x="563" y="176" font-size="14.5" text-anchor="middle" class="mu">想加總「金額」，只讀金額那一欄</text></svg><figcaption>圖 5-5　橘色是電腦要讀的地方</figcaption></figure>
+<table>
+<tr><th>方法</th><th>白話</th><th>例子</th></tr>
+<tr><td><b>分區儲存</b>（Partitioning）</td><td>依時間、地區等欄位把資料切成好幾區，查詢時只找需要的那區</td><td>用「年月」分區，查三月就只讀三月那一區</td></tr>
+<tr><td><b>壓縮</b>（Compression）</td><td><b>列式儲存</b>（Parquet、ORC）加壓縮（Snappy 等），省空間、讀得快</td><td>適合「常讀、少改」的分析資料</td></tr>
+<tr><td><b>儲存分層</b>（Storage Tiering）</td><td>常用的<b>熱資料</b>放快的地方，很少用的<b>冷資料</b>放便宜的地方</td><td>近一個月的訂單放高速儲存，五年前的放封存</td></tr>
+<tr><td><b>欄位裁剪</b>（Column Pruning）</td><td>只讀需要的欄位，不掃整張表</td><td>只要「金額」就不讀「地址」</td></tr>
+<tr><td><b>物化檢視</b>（Materialized View）</td><td>常用的查詢結果<b>先算好存起來</b></td><td>每天的日報表、排行榜</td></tr>
+<tr><td><b>索引</b>（Indexing）</td><td>像書後面的索引，快速找到位置；文字常用<b>倒排索引</b></td><td>搜尋關鍵字</td></tr>
+<tr><td><b>查詢引擎優化</b></td><td>系統自動找最省力的查詢方式</td><td>Spark 的 Catalyst Optimizer、Presto 的 CBO</td></tr>
+<tr><td><b>查詢隔離</b>（Query Throttling）</td><td>限制單一查詢用太多資源，避免拖垮大家</td><td>多人共用的 Databricks、BigQuery</td></tr>
+</table>
+<div class="key"><b>重點三句話</b><ol>
+<li>儲存面：分區、列式儲存加壓縮、冷熱分層、欄位裁剪。</li>
+<li>查詢面：物化檢視（先算好）、索引、查詢引擎優化、查詢隔離。</li>
+<li>Parquet、ORC 是列式格式，最適合常讀少改的分析情境。</li>
+</ol></div>
+
+<h3 id="s5-4">5-4　資料一致性、版本與存取控管<button class="bm" data-id="s5-4">📌 存檔</button></h3>
+<div class="eg"><b>先用一句話懂</b>銀行轉帳一定要「扣款和入帳<b>同時成功</b>，不然<b>都不算</b>」——這就是 ACID 裡的原子性。</div>
+<figure class="fig"><svg viewBox="0 0 760 148" role="img" aria-label="ACID：轉帳給朋友 100 元"><rect x="10" y="6" width="174.5" height="136" rx="12" class="b1"/><text x="97.25" y="50" font-size="34" text-anchor="middle" class="t">🤝</text><text x="97.25" y="76" font-size="16" text-anchor="middle" class="t" font-weight="bold">A 原子性</text><text x="97.25" y="101" font-size="14" text-anchor="middle" class="t">扣款和入帳要一起成功，</text><text x="97.25" y="120.6" font-size="14" text-anchor="middle" class="t">不然都不算</text><rect x="198.5" y="6" width="174.5" height="136" rx="12" class="b3"/><text x="285.75" y="50" font-size="34" text-anchor="middle" class="t">📏</text><text x="285.75" y="76" font-size="16" text-anchor="middle" class="t" font-weight="bold">C 一致性</text><text x="285.75" y="101" font-size="14" text-anchor="middle" class="t">餘額不能變成負的</text><rect x="387" y="6" width="174.5" height="136" rx="12" class="b2"/><text x="474.25" y="50" font-size="34" text-anchor="middle" class="t">🚪</text><text x="474.25" y="76" font-size="16" text-anchor="middle" class="t" font-weight="bold">I 隔離性</text><text x="474.25" y="101" font-size="14" text-anchor="middle" class="t">別人同時轉帳，不會互相</text><text x="474.25" y="120.6" font-size="14" text-anchor="middle" class="t">打擾</text><rect x="575.5" y="6" width="174.5" height="136" rx="12" class="b4"/><text x="662.75" y="50" font-size="34" text-anchor="middle" class="t">🪨</text><text x="662.75" y="76" font-size="16" text-anchor="middle" class="t" font-weight="bold">D 持久性</text><text x="662.75" y="101" font-size="14" text-anchor="middle" class="t">轉好了，停電也不會不見</text></svg><figcaption>圖 5-6　ACID：轉帳給朋友 100 元</figcaption></figure>
+<p><b>ACID：資料庫交易的四大保證</b></p>
+<table>
+<tr><th>字母</th><th>名稱</th><th>白話</th></tr>
+<tr><td>A</td><td><b>原子性</b>（Atomicity）</td><td>一筆交易裡的動作<b>全做完或全不做</b>，失敗就整筆<b>回復（Rollback）</b>，不會只做一半</td></tr>
+<tr><td>C</td><td><b>一致性</b>（Consistency）</td><td>交易前後，資料都要符合規則（例如餘額不能是負的）</td></tr>
+<tr><td>I</td><td><b>隔離性</b>（Isolation）</td><td>很多交易同時進行時，<b>互不干擾</b></td></tr>
+<tr><td>D</td><td><b>持久性</b>（Durability）</td><td>交易一旦成功提交（commit），就<b>永久保存</b>，停電也不會不見</td></tr>
+</table>
+<table>
+<tr><th>一致性模式</th><th>白話</th><th>適合</th></tr>
+<tr><td><b>強一致性</b></td><td>寫進去之後，<b>任何人馬上</b>讀到的都是最新的</td><td>金流、庫存扣減（搭配 ACID）</td></tr>
+<tr><td><b>最終一致性</b></td><td>寫進去後可能要<b>等一下</b>大家才看到一樣的內容，換來速度和擴充性</td><td>資料湖、S3、HDFS 這類大規模儲存</td></tr>
+</table>
+<p><b>資料版本控制</b>：像遊戲存檔：每次修改都標上版本（v1、v2），定期做<b>快照</b>。寫錯了可以讀舊檔，模型也能用同一版資料重新訓練（可重現）。例如 <b>Delta Lake 的 Time Travel</b>、Apache Hudi 的 Incremental Query。</p>
+<p><b>資料治理</b>：<b>元資料（Metadata）</b>像食品包裝上的標籤，寫著這是什麼、哪來的、哪天做的；<b>資料血緣（Data Lineage）</b>像產銷履歷，記下資料從哪來、經過哪些處理。</p>
+<table>
+<tr><th>存取控管</th><th>依據什麼決定誰能看</th><th>適合</th></tr>
+<tr><td><b>RBAC</b>（角色）</td><td>你的<b>角色</b>（工程師、分析師、主管）</td><td>中小企業，設定簡單</td></tr>
+<tr><td><b>ABAC</b>（屬性）</td><td>使用者、資料和<b>環境條件</b>（地點、時間、裝置）</td><td>大型企業、高安全需求，最有彈性</td></tr>
+<tr><td><b>PBAC</b>（策略）</td><td>預先寫好的<b>複合規則</b>（例如用 OPA、Rego）</td><td>雲端、跨系統統一控管</td></tr>
+<tr><td><b>DAC</b>（自主）</td><td>資料<b>擁有者自己</b>決定給誰看</td><td>小團隊、研發環境</td></tr>
+</table>
+<p><b>零信任（Zero Trust）</b>：預設「誰都不相信」。做法包括<b>最小權限</b>（只給完成工作需要的資料）、<b>動態授權</b>（Just-In-Time，依情況臨時給權限）、<b>持續驗證</b>（多因子驗證、行為分析）、<b>微分段</b>（Microsegmentation，把資源切小區，一區被入侵不會擴散）。所有存取都要留<b>稽核紀錄</b>，以符合 GDPR、CCPA。</p>
+<figure class="fig"><svg viewBox="0 0 760 148" role="img" aria-label="誰可以進保健室的資料櫃？"><rect x="10" y="6" width="174.5" height="136" rx="12" class="b1"/><text x="97.25" y="50" font-size="34" text-anchor="middle" class="t">🎖️</text><text x="97.25" y="76" font-size="16" text-anchor="middle" class="t" font-weight="bold">RBAC 看角色</text><text x="97.25" y="101" font-size="14" text-anchor="middle" class="t">護理師可以</text><rect x="198.5" y="6" width="174.5" height="136" rx="12" class="b3"/><text x="285.75" y="50" font-size="34" text-anchor="middle" class="t">🧭</text><text x="285.75" y="76" font-size="16" text-anchor="middle" class="t" font-weight="bold">ABAC 看情況</text><text x="285.75" y="101" font-size="14" text-anchor="middle" class="t">護理師＋上班時間＋在學</text><text x="285.75" y="120.6" font-size="14" text-anchor="middle" class="t">校</text><rect x="387" y="6" width="174.5" height="136" rx="12" class="b2"/><text x="474.25" y="50" font-size="34" text-anchor="middle" class="t">📜</text><text x="474.25" y="76" font-size="16" text-anchor="middle" class="t" font-weight="bold">PBAC 看規則書</text><text x="474.25" y="101" font-size="14" text-anchor="middle" class="t">照寫好的規則判斷</text><rect x="575.5" y="6" width="174.5" height="136" rx="12" class="b4"/><text x="662.75" y="50" font-size="34" text-anchor="middle" class="t">🙋</text><text x="662.75" y="76" font-size="16" text-anchor="middle" class="t" font-weight="bold">DAC 看主人</text><text x="662.75" y="101" font-size="14" text-anchor="middle" class="t">櫃子的主人說可以就可以</text></svg><figcaption>圖 5-7　誰可以進保健室的資料櫃？</figcaption></figure>
+<div class="mix"><b>容易搞混</b><table>
+<tr><th>A</th><th>B</th><th>怎麼分</th></tr>
+<tr><td>原子性（A）</td><td>一致性（C）</td><td>原子性管「<b>全做或全不做</b>」；一致性管「做完後<b>資料符合規則</b>」</td></tr>
+<tr><td>RBAC</td><td>ABAC</td><td>RBAC 只看<b>角色</b>；ABAC 還看<b>時間、地點、裝置</b>等屬性，更細</td></tr>
+<tr><td>強一致性</td><td>最終一致性</td><td>強一致：<b>馬上</b>一樣；最終一致：<b>等一下</b>才一樣，但更快、更好擴充</td></tr>
+</table></div>
+<div class="sup"><b>補充：非學習指引內容，但考過——CDC 異動資料擷取</b>
+<b>CDC</b>（Change Data Capture）：資料庫只要有新增、修改、刪除，就把這筆變化即時送出去，下游系統（例如門市庫存）可以近乎即時更新。要知道「現在還有沒有貨」用 CDC；財務結算報表則讀每日結算後的資料倉儲，數字才穩定、和帳務一致。</div>
+<div class="key"><b>重點三句話</b><ol>
+<li>ACID：原子性（全做或全不做）、一致性、隔離性、持久性。</li>
+<li>強一致性用在金流庫存；最終一致性用在資料湖等大規模儲存；版本控制讓資料可回溯、可重現。</li>
+<li>存取控管：RBAC 看角色、ABAC 看屬性、PBAC 看策略、DAC 由擁有者決定；零信任強調最小權限與持續驗證。</li>
+</ol></div>
+
+<div class="qs"><h3 id="c5q">第 5 章 考古題練習<button class="bm" data-id="c5q">📌 存檔</button></h3><div class="q"><div class="meta">第 1 題｜出處：iPAS 官方公告試題 114年第二梯次 第 7 題（I-114-2-L22-Q07）</div><div style="white-space:pre-wrap">在資料庫的 ACID 特性中，下列何者為「原子性（Atomicity） 」的正確定義？</div><ol><li>所有資料欄位必須為相同型別</li><li>每次交易需以批次方式執行</li><li>交易不可分割，需完全成功或完全失敗</li><li>系統會自動同步交易資料至所有節點</li></ol><details><summary>看答案與解析</summary><div class="ans"><b>答案：（C）交易不可分割，需完全成功或完全失敗</b><br><b>核心觀念：</b>原子性要求一筆交易中的所有操作視為不可分割的整體：全部成功才提交，任一步失敗就整筆回復到執行前的狀態，不會留下做了一半的結果。<br><b>本題判斷：</b>要挑出符合「不可分割、全有或全無」這個定義的敘述。</div></details></div><div class="q"><div class="meta">第 2 題｜出處：iPAS 官方公告試題 114年第二梯次 第 18 題（I-114-2-L22-Q18）</div><div style="white-space:pre-wrap">某人工智慧團隊使用分散式資料庫（Distributed Database）儲存模型訓練資料，並在更新訓練樣本時啟用多節點交易。若其中一個節點在交易過程中發生錯誤，但系統仍確保整體資料不會出現部分更新、最終狀態維持一致，下列何者最能說明此現象？</div><ol><li>系統透過原子性（Atomicity）確保交易必須全部成功或全部回復（Rollback）</li><li>系統透過一致性（Consistency）確保交易完成後資料符合完整性規則</li><li>系統透過隔離性（Isolation）避免多筆交易同時存取或修改相同資料</li><li>系統透過持久性（Durability）確保交易一旦提交，其結果將永久保留於資料庫中</li></ol><details><summary>看答案與解析</summary><div class="ans"><b>答案：（A）系統透過原子性（Atomicity）確保交易必須全部成功或全部回復（Rollback）</b><br><b>核心觀念：</b>原子性保證一筆交易中的所有操作是不可分割的整體：任一節點失敗就整筆回復，不會留下部分更新的中間狀態。<br><b>本題判斷：</b>題目描述的現象是「某節點出錯，但系統不出現部分更新」，正是全有或全無的保證。</div></details></div><div class="q"><div class="meta">第 3 題｜出處：iPAS 官方公告試題 115年第一次 第 14 題（I-115-1-L22-Q14）</div><div style="white-space:pre-wrap">某 AI 平台的資料量已達 PB 級 ， 單一資料庫節點已無法負荷 ， 決定採用分片 （Sharding）策略。下列何者為 Sharding 設計的主要目的？</div><ol><li>增加資料備份數量以提升安全性</li><li>將查詢結果預先計算以降低延遲</li><li>將資料水平分割以提升擴展性與負載均衡</li><li>將資料壓縮以減少儲存成本</li></ol><details><summary>看答案與解析</summary><div class="ans"><b>答案：（C）將資料水平分割以提升擴展性與負載均衡</b><br><b>核心觀念：</b>分片是把同一張表的資料依鍵值水平切分到多個節點，各節點只負責一部分資料與流量，因此儲存容量與處理能力都能隨節點數擴展。<br><b>本題判斷：</b>題目的背景是單一節點無法負荷 PB 級資料，要判斷分片的主要目的。</div></details></div><div class="q"><div class="meta">第 4 題｜出處：iPAS 官方公告試題 114年第二梯次 第 24 題（I-114-2-L22-Q24）</div><div style="white-space:pre-wrap">某企業建置生成式 AI 系統，利用大量客服紀錄與產品評論資料訓練語言模型，以自動生成客服回覆與知識摘要。由於資料來源多樣，且包含非結構化文字、影像與表格資訊，團隊希望在不降低模型效能的前提下，提升資料處理效率與一致性，下列哪一種資料處理策略最適合？</div><ol><li>建立資料湖（Data Lake）結構，並以 Apache Spark 或 Ray 進行分散式資料預處理與特徵抽取，再串接至模型訓練管線（Pipeline）</li><li>採用單節點高效能伺服器搭配批次處理模式，集中執行資料清理與格式轉換</li><li>將所有文字資料轉換為向量，並以資料庫索引方式直接餵入語言模型訓練</li><li>使用生成式模型先行自動清理資料內容，再將結果輸入至下游訓練流程</li></ol><details><summary>看答案與解析</summary><div class="ans"><b>答案：（A）建立資料湖（Data Lake）結構，並以 Apache Spark 或 Ray 進行分散式資料預處理與特徵抽取，再串接至模型訓練管線（Pipeline）</b><br><b>核心觀念：</b>面對文字、影像與表格等多元非結構化資料，資料湖可先以原始格式統一收納，再用分散式運算框架平行做清理與特徵抽取，最後串接訓練管線以維持流程一致。<br><b>本題判斷：</b>題目的條件是資料來源多樣且型態不一，要在不降低效能的前提下提升處理效率與一致性。</div></details></div><div class="q"><div class="meta">第 5 題｜出處：iPAS 官方公告試題 114年第二梯次 第 34 題（I-114-2-L22-Q34）</div><div style="white-space:pre-wrap">在圖形資料庫（Graph Database）中建模社群平台資料時，若每筆「按讚」行為都包含時間戳記（Timestamp）與裝置類型（Device Type）等資訊。若希望同時保留使用者與貼文之間的互動關係，並能有效查詢「按讚」的行為屬性，下列哪一種設計方式最為合適？</div><ol><li>將「按讚」視為節點（Node） ，與使用者建立邊（Edge）</li><li>將「按讚」資訊作為邊的屬性（Property）儲存，連結使用者與被按讚的貼文節點</li><li>把「按讚」資訊直接寫入使用者節點中作為屬性</li><li>建立「按讚紀錄表」並將資料存入關聯式資料庫</li></ol><details><summary>看答案與解析</summary><div class="ans"><b>答案：（B）將「按讚」資訊作為邊的屬性（Property）儲存，連結使用者與被按讚的貼文節點</b><br><b>核心觀念：</b>圖形資料庫中，實體用節點表示、關係用邊表示，而關係本身的附加資訊（時間、裝置等）可直接存成邊的屬性，查詢時即可依這些屬性過濾。<br><b>本題判斷：</b>「按讚」是使用者與貼文之間的一個關係，且帶有時間戳記與裝置類型等屬性。</div></details></div><div class="q"><div class="meta">第 6 題｜出處：iPAS 官方公告試題 114年第二梯次 第 35 題（I-114-2-L22-Q35）</div><div style="white-space:pre-wrap">某企業欲建構知識圖譜（Knowledge Graph） ，以整合內部的研究報告、專利資料與專家知識，並支援語意查詢與關聯推理。若希望模型能具備良好的語意擴展性與高效推理能力，下列哪一種圖模型設計最為合適？</div><ol><li>僅以節點（Node）與邊（Edge）表示，所有資訊存放於節點屬性中</li><li>將資料結構建為 RDF（Resource Description Framework）三元組（Subject–Predicate–Object）</li><li>使用文件型資料庫儲存內容，並以標籤（Tag）連接節點</li><li>採用關聯式資料庫儲存對應關係，並搭配預建索引加速查詢</li></ol><details><summary>看答案與解析</summary><div class="ans"><b>答案：（B）將資料結構建為 RDF（Resource Description Framework）三元組（Subject–Predicate–Object）</b><br><b>核心觀念：</b>RDF 以主詞、謂詞、受詞三元組表達知識，語彙可透過既有本體擴充，也能配合推理規則進行語意查詢與關聯推論，是知識圖譜的標準模型。<br><b>本題判斷：</b>題目要的是「良好的語意擴展性與高效推理能力」，因此需要具備明確語意規範的表示法。</div></details></div><div class="q"><div class="meta">第 7 題｜出處：iPAS 官方公告試題 115年第一次 第 13 題（I-115-1-L22-Q13）</div><div style="white-space:pre-wrap">某電商平台正在重構商品資料架構，需同時支援三個系統：商品管理後台需處理結構化與半結構化資料（如巢狀庫存與不同類別商品欄位差異） ，並支援複雜條件查詢；AI推薦系統需儲存高維向量（1,536 維）並進行高效相似度搜尋（高 QPS） ；即時庫存服務則要求 ACID 且延遲低於 10ms， 以避免超賣 。 在此情境下 ， 哪種資料庫架構最適合？</div><ol><li>全部使用關聯式資料庫，透過 JSON 欄位儲存巢狀資料，並以延伸套件支援向量搜尋，同時以資料列鎖（Row-level Lock）處理庫存扣減</li><li>商品資料使用文件型資料庫，向量搜尋使用專用向量資料庫，庫存服務使用關聯式資料庫，各系統依需求選擇最適合的資料庫</li><li>全部使用文件型資料庫，同時處理商品資料、向量搜尋與庫存服務，以統一技術棧降低維運複雜度</li><li>商品與向量資料使用搜尋引擎型資料庫，並以文件更新機制處理庫存扣減</li></ol><details><summary>看答案與解析</summary><div class="ans"><b>答案：（B）商品資料使用文件型資料庫，向量搜尋使用專用向量資料庫，庫存服務使用關聯式資料庫，各系統依需求選擇最適合的資料庫</b><br><b>核心觀念：</b>三個子系統的需求性質完全不同：彈性結構加複雜查詢適合文件型資料庫，高維向量的相似度搜尋適合專用向量資料庫，強一致性與低延遲的扣減交易適合關聯式資料庫。依需求選型是常見的多儲存架構作法。<br><b>本題判斷：</b>題目列出的三組需求彼此衝突，很難用單一種資料庫同時做到最好。</div></details></div><div class="q"><div class="meta">第 8 題｜出處：iPAS 官方公告試題 115年第二次 第 13 題（I-115-2-L22-Q13）</div><div style="white-space:pre-wrap">某車聯網企業每天接收約 2億筆車輛GPS 與感測器訊號，資料為 JSON格式且欄位經常隨車輛韌體更新而動態增減。企業希望長期完整保存原始資料以供資料團隊進行特徵工程與 AI 建模，同時亦需提供營運部門進行穩定的每日報表查詢。關於該系統的資料架構規劃，下列何者最適當？</div><ol><li>以Kafka接收訊號並經串流處理轉為固定欄位後寫入資料倉儲，原始 JSON資料則不另作保存</li><li>原始JSON資料直接寫入NoSQL文件資料庫，營運部門的每日報表亦直接查詢該資料庫進行彙總統計</li><li>原始JSON資料存入資料湖（Data Lake），營運報表與 AI模型開發皆透過 SQL查詢引擎直接讀取原始檔案</li><li>原始JSON資料存入資料湖（Data Lake）完整保存，再經 ETL 轉為結構化資料表載入資料倉儲（Data Warehouse）供報表查詢</li></ol><details><summary>看答案與解析</summary><div class="ans"><b>答案：（D）原始JSON資料存入資料湖（Data Lake）完整保存，再經 ETL 轉為結構化資料表載入資料倉儲（Data Warehouse）供報表查詢</b><br><b>核心觀念：</b>資料湖適合保存格式多變的原始資料，資料倉儲適合穩定的結構化查詢；常見架構是原始資料進資料湖，再經 ETL 整理後載入資料倉儲供報表使用。<br><b>本題判斷：</b>需求同時有「完整保存變動欄位的原始資料」與「穩定的每日報表」，兩種儲存各司其職。</div></details></div><div class="q"><div class="meta">第 9 題｜出處：iPAS 官方公告試題 115年第二次 第 14 題（I-115-2-L22-Q14）</div><div style="white-space:pre-wrap">某連鎖超市全台 3,000家門市每日產生逾千萬筆 POS 交易明細。高階主管每天早會用儀表板檢視前一日各區域的營運表現，並與近 13個月的同期資料比較；約200 位主管會在每日早會同時上線使用，且系統必須在數秒內完成頁面回應。發現某區域異常時，需能追查到個別門市與商品品項。在控制資料倉儲運算成本的前提下，下列哪一種資料處理策略最合適？</div><ol><li>儀表板以直接查詢模式查詢倉儲的交易明細表，依日期與門市建立分割（Partition），由查詢引擎即時彙總各層級指標</li><li>將近13個月的交易明細全部匯入 BI工具的記憶體內模型，由前端引擎依主管操作即時計算各項指標</li><li>夜間批次建立區域、門市、品項等多層級彙總表，儀表板預設讀取彙總層，向下鑽研（Drill-down）時才查詢對應的明細分割</li><li>以串流處理（Stream Processing）即時計算各區域 KPI並寫入快取供儀表板讀取，明細只保留 7天，較早的資料改以月彙總呈現</li></ol><details><summary>看答案與解析</summary><div class="ans"><b>答案：（C）夜間批次建立區域、門市、品項等多層級彙總表，儀表板預設讀取彙總層，向下鑽研（Drill-down）時才查詢對應的明細分割</b><br><b>核心觀念：</b>大量使用者同時看儀表板時，常預先算好多層級的彙總表，平常讀彙總層，需要細查時才查明細，兼顧速度與成本。<br><b>本題判斷：</b>200 人同時上線、要數秒內回應又要控制成本，還要能向下追查明細，適合預先彙總並保留明細。</div></details></div><div class="q"><div class="meta">第 10 題｜出處：iPAS 官方公告試題 115年第二次 第 15 題（I-115-2-L22-Q15）</div><div style="white-space:pre-wrap">某電商資料團隊將 App事件、訂單與客服紀錄分成「原始、清理、分析」三層存放。近期發生三起問題：App改版後，事件資料新增了「優惠券代碼」欄位，負責將原始資料轉成清理資料表的排程作業，因欄位和資料表定義不符而執行失敗；兩個排程同時更新同一張清理資料表，造成部分資料遺失；稽核要求重現上個月某一天的分析表內容，但該資料已被覆寫。下列哪一種架構最能同時支援上述三類問題的處理與治理？</div><ol><li>物件儲存（Object Storage）資料湖（Data Lake），依日期建立資料夾存放Parquet 檔，更新時覆寫當日分割區（Partition）</li><li>物件儲存（Object Storage）資料湖（Data Lake），以Delta Lake 或 Iceberg 等開放表格格式（Open Table Formats）管理三層資料表</li><li>原始與清理資料存於物件儲存（Object Storage）資料夾，僅將分析表格載入資料倉儲（Data Warehouse）供查詢</li><li>關聯式交易資料庫（Relational OLTP Database）存放三層資料，原始檔以BLOB 欄位保存於同一資料庫中</li></ol><details><summary>看答案與解析</summary><div class="ans"><b>答案：（B）物件儲存（Object Storage）資料湖（Data Lake），以Delta Lake 或 Iceberg 等開放表格格式（Open Table Formats）管理三層資料表</b><br><b>核心觀念：</b>Delta Lake、Iceberg 等開放表格格式在資料湖上提供 schema 演進、交易一致性（ACID）與時間旅行（Time Travel），可處理欄位變動、同時寫入與回溯歷史版本。<br><b>本題判斷：</b>三個問題分別是欄位變動、同時更新造成資料遺失、需要重現過去版本，正好對應開放表格格式的三項功能。</div></details></div></div>
+</section>
+
+<p class="foot">本講義非 iPAS 官方教材。章節內容整理自經濟部產業發展署 iPAS《AI 應用規劃師（中級）學習指引》科目二，以及《中級學習指引勘誤表 1150410》（檔案位於 2_模擬考測試工具/sources/official）。考古題取自 2_模擬考測試工具/data/questions.json 所收錄的官方公告試題（共 10 題）；題目解析為本工具第 3 版解析，不是官方解析。標示「補充」的段落是依官方評鑑內容範圍與考古題考點整理，不是學習指引原文。考試規則以官方公告為準。</p>
+</div><script>
+function setAll(open){document.querySelectorAll('details').forEach(d=>d.open=open)}
+window.addEventListener('beforeprint',()=>setAll(true));
+// 手動存檔點：按小節旁的「📌 存檔」記下位置，按上方「⏩ 跳到上次看到的地方」回來。
+// 只存在這台電腦、這個瀏覽器（localStorage）；換電腦或清除瀏覽器資料會不見。
+const BM_KEY='ipas-handout-bookmark-mid-L22-4.2';
+function bmGet(){try{return JSON.parse(localStorage.getItem(BM_KEY))}catch(e){return null}}
+function bmShow(){
+  const b=bmGet(),btn=document.getElementById('resume');
+  document.querySelectorAll('.bm').forEach(x=>{const on=b&&x.dataset.id===b.id;x.classList.toggle('on',!!on);x.textContent=on?'📍 上次看到這裡':'📌 存檔'});
+  if(b&&document.getElementById(b.id)){btn.disabled=false;btn.textContent='⏩ 跳到上次看到的地方：'+b.label+'（'+b.time+'）'}
+  else{btn.disabled=true;btn.textContent='⏩ 跳到上次看到的地方（還沒有存檔）'}
+}
+function bmSave(id){
+  const h=document.getElementById(id),label=h.firstChild.textContent.trim(),d=new Date(),p=n=>String(n).padStart(2,'0');
+  try{localStorage.setItem(BM_KEY,JSON.stringify({id,label,time:(d.getMonth()+1)+'/'+d.getDate()+' '+p(d.getHours())+':'+p(d.getMinutes())}))}
+  catch(e){alert('這個瀏覽器不能存檔（可能是隱私模式）。');return}
+  bmShow();
+}
+function bmJump(){const b=bmGet(),h=b&&document.getElementById(b.id);if(h)h.scrollIntoView({behavior:'smooth'})}
+document.addEventListener('click',e=>{if(e.target.classList.contains('bm'))bmSave(e.target.dataset.id)});
+bmShow();
+</script></body></html>

@@ -1,0 +1,160 @@
+<!doctype html><html lang="zh-Hant-TW"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1"><title>中級科目三 6.1：數據隱私安全與合規｜白話講義</title>
+<style>
+:root{--bg:#fbfaf7;--fg:#1f2328;--muted:#5b6470;--line:#d9d6cf;--card:#fff;
+--eg:#eef6ff;--egb:#3b82f6;--key:#ecfdf3;--keyb:#16a34a;--mix:#fff7e6;--mixb:#d97706;
+--sup:#f5f0ff;--supb:#7c3aed;--err:#fff0f0;--errb:#dc2626;--note:#f3f4f6;--noteb:#6b7280}
+@media screen and (prefers-color-scheme:dark){:root{--bg:#16181c;--fg:#e6e6e6;--muted:#a0a7b1;--line:#353a42;--card:#1e2126;
+--eg:#172437;--key:#132a1d;--mix:#2c2210;--sup:#231a36;--err:#331717;--note:#24272c}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:17px/1.8 "Microsoft JhengHei","Noto Sans TC","PingFang TC",sans-serif}
+.wrap{max-width:900px;margin:0 auto;padding:24px 16px 80px}
+h1{font-size:1.7em;margin:.2em 0}
+h2{font-size:1.4em;margin:0 0 .3em;padding-bottom:.3em;border-bottom:3px solid var(--fg)}
+h3{font-size:1.15em;margin:1.4em 0 .4em}
+.ch{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:20px 22px;margin:28px 0}
+.supch{border:2px dashed var(--supb)}
+.src{color:var(--muted);font-size:.9em;margin-top:0}
+table{border-collapse:collapse;width:100%;margin:.6em 0;font-size:.95em;display:block;overflow-x:auto}
+th,td{border:1px solid var(--line);padding:6px 9px;vertical-align:top;text-align:left}
+th{background:var(--note)}
+.eg,.key,.mix,.sup,.err,.note,.formula{border-left:5px solid;border-radius:8px;padding:10px 14px;margin:14px 0}
+.eg{background:var(--eg);border-color:var(--egb)}
+.key{background:var(--key);border-color:var(--keyb)}
+.mix{background:var(--mix);border-color:var(--mixb)}
+.sup{background:var(--sup);border-color:var(--supb)}
+.err{background:var(--err);border-color:var(--errb)}
+.note{background:var(--note);border-color:var(--noteb);font-size:.92em}
+.formula{background:var(--note);border-color:var(--fg);font-family:Consolas,monospace}
+.eg>b:first-child,.key>b:first-child,.mix>b:first-child,.sup>b:first-child,.err>b:first-child{display:block;margin-bottom:4px}
+.flow{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:10px 0}
+.flow span{background:var(--note);border:1px solid var(--line);border-radius:20px;padding:3px 12px}
+.flow span+span::before{content:"→ ";color:var(--muted)}
+.legend span{display:inline-block;margin:3px 6px 3px 0;padding:1px 10px;border-left:5px solid;border-radius:4px;font-size:.9em}
+nav ul{list-style:none;padding-left:0;columns:2;column-gap:28px}@media(max-width:640px){nav ul{columns:1}}
+nav li{break-inside:avoid}nav .pt{font-weight:bold;margin-top:8px}
+.ch,.part{scroll-margin-top:56px}.part h2{border:none;background:var(--fg);color:var(--bg);padding:8px 16px;border-radius:8px;margin:44px 0 0}
+.tag{display:inline-block;background:var(--note);border:1px solid var(--line);border-radius:10px;padding:0 8px;margin-right:6px;font-size:.9em;color:var(--fg)}
+.qs{margin-top:22px;border-top:2px solid var(--line);padding-top:8px}
+.q{border:1px solid var(--line);border-radius:10px;padding:10px 14px;margin:12px 0}
+.q .meta{color:var(--muted);font-size:.85em}
+.q ol{list-style:upper-alpha;margin:.3em 0}
+details summary{cursor:pointer;color:var(--egb);font-weight:bold}
+.ans{margin:.4em 0 0;padding:8px 12px;background:var(--key);border-radius:6px}
+.toolbar{position:sticky;top:0;background:var(--bg);padding:6px 0;z-index:2;display:flex;gap:8px;flex-wrap:wrap}
+button{font:inherit;font-size:.9em;padding:4px 12px;border:1px solid var(--line);border-radius:6px;background:var(--card);color:var(--fg);cursor:pointer}
+.foot{color:var(--muted);font-size:.85em}
+h3{scroll-margin-top:56px}
+.bm{font-size:.7em;padding:1px 8px;margin-left:10px;vertical-align:middle;color:var(--muted);font-weight:normal}
+.bm.on{background:var(--key);border-color:var(--keyb);color:var(--fg)}
+#resume{background:var(--eg);border-color:var(--egb)}#resume:disabled{opacity:.5;cursor:default}
+.fig{margin:18px 0;overflow-x:auto}.fig svg{display:block;width:100%;min-width:600px;height:auto;font-family:inherit}
+.fig figcaption{text-align:center;color:var(--muted);font-size:.88em;margin-top:4px}
+.fig .t{fill:var(--fg)}.fig .mu{fill:var(--muted)}.fig .tb{fill:var(--egb)}
+.fig .ln{stroke:var(--fg);stroke-width:2;fill:none}.fig .ln1{stroke:var(--muted);stroke-width:1;fill:none}.fig .dash{stroke-dasharray:6 4}
+.fig .b0{fill:var(--card);stroke:var(--line);stroke-width:1.5}.fig .hol{fill:var(--card);stroke:var(--fg);stroke-width:1.5}
+.fig .b1{fill:var(--eg);stroke:var(--egb);stroke-width:1.5}.fig .b2{fill:var(--key);stroke:var(--keyb);stroke-width:1.5}
+.fig .b3{fill:var(--mix);stroke:var(--mixb);stroke-width:1.5}.fig .b4{fill:var(--sup);stroke:var(--supb);stroke-width:1.5}
+.fig .b5{fill:var(--err);stroke:var(--errb);stroke-width:1.5}
+.fig .d0{fill:var(--fg)}.fig .d1{fill:var(--egb)}.fig .d3{fill:var(--mixb)}.fig .d4{fill:var(--supb)}.fig .d5{fill:var(--errb)}
+.fig .s1{stroke:var(--egb);stroke-width:2.5;fill:none}.fig .s2{stroke:var(--keyb);stroke-width:2.5;fill:none}
+.fig .s3{stroke:var(--mixb);stroke-width:2.5;fill:none}.fig .s5{stroke:var(--errb);stroke-width:2.5;fill:none}
+@media print{body{background:#fff;color:#000;font-size:12pt}.toolbar,.bm{display:none}.ch{break-inside:auto;border:1px solid #999}
+ .q,.fig{break-inside:avoid}.fig svg{min-width:0}h2{break-after:avoid}a{color:#000;text-decoration:none}}
+.tw,p,li,summary,b,code{overflow-wrap:anywhere}
+@media screen and (max-width:680px){.fig figcaption::after{content:'👉 圖可以左右滑動';display:block;font-size:.92em}}
+</style></head><body><div class="wrap">
+<div class="toolbar"><button onclick="setAll(true)">展開全部答案</button><button onclick="setAll(false)">收合全部答案</button><button onclick="print()">列印／存成 PDF</button><button id="resume" onclick="bmJump()" disabled>⏩ 跳到上次看到的地方</button></div>
+<h1>中級科目三 6.1：數據隱私安全與合規</h1>
+<p>iPAS AI 應用規劃師（中級）白話講義。內容依官方學習指引整理，並套用官方 1150410 勘誤表；每章最後附 iPAS 官方公告試題。本份對應學習指引科目三 6.1：隱私風險辨識、匿名化與進階隱私強化技術。學習指引沒涵蓋但考過的內容，會用「補充：非學習指引內容」標出。</p>
+<p class="legend"><span style="border-color:var(--egb)">生活例子</span><span style="border-color:var(--keyb)">重點三句話</span><span style="border-color:var(--mixb)">容易搞混</span><span style="border-color:var(--errb)">官方勘誤</span><span style="border-color:var(--supb)">補充：非學習指引內容</span><span style="border-color:var(--noteb)">講義提醒</span></p>
+<nav><b>目錄</b><ul class="toc"><li><a href="#c11">第 11 章　數據隱私、安全與合規：模型要聰明，也要守規矩</a></li></ul></nav>
+<section class="ch" id="c11">
+<h2>第 11 章　數據隱私、安全與合規：模型要聰明，也要守規矩</h2>
+<p class="src">對應學習指引：科目三 6.1（頁 6-2～6-13）</p>
+
+<h3 id="s11-1">11-1　三種隱私風險和風險評估<button class="bm" data-id="s11-1">📌 存檔</button></h3>
+<div class="eg"><b>先用一句話懂</b>就算資料裡沒有名字，「住哪裡＋幾歲＋做什麼工作」湊在一起，也可能認出是誰；就算資料<b>已經匿名化</b>，拿去和別的資料比對，還是可能被<b>重新認出來</b>。</div>
+<figure class="fig"><svg viewBox="0 0 760 148" role="img" aria-label="三種被認出來的危險"><rect x="10" y="6" width="237.333" height="136" rx="12" class="b1"/><text x="128.667" y="50" font-size="34" text-anchor="middle" class="t">📛</text><text x="128.667" y="76" font-size="16" text-anchor="middle" class="t" font-weight="bold">直接識別</text><text x="128.667" y="101" font-size="14" text-anchor="middle" class="t">寫了名字、電話，一看就知道</text><rect x="261.333" y="6" width="237.333" height="136" rx="12" class="b3"/><text x="380" y="50" font-size="34" text-anchor="middle" class="t">🧩</text><text x="380" y="76" font-size="16" text-anchor="middle" class="t" font-weight="bold">間接識別</text><text x="380" y="101" font-size="14" text-anchor="middle" class="t">五年三班＋戴眼鏡＋養烏龜，拼起</text><text x="380" y="120.6" font-size="14" text-anchor="middle" class="t">來就知道是誰</text><rect x="512.667" y="6" width="237.333" height="136" rx="12" class="b2"/><text x="631.333" y="50" font-size="34" text-anchor="middle" class="t">🔗</text><text x="631.333" y="76" font-size="16" text-anchor="middle" class="t" font-weight="bold">再識別</text><text x="631.333" y="101" font-size="14" text-anchor="middle" class="t">匿名的資料，和別的資料一對，又</text><text x="631.333" y="120.6" font-size="14" text-anchor="middle" class="t">被認出來</text></svg><figcaption>圖 11-1　三種被認出來的危險</figcaption></figure>
+<figure class="fig"><svg viewBox="0 0 760 124" role="img" aria-label="公開資料之前，先檢查四件事"><rect x="8" y="6" width="166.5" height="112" rx="12" class="b1"/><text x="91.25" y="44" font-size="30" text-anchor="middle" class="t">📦</text><text x="91.25" y="68" font-size="15" text-anchor="middle" class="t" font-weight="bold">盤點</text><text x="91.25" y="91" font-size="13" text-anchor="middle" class="mu">有哪些資料？誰能看？</text><line x1="177.5" y1="62" x2="188.5" y2="62" class="ln"/><path d="M197.5,62.0 L188.5,66.5 L188.5,57.5 Z" class="d0"/><rect x="200.5" y="6" width="166.5" height="112" rx="12" class="b3"/><text x="283.75" y="44" font-size="30" text-anchor="middle" class="t">🏷️</text><text x="283.75" y="68" font-size="15" text-anchor="middle" class="t" font-weight="bold">分級</text><text x="283.75" y="91" font-size="13" text-anchor="middle" class="mu">普通的，還是秘密的？</text><line x1="370" y1="62" x2="381" y2="62" class="ln"/><path d="M390.0,62.0 L381.0,66.5 L381.0,57.5 Z" class="d0"/><rect x="393" y="6" width="166.5" height="112" rx="12" class="b2"/><text x="476.25" y="44" font-size="30" text-anchor="middle" class="t">⚖️</text><text x="476.25" y="68" font-size="15" text-anchor="middle" class="t" font-weight="bold">評估風險</text><text x="476.25" y="91" font-size="13" text-anchor="middle" class="mu">機率 × 影響</text><line x1="562.5" y1="62" x2="573.5" y2="62" class="ln"/><path d="M582.5,62.0 L573.5,66.5 L573.5,57.5 Z" class="d0"/><rect x="585.5" y="6" width="166.5" height="112" rx="12" class="b4"/><text x="668.75" y="44" font-size="30" text-anchor="middle" class="t">🕵️</text><text x="668.75" y="68" font-size="15" text-anchor="middle" class="t" font-weight="bold">自己當偵探</text><text x="668.75" y="91" font-size="13" text-anchor="middle" class="mu">試試看認不認得出人</text></svg><figcaption>圖 11-2　公開資料之前，先檢查四件事</figcaption></figure>
+<table>
+<tr><th>風險</th><th>白話</th><th>例子</th></tr>
+<tr><td><b>直接識別風險</b></td><td>一個欄位就認得出是誰</td><td>姓名、身分證號、Email、電話、金融帳號</td></tr>
+<tr><td><b>間接識別風險</b>（準識別資訊）</td><td>單獨認不出，<b>組合起來</b>就認得出</td><td>性別＋出生年月＋職業＋地區＋消費習慣</td></tr>
+<tr><td><b>再識別風險</b></td><td>已經去識別化的資料，經過<b>交叉比對</b>又被認出來</td><td>匿名的資料和公開社群資料比對</td></tr>
+</table>
+<p><b>風險評估的步驟</b>：</p>
+<ol>
+<li><b>盤點資料</b>：資料從哪來、怎麼處理、有哪些欄位、哪些部門能看、怎麼流動、存在哪裡、保留多久。</li>
+<li><b>分級</b>：開放層級（公開／非公開）；敏感度（一般資料 → 機密資料 → 個人資料 → <b>高度敏感個資</b>，例如生什麼病、家裡有多少錢、信什麼教、支持哪個政黨）。</li>
+<li><b>評估風險</b>：用<b>風險矩陣</b>，<b>風險等級＝發生機率 × 影響程度</b>。低風險可接受、持續監控；中風險要規劃對策；<b>高風險優先處理</b>，必要時避免或延後導入。</li>
+<li><b>測試再識別</b>：用公開資料做<b>交叉比對測試</b>、做<b>欄位組合分析</b>，看看能不能認出人。認得出來就加強匿名化、縮小釋出範圍，或重新考慮要不要公開。</li>
+</ol>
+<div class="key"><b>重點三句話</b><ol>
+<li>三種風險：直接識別、間接識別（準識別組合）、再識別（交叉比對）。</li>
+<li>風險等級＝發生機率 × 影響程度；高風險優先處理。</li>
+<li>公開資料前要做交叉比對測試和欄位組合分析。</li>
+</ol></div>
+
+<h3 id="s11-2">11-2　匿名化和進階隱私技術<button class="bm" data-id="s11-2">📌 存檔</button></h3>
+<div class="eg"><b>先用一句話懂</b>保護隱私有「<b>把資料變模糊</b>」（匿名化）和「<b>資料不離開、或加密著算</b>」（進階技術）兩條路。</div>
+<figure class="fig"><svg viewBox="0 0 760 218" role="img" aria-label="把資料變模糊（雜湊的亂碼為示意）"><rect x="20" y="6" width="150" height="41" rx="2" class="b1"/><text x="95" y="32" font-size="16" text-anchor="middle" class="t" font-weight="bold">方法</text><rect x="170" y="6" width="270" height="41" rx="2" class="b1"/><text x="305" y="32" font-size="16" text-anchor="middle" class="t" font-weight="bold">原本</text><rect x="440" y="6" width="300" height="41" rx="2" class="b1"/><text x="590" y="32" font-size="16" text-anchor="middle" class="t" font-weight="bold">變成</text><rect x="20" y="47" width="150" height="41" rx="2" class="b0"/><text x="95" y="73" font-size="16" text-anchor="middle" class="t" font-weight="bold">遮蔽</text><rect x="170" y="47" width="270" height="41" rx="2" class="b0"/><text x="305" y="73" font-size="16" text-anchor="middle" class="t">王小明</text><rect x="440" y="47" width="300" height="41" rx="2" class="b2"/><text x="590" y="73" font-size="16" text-anchor="middle" class="t">王○明</text><rect x="20" y="88" width="150" height="41" rx="2" class="b0"/><text x="95" y="114" font-size="16" text-anchor="middle" class="t" font-weight="bold">雜湊</text><rect x="170" y="88" width="270" height="41" rx="2" class="b0"/><text x="305" y="114" font-size="16" text-anchor="middle" class="t">王小明</text><rect x="440" y="88" width="300" height="41" rx="2" class="b2"/><text x="590" y="114" font-size="16" text-anchor="middle" class="t">a3f9…（一串亂碼）</text><rect x="20" y="129" width="150" height="41" rx="2" class="b0"/><text x="95" y="155" font-size="16" text-anchor="middle" class="t" font-weight="bold">泛化</text><rect x="170" y="129" width="270" height="41" rx="2" class="b0"/><text x="305" y="155" font-size="16" text-anchor="middle" class="t">2014-05-20</text><rect x="440" y="129" width="300" height="41" rx="2" class="b2"/><text x="590" y="155" font-size="16" text-anchor="middle" class="t">2010 年代</text><rect x="20" y="170" width="150" height="41" rx="2" class="b0"/><text x="95" y="196" font-size="16" text-anchor="middle" class="t" font-weight="bold">分桶</text><rect x="170" y="170" width="270" height="41" rx="2" class="b0"/><text x="305" y="196" font-size="16" text-anchor="middle" class="t">143 公分</text><rect x="440" y="170" width="300" height="41" rx="2" class="b2"/><text x="590" y="196" font-size="16" text-anchor="middle" class="t">140～150 公分</text></svg><figcaption>圖 11-3　把資料變模糊（雜湊的亂碼為示意）</figcaption></figure>
+<table>
+<tr><th>基礎匿名化</th><th>怎麼做</th><th>限制</th></tr>
+<tr><td><b>遮蔽</b>（Masking）</td><td>用符號替換：王小明 → 王○明</td><td>只藏一部分，可能被推回來</td></tr>
+<tr><td><b>雜湊</b>（Hashing）</td><td>單向轉換（SHA-256），不可逆，還能跨資料庫比對</td><td>原始值種類少時可被暴力猜出</td></tr>
+<tr><td><b>泛化</b>（Generalization）</td><td>2014-05-20 → 2010 年代</td><td>精度下降</td></tr>
+<tr><td><b>分桶</b>（Bucketing）</td><td>身高 143 公分 → 140～150 公分</td><td>區間太細還是會暴露</td></tr>
+<tr><td><b>隨機擾動</b></td><td>加一點雜訊</td><td>雜訊大小要拿捏</td></tr>
+</table>
+<table>
+<tr><th>進階技術</th><th>白話</th></tr>
+<tr><td><b>K-匿名</b>／L-多樣性／T-接近性</td><td>每個人至少和另外 K−1 個人長得一樣，就認不出是誰；L-多樣性再要求同一群人的秘密不能都一樣，不然還是猜得到</td></tr>
+<tr><td><b>差分隱私</b></td><td>加一點點算好份量的亂數，有你沒你，答案都差不多，而且可以用數學證明</td></tr>
+<tr><td><b>聯邦學習</b></td><td>資料<b>留在各自的地方</b>訓練，只傳<b>模型參數</b></td></tr>
+<tr><td><b>同態加密</b></td><td>資料在<b>加密狀態下直接運算</b>，不用解密；結果解密後和原本算的一樣</td></tr>
+</table>
+<div class="eg"><b>生活例子：雲端幫你算，卻看不到資料</b>銀行要把信用評分模型交給<b>第三方雲端</b>做推論，法務要求「<b>不能解密客戶資料</b>」——用<b>同態加密</b>：雲端直接在密文上算，算完把加密的結果還給銀行，只有銀行能解開。</div>
+<figure class="fig"><svg viewBox="0 0 760 124" role="img" aria-label="同態加密：鎖在箱子裡也能算"><rect x="8" y="6" width="166.5" height="112" rx="12" class="b1"/><text x="91.25" y="44" font-size="30" text-anchor="middle" class="t">🏦</text><text x="91.25" y="68" font-size="15" text-anchor="middle" class="t" font-weight="bold">銀行上鎖</text><text x="91.25" y="91" font-size="13" text-anchor="middle" class="mu">把數字放進箱子，鎖起來</text><line x1="177.5" y1="62" x2="188.5" y2="62" class="ln"/><path d="M197.5,62.0 L188.5,66.5 L188.5,57.5 Z" class="d0"/><rect x="200.5" y="6" width="166.5" height="112" rx="12" class="b3"/><text x="283.75" y="44" font-size="30" text-anchor="middle" class="t">☁️</text><text x="283.75" y="68" font-size="15" text-anchor="middle" class="t" font-weight="bold">雲端計算</text><text x="283.75" y="91" font-size="13" text-anchor="middle" class="mu">隔著箱子算，看不到數字</text><line x1="370" y1="62" x2="381" y2="62" class="ln"/><path d="M390.0,62.0 L381.0,66.5 L381.0,57.5 Z" class="d0"/><rect x="393" y="6" width="166.5" height="112" rx="12" class="b2"/><text x="476.25" y="44" font-size="30" text-anchor="middle" class="t">📦</text><text x="476.25" y="68" font-size="15" text-anchor="middle" class="t" font-weight="bold">送回來</text><text x="476.25" y="91" font-size="13" text-anchor="middle" class="mu">結果也鎖在箱子裡</text><line x1="562.5" y1="62" x2="573.5" y2="62" class="ln"/><path d="M582.5,62.0 L573.5,66.5 L573.5,57.5 Z" class="d0"/><rect x="585.5" y="6" width="166.5" height="112" rx="12" class="b4"/><text x="668.75" y="44" font-size="30" text-anchor="middle" class="t">🔑</text><text x="668.75" y="68" font-size="15" text-anchor="middle" class="t" font-weight="bold">銀行打開</text><text x="668.75" y="91" font-size="13" text-anchor="middle" class="mu">只有銀行有鑰匙</text></svg><figcaption>圖 11-4　同態加密：鎖在箱子裡也能算</figcaption></figure>
+<div class="sup"><b>補充：非學習指引內容，但考過——跨銀行合作的加密組合</b>
+好幾家銀行要一起訓練模型，但資料任何時候都不能被別人看到，常把好幾種密碼技術組合起來：<b>同態加密</b>（加密狀態下運算）＋<b>非對稱加密</b>（公鑰、私鑰，用來安全交換金鑰）＋<b>單向雜湊</b>（不洩漏原始 ID 也能比對同一位客戶）＋<b>對稱加密</b>（快速加密大量資料）。</div>
+<div class="mix"><b>容易搞混</b><table>
+<tr><th>A</th><th>B</th><th>怎麼分</th></tr>
+<tr><td>聯邦學習</td><td>同態加密</td><td>聯邦學習是<b>資料不出門</b>、只傳參數；同態加密是資料<b>加密後交出去</b>、對方在密文上算</td></tr>
+<tr><td>雜湊</td><td>加密</td><td>雜湊<b>不可逆</b>（只能比對、不能還原）；加密<b>有鑰匙就能解回來</b></td></tr>
+</table></div>
+<div class="sup"><b>補充：非學習指引內容，但考過——DP-SGD</b>
+<b>DP-SGD</b>（差分隱私隨機梯度下降）在訓練時，先把每筆資料的梯度剪到不超過門檻 C，再加入高斯雜訊。保護強弱看<b>雜訊倍率 σ＝雜訊標準差÷C</b>；C 和雜訊同時減半，σ 沒變，隱私預算 ε 也不會變。</div>
+<div class="key"><b>重點三句話</b><ol>
+<li>基礎匿名化：遮蔽、雜湊、泛化、分桶、隨機擾動。</li>
+<li>進階：K-匿名、差分隱私、聯邦學習（資料不出門）、同態加密（加密狀態下運算）。</li>
+<li>要讓第三方在不解密的情況下運算，就用同態加密。</li>
+</ol></div>
+
+<div class="qs"><h3 id="c11q">第 11 章 考古題練習<button class="bm" data-id="c11q">📌 存檔</button></h3><div class="q"><div class="meta">第 1 題｜出處：iPAS 官方公告試題 115年第一次 第 36 題（I-115-1-L23-Q36）</div><div style="white-space:pre-wrap">某金融機構的 AI 信用評分模型需上傳至第三方雲端服務商進行推論。法務部門要求 ： 在不解密資料的前提下 ， 由單一雲端服務商直接對加密資料進行模型運算 。下列哪種隱私保護技術最符合此需求？</div><ol><li>聯邦學習（Federated Learning）</li><li>同態加密（Homomorphic Encryption）</li><li>差分隱私（Differential Privacy）</li><li>安全多方計算（Secure Multi-Party Computation, MPC）</li></ol><details><summary>看答案與解析</summary><div class="ans"><b>答案：（B）同態加密（Homomorphic Encryption）</b><br><b>核心觀念：</b>同態加密讓運算方直接在密文上計算，全程不需解密，解密後的結果等同對明文運算所得，正好符合「由單一雲端服務商對加密資料直接運算」的要求。<br><b>本題判斷：</b>題目的兩個條件是「不解密」與「由單一雲端服務商執行運算」。</div></details></div><div class="q"><div class="meta">第 2 題｜出處：iPAS 官方公告試題 114年第二梯次 第 36 題（I-114-2-L23-Q36）</div><div style="white-space:pre-wrap">某銀行計畫與多家合作機構共同訓練一個 AI 信用風險預測模型，為避免客戶交易資料在傳輸與運算過程中外洩，技術團隊評估使用同態加密（Homomorphic Encryption）技術。下列何者最能正確描述同態加密在此應用中的關鍵特性？</div><ol><li>系統以隨機雜訊（Noise）干擾輸出，確保統計結果不洩漏個資</li><li>各參與銀行透過安全通道交換私鑰，確保模型參數一致</li><li>將原始資料壓縮並同時加密，以減少加密後資料量與運算時間</li><li>資料在加密狀態下仍可進行數值運算，模型訓練可於未解密資料上完成</li></ol><details><summary>看答案與解析</summary><div class="ans"><b>答案：（D）資料在加密狀態下仍可進行數值運算，模型訓練可於未解密資料上完成</b><br><b>核心觀念：</b>同態加密允許在密文上直接執行加法與乘法等運算，運算方全程看不到明文，解密後得到的結果與對明文運算相同，因此模型可在未解密的資料上完成訓練。<br><b>本題判斷：</b>題目要的是這項技術在「資料不外洩下共同訓練」情境中的關鍵特性。</div></details></div><div class="q"><div class="meta">第 3 題｜出處：iPAS 官方公告試題 114年第二梯次 第 37 題（I-114-2-L23-Q37）</div><div style="white-space:pre-wrap">某跨銀行風控平台希望整合多家銀行的用戶行為資料，用於訓練信用風險預測模型。由於競爭與法規限制，各銀行僅願意提供加密後資料，且資料在任何時間不得被平台解密。同時，平台需建立安全通訊協議以確保資料在傳輸過程未被竄改或重放。下列哪一組技術最能完整對應上述需求？</div><ol><li>對稱加密（Symmetric Encryption）＋ 單向雜湊（Hash Function）＋非對稱加密（Asymmetric Encryption）＋ 差分隱私（DifferentialPrivacy）</li><li>同態加密（Homomorphic Encryption）＋ 非對稱加密（AsymmetricEncryption）＋ 單向雜湊（ One-way Hash Function）＋ 對稱加密（Symmetric Encryption）</li><li>差分隱私（Differential Privacy）＋ 對稱加密（SymmetricEncryption）＋ 同態加密（Homomorphic Encryption）＋ 數位簽章（Digital Signature）</li><li>同態加密（Homomorphic Encryption）＋ 安全多方計算（SecureMulti-party Computation, MPC）＋ 雜湊函數（Hash Function）＋ 對稱加密（Symmetric Encryption）</li></ol><details><summary>看答案與解析</summary><div class="ans"><b>答案：（B）同態加密（Homomorphic Encryption）＋ 非對稱加密（AsymmetricEncryption）＋ 單向雜湊（ One-way Hash Function）＋ 對稱加密（Symmetric Encryption）</b><br><b>核心觀念：</b>這個情境需要四項能力：資料全程不解密仍能運算、雙方身分與金鑰交換的安全建立、傳輸內容的完整性驗證，以及大量資料傳輸時的高效加密。<br><b>本題判斷：</b>要挑出同時涵蓋密文運算、身分與金鑰協商、完整性驗證與高效傳輸加密的組合。</div></details></div><div class="q"><div class="meta">第 4 題｜出處：iPAS 官方公告試題 115年第二次 第 36 題（I-115-2-L23-Q36）</div><div style="white-space:pre-wrap">某健康科技公司利用差分隱私隨機梯度下降（Differentially Private SGD, DP-SGD）訓練睡眠品質預測模型。因應法遵要求將隱私預算ε從 8降至 1，工程師提議將單筆梯度的裁剪門檻（Clipping Threshold, C）與加入的高斯雜訊（Gaussian Noise）標準差同時減半，並保持取樣率、更新步數與δ不變。已知雜訊倍率σ = 雜訊標準差 / C，關於此方案對隱私預算與模型影響的評估，下列何者最適當？</div><ol><li>梯度裁剪門檻減半使單筆資料影響力減半，故ε 將降為原值的一半</li><li>雜訊倍率σ與會計條件均未改變，故ε維持原值，無法達到法遵降至 1的要求</li><li>雜訊標準差與裁剪門檻同步減半，加總累積誤差降低，故ε將降為原值的四分之一</li><li>加入的雜訊絕對值減少，導致資料隱私洩漏風險增加，故ε會增為原值的兩倍</li></ol><details><summary>看答案與解析</summary><div class="ans"><b>答案：（B）雜訊倍率σ與會計條件均未改變，故ε維持原值，無法達到法遵降至 1的要求</b><br><b>核心觀念：</b>DP-SGD 的隱私預算 ε 主要由雜訊倍率 σ（雜訊標準差÷裁剪門檻）、取樣率、步數與 δ 決定；兩者同時減半，σ 不變，ε 也不變。<br><b>本題判斷：</b>裁剪門檻和雜訊標準差同時減半，σ 維持不變，其他條件也一樣，所以 ε 不會改變。</div></details></div></div>
+</section>
+
+<p class="foot">本講義非 iPAS 官方教材。章節內容整理自經濟部產業發展署 iPAS《AI 應用規劃師（中級）學習指引》科目三，以及《中級學習指引勘誤表 1150410》（檔案位於 2_模擬考測試工具/sources/official）。考古題取自 2_模擬考測試工具/data/questions.json 所收錄的官方公告試題（共 4 題）；題目解析為本工具第 3 版解析，不是官方解析。標示「補充」的段落是依官方評鑑內容範圍與考古題考點整理，不是學習指引原文。考試規則以官方公告為準。</p>
+</div><script>
+function setAll(open){document.querySelectorAll('details').forEach(d=>d.open=open)}
+window.addEventListener('beforeprint',()=>setAll(true));
+// 手動存檔點：按小節旁的「📌 存檔」記下位置，按上方「⏩ 跳到上次看到的地方」回來。
+// 只存在這台電腦、這個瀏覽器（localStorage）；換電腦或清除瀏覽器資料會不見。
+const BM_KEY='ipas-handout-bookmark-mid-L23-6.1';
+function bmGet(){try{return JSON.parse(localStorage.getItem(BM_KEY))}catch(e){return null}}
+function bmShow(){
+  const b=bmGet(),btn=document.getElementById('resume');
+  document.querySelectorAll('.bm').forEach(x=>{const on=b&&x.dataset.id===b.id;x.classList.toggle('on',!!on);x.textContent=on?'📍 上次看到這裡':'📌 存檔'});
+  if(b&&document.getElementById(b.id)){btn.disabled=false;btn.textContent='⏩ 跳到上次看到的地方：'+b.label+'（'+b.time+'）'}
+  else{btn.disabled=true;btn.textContent='⏩ 跳到上次看到的地方（還沒有存檔）'}
+}
+function bmSave(id){
+  const h=document.getElementById(id),label=h.firstChild.textContent.trim(),d=new Date(),p=n=>String(n).padStart(2,'0');
+  try{localStorage.setItem(BM_KEY,JSON.stringify({id,label,time:(d.getMonth()+1)+'/'+d.getDate()+' '+p(d.getHours())+':'+p(d.getMinutes())}))}
+  catch(e){alert('這個瀏覽器不能存檔（可能是隱私模式）。');return}
+  bmShow();
+}
+function bmJump(){const b=bmGet(),h=b&&document.getElementById(b.id);if(h)h.scrollIntoView({behavior:'smooth'})}
+document.addEventListener('click',e=>{if(e.target.classList.contains('bm'))bmSave(e.target.dataset.id)});
+bmShow();
+</script></body></html>

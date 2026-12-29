@@ -1,0 +1,174 @@
+<!doctype html><html lang="zh-Hant-TW"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1"><title>中級科目三 3.2：線性代數之機器學習基礎應用｜白話講義</title>
+<style>
+:root{--bg:#fbfaf7;--fg:#1f2328;--muted:#5b6470;--line:#d9d6cf;--card:#fff;
+--eg:#eef6ff;--egb:#3b82f6;--key:#ecfdf3;--keyb:#16a34a;--mix:#fff7e6;--mixb:#d97706;
+--sup:#f5f0ff;--supb:#7c3aed;--err:#fff0f0;--errb:#dc2626;--note:#f3f4f6;--noteb:#6b7280}
+@media screen and (prefers-color-scheme:dark){:root{--bg:#16181c;--fg:#e6e6e6;--muted:#a0a7b1;--line:#353a42;--card:#1e2126;
+--eg:#172437;--key:#132a1d;--mix:#2c2210;--sup:#231a36;--err:#331717;--note:#24272c}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:17px/1.8 "Microsoft JhengHei","Noto Sans TC","PingFang TC",sans-serif}
+.wrap{max-width:900px;margin:0 auto;padding:24px 16px 80px}
+h1{font-size:1.7em;margin:.2em 0}
+h2{font-size:1.4em;margin:0 0 .3em;padding-bottom:.3em;border-bottom:3px solid var(--fg)}
+h3{font-size:1.15em;margin:1.4em 0 .4em}
+.ch{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:20px 22px;margin:28px 0}
+.supch{border:2px dashed var(--supb)}
+.src{color:var(--muted);font-size:.9em;margin-top:0}
+table{border-collapse:collapse;width:100%;margin:.6em 0;font-size:.95em;display:block;overflow-x:auto}
+th,td{border:1px solid var(--line);padding:6px 9px;vertical-align:top;text-align:left}
+th{background:var(--note)}
+.eg,.key,.mix,.sup,.err,.note,.formula{border-left:5px solid;border-radius:8px;padding:10px 14px;margin:14px 0}
+.eg{background:var(--eg);border-color:var(--egb)}
+.key{background:var(--key);border-color:var(--keyb)}
+.mix{background:var(--mix);border-color:var(--mixb)}
+.sup{background:var(--sup);border-color:var(--supb)}
+.err{background:var(--err);border-color:var(--errb)}
+.note{background:var(--note);border-color:var(--noteb);font-size:.92em}
+.formula{background:var(--note);border-color:var(--fg);font-family:Consolas,monospace}
+.eg>b:first-child,.key>b:first-child,.mix>b:first-child,.sup>b:first-child,.err>b:first-child{display:block;margin-bottom:4px}
+.flow{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:10px 0}
+.flow span{background:var(--note);border:1px solid var(--line);border-radius:20px;padding:3px 12px}
+.flow span+span::before{content:"→ ";color:var(--muted)}
+.legend span{display:inline-block;margin:3px 6px 3px 0;padding:1px 10px;border-left:5px solid;border-radius:4px;font-size:.9em}
+nav ul{list-style:none;padding-left:0;columns:2;column-gap:28px}@media(max-width:640px){nav ul{columns:1}}
+nav li{break-inside:avoid}nav .pt{font-weight:bold;margin-top:8px}
+.ch,.part{scroll-margin-top:56px}.part h2{border:none;background:var(--fg);color:var(--bg);padding:8px 16px;border-radius:8px;margin:44px 0 0}
+.tag{display:inline-block;background:var(--note);border:1px solid var(--line);border-radius:10px;padding:0 8px;margin-right:6px;font-size:.9em;color:var(--fg)}
+.qs{margin-top:22px;border-top:2px solid var(--line);padding-top:8px}
+.q{border:1px solid var(--line);border-radius:10px;padding:10px 14px;margin:12px 0}
+.q .meta{color:var(--muted);font-size:.85em}
+.q ol{list-style:upper-alpha;margin:.3em 0}
+details summary{cursor:pointer;color:var(--egb);font-weight:bold}
+.ans{margin:.4em 0 0;padding:8px 12px;background:var(--key);border-radius:6px}
+.toolbar{position:sticky;top:0;background:var(--bg);padding:6px 0;z-index:2;display:flex;gap:8px;flex-wrap:wrap}
+button{font:inherit;font-size:.9em;padding:4px 12px;border:1px solid var(--line);border-radius:6px;background:var(--card);color:var(--fg);cursor:pointer}
+.foot{color:var(--muted);font-size:.85em}
+h3{scroll-margin-top:56px}
+.bm{font-size:.7em;padding:1px 8px;margin-left:10px;vertical-align:middle;color:var(--muted);font-weight:normal}
+.bm.on{background:var(--key);border-color:var(--keyb);color:var(--fg)}
+#resume{background:var(--eg);border-color:var(--egb)}#resume:disabled{opacity:.5;cursor:default}
+.fig{margin:18px 0;overflow-x:auto}.fig svg{display:block;width:100%;min-width:600px;height:auto;font-family:inherit}
+.fig figcaption{text-align:center;color:var(--muted);font-size:.88em;margin-top:4px}
+.fig .t{fill:var(--fg)}.fig .mu{fill:var(--muted)}.fig .tb{fill:var(--egb)}
+.fig .ln{stroke:var(--fg);stroke-width:2;fill:none}.fig .ln1{stroke:var(--muted);stroke-width:1;fill:none}.fig .dash{stroke-dasharray:6 4}
+.fig .b0{fill:var(--card);stroke:var(--line);stroke-width:1.5}.fig .hol{fill:var(--card);stroke:var(--fg);stroke-width:1.5}
+.fig .b1{fill:var(--eg);stroke:var(--egb);stroke-width:1.5}.fig .b2{fill:var(--key);stroke:var(--keyb);stroke-width:1.5}
+.fig .b3{fill:var(--mix);stroke:var(--mixb);stroke-width:1.5}.fig .b4{fill:var(--sup);stroke:var(--supb);stroke-width:1.5}
+.fig .b5{fill:var(--err);stroke:var(--errb);stroke-width:1.5}
+.fig .d0{fill:var(--fg)}.fig .d1{fill:var(--egb)}.fig .d3{fill:var(--mixb)}.fig .d4{fill:var(--supb)}.fig .d5{fill:var(--errb)}
+.fig .s1{stroke:var(--egb);stroke-width:2.5;fill:none}.fig .s2{stroke:var(--keyb);stroke-width:2.5;fill:none}
+.fig .s3{stroke:var(--mixb);stroke-width:2.5;fill:none}.fig .s5{stroke:var(--errb);stroke-width:2.5;fill:none}
+@media print{body{background:#fff;color:#000;font-size:12pt}.toolbar,.bm{display:none}.ch{break-inside:auto;border:1px solid #999}
+ .q,.fig{break-inside:avoid}.fig svg{min-width:0}h2{break-after:avoid}a{color:#000;text-decoration:none}}
+.tw,p,li,summary,b,code{overflow-wrap:anywhere}
+@media screen and (max-width:680px){.fig figcaption::after{content:'👉 圖可以左右滑動';display:block;font-size:.92em}}
+</style></head><body><div class="wrap">
+<div class="toolbar"><button onclick="setAll(true)">展開全部答案</button><button onclick="setAll(false)">收合全部答案</button><button onclick="print()">列印／存成 PDF</button><button id="resume" onclick="bmJump()" disabled>⏩ 跳到上次看到的地方</button></div>
+<h1>中級科目三 3.2：線性代數之機器學習基礎應用</h1>
+<p>iPAS AI 應用規劃師（中級）白話講義。內容依官方學習指引整理，並套用官方 1150410 勘誤表；每章最後附 iPAS 官方公告試題。本份對應學習指引科目三 3.2：向量、矩陣、線性變換、矩陣分解（特徵值、SVD、PCA）與最小平方法。學習指引沒涵蓋但考過的內容，會用「補充：非學習指引內容」標出。</p>
+<p class="legend"><span style="border-color:var(--egb)">生活例子</span><span style="border-color:var(--keyb)">重點三句話</span><span style="border-color:var(--mixb)">容易搞混</span><span style="border-color:var(--errb)">官方勘誤</span><span style="border-color:var(--supb)">補充：非學習指引內容</span><span style="border-color:var(--noteb)">講義提醒</span></p>
+<nav><b>目錄</b><ul class="toc"><li><a href="#c2">第 2 章　線性代數：資料的形狀和搬家方法</a></li></ul></nav>
+<section class="ch" id="c2">
+<h2>第 2 章　線性代數：資料的形狀和搬家方法</h2>
+<p class="src">對應學習指引：科目三 3.2（頁 3-9～3-17）</p>
+
+<h3 id="s2-1">2-1　向量和矩陣：一筆資料是一排數字，很多筆排成一張表<button class="bm" data-id="s2-1">📌 存檔</button></h3>
+<div class="eg"><b>先用一句話懂</b>一位同學的「身高、體重、年齡」三個數字排成一排，就是一個<b>向量</b>；全班每人一排疊起來，就是一張<b>矩陣</b>。</div>
+<figure class="fig"><svg viewBox="0 0 760 178" role="img" aria-label="向量是一排數字，矩陣是一整張表"><rect x="20" y="8" width="92" height="40" rx="2" class="b1"/><text x="66" y="34" font-size="16" text-anchor="middle" class="t"></text><rect x="112" y="8" width="92" height="40" rx="2" class="b1"/><text x="158" y="34" font-size="16" text-anchor="middle" class="t">身高</text><rect x="204" y="8" width="92" height="40" rx="2" class="b1"/><text x="250" y="34" font-size="16" text-anchor="middle" class="t">體重</text><rect x="296" y="8" width="92" height="40" rx="2" class="b1"/><text x="342" y="34" font-size="16" text-anchor="middle" class="t">年齡</text><rect x="20" y="48" width="92" height="40" rx="2" class="b1"/><text x="66" y="74" font-size="16" text-anchor="middle" class="t">小明</text><rect x="112" y="48" width="92" height="40" rx="2" class="b3"/><text x="158" y="74" font-size="16" text-anchor="middle" class="t">142</text><rect x="204" y="48" width="92" height="40" rx="2" class="b3"/><text x="250" y="74" font-size="16" text-anchor="middle" class="t">35</text><rect x="296" y="48" width="92" height="40" rx="2" class="b3"/><text x="342" y="74" font-size="16" text-anchor="middle" class="t">11</text><rect x="20" y="88" width="92" height="40" rx="2" class="b1"/><text x="66" y="114" font-size="16" text-anchor="middle" class="t">小華</text><rect x="112" y="88" width="92" height="40" rx="2" class="b0"/><text x="158" y="114" font-size="16" text-anchor="middle" class="t">150</text><rect x="204" y="88" width="92" height="40" rx="2" class="b0"/><text x="250" y="114" font-size="16" text-anchor="middle" class="t">42</text><rect x="296" y="88" width="92" height="40" rx="2" class="b0"/><text x="342" y="114" font-size="16" text-anchor="middle" class="t">11</text><rect x="20" y="128" width="92" height="40" rx="2" class="b1"/><text x="66" y="154" font-size="16" text-anchor="middle" class="t">小美</text><rect x="112" y="128" width="92" height="40" rx="2" class="b0"/><text x="158" y="154" font-size="16" text-anchor="middle" class="t">138</text><rect x="204" y="128" width="92" height="40" rx="2" class="b0"/><text x="250" y="154" font-size="16" text-anchor="middle" class="t">31</text><rect x="296" y="128" width="92" height="40" rx="2" class="b0"/><text x="342" y="154" font-size="16" text-anchor="middle" class="t">10</text><line x1="400" y1="68" x2="461" y2="68" class="ln"/><path d="M470.0,68.0 L461.0,72.5 L461.0,63.5 Z" class="d0"/><text x="610" y="60" font-size="18" text-anchor="middle" class="t" font-weight="bold">小明＝[142, 35, 11]</text><text x="610" y="84" font-size="15" text-anchor="middle" class="t">一排數字＝向量</text><text x="610" y="130" font-size="18" text-anchor="middle" class="t" font-weight="bold">整張表＝矩陣</text></svg><figcaption>圖 2-1　向量是一排數字，矩陣是一整張表</figcaption></figure>
+<p><b>向量的三個基本運算</b></p>
+<figure class="fig"><svg viewBox="0 0 760 150" role="img" aria-label="點積怎麼算：[1,2,3]·[4,5,6]"><rect x="60" y="10" width="50" height="40" rx="8" class="b1"/><text x="85" y="37" font-size="19" text-anchor="middle" class="t">1</text><rect x="60" y="62" width="50" height="40" rx="8" class="b3"/><text x="85" y="89" font-size="19" text-anchor="middle" class="t">4</text><text x="126" y="65" font-size="18" text-anchor="middle" class="t">×</text><text x="150" y="65" font-size="17" text-anchor="start" class="t" font-weight="bold">＝4</text><rect x="210" y="10" width="50" height="40" rx="8" class="b1"/><text x="235" y="37" font-size="19" text-anchor="middle" class="t">2</text><rect x="210" y="62" width="50" height="40" rx="8" class="b3"/><text x="235" y="89" font-size="19" text-anchor="middle" class="t">5</text><text x="276" y="65" font-size="18" text-anchor="middle" class="t">×</text><text x="300" y="65" font-size="17" text-anchor="start" class="t" font-weight="bold">＝10</text><rect x="360" y="10" width="50" height="40" rx="8" class="b1"/><text x="385" y="37" font-size="19" text-anchor="middle" class="t">3</text><rect x="360" y="62" width="50" height="40" rx="8" class="b3"/><text x="385" y="89" font-size="19" text-anchor="middle" class="t">6</text><text x="426" y="65" font-size="18" text-anchor="middle" class="t">×</text><text x="450" y="65" font-size="17" text-anchor="start" class="t" font-weight="bold">＝18</text><text x="270" y="134" font-size="15" text-anchor="middle" class="mu">上下相乘，再全部加起來</text><rect x="530" y="30" width="210" height="64" rx="10" class="b2"/><text x="635" y="70" font-size="20" text-anchor="middle" class="t" font-weight="bold">4＋10＋18＝32</text></svg><figcaption>圖 2-2　點積怎麼算：[1,2,3]·[4,5,6]</figcaption></figure>
+<table>
+<tr><th>運算</th><th>白話</th><th>機器學習的用途</th></tr>
+<tr><td><b>點積</b>（Dot Product，內積）</td><td>對應位置相乘再加起來：[1,2,3]·[4,5,6]＝1×4＋2×5＋3×6＝<b>32</b>。代表兩個向量<b>方向多像</b>（投影、相似度）</td><td>線性模型預測的核心運算；算相似度</td></tr>
+<tr><td><b>L2 範數</b>（Norm）</td><td>向量的「<b>長度</b>」：√(各數平方相加)，也叫歐幾里得範數</td><td>正規化、L2 正則化</td></tr>
+<tr><td>加減與線性組合</td><td>向量相加、相減、乘上倍數再相加</td><td>算誤差向量、梯度向量</td></tr>
+</table>
+<p><b>矩陣在機器學習中</b>：<b>特徵矩陣 X</b>（n 筆資料 × d 個特徵）、<b>權重矩陣 W</b>（d × k）。常用運算有<b>矩陣乘法</b>、<b>轉置</b>（行列互換，用來對齊維度）、<b>反矩陣與偽逆</b>（用在線性迴歸的公式解）。線性迴歸的預測是 ŷ＝Xθ；神經網路每一層也都是「矩陣乘向量」；PCA 要對特徵矩陣算協方差矩陣再分解。</p>
+<div class="formula">矩陣相乘的形狀規則：(a × <b>b</b>) 乘 (<b>b</b> × c) ＝ (a × c)　　中間兩個數字要一樣，答案取頭尾</div>
+<div class="eg"><b>算一算：Transformer 的維度</b>Q 的形狀是 (1, 10)，權重 W<sub>Q</sub> 是 (10, 64)。中間都是 10 可以相乘，結果取頭尾＝<b>(1, 64)</b>。</div>
+<div class="sup"><b>補充：非學習指引內容，但考過——NumPy 的寫法和運算量</b>
+・<code>np.dot(v1, v2)</code> 算內積；<code>v1 * v2</code> 是<b>逐元素相乘</b>（不是內積）；<code>np.linalg.inv</code> 算反矩陣、<code>det</code> 算行列式、<code>eig</code> 算特徵值和特徵向量。<br>
+・<b>時間複雜度</b>：要讓每一位客戶都和其他所有客戶比相似度，配對數大約是 n×n，所以是 <b>O(n²)</b>——資料變 10 倍，時間變 100 倍。</div>
+<div class="key"><b>重點三句話</b><ol>
+<li>點積＝對應相乘再相加，代表相似度；L2 範數＝向量長度。</li>
+<li>矩陣相乘 (a×b)(b×c)＝(a×c)，中間要相同。</li>
+<li>線性迴歸 ŷ＝Xθ、神經網路每層都是矩陣乘法。</li>
+</ol></div>
+
+<h3 id="s2-2">2-2　線性變換：把資料「搬家、轉向、壓扁」<button class="bm" data-id="s2-2">📌 存檔</button></h3>
+<div class="eg"><b>先用一句話懂</b>矩陣像一台「變形機」：把向量<b>拉長縮短</b>（縮放）、<b>轉個方向</b>（旋轉）、<b>推歪</b>（剪切）、或<b>壓到牆上</b>變成影子（投影）。</div>
+<figure class="fig"><svg viewBox="0 0 760 180" role="img" aria-label="四種線性變換：灰色是原本的房子，橘色是變形後"><polygon points="40.0,118.0 96.0,118.0 96.0,86.0 68.0,58.0 40.0,86.0" class="b0"/><polygon points="40.0,118.0 124.0,118.0 124.0,70.0 82.0,28.0 40.0,70.0" class="b3"/><text x="74" y="148" font-size="16" text-anchor="middle" class="t" font-weight="bold">縮放</text><text x="74" y="170" font-size="14" text-anchor="middle" class="mu">變大變小</text><polygon points="260.0,118.0 316.0,118.0 316.0,86.0 288.0,58.0 260.0,86.0" class="b0"/><polygon points="260.0,118.0 309.1,91.2 293.8,63.1 255.8,51.9 244.7,89.9" class="b3"/><text x="294" y="148" font-size="16" text-anchor="middle" class="t" font-weight="bold">旋轉</text><text x="294" y="170" font-size="14" text-anchor="middle" class="mu">轉個方向</text><polygon points="430.0,118.0 486.0,118.0 486.0,86.0 458.0,58.0 430.0,86.0" class="b0"/><polygon points="430.0,118.0 486.0,118.0 511.6,86.0 506.0,58.0 455.6,86.0" class="b3"/><text x="464" y="148" font-size="16" text-anchor="middle" class="t" font-weight="bold">剪切</text><text x="464" y="170" font-size="14" text-anchor="middle" class="mu">推歪了</text><polygon points="630.0,80.0 686.0,80.0 686.0,48.0 658.0,20.0 630.0,48.0" class="b0"/><line x1="632" y1="84" x2="632" y2="112" class="ln1 dash"/><line x1="658" y1="84" x2="658" y2="112" class="ln1 dash"/><line x1="684" y1="84" x2="684" y2="112" class="ln1 dash"/><line x1="630" y1="118" x2="686" y2="118" class="s3"/><text x="658" y="148" font-size="16" text-anchor="middle" class="t" font-weight="bold">投影</text><text x="658" y="170" font-size="14" text-anchor="middle" class="mu">壓成影子</text></svg><figcaption>圖 2-3　四種線性變換：灰色是原本的房子，橘色是變形後</figcaption></figure>
+<table>
+<tr><th>變換</th><th>白話</th></tr>
+<tr><td><b>縮放</b>（Scaling）</td><td>改變長度，不改方向</td></tr>
+<tr><td><b>旋轉</b>（Rotation）</td><td>改變方向，不改長度</td></tr>
+<tr><td><b>剪切</b>（Shearing）</td><td>讓形狀歪斜</td></tr>
+<tr><td><b>投影</b>（Projection）</td><td>把高維資料投到低維空間（像手電筒照出影子），例如投到主成分空間</td></tr>
+</table>
+<p><b>在機器學習中出現的地方</b>：<b>線性／邏輯斯迴歸</b>的 y＝wᵀx＋b 就是把多維特徵投影到一條直線上；<b>神經網路</b>每一層 z＝Wa＋b 都是線性變換；<b>嵌入層</b>把類別變成向量；<b>LDA</b>（線性判別分析）把資料投影到最容易分開類別的方向。搬家之後，可以<b>把欄位重新組合</b>、<b>把欄位變少</b>、<b>讓重要的方向更明顯</b>。</p>
+<div class="key"><b>重點三句話</b><ol>
+<li>四種線性變換：縮放、旋轉、剪切、投影。</li>
+<li>線性迴歸、神經網路每一層、嵌入層、LDA 都是線性變換。</li>
+<li>線性變換能重組特徵、降維、強調特定方向。</li>
+</ol></div>
+
+<h3 id="s2-3">2-3　矩陣分解：把大矩陣拆成好懂的小零件<button class="bm" data-id="s2-3">📌 存檔</button></h3>
+<div class="eg"><b>先用一句話懂</b>就像把 12 拆成 3×4，矩陣分解把一張大表拆成幾個比較簡單的矩陣相乘，藏在裡面的規律就看得出來了。</div>
+<figure class="fig"><svg viewBox="0 0 760 150" role="img" aria-label="矩陣分解：把大的拆成小的相乘"><rect x="20" y="20" width="150" height="110" rx="8" class="b1"/><text x="95" y="72" font-size="18" text-anchor="middle" class="t" font-weight="bold">大表格</text><text x="95" y="98" font-size="20" text-anchor="middle" class="t">12</text><text x="205" y="82" font-size="24" text-anchor="middle" class="t">＝</text><rect x="240" y="20" width="60" height="110" rx="8" class="b2"/><text x="270" y="82" font-size="20" text-anchor="middle" class="t" font-weight="bold">3</text><text x="325" y="82" font-size="22" text-anchor="middle" class="t">×</text><rect x="350" y="48" width="150" height="50" rx="8" class="b3"/><text x="425" y="80" font-size="20" text-anchor="middle" class="t" font-weight="bold">4</text><text x="630" y="56" font-size="16" text-anchor="middle" class="t">大表格也可以拆成小表格相乘。</text><text x="630" y="78.4" font-size="16" text-anchor="middle" class="t">小表格裡，藏著規律。</text></svg><figcaption>圖 2-4　矩陣分解：把大的拆成小的相乘</figcaption></figure>
+<table>
+<tr><th>方法</th><th>白話</th><th>限制</th><th>應用</th></tr>
+<tr><td><b>特徵值分解</b>（Eigenvalue Decomposition）</td><td>A＝QΛQᵀ。找出資料被「<b>拉伸最多的方向</b>」（特徵向量）和<b>拉伸多少</b>（特徵值）</td><td>只能用在<b>對稱方陣</b></td><td><b>PCA</b>、LDA</td></tr>
+<tr><td><b>奇異值分解</b>（SVD）</td><td>A＝UΣVᵀ。拆成「旋轉 × 縮放 × 旋轉」</td><td><b>任何矩陣都可以</b>（不必是方陣）</td><td>降維、<b>推薦系統</b>（使用者 × 商品矩陣）、<b>潛在語意分析 LSA</b>、影像壓縮</td></tr>
+<tr><td><b>非負矩陣分解</b>（NMF）</td><td>X ≈ WH，所有數字都 ≥ 0。把資料看成幾個「<b>可以疊加的零件</b>」，很好解釋</td><td>資料必須非負</td><td><b>主題建模</b>、腦波與基因訊號、影像拆成基本元素、社群分析</td></tr>
+</table>
+<div class="note"><b>講義提醒（勘誤）</b>NMF 公式裡寫的 X ≥ 0、W ≥ 0、H ≥ 0，意思是矩陣裡的<b>每一個數字</b>都大於或等於 0，不是把整個矩陣當成一個數字比大小。</div>
+<div class="eg"><b>算一算：PCA 要保留幾個主成分</b>三個主成分的特徵值是 6、3、1，總和 10。各自解釋 60%、30%、10% 的變異。想保留至少 80%：前兩個合計 <b>90%</b>，所以降到<b>二維</b>就夠了。</div>
+<figure class="fig"><svg viewBox="0 0 760 122" role="img" aria-label="PCA 要留幾個？前兩個加起來 90%，超過 80% 就夠了"><text x="67.2" y="27" font-size="15" text-anchor="end" class="t">第 1 個</text><rect x="75.2" y="8" width="344.88" height="26" rx="4" class="b1"/><text x="428.08" y="27" font-size="15" text-anchor="start" class="t" font-weight="bold">60%</text><text x="67.2" y="65" font-size="15" text-anchor="end" class="t">第 2 個</text><rect x="75.2" y="46" width="172.44" height="26" rx="4" class="b3"/><text x="255.64" y="65" font-size="15" text-anchor="start" class="t" font-weight="bold">30%</text><text x="67.2" y="103" font-size="15" text-anchor="end" class="t">第 3 個</text><rect x="75.2" y="84" width="57.48" height="26" rx="4" class="b0"/><text x="140.68" y="103" font-size="15" text-anchor="start" class="t" font-weight="bold">10%</text></svg><figcaption>圖 2-5　PCA 要留幾個？前兩個加起來 90%，超過 80% 就夠了</figcaption></figure>
+<p><b>降維的好處</b>：參數變少、<b>訓練更快</b>；去掉雜訊和共線性、<b>比較不會過擬合</b>；資料更容易<b>解釋和視覺化</b>。</p>
+<div class="key"><b>重點三句話</b><ol>
+<li>特徵值分解只用在對稱方陣（PCA 的基礎）；SVD 任何矩陣都能分解。</li>
+<li>NMF 全部非負，像拆成可疊加的零件，適合主題建模。</li>
+<li>主成分解釋比例＝該特徵值 ÷ 特徵值總和。</li>
+</ol></div>
+
+<h3 id="s2-4">2-4　最小平方法：找一條離所有點最近的直線<button class="bm" data-id="s2-4">📌 存檔</button></h3>
+<div class="eg"><b>先用一句話懂</b>在散佈圖上畫一條直線，讓所有點到線的「<b>距離平方加起來最小</b>」——這條線就是最小平方法找到的最佳直線。</div>
+<figure class="fig"><svg viewBox="0 0 760 214" role="img" aria-label="最小平方法：讓紅色短線的平方加起來最小"><line x1="40" y1="184" x2="361" y2="184" class="ln"/><path d="M370.0,184.0 L361.0,188.5 L361.0,179.5 Z" class="d0"/><line x1="40" y1="184" x2="40" y2="29" class="ln"/><path d="M40.0,20.0 L44.5,29.0 L35.5,29.0 Z" class="d0"/><text x="370" y="204" font-size="13" text-anchor="end" class="mu">讀書時間</text><text x="46" y="14" font-size="13" text-anchor="start" class="mu">分數</text><polyline points="58.4,147.4 343.6,32.8" class="s3"/><line x1="86" y1="135.6" x2="86" y2="136.333" class="s5"/><circle cx="86" cy="135.6" r="6" class="d1"/><line x1="132" y1="126.8" x2="132" y2="117.853" class="s5"/><circle cx="132" cy="126.8" r="6" class="d1"/><line x1="178" y1="87.2" x2="178" y2="99.3733" class="s5"/><circle cx="178" cy="87.2" r="6" class="d1"/><line x1="224" y1="89.4" x2="224" y2="80.8933" class="s5"/><circle cx="224" cy="89.4" r="6" class="d1"/><line x1="270" y1="49.8" x2="270" y2="62.4133" class="s5"/><circle cx="270" cy="49.8" r="6" class="d1"/><line x1="316" y1="52" x2="316" y2="43.9333" class="s5"/><circle cx="316" cy="52" r="6" class="d1"/><text x="570" y="56" font-size="16" text-anchor="middle" class="t">藍點：每個同學的真實分數</text><text x="570" y="92" font-size="16" text-anchor="middle" class="t">橘線：我們畫的預測線</text><text x="570" y="128" font-size="16" text-anchor="middle" class="t">紅色短線：差多少（誤差）</text><text x="570" y="170" font-size="15.5" text-anchor="middle" class="t" font-weight="bold">把每條紅線的長度「平方再相加」，加起來最小</text><text x="570" y="191.7" font-size="15.5" text-anchor="middle" class="t" font-weight="bold">的那條橘線就是冠軍</text></svg><figcaption>圖 2-6　最小平方法：讓紅色短線的平方加起來最小</figcaption></figure>
+<p><b>最小平方估計</b>（Least Squares）：找參數 θ，讓<b>誤差平方和</b> Σ(y − ŷ)² 最小。用矩陣寫有<b>公式解</b>（正規方程式）：</p>
+<div class="formula">θ ＝ (XᵀX)⁻¹ Xᵀy</div>
+<p><b>畫成圖來想</b>：像太陽在頭頂時，竿子的頂端在地上投下影子。真正的答案 y 是竿子頂端，地面是「特徵 X 能組合出來的所有答案」，影子就是預測值 ŷ（<b>投影</b>）。竿子頂端到影子的距離就是殘差（y − ŷ），它和地面<b>垂直</b>，所以最短。</p>
+<p><b>特點</b>：一次就能算出答案，也好解釋。但如果兩個欄位幾乎一樣（例如「身高公分」和「身高公尺」），電腦會分不清該怪誰，答案就不穩定（XᵀX 不可逆），這時改用偽逆或加正則化（例如 Ridge）。資料非常大時，常改用梯度下降一步步靠近答案。</p>
+<div class="key"><b>重點三句話</b><ol>
+<li>最小平方法：讓誤差平方和最小。</li>
+<li>公式解 θ＝(XᵀX)⁻¹Xᵀy；幾何上是把 y 投影到特徵空間。</li>
+<li>特徵高度相關時不穩定，可用偽逆或正則化。</li>
+</ol></div>
+
+<div class="qs"><h3 id="c2q">第 2 章 考古題練習<button class="bm" data-id="c2q">📌 存檔</button></h3><div class="q"><div class="meta">第 1 題｜出處：iPAS 官方公告試題 114年第二梯次 第 40 題（I-114-2-L23-Q40）</div><div style="white-space:pre-wrap">依據附圖程式碼進行資料處理，下列何者正確？</div><div><img src="../2_模擬考測試工具/assets/figures/I-114-2-L23-p10-519.png" style="max-width:100%;height:auto" alt="題目附圖" loading="lazy"></div><ol><li>np.linalg.inv(A) 計算矩陣 A 的行列式</li><li>v1 * v2 結果為 array([5, 7, 9])</li><li>np.dot(v1, v2) 結果為 np.int64(32)</li><li>np.linalg.eig(A) 計算矩陣 A 的反矩陣</li></ol><details><summary>看答案與解析</summary><div class="ans"><b>答案：（C）np.dot(v1, v2) 結果為 np.int64(32)</b><br><b>核心觀念：</b>NumPy 中矩陣的反矩陣以 inv 計算、行列式以 det 計算、特徵值與特徵向量以 eig 計算；兩個一維陣列相乘是逐元素相乘，內積則要用 dot。<br><b>本題判斷：</b>依附圖的向量內容，內積結果為 32，四個敘述中只有這一項與函式功能及計算結果都相符。</div></details></div><div class="q"><div class="meta">第 2 題｜出處：iPAS 官方公告試題 115年第一次 第 3 題（I-115-1-L23-Q03）</div><div style="white-space:pre-wrap">某工程師在撰寫 Transformer 的 Attention 層時，需手動驗證矩陣維度是否相容。輸入矩陣 Q 已攤平成形狀為(1, 10)，Query 投影權重矩陣 WQ 形狀為(10, 64) 。執行 Q x WQ 後輸出的形狀為何？</div><ol><li>(1, 64)</li><li>(10, 10)</li><li>(64, 1)</li><li>維度不相容，無法相乘</li></ol><details><summary>看答案與解析</summary><div class="ans"><b>答案：（A）(1, 64)</b><br><b>核心觀念：</b>矩陣相乘時，前一個矩陣的行數必須等於後一個矩陣的列數，結果的形狀是前者的列數乘以後者的行數。<br><b>本題判斷：</b>第一個矩陣為 1 列 10 行，第二個為 10 列 64 行，內側維度 10 相等可相乘，結果為 1 列 64 行。</div></details></div><div class="q"><div class="meta">第 3 題｜出處：iPAS 官方公告試題 114年第二梯次 第 33 題（I-114-2-L23-Q33）</div><div style="white-space:pre-wrap">某資料科學團隊正在開發一個客戶相似度比對系統，用於計算所有客戶之間的相似度分數。若系統需逐一比對每一位客戶與其他所有客戶的資料組合，此時演算法的時間複雜度最可能為哪一種？其代表意義為何？</div><ol><li>O(n) — 執行時間與資料量成線性關係</li><li>O(n²) — 執行時間與資料量平方成正比</li><li>O(1) — 執行時間固定不變</li><li>O(log n) — 執行時間與資料量呈對數成長關係</li></ol><details><summary>看答案與解析</summary><div class="ans"><b>答案：（B）O(n²) — 執行時間與資料量平方成正比</b><br><b>核心觀念：</b>要比對每一位客戶與其他所有客戶，需要處理的配對數大約是 n 的平方等級，因此執行時間隨資料量的平方成長。<br><b>本題判斷：</b>題目的作法是「逐一比對每一位客戶與其他所有客戶」，即雙層迴圈掃過所有配對。</div></details></div><div class="q"><div class="meta">第 4 題｜出處：iPAS 官方公告試題 114年第二梯次 第 35 題（I-114-2-L23-Q35）</div><div style="white-space:pre-wrap">某公司針對製程感測器資料進行主成分分析（PCA） ，經標準化與協方差矩陣分解後，得到三個主成分的特徵值如下：λ1=6.0, λ2=3.0, λ3=1.0。若團隊決定僅保留能解釋至少 80% 總變異量的主成分，以進行後續模型建構，下列哪一項敘述最合理且數據解讀正確？</div><ol><li>前兩個主成分合計解釋 90%的總變異量，因此可安全降維至二維，且仍保留大部分資訊</li><li>第一主成分解釋 60%的變異量，表示資料結構呈現明顯線性關係，僅保留一維即可避免過擬合</li><li>雖然前兩個主成分可解釋超過 80% 變異量，但第二主成分貢獻仍高達30%，不宜捨棄第三主成分</li><li>三個特徵值相差不大，顯示各主成分變異均衡，降維可能導致資訊損失</li></ol><details><summary>看答案與解析</summary><div class="ans"><b>答案：（A）前兩個主成分合計解釋 90%的總變異量，因此可安全降維至二維，且仍保留大部分資訊</b><br><b>核心觀念：</b>各主成分的解釋比例等於其特徵值除以特徵值總和。本題總和為 6＋3＋1＝10，因此三個主成分分別解釋 60%、30% 與 10%。<br><b>本題判斷：</b>前兩個主成分合計 90%，已超過 80% 的門檻，可保留兩維。</div></details></div><div class="q"><div class="meta">第 5 題｜出處：iPAS 官方公告試題 115年第二次 第 3 題（I-115-2-L23-Q03）</div><div style="white-space:pre-wrap">某影音串流平台欲對 1,000萬名使用者與 300個行為特徵的資料集進行 PCA降維。資料科學家若先計算 300×300的共變異數矩陣（Covariance Matrix）再進行特徵分解，常因數值精度問題產生誤差。工程師改為將特徵均值歸零後，對資料矩陣直接執行截斷式 SVD（Truncated SVD）。關於此做法，下列敘述何者正確？</div><ol><li>左奇異向量（Left Singular Vectors）為PCA主成分方向，右奇異向量（Right Singular Vectors）則對應資料投影結果</li><li>SVD僅適用於正方矩陣，故需先將資料矩陣乘上其轉置矩陣轉為 300×300後方可計算</li><li>SVD與PCA 底層數學原理不同，所得方向僅為近似值，需再透過梯度下降（Gradient Descent）修正</li><li>資料矩陣分解所得的右奇異向量（Right Singular Vectors），即為 PCA的主成分方向</li></ol><details><summary>看答案與解析</summary><div class="ans"><b>答案：（D）資料矩陣分解所得的右奇異向量（Right Singular Vectors），即為 PCA的主成分方向</b><br><b>核心觀念：</b>資料矩陣做 SVD 分解為 U·Σ·Vᵀ 後，右奇異向量（V 的欄）就是 PCA 的主成分方向；U·Σ 則是資料在主成分上的投影。<br><b>本題判斷：</b>直接對中心化後的資料做 SVD，可避免先算共變異數矩陣帶來的精度損失，結果與 PCA 相同。</div></details></div><div class="q"><div class="meta">第 6 題｜出處：iPAS 官方公告試題 115年第二次 第 5 題（I-115-2-L23-Q05）</div><div style="white-space:pre-wrap">某共享單車業者將各站點一天中 24個時段的平均租借次數組成向量，用於尋找需求型態相似的站點。系統以向量內積（Inner Product）排序，卻經常優先選出總租借量較大的站點，其尖峰時段未必與目標站點相近。團隊希望比較各站點的時段需求型態，且任一站點租借次數全部等比例增加時，不影響相似度排序結果。已確認各向量皆非零，下列哪一項調整最符合需求？</div><ol><li>將所有站點向量除以同一個固定常數，再以向量內積排序</li><li>將各站點向量減去自身 24個時段的平均值，再以向量內積排序</li><li>將要查詢的目標站點向量進行 L2正規化（L2 Normalization），再以其與各候選站點的原始向量計算內積排序</li><li>將各站點向量分別進行 L2正規化（L2 Normalization），再以向量內積排序</li></ol><details><summary>看答案與解析</summary><div class="ans"><b>答案：（D）將各站點向量分別進行 L2正規化（L2 Normalization），再以向量內積排序</b><br><b>核心觀念：</b>內積會同時受向量長度與方向影響；把每個向量做 L2 正規化後再算內積，就等於餘弦相似度，只比較方向（型態），不受總量大小影響。<br><b>本題判斷：</b>要比的是「時段型態」，且租借量等比例放大時排序不變，需要消除每個向量的長度。</div></details></div></div>
+</section>
+
+<p class="foot">本講義非 iPAS 官方教材。章節內容整理自經濟部產業發展署 iPAS《AI 應用規劃師（中級）學習指引》科目三，以及《中級學習指引勘誤表 1150410》（檔案位於 2_模擬考測試工具/sources/official）。考古題取自 2_模擬考測試工具/data/questions.json 所收錄的官方公告試題（共 6 題）；題目解析為本工具第 3 版解析，不是官方解析。標示「補充」的段落是依官方評鑑內容範圍與考古題考點整理，不是學習指引原文。考試規則以官方公告為準。</p>
+</div><script>
+function setAll(open){document.querySelectorAll('details').forEach(d=>d.open=open)}
+window.addEventListener('beforeprint',()=>setAll(true));
+// 手動存檔點：按小節旁的「📌 存檔」記下位置，按上方「⏩ 跳到上次看到的地方」回來。
+// 只存在這台電腦、這個瀏覽器（localStorage）；換電腦或清除瀏覽器資料會不見。
+const BM_KEY='ipas-handout-bookmark-mid-L23-3.2';
+function bmGet(){try{return JSON.parse(localStorage.getItem(BM_KEY))}catch(e){return null}}
+function bmShow(){
+  const b=bmGet(),btn=document.getElementById('resume');
+  document.querySelectorAll('.bm').forEach(x=>{const on=b&&x.dataset.id===b.id;x.classList.toggle('on',!!on);x.textContent=on?'📍 上次看到這裡':'📌 存檔'});
+  if(b&&document.getElementById(b.id)){btn.disabled=false;btn.textContent='⏩ 跳到上次看到的地方：'+b.label+'（'+b.time+'）'}
+  else{btn.disabled=true;btn.textContent='⏩ 跳到上次看到的地方（還沒有存檔）'}
+}
+function bmSave(id){
+  const h=document.getElementById(id),label=h.firstChild.textContent.trim(),d=new Date(),p=n=>String(n).padStart(2,'0');
+  try{localStorage.setItem(BM_KEY,JSON.stringify({id,label,time:(d.getMonth()+1)+'/'+d.getDate()+' '+p(d.getHours())+':'+p(d.getMinutes())}))}
+  catch(e){alert('這個瀏覽器不能存檔（可能是隱私模式）。');return}
+  bmShow();
+}
+function bmJump(){const b=bmGet(),h=b&&document.getElementById(b.id);if(h)h.scrollIntoView({behavior:'smooth'})}
+document.addEventListener('click',e=>{if(e.target.classList.contains('bm'))bmSave(e.target.dataset.id)});
+bmShow();
+</script></body></html>

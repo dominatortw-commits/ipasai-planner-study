@@ -1,0 +1,162 @@
+<!doctype html><html lang="zh-Hant-TW"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1"><title>中級科目三 5.2：模型選擇與架構設計｜白話講義</title>
+<style>
+:root{--bg:#fbfaf7;--fg:#1f2328;--muted:#5b6470;--line:#d9d6cf;--card:#fff;
+--eg:#eef6ff;--egb:#3b82f6;--key:#ecfdf3;--keyb:#16a34a;--mix:#fff7e6;--mixb:#d97706;
+--sup:#f5f0ff;--supb:#7c3aed;--err:#fff0f0;--errb:#dc2626;--note:#f3f4f6;--noteb:#6b7280}
+@media screen and (prefers-color-scheme:dark){:root{--bg:#16181c;--fg:#e6e6e6;--muted:#a0a7b1;--line:#353a42;--card:#1e2126;
+--eg:#172437;--key:#132a1d;--mix:#2c2210;--sup:#231a36;--err:#331717;--note:#24272c}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:17px/1.8 "Microsoft JhengHei","Noto Sans TC","PingFang TC",sans-serif}
+.wrap{max-width:900px;margin:0 auto;padding:24px 16px 80px}
+h1{font-size:1.7em;margin:.2em 0}
+h2{font-size:1.4em;margin:0 0 .3em;padding-bottom:.3em;border-bottom:3px solid var(--fg)}
+h3{font-size:1.15em;margin:1.4em 0 .4em}
+.ch{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:20px 22px;margin:28px 0}
+.supch{border:2px dashed var(--supb)}
+.src{color:var(--muted);font-size:.9em;margin-top:0}
+table{border-collapse:collapse;width:100%;margin:.6em 0;font-size:.95em;display:block;overflow-x:auto}
+th,td{border:1px solid var(--line);padding:6px 9px;vertical-align:top;text-align:left}
+th{background:var(--note)}
+.eg,.key,.mix,.sup,.err,.note,.formula{border-left:5px solid;border-radius:8px;padding:10px 14px;margin:14px 0}
+.eg{background:var(--eg);border-color:var(--egb)}
+.key{background:var(--key);border-color:var(--keyb)}
+.mix{background:var(--mix);border-color:var(--mixb)}
+.sup{background:var(--sup);border-color:var(--supb)}
+.err{background:var(--err);border-color:var(--errb)}
+.note{background:var(--note);border-color:var(--noteb);font-size:.92em}
+.formula{background:var(--note);border-color:var(--fg);font-family:Consolas,monospace}
+.eg>b:first-child,.key>b:first-child,.mix>b:first-child,.sup>b:first-child,.err>b:first-child{display:block;margin-bottom:4px}
+.flow{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:10px 0}
+.flow span{background:var(--note);border:1px solid var(--line);border-radius:20px;padding:3px 12px}
+.flow span+span::before{content:"→ ";color:var(--muted)}
+.legend span{display:inline-block;margin:3px 6px 3px 0;padding:1px 10px;border-left:5px solid;border-radius:4px;font-size:.9em}
+nav ul{list-style:none;padding-left:0;columns:2;column-gap:28px}@media(max-width:640px){nav ul{columns:1}}
+nav li{break-inside:avoid}nav .pt{font-weight:bold;margin-top:8px}
+.ch,.part{scroll-margin-top:56px}.part h2{border:none;background:var(--fg);color:var(--bg);padding:8px 16px;border-radius:8px;margin:44px 0 0}
+.tag{display:inline-block;background:var(--note);border:1px solid var(--line);border-radius:10px;padding:0 8px;margin-right:6px;font-size:.9em;color:var(--fg)}
+.qs{margin-top:22px;border-top:2px solid var(--line);padding-top:8px}
+.q{border:1px solid var(--line);border-radius:10px;padding:10px 14px;margin:12px 0}
+.q .meta{color:var(--muted);font-size:.85em}
+.q ol{list-style:upper-alpha;margin:.3em 0}
+details summary{cursor:pointer;color:var(--egb);font-weight:bold}
+.ans{margin:.4em 0 0;padding:8px 12px;background:var(--key);border-radius:6px}
+.toolbar{position:sticky;top:0;background:var(--bg);padding:6px 0;z-index:2;display:flex;gap:8px;flex-wrap:wrap}
+button{font:inherit;font-size:.9em;padding:4px 12px;border:1px solid var(--line);border-radius:6px;background:var(--card);color:var(--fg);cursor:pointer}
+.foot{color:var(--muted);font-size:.85em}
+h3{scroll-margin-top:56px}
+.bm{font-size:.7em;padding:1px 8px;margin-left:10px;vertical-align:middle;color:var(--muted);font-weight:normal}
+.bm.on{background:var(--key);border-color:var(--keyb);color:var(--fg)}
+#resume{background:var(--eg);border-color:var(--egb)}#resume:disabled{opacity:.5;cursor:default}
+.fig{margin:18px 0;overflow-x:auto}.fig svg{display:block;width:100%;min-width:600px;height:auto;font-family:inherit}
+.fig figcaption{text-align:center;color:var(--muted);font-size:.88em;margin-top:4px}
+.fig .t{fill:var(--fg)}.fig .mu{fill:var(--muted)}.fig .tb{fill:var(--egb)}
+.fig .ln{stroke:var(--fg);stroke-width:2;fill:none}.fig .ln1{stroke:var(--muted);stroke-width:1;fill:none}.fig .dash{stroke-dasharray:6 4}
+.fig .b0{fill:var(--card);stroke:var(--line);stroke-width:1.5}.fig .hol{fill:var(--card);stroke:var(--fg);stroke-width:1.5}
+.fig .b1{fill:var(--eg);stroke:var(--egb);stroke-width:1.5}.fig .b2{fill:var(--key);stroke:var(--keyb);stroke-width:1.5}
+.fig .b3{fill:var(--mix);stroke:var(--mixb);stroke-width:1.5}.fig .b4{fill:var(--sup);stroke:var(--supb);stroke-width:1.5}
+.fig .b5{fill:var(--err);stroke:var(--errb);stroke-width:1.5}
+.fig .d0{fill:var(--fg)}.fig .d1{fill:var(--egb)}.fig .d3{fill:var(--mixb)}.fig .d4{fill:var(--supb)}.fig .d5{fill:var(--errb)}
+.fig .s1{stroke:var(--egb);stroke-width:2.5;fill:none}.fig .s2{stroke:var(--keyb);stroke-width:2.5;fill:none}
+.fig .s3{stroke:var(--mixb);stroke-width:2.5;fill:none}.fig .s5{stroke:var(--errb);stroke-width:2.5;fill:none}
+@media print{body{background:#fff;color:#000;font-size:12pt}.toolbar,.bm{display:none}.ch{break-inside:auto;border:1px solid #999}
+ .q,.fig{break-inside:avoid}.fig svg{min-width:0}h2{break-after:avoid}a{color:#000;text-decoration:none}}
+.tw,p,li,summary,b,code{overflow-wrap:anywhere}
+@media screen and (max-width:680px){.fig figcaption::after{content:'👉 圖可以左右滑動';display:block;font-size:.92em}}
+</style></head><body><div class="wrap">
+<div class="toolbar"><button onclick="setAll(true)">展開全部答案</button><button onclick="setAll(false)">收合全部答案</button><button onclick="print()">列印／存成 PDF</button><button id="resume" onclick="bmJump()" disabled>⏩ 跳到上次看到的地方</button></div>
+<h1>中級科目三 5.2：模型選擇與架構設計</h1>
+<p>iPAS AI 應用規劃師（中級）白話講義。內容依官方學習指引整理，並套用官方 1150410 勘誤表；每章最後附 iPAS 官方公告試題。本份對應學習指引科目三 5.2：依任務、資料規模、解釋性與資源選模型，以及偏差與變異的權衡。學習指引沒涵蓋但考過的內容，會用「補充：非學習指引內容」標出。</p>
+<p class="legend"><span style="border-color:var(--egb)">生活例子</span><span style="border-color:var(--keyb)">重點三句話</span><span style="border-color:var(--mixb)">容易搞混</span><span style="border-color:var(--errb)">官方勘誤</span><span style="border-color:var(--supb)">補充：非學習指引內容</span><span style="border-color:var(--noteb)">講義提醒</span></p>
+<nav><b>目錄</b><ul class="toc"><li><a href="#c8">第 8 章　模型選擇與架構設計：挑一雙合腳的鞋</a></li></ul></nav>
+<section class="ch" id="c8">
+<h2>第 8 章　模型選擇與架構設計：挑一雙合腳的鞋</h2>
+<p class="src">對應學習指引：科目三 5.2（頁 5-11～5-16）</p>
+
+<h3 id="s8-1">8-1　依任務挑模型<button class="bm" data-id="s8-1">📌 存檔</button></h3>
+<div class="eg"><b>先用一句話懂</b>沒有「最好的模型」，只有「<b>最適合這個任務</b>的模型」：爬山穿登山鞋、跑步穿慢跑鞋。</div>
+<figure class="fig"><svg viewBox="0 0 760 188" role="img" aria-label="先問想做什麼，再挑模型"><rect x="290" y="6" width="180" height="42" rx="8" class="b0"/><text x="380" y="32.1" font-size="17" text-anchor="middle" class="t">你想做什麼？</text><line x1="380" y1="48" x2="88.9492" y2="79.0454" class="ln"/><path d="M80.0,80.0 L88.5,74.6 L89.4,83.5 Z" class="d0"/><rect x="8" y="82" width="144" height="98" rx="10" class="b1"/><text x="80" y="108" font-size="17" text-anchor="middle" class="t" font-weight="bold">選類別</text><text x="80" y="136" font-size="14.5" text-anchor="middle" class="t">決策樹、隨機森林、</text><text x="80" y="156.3" font-size="14.5" text-anchor="middle" class="t">SVM</text><line x1="380" y1="48" x2="238.802" y2="78.1223" class="ln"/><path d="M230.0,80.0 L237.9,73.7 L239.7,82.5 Z" class="d0"/><rect x="158" y="82" width="144" height="98" rx="10" class="b3"/><text x="230" y="108" font-size="17" text-anchor="middle" class="t" font-weight="bold">猜數字</text><text x="230" y="136" font-size="14.5" text-anchor="middle" class="t">線性迴歸、隨機森林</text><line x1="380" y1="48" x2="380" y2="71" class="ln"/><path d="M380.0,80.0 L375.5,71.0 L384.5,71.0 Z" class="d0"/><rect x="308" y="82" width="144" height="98" rx="10" class="b2"/><text x="380" y="108" font-size="17" text-anchor="middle" class="t" font-weight="bold">分堆</text><text x="380" y="136" font-size="14.5" text-anchor="middle" class="t">K-means、DBSCAN</text><line x1="380" y1="48" x2="521.198" y2="78.1223" class="ln"/><path d="M530.0,80.0 L520.3,82.5 L522.1,73.7 Z" class="d0"/><rect x="458" y="82" width="144" height="98" rx="10" class="b4"/><text x="530" y="108" font-size="17" text-anchor="middle" class="t" font-weight="bold">壓扁</text><text x="530" y="136" font-size="14.5" text-anchor="middle" class="t">PCA、自編碼器</text><line x1="380" y1="48" x2="671.051" y2="79.0454" class="ln"/><path d="M680.0,80.0 L670.6,83.5 L671.5,74.6 Z" class="d0"/><rect x="608" y="82" width="144" height="98" rx="10" class="b5"/><text x="680" y="108" font-size="17" text-anchor="middle" class="t" font-weight="bold">看時間</text><text x="680" y="136" font-size="14.5" text-anchor="middle" class="t">LSTM、ARIMA</text></svg><figcaption>圖 8-1　先問想做什麼，再挑模型</figcaption></figure>
+<table>
+<tr><th>任務</th><th>例子</th><th>常用模型</th></tr>
+<tr><td><b>分類</b></td><td>垃圾信、疾病診斷、客戶流失</td><td>決策樹、隨機森林（可解釋、特徵混雜也行）；SVM（高維小樣本、邊界清楚）；神經網路</td></tr>
+<tr><td><b>迴歸</b></td><td>房價、能源消耗、業績</td><td>線性迴歸；決策樹／隨機森林迴歸（處理非線性和特徵交互）；神經網路</td></tr>
+<tr><td><b>聚類</b></td><td>顧客分群</td><td>K-means（球狀、群數已知）；DBSCAN（有雜訊、群大小不一）</td></tr>
+<tr><td><b>降維</b></td><td>壓縮特徵</td><td>PCA（線性、好解釋）；自編碼器（非線性）</td></tr>
+<tr><td><b>序列、時間序列</b></td><td>股價、感測器、語音</td><td>RNN／LSTM／GRU；時序卷積網路 TCN；ARIMA（短期、週期明顯、資料不多）</td></tr>
+</table>
+<div class="key"><b>重點三句話</b><ol>
+<li>分類：樹模型、SVM、神經網路；迴歸：線性、樹模型、神經網路。</li>
+<li>聚類：K-means（球狀）、DBSCAN（有雜訊）；降維：PCA、自編碼器。</li>
+<li>時序：LSTM／GRU、TCN、ARIMA。</li>
+</ol></div>
+
+<h3 id="s8-2">8-2　資料量、解釋性、運算資源<button class="bm" data-id="s8-2">📌 存檔</button></h3>
+<div class="eg"><b>先用一句話懂</b>資料少就用簡單模型、要跟客人解釋就用看得懂的模型、裝在手機上就用輕巧的模型。</div>
+<figure class="fig"><svg viewBox="0 0 760 148" role="img" aria-label="挑模型的三個問題"><rect x="10" y="6" width="237.333" height="136" rx="12" class="b1"/><text x="128.667" y="50" font-size="34" text-anchor="middle" class="t">🗂️</text><text x="128.667" y="76" font-size="16" text-anchor="middle" class="t" font-weight="bold">資料多不多？</text><text x="128.667" y="101" font-size="14" text-anchor="middle" class="t">少：用簡單的模型。很多：可以用</text><text x="128.667" y="120.6" font-size="14" text-anchor="middle" class="t">深度學習</text><rect x="261.333" y="6" width="237.333" height="136" rx="12" class="b3"/><text x="380" y="50" font-size="34" text-anchor="middle" class="t">🗣️</text><text x="380" y="76" font-size="16" text-anchor="middle" class="t" font-weight="bold">要不要說明理由？</text><text x="380" y="101" font-size="14" text-anchor="middle" class="t">醫院、銀行：要用看得懂的模型</text><rect x="512.667" y="6" width="237.333" height="136" rx="12" class="b2"/><text x="631.333" y="50" font-size="34" text-anchor="middle" class="t">📱</text><text x="631.333" y="76" font-size="16" text-anchor="middle" class="t" font-weight="bold">裝在哪裡？</text><text x="631.333" y="101" font-size="14" text-anchor="middle" class="t">手機：要小、要快。雲端：可以很</text><text x="631.333" y="120.6" font-size="14" text-anchor="middle" class="t">大</text></svg><figcaption>圖 8-2　挑模型的三個問題</figcaption></figure>
+<table>
+<tr><th>考量</th><th>情況</th><th>建議</th></tr>
+<tr><td rowspan="3"><b>資料規模</b></td><td>小（數百～數千筆）</td><td><b>簡單、參數少</b>的模型，避免過擬合；特徵工程更重要</td></tr>
+<tr><td>中（數千～數十萬筆）</td><td>可以試表現力更強的模型、模型集成、超參數優化</td></tr>
+<tr><td>大（百萬筆以上）</td><td>發揮<b>深度學習</b>的實力（尤其影像、文字）；需要分散式運算</td></tr>
+<tr><td rowspan="2"><b>解釋性</b></td><td>高解釋性需求（<b>醫療、信貸</b>、法規）</td><td>線性迴歸、邏輯斯迴歸、決策樹</td></tr>
+<tr><td>用了低解釋性模型（隨機森林、梯度提升、深度學習）</td><td>搭配解釋工具（SHAP、LIME）</td></tr>
+<tr><td rowspan="3"><b>運算資源</b></td><td>資源少（IoT、手機、邊緣裝置）</td><td>結構簡單、參數少、推論快的模型</td></tr>
+<tr><td>資源多（雲端、資料中心）</td><td>深度模型、模型集成</td></tr>
+<tr><td>要即時回應（交易、推薦）</td><td>優先考慮<b>推論速度</b></td></tr>
+</table>
+<div class="sup"><b>補充：非學習指引內容，但考過——SHAP 和 AutoML</b>
+・<b>SHAP</b>（SHapley Additive exPlanations）：算出<b>每個特徵對「這一筆」預測貢獻多少</b>，屬於<b>局部可解釋性</b>。例如銀行要告訴每位被拒絕的申請人「主要是因為負債比太高」，就用 SHAP。<br>
+・<b>可解釋性最關鍵</b>的情境：醫療影像判斷腫瘤惡性程度、作為醫師診斷依據這類高風險決策。<br>
+・<b>AutoML</b>：自動試很多種模型和參數。最適合<b>沒有專職工程師、又想在短時間內比較多種模型</b>的團隊。</div>
+<figure class="fig"><svg viewBox="0 0 760 128" role="img" aria-label="SHAP 會說：為什麼這個人貸款沒過？（示意）"><rect x="10" y="6" width="237.333" height="116" rx="12" class="b1"/><text x="128.667" y="50" font-size="34" text-anchor="middle" class="t">⬆️</text><text x="128.667" y="76" font-size="16" text-anchor="middle" class="t" font-weight="bold">借太多錢</text><text x="128.667" y="101" font-size="14" text-anchor="middle" class="t">最主要的原因</text><rect x="261.333" y="6" width="237.333" height="116" rx="12" class="b3"/><text x="380" y="50" font-size="34" text-anchor="middle" class="t">⬆️</text><text x="380" y="76" font-size="16" text-anchor="middle" class="t" font-weight="bold">剛換工作</text><text x="380" y="101" font-size="14" text-anchor="middle" class="t">也有一點關係</text><rect x="512.667" y="6" width="237.333" height="116" rx="12" class="b2"/><text x="631.333" y="50" font-size="34" text-anchor="middle" class="t">⬇️</text><text x="631.333" y="76" font-size="16" text-anchor="middle" class="t" font-weight="bold">準時繳費</text><text x="631.333" y="101" font-size="14" text-anchor="middle" class="t">幫他加分，但不夠多</text></svg><figcaption>圖 8-3　SHAP 會說：為什麼這個人貸款沒過？（示意）</figcaption></figure>
+<div class="key"><b>重點三句話</b><ol>
+<li>資料少用簡單模型，資料多才發揮深度學習。</li>
+<li>醫療、金融要高解釋性；黑盒模型要搭配 SHAP 等解釋工具（SHAP 解釋單筆預測）。</li>
+<li>邊緣裝置、即時推論要選輕量、推論快的模型。</li>
+</ol></div>
+
+<h3 id="s8-3">8-3　偏差與變異：太簡單 vs 太死背<button class="bm" data-id="s8-3">📌 存檔</button></h3>
+<div class="eg"><b>先用一句話懂</b>射飛鏢：<b>偏差高</b>＝每次都偏向同一邊（瞄錯了）；<b>變異高</b>＝每次落點都差很多（手很抖）。好模型要又準又穩。</div>
+<figure class="fig"><svg viewBox="0 0 760 226" role="img" aria-label="射飛鏢看偏差和變異"><circle cx="130" cy="92" r="82" class="b0"/><circle cx="130" cy="92" r="54" class="b1"/><circle cx="130" cy="92" r="26" class="b5"/><circle cx="138.312" cy="94.5711" r="5" class="d0"/><circle cx="133.72" cy="99.0528" r="5" class="d0"/><circle cx="128.206" cy="97.801" r="5" class="d0"/><circle cx="119.413" cy="97.5843" r="5" class="d0"/><circle cx="125.221" cy="90.5218" r="5" class="d0"/><circle cx="125.79" cy="84.0197" r="5" class="d0"/><circle cx="133.613" cy="80.3199" r="5" class="d0"/><circle cx="134.957" cy="89.3851" r="5" class="d0"/><text x="130" y="200" font-size="16.5" text-anchor="middle" class="t" font-weight="bold">又準又穩</text><text x="130" y="221" font-size="14.5" text-anchor="middle" class="mu">目標！</text><circle cx="380" cy="92" r="82" class="b0"/><circle cx="380" cy="92" r="54" class="b1"/><circle cx="380" cy="92" r="26" class="b5"/><circle cx="419.018" cy="68.7896" r="5" class="d0"/><circle cx="414.64" cy="74.7961" r="5" class="d0"/><circle cx="408.439" cy="71.0454" r="5" class="d0"/><circle cx="402.906" cy="69.7418" r="5" class="d0"/><circle cx="399.827" cy="62.8532" r="5" class="d0"/><circle cx="405.982" cy="58.3833" r="5" class="d0"/><circle cx="413.198" cy="55.6604" r="5" class="d0"/><circle cx="415.504" cy="63.0966" r="5" class="d0"/><text x="380" y="200" font-size="16.5" text-anchor="middle" class="t" font-weight="bold">偏差高</text><text x="380" y="221" font-size="14.5" text-anchor="middle" class="mu">每次都偏同一邊</text><circle cx="630" cy="92" r="82" class="b0"/><circle cx="630" cy="92" r="54" class="b1"/><circle cx="630" cy="92" r="26" class="b5"/><circle cx="662.123" cy="101.937" r="5" class="d0"/><circle cx="643.341" cy="117.291" r="5" class="d0"/><circle cx="616.924" cy="134.272" r="5" class="d0"/><circle cx="576.238" cy="120.359" r="5" class="d0"/><circle cx="584.544" cy="77.9389" r="5" class="d0"/><circle cx="604.405" cy="43.4781" r="5" class="d0"/><circle cx="641.641" cy="54.3663" r="5" class="d0"/><circle cx="677.537" cy="66.9245" r="5" class="d0"/><text x="630" y="200" font-size="16.5" text-anchor="middle" class="t" font-weight="bold">變異高</text><text x="630" y="221" font-size="14.5" text-anchor="middle" class="mu">手一直抖</text></svg><figcaption>圖 8-4　射飛鏢看偏差和變異</figcaption></figure>
+<figure class="fig"><svg viewBox="0 0 760 212" role="img" aria-label="同樣的點，三種畫線方法"><rect x="12" y="6" width="236" height="144" rx="8" class="b0"/><circle cx="30" cy="112.712" r="5" class="d1"/><circle cx="47.8182" cy="90.6868" r="5" class="d1"/><circle cx="65.6364" cy="74.9021" r="5" class="d1"/><circle cx="83.4545" cy="76.6622" r="5" class="d1"/><circle cx="101.273" cy="71.118" r="5" class="d1"/><circle cx="119.091" cy="56.1176" r="5" class="d1"/><circle cx="136.909" cy="58.9374" r="5" class="d1"/><circle cx="154.727" cy="48.7323" r="5" class="d1"/><circle cx="172.545" cy="61.3184" r="5" class="d1"/><circle cx="190.364" cy="76.7208" r="5" class="d1"/><circle cx="208.182" cy="93.4667" r="5" class="d1"/><circle cx="226" cy="107.483" r="5" class="d1"/><polyline points="30.0,77.4 32.0,77.4 33.9,77.4 35.9,77.4 37.8,77.4 39.8,77.4 41.8,77.4 43.7,77.4 45.7,77.4 47.6,77.4 49.6,77.4 51.6,77.4 53.5,77.4 55.5,77.4 57.4,77.4 59.4,77.4 61.4,77.4 63.3,77.4 65.3,77.4 67.2,77.4 69.2,77.4 71.2,77.4 73.1,77.4 75.1,77.4 77.0,77.4 79.0,77.4 81.0,77.4 82.9,77.4 84.9,77.4 86.8,77.4 88.8,77.4 90.8,77.4 92.7,77.4 94.7,77.4 96.6,77.4 98.6,77.4 100.6,77.4 102.5,77.4 104.5,77.4 106.4,77.4 108.4,77.4 110.4,77.4 112.3,77.4 114.3,77.4 116.2,77.4 118.2,77.4 120.2,77.4 122.1,77.4 124.1,77.4 126.0,77.4 128.0,77.4 130.0,77.4 131.9,77.4 133.9,77.4 135.8,77.4 137.8,77.4 139.8,77.4 141.7,77.4 143.7,77.4 145.6,77.4 147.6,77.4 149.6,77.4 151.5,77.4 153.5,77.4 155.4,77.4 157.4,77.4 159.4,77.4 161.3,77.4 163.3,77.4 165.2,77.4 167.2,77.4 169.2,77.4 171.1,77.4 173.1,77.4 175.0,77.4 177.0,77.4 179.0,77.4 180.9,77.4 182.9,77.4 184.8,77.4 186.8,77.4 188.8,77.4 190.7,77.4 192.7,77.4 194.6,77.4 196.6,77.4 198.6,77.4 200.5,77.4 202.5,77.4 204.4,77.4 206.4,77.4 208.4,77.4 210.3,77.4 212.3,77.4 214.2,77.4 216.2,77.4 218.2,77.4 220.1,77.4 222.1,77.4 224.0,77.4 226.0,77.4" class="s5"/><text x="130" y="176" font-size="16" text-anchor="middle" class="t" font-weight="bold">太簡單（欠擬合）</text><text x="130" y="199" font-size="14.5" text-anchor="middle" class="mu">一條平線，沒抓到重點</text><rect x="262" y="6" width="236" height="144" rx="8" class="b0"/><circle cx="280" cy="112.712" r="5" class="d1"/><circle cx="297.818" cy="90.6868" r="5" class="d1"/><circle cx="315.636" cy="74.9021" r="5" class="d1"/><circle cx="333.455" cy="76.6622" r="5" class="d1"/><circle cx="351.273" cy="71.118" r="5" class="d1"/><circle cx="369.091" cy="56.1176" r="5" class="d1"/><circle cx="386.909" cy="58.9374" r="5" class="d1"/><circle cx="404.727" cy="48.7323" r="5" class="d1"/><circle cx="422.545" cy="61.3184" r="5" class="d1"/><circle cx="440.364" cy="76.7208" r="5" class="d1"/><circle cx="458.182" cy="93.4667" r="5" class="d1"/><circle cx="476" cy="107.483" r="5" class="d1"/><polyline points="280.0,112.0 282.0,110.1 283.9,108.2 285.9,106.4 287.8,104.5 289.8,102.6 291.8,100.8 293.7,98.9 295.7,97.1 297.6,95.3 299.6,93.5 301.6,91.7 303.5,89.9 305.5,88.2 307.4,86.5 309.4,84.8 311.4,83.1 313.3,81.5 315.3,79.9 317.2,78.3 319.2,76.7 321.2,75.2 323.1,73.8 325.1,72.3 327.0,70.9 329.0,69.6 331.0,68.3 332.9,67.0 334.9,65.8 336.8,64.6 338.8,63.5 340.8,62.4 342.7,61.3 344.7,60.4 346.6,59.4 348.6,58.5 350.6,57.7 352.5,56.9 354.5,56.2 356.4,55.5 358.4,54.9 360.4,54.4 362.3,53.9 364.3,53.4 366.2,53.1 368.2,52.7 370.2,52.5 372.1,52.3 374.1,52.1 376.0,52.0 378.0,52.0 380.0,52.0 381.9,52.1 383.9,52.3 385.8,52.5 387.8,52.7 389.8,53.1 391.7,53.4 393.7,53.9 395.6,54.4 397.6,54.9 399.6,55.5 401.5,56.2 403.5,56.9 405.4,57.7 407.4,58.5 409.4,59.4 411.3,60.4 413.3,61.3 415.2,62.4 417.2,63.5 419.2,64.6 421.1,65.8 423.1,67.0 425.0,68.3 427.0,69.6 429.0,70.9 430.9,72.3 432.9,73.8 434.8,75.2 436.8,76.7 438.8,78.3 440.7,79.9 442.7,81.5 444.6,83.1 446.6,84.8 448.6,86.5 450.5,88.2 452.5,89.9 454.4,91.7 456.4,93.5 458.4,95.3 460.3,97.1 462.3,98.9 464.2,100.8 466.2,102.6 468.2,104.5 470.1,106.4 472.1,108.2 474.0,110.1 476.0,112.0" class="s2"/><text x="380" y="176" font-size="16" text-anchor="middle" class="t" font-weight="bold">剛剛好</text><text x="380" y="199" font-size="14.5" text-anchor="middle" class="mu">抓到大方向</text><rect x="512" y="6" width="236" height="144" rx="8" class="b0"/><circle cx="530" cy="112.712" r="5" class="d1"/><circle cx="547.818" cy="90.6868" r="5" class="d1"/><circle cx="565.636" cy="74.9021" r="5" class="d1"/><circle cx="583.455" cy="76.6622" r="5" class="d1"/><circle cx="601.273" cy="71.118" r="5" class="d1"/><circle cx="619.091" cy="56.1176" r="5" class="d1"/><circle cx="636.909" cy="58.9374" r="5" class="d1"/><circle cx="654.727" cy="48.7323" r="5" class="d1"/><circle cx="672.545" cy="61.3184" r="5" class="d1"/><circle cx="690.364" cy="76.7208" r="5" class="d1"/><circle cx="708.182" cy="93.4667" r="5" class="d1"/><circle cx="726" cy="107.483" r="5" class="d1"/><polyline points="530.0,112.7 532.0,112.1 533.9,110.2 535.9,107.3 537.8,103.8 539.8,100.0 541.8,96.4 543.7,93.4 545.7,91.5 547.6,90.7 549.6,90.3 551.6,89.0 553.5,87.0 555.5,84.5 557.4,81.8 559.4,79.2 561.4,77.0 563.3,75.6 565.3,74.9 567.2,74.9 569.2,75.1 571.2,75.3 573.1,75.6 575.1,75.9 577.0,76.2 579.0,76.4 581.0,76.6 582.9,76.7 584.9,76.6 586.8,76.2 588.8,75.5 590.8,74.7 592.7,73.7 594.7,72.8 596.6,72.0 598.6,71.4 600.6,71.1 602.5,70.9 604.5,70.0 606.4,68.2 608.4,65.9 610.4,63.4 612.3,60.9 614.3,58.7 616.2,57.0 618.2,56.2 620.2,56.1 622.1,56.3 624.1,56.6 626.0,57.0 628.0,57.5 630.0,58.0 631.9,58.4 633.9,58.7 635.8,58.9 637.8,58.9 639.8,58.3 641.7,57.2 643.7,55.7 645.6,54.0 647.6,52.3 649.6,50.7 651.5,49.5 653.5,48.9 655.4,48.8 657.4,49.4 659.4,50.7 661.3,52.5 663.3,54.6 665.2,56.8 667.2,58.7 669.2,60.2 671.1,61.1 673.1,61.4 675.0,62.1 677.0,63.6 679.0,65.7 680.9,68.3 682.9,70.9 684.8,73.3 686.8,75.2 688.8,76.4 690.7,76.7 692.7,77.4 694.6,79.0 696.6,81.3 698.6,84.0 700.5,86.9 702.5,89.6 704.4,91.7 706.4,93.1 708.4,93.5 710.3,94.0 712.3,95.2 714.2,97.1 716.2,99.4 718.2,101.8 720.1,104.0 722.1,105.9 724.0,107.1 726.0,107.5" class="s5"/><text x="630" y="176" font-size="16" text-anchor="middle" class="t" font-weight="bold">太死背（過擬合）</text><text x="630" y="199" font-size="14.5" text-anchor="middle" class="mu">每個點都硬要經過</text></svg><figcaption>圖 8-5　同樣的點，三種畫線方法</figcaption></figure>
+<table>
+<tr><th></th><th>偏差（Bias）高</th><th>變異（Variance）高</th></tr>
+<tr><td>白話</td><td>模型<b>太簡單</b>，抓不到主要趨勢</td><td>模型<b>太敏感</b>，連雜訊都背起來</td></tr>
+<tr><td>結果</td><td>訓練、測試都不好（<b>欠擬合</b>）</td><td>訓練很好、測試很差，換一批資料結果就差很多（<b>過擬合</b>）</td></tr>
+<tr><td>典型模型</td><td>線性迴歸（穩定、好解釋，但處理不了複雜關係）</td><td>深度神經網路（能學複雜模式，但需要更多資料或正則化）</td></tr>
+<tr><td>改善</td><td>換更複雜的模型、加特徵</td><td>更多資料、正則化、簡化模型、集成（Bagging）</td></tr>
+</table>
+<div class="eg"><b>判斷看看</b>信用風險模型：訓練 AUC＝0.97、驗證 AUC＝0.72，不同 K-fold 切法的結果差很多，少數違約樣本的預測波動很大——這是典型的<b>高變異</b>（過擬合）。</div>
+<div class="key"><b>重點三句話</b><ol>
+<li>高偏差＝太簡單、欠擬合；高變異＝太敏感、過擬合。</li>
+<li>簡單模型偏差高變異低；複雜模型偏差低變異高。</li>
+<li>訓練好、驗證差、切法不同結果差很多 → 高變異。</li>
+</ol></div>
+
+<div class="qs"><h3 id="c8q">第 8 章 考古題練習<button class="bm" data-id="c8q">📌 存檔</button></h3><div class="q"><div class="meta">第 1 題｜出處：iPAS 官方公告試題 114年第二梯次 第 14 題（I-114-2-L23-Q14）</div><div style="white-space:pre-wrap">下列哪一種 AI 應用情境中，模型的可解釋性（Explainability）最為關鍵？</div><ol><li>電商平台利用深度學習模型預測用戶的下一次購買時間，以優化推播行銷策略</li><li>新創公司使用機器學習演算法自動調整廣告出價策略，以提升點擊轉換率</li><li>醫院導入 AI 模型分析病患影像並給出腫瘤惡性可能性，作為臨床醫師診斷依據</li><li>銀行導入 AI 模型預測客戶流失率，並自動推薦留客優惠方案</li></ol><details><summary>看答案與解析</summary><div class="ans"><b>答案：（C）醫院導入 AI 模型分析病患影像並給出腫瘤惡性可能性，作為臨床醫師診斷依據</b><br><b>核心觀念：</b>可解釋性的重要程度取決於決策的風險與可問責需求：影響人身安全、且必須由專業人員複核並承擔責任的場景，最需要模型說明判斷依據。<br><b>本題判斷：</b>四個情境中，只有一個的錯誤判斷會直接危及生命，且需要專業人員據以做出臨床決定。</div></details></div><div class="q"><div class="meta">第 2 題｜出處：iPAS 官方公告試題 115年第一次 第 37 題（I-115-1-L23-Q37）</div><div style="white-space:pre-wrap">某銀行導入 AI 貸款審核系統，監管要求每筆被拒絕的申請須提供可理解的拒絕原因。技術主管評估以下方案，哪一種最能實現個別預測的局部可解釋性 （LocalExplainability）？</div><ol><li>SHAP（SHapley Additive exPlanations）值：計算每個特徵對單筆預測的貢獻</li><li>全域特徵重要性（Global Feature Importance ） ：說明整體特徵影響，無法解釋單一個案</li><li>Grad-CAM（Gradient-weighted Class Activation Mapping） ：以熱力圖解釋影像模型</li><li>混淆矩陣（Confusion Matrix） ：呈現整體分類表現</li></ol><details><summary>看答案與解析</summary><div class="ans"><b>答案：（A）SHAP（SHapley Additive exPlanations）值：計算每個特徵對單筆預測的貢獻</b><br><b>核心觀念：</b>局部可解釋性要回答「這一筆為什麼被這樣判定」，SHAP 值把單次預測相對基準值的差距分配到各特徵上，正好提供逐筆的具體理由。<br><b>本題判斷：</b>題目要的是「每筆被拒絕的申請」都要有可理解的原因，屬於個別預測的解釋。</div></details></div><div class="q"><div class="meta">第 3 題｜出處：iPAS 官方公告試題 114年第二梯次 第 10 題（I-114-2-L23-Q10）</div><div style="white-space:pre-wrap">下列哪一種應用情境最適合導入 AutoML，以提升模型開發效率？</div><ol><li>公司已有完整的 MLOps 平台與資深資料科學團隊，模型更新採固定流程</li><li>製造部門的生產良率模型已長期穩定運作，只需定期調整參數</li><li>行銷部門希望在短時間內比較多種顧客流失預測模型，缺乏專職工程師與時間進行手動建模</li><li>財務部門正在開發高度客製化的信用風險評估模型，需要精細控制特徵工程與演算法細節</li></ol><details><summary>看答案與解析</summary><div class="ans"><b>答案：（C）行銷部門希望在短時間內比較多種顧客流失預測模型，缺乏專職工程師與時間進行手動建模</b><br><b>核心觀念：</b>AutoML 自動完成特徵處理、模型選擇與超參數搜尋，最大的價值在於缺乏專職人力又需要短時間內比較多種模型的情境。<br><b>本題判斷：</b>要挑出「人力不足、時程緊迫、且需比較多種模型」的情境。</div></details></div><div class="q"><div class="meta">第 4 題｜出處：iPAS 官方公告試題 115年第一次 第 30 題（I-115-1-L23-Q30）</div><div style="white-space:pre-wrap">某信用風險模型：訓練AUC=0.97、驗證 AUC=0.72、少數違約樣本預測波動極大及不同 K-fold 切分結果差異明顯。下列何者為最可能的問題？</div><ol><li>高偏差</li><li>高變異</li><li>過擬合</li><li>資料漂移</li></ol><details><summary>看答案與解析</summary><div class="ans"><b>答案：（B）高變異</b><br><b>核心觀念：</b>誤差可拆成偏差與變異：偏差高代表模型太簡單、訓練與驗證都不好；變異高代表模型對訓練資料的細微變動過度敏感，表現為訓練分數遠高於驗證、少數樣本預測擺盪、不同資料切分結果差異大。<br><b>本題判斷：</b>題目給了三個線索：訓練與驗證落差大、少數違約樣本預測波動極大、不同切分結果差異明顯，三者共同指向變異過高。</div></details></div><div class="q"><div class="meta">第 5 題｜出處：iPAS 官方公告試題 115年第一次 第 47 題（I-115-1-L23-Q47）</div><div><img src="../2_模擬考測試工具/assets/figures/I-115-1-L23-p15-ctx108.png" style="max-width:100%;height:auto" alt="題目附圖" loading="lazy"></div><div style="white-space:pre-wrap">參考下圖建立模型結果，下列哪一項描述組合正確？</div><div><img src="../2_模擬考測試工具/assets/figures/I-115-1-L23-p16-217.png" style="max-width:100%;height:auto" alt="題目附圖" loading="lazy"></div><div><img src="../2_模擬考測試工具/assets/figures/I-115-1-L23-p16-580.png" style="max-width:100%;height:auto" alt="題目附圖" loading="lazy"></div><ol><li>描述 A、描述 C</li><li>描述 C、描述 E、描述 F</li><li>描述 A、描述 D、描述 E</li><li>描述 D、描述 E、描述 F</li></ol><details><summary>看答案與解析</summary><div class="ans"><b>答案：（B）描述 C、描述 E、描述 F</b><br><b>核心觀念：</b>解讀模型建立結果時，要核對各層的輸出維度與參數量、所選用的損失函數與評估指標，以及訓練輸出所顯示的數值，逐條比對敘述是否成立。<br><b>本題判斷：</b>本題須對照附圖的模型建立結果；依官方答案，正確的是其中三項描述構成的組合。</div></details></div><div class="q"><div class="meta">第 6 題｜出處：iPAS 官方公告試題 115年第二次 第 22 題（I-115-2-L23-Q22）</div><div style="white-space:pre-wrap">某電信公司建置客戶流失預測基準模型，資料有 20萬筆、500個稀疏特徵且含大量缺失值，特徵間存在非線性交互作用。專案須在一週內交付，並能向業務團隊說明特徵對「個別客戶」預測結果的影響程度。針對上述資料特性與時限需求，下列哪一項開發評估方案最為合適？</div><ol><li>採用RBF核 SVM訓練，缺失值以平均值補齊，並透過逐筆 LIME（Local Interpretable Model-agnostic Explanations）說明個別客戶預測</li><li>採用羅吉斯迴歸（Logistic Regression）訓練，缺失值一律以 0補齊，並透過迴歸係數大小說明個別客戶預測</li><li>採用多層感知器（Multilayer Perceptron, MLP）訓練，缺失值以中位數補齊，並透過注意力權重說明個別客戶預測</li><li>採用LightGBM（Light Gradient Boosting Machine）訓練並利用其原生缺失值處理機制，再透過 SHAP（Shapley Additive exPlanations）說明個別客戶的特徵貢獻</li></ol><details><summary>看答案與解析</summary><div class="ans"><b>答案：（D）採用LightGBM（Light Gradient Boosting Machine）訓練並利用其原生缺失值處理機制，再透過 SHAP（Shapley Additive exPlanations）說明個別客戶的特徵貢獻</b><br><b>核心觀念：</b>表格資料的基準模型常選梯度提升樹（如 LightGBM）：訓練快、能處理缺失值與非線性交互，搭配 SHAP 可說明個別樣本的特徵貢獻。<br><b>本題判斷：</b>資料多、稀疏、缺失多又有非線性，且一週內交付、要說明個別客戶，LightGBM 加 SHAP 最符合。</div></details></div><div class="q"><div class="meta">第 7 題｜出處：iPAS 官方公告試題 115年第二次 第 29 題（I-115-2-L23-Q29）</div><div style="white-space:pre-wrap">某工具機廠以卷積神經網路（CNN）進行主軸異常聲音分類，訓練資料約 4,000段音訊，訓練集與驗證集由同一批音訊依類別分層隨機切分。團隊將網路層數由 3層加深為12層，在相同訓練預算下，訓練錯誤率由 8%降至1%，驗證錯誤率卻由10%升至18%，且驗證損失（Validation Loss）在第15個epoch後持續上升。下列診斷與下一步處置何者最合適？</div><ol><li>研判模型容量相對資料量過大而過擬合（Overfitting），應考慮較淺架構並加強正則化（Regularization）與早停機制（Early Stopping）</li><li>研判加深後出現梯度消失（Vanishing Gradient），應加入殘差連接（Residual Connection）以協助底層學習</li><li>研判驗證集與訓練集資料分布不一致，應採集其他產線音訊重新建立驗證集</li><li>研判學習率（Learning Rate）對深層網路過大，應調降學習率並延長訓練的epoch數</li></ol><details><summary>看答案與解析</summary><div class="ans"><b>答案：（A）研判模型容量相對資料量過大而過擬合（Overfitting），應考慮較淺架構並加強正則化（Regularization）與早停機制（Early Stopping）</b><br><b>核心觀念：</b>訓練誤差降低、驗證誤差上升，且驗證損失在某個 epoch 後持續上升，是典型的過擬合；應降低模型容量、加強正則化並使用早停。<br><b>本題判斷：</b>加深到 12 層後訓練錯誤率降到 1%，驗證錯誤率卻升到 18%，代表模型記住訓練資料。</div></details></div></div>
+</section>
+
+<p class="foot">本講義非 iPAS 官方教材。章節內容整理自經濟部產業發展署 iPAS《AI 應用規劃師（中級）學習指引》科目三，以及《中級學習指引勘誤表 1150410》（檔案位於 2_模擬考測試工具/sources/official）。考古題取自 2_模擬考測試工具/data/questions.json 所收錄的官方公告試題（共 7 題）；題目解析為本工具第 3 版解析，不是官方解析。標示「補充」的段落是依官方評鑑內容範圍與考古題考點整理，不是學習指引原文。考試規則以官方公告為準。</p>
+</div><script>
+function setAll(open){document.querySelectorAll('details').forEach(d=>d.open=open)}
+window.addEventListener('beforeprint',()=>setAll(true));
+// 手動存檔點：按小節旁的「📌 存檔」記下位置，按上方「⏩ 跳到上次看到的地方」回來。
+// 只存在這台電腦、這個瀏覽器（localStorage）；換電腦或清除瀏覽器資料會不見。
+const BM_KEY='ipas-handout-bookmark-mid-L23-5.2';
+function bmGet(){try{return JSON.parse(localStorage.getItem(BM_KEY))}catch(e){return null}}
+function bmShow(){
+  const b=bmGet(),btn=document.getElementById('resume');
+  document.querySelectorAll('.bm').forEach(x=>{const on=b&&x.dataset.id===b.id;x.classList.toggle('on',!!on);x.textContent=on?'📍 上次看到這裡':'📌 存檔'});
+  if(b&&document.getElementById(b.id)){btn.disabled=false;btn.textContent='⏩ 跳到上次看到的地方：'+b.label+'（'+b.time+'）'}
+  else{btn.disabled=true;btn.textContent='⏩ 跳到上次看到的地方（還沒有存檔）'}
+}
+function bmSave(id){
+  const h=document.getElementById(id),label=h.firstChild.textContent.trim(),d=new Date(),p=n=>String(n).padStart(2,'0');
+  try{localStorage.setItem(BM_KEY,JSON.stringify({id,label,time:(d.getMonth()+1)+'/'+d.getDate()+' '+p(d.getHours())+':'+p(d.getMinutes())}))}
+  catch(e){alert('這個瀏覽器不能存檔（可能是隱私模式）。');return}
+  bmShow();
+}
+function bmJump(){const b=bmGet(),h=b&&document.getElementById(b.id);if(h)h.scrollIntoView({behavior:'smooth'})}
+document.addEventListener('click',e=>{if(e.target.classList.contains('bm'))bmSave(e.target.dataset.id)});
+bmShow();
+</script></body></html>

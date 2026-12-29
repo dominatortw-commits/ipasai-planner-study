@@ -1,0 +1,408 @@
+<!doctype html><html lang="zh-Hant-TW"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1"><title>中級科目一 3.1：自然語言處理技術與應用｜白話講義</title>
+<style>
+:root{--bg:#fbfaf7;--fg:#1f2328;--muted:#5b6470;--line:#d9d6cf;--card:#fff;
+--eg:#eef6ff;--egb:#3b82f6;--key:#ecfdf3;--keyb:#16a34a;--mix:#fff7e6;--mixb:#d97706;
+--sup:#f5f0ff;--supb:#7c3aed;--err:#fff0f0;--errb:#dc2626;--note:#f3f4f6;--noteb:#6b7280}
+@media screen and (prefers-color-scheme:dark){:root{--bg:#16181c;--fg:#e6e6e6;--muted:#a0a7b1;--line:#353a42;--card:#1e2126;
+--eg:#172437;--key:#132a1d;--mix:#2c2210;--sup:#231a36;--err:#331717;--note:#24272c}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:17px/1.8 "Microsoft JhengHei","Noto Sans TC","PingFang TC",sans-serif}
+.wrap{max-width:900px;margin:0 auto;padding:24px 16px 80px}
+h1{font-size:1.7em;margin:.2em 0}
+h2{font-size:1.4em;margin:0 0 .3em;padding-bottom:.3em;border-bottom:3px solid var(--fg)}
+h3{font-size:1.15em;margin:1.4em 0 .4em}
+.ch{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:20px 22px;margin:28px 0}
+.supch{border:2px dashed var(--supb)}
+.src{color:var(--muted);font-size:.9em;margin-top:0}
+table{border-collapse:collapse;width:100%;margin:.6em 0;font-size:.95em;display:block;overflow-x:auto}
+th,td{border:1px solid var(--line);padding:6px 9px;vertical-align:top;text-align:left}
+th{background:var(--note)}
+.eg,.key,.mix,.sup,.err,.note,.formula{border-left:5px solid;border-radius:8px;padding:10px 14px;margin:14px 0}
+.eg{background:var(--eg);border-color:var(--egb)}
+.key{background:var(--key);border-color:var(--keyb)}
+.mix{background:var(--mix);border-color:var(--mixb)}
+.sup{background:var(--sup);border-color:var(--supb)}
+.err{background:var(--err);border-color:var(--errb)}
+.note{background:var(--note);border-color:var(--noteb);font-size:.92em}
+.formula{background:var(--note);border-color:var(--fg);font-family:Consolas,monospace}
+.eg>b:first-child,.key>b:first-child,.mix>b:first-child,.sup>b:first-child,.err>b:first-child{display:block;margin-bottom:4px}
+.flow{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:10px 0}
+.flow span{background:var(--note);border:1px solid var(--line);border-radius:20px;padding:3px 12px}
+.flow span+span::before{content:"→ ";color:var(--muted)}
+.legend span{display:inline-block;margin:3px 6px 3px 0;padding:1px 10px;border-left:5px solid;border-radius:4px;font-size:.9em}
+nav ul{list-style:none;padding-left:0;columns:2;column-gap:28px}@media(max-width:640px){nav ul{columns:1}}
+nav li{break-inside:avoid}nav .pt{font-weight:bold;margin-top:8px}
+.ch,.part{scroll-margin-top:56px}.part h2{border:none;background:var(--fg);color:var(--bg);padding:8px 16px;border-radius:8px;margin:44px 0 0}
+.tag{display:inline-block;background:var(--note);border:1px solid var(--line);border-radius:10px;padding:0 8px;margin-right:6px;font-size:.9em;color:var(--fg)}
+.qs{margin-top:22px;border-top:2px solid var(--line);padding-top:8px}
+.q{border:1px solid var(--line);border-radius:10px;padding:10px 14px;margin:12px 0}
+.q .meta{color:var(--muted);font-size:.85em}
+.q ol{list-style:upper-alpha;margin:.3em 0}
+details summary{cursor:pointer;color:var(--egb);font-weight:bold}
+.ans{margin:.4em 0 0;padding:8px 12px;background:var(--key);border-radius:6px}
+.toolbar{position:sticky;top:0;background:var(--bg);padding:6px 0;z-index:2;display:flex;gap:8px;flex-wrap:wrap}
+button{font:inherit;font-size:.9em;padding:4px 12px;border:1px solid var(--line);border-radius:6px;background:var(--card);color:var(--fg);cursor:pointer}
+.foot{color:var(--muted);font-size:.85em}
+h3{scroll-margin-top:56px}
+.bm{font-size:.7em;padding:1px 8px;margin-left:10px;vertical-align:middle;color:var(--muted);font-weight:normal}
+.bm.on{background:var(--key);border-color:var(--keyb);color:var(--fg)}
+#resume{background:var(--eg);border-color:var(--egb)}#resume:disabled{opacity:.5;cursor:default}
+.fig{margin:18px 0;overflow-x:auto}.fig svg{display:block;width:100%;min-width:600px;height:auto;font-family:inherit}
+.fig figcaption{text-align:center;color:var(--muted);font-size:.88em;margin-top:4px}
+.fig .t{fill:var(--fg)}.fig .mu{fill:var(--muted)}.fig .tb{fill:var(--egb)}
+.fig .ln{stroke:var(--fg);stroke-width:2;fill:none}.fig .ln1{stroke:var(--muted);stroke-width:1;fill:none}.fig .dash{stroke-dasharray:6 4}
+.fig .b0{fill:var(--card);stroke:var(--line);stroke-width:1.5}.fig .hol{fill:var(--card);stroke:var(--fg);stroke-width:1.5}
+.fig .b1{fill:var(--eg);stroke:var(--egb);stroke-width:1.5}.fig .b2{fill:var(--key);stroke:var(--keyb);stroke-width:1.5}
+.fig .b3{fill:var(--mix);stroke:var(--mixb);stroke-width:1.5}.fig .b4{fill:var(--sup);stroke:var(--supb);stroke-width:1.5}
+.fig .b5{fill:var(--err);stroke:var(--errb);stroke-width:1.5}
+.fig .d0{fill:var(--fg)}.fig .d1{fill:var(--egb)}.fig .d3{fill:var(--mixb)}.fig .d4{fill:var(--supb)}.fig .d5{fill:var(--errb)}
+.fig .s1{stroke:var(--egb);stroke-width:2.5;fill:none}.fig .s2{stroke:var(--keyb);stroke-width:2.5;fill:none}
+.fig .s3{stroke:var(--mixb);stroke-width:2.5;fill:none}.fig .s5{stroke:var(--errb);stroke-width:2.5;fill:none}
+@media print{body{background:#fff;color:#000;font-size:12pt}.toolbar,.bm{display:none}.ch{break-inside:auto;border:1px solid #999}
+ .q,.fig{break-inside:avoid}.fig svg{min-width:0}h2{break-after:avoid}a{color:#000;text-decoration:none}}
+.tw,p,li,summary,b,code{overflow-wrap:anywhere}
+@media screen and (max-width:680px){.fig figcaption::after{content:'👉 圖可以左右滑動';display:block;font-size:.92em}}
+</style></head><body><div class="wrap">
+<div class="toolbar"><button onclick="setAll(true)">展開全部答案</button><button onclick="setAll(false)">收合全部答案</button><button onclick="print()">列印／存成 PDF</button><button id="resume" onclick="bmJump()" disabled>⏩ 跳到上次看到的地方</button></div>
+<h1>中級科目一 3.1：自然語言處理技術與應用</h1>
+<p>iPAS AI 應用規劃師（中級）白話講義。內容依官方學習指引整理，並套用官方 1150410 勘誤表；每章最後附 iPAS 官方公告試題。本份對應學習指引科目一 3.1：NLP 的定義、演進、前處理、詞向量、深度學習模型、應用與風險。學習指引沒涵蓋但考過的內容，會用「補充：非學習指引內容」標出。</p>
+<p class="legend"><span style="border-color:var(--egb)">生活例子</span><span style="border-color:var(--keyb)">重點三句話</span><span style="border-color:var(--mixb)">容易搞混</span><span style="border-color:var(--errb)">官方勘誤</span><span style="border-color:var(--supb)">補充：非學習指引內容</span><span style="border-color:var(--noteb)">講義提醒</span></p>
+<nav><b>目錄</b><ul class="toc"><li><a href="#c1">第 1 章　自然語言處理（NLP）：讓電腦懂人話</a></li></ul></nav>
+<section class="ch" id="c1">
+<h2>第 1 章　自然語言處理（NLP）：讓電腦懂人話</h2>
+<p class="src">對應學習指引：科目一 3.1（頁 3-3～3-39）</p>
+
+<h3 id="s1-1">1-1　NLP、NLU、NLG 是什麼關係<button class="bm" data-id="s1-1">📌 存檔</button></h3>
+<p>NLP（自然語言處理，Natural Language Processing）就是<b>教電腦聽懂人話、也說人話</b>。人話就是我們平常說的、寫的語言。</p>
+<figure class="fig"><svg viewBox="0 0 760 124" role="img" aria-label="機器人回答一句話的過程"><rect x="8" y="6" width="166.5" height="112" rx="12" class="b1"/><text x="91.25" y="44" font-size="30" text-anchor="middle" class="t">🙋</text><text x="91.25" y="68" font-size="15" text-anchor="middle" class="t" font-weight="bold">你問</text><text x="91.25" y="91" font-size="13" text-anchor="middle" class="mu">「我的包裹到哪了？」</text><line x1="177.5" y1="62" x2="188.5" y2="62" class="ln"/><path d="M197.5,62.0 L188.5,66.5 L188.5,57.5 Z" class="d0"/><rect x="200.5" y="6" width="166.5" height="112" rx="12" class="b3"/><text x="283.75" y="44" font-size="30" text-anchor="middle" class="t">👂</text><text x="283.75" y="68" font-size="15" text-anchor="middle" class="t" font-weight="bold">NLU 聽懂</text><text x="283.75" y="91" font-size="13" text-anchor="middle" class="mu">他想做的事：查包裹</text><line x1="370" y1="62" x2="381" y2="62" class="ln"/><path d="M390.0,62.0 L381.0,66.5 L381.0,57.5 Z" class="d0"/><rect x="393" y="6" width="166.5" height="112" rx="12" class="b2"/><text x="476.25" y="44" font-size="30" text-anchor="middle" class="t">🔎</text><text x="476.25" y="68" font-size="15" text-anchor="middle" class="t" font-weight="bold">去查資料</text><text x="476.25" y="91" font-size="13" text-anchor="middle" class="mu">單號 A12，在路上</text><line x1="562.5" y1="62" x2="573.5" y2="62" class="ln"/><path d="M582.5,62.0 L573.5,66.5 L573.5,57.5 Z" class="d0"/><rect x="585.5" y="6" width="166.5" height="112" rx="12" class="b4"/><text x="668.75" y="44" font-size="30" text-anchor="middle" class="t">🗣️</text><text x="668.75" y="68" font-size="15" text-anchor="middle" class="t" font-weight="bold">NLG 說出來</text><text x="668.75" y="91" font-size="13" text-anchor="middle" class="mu">「明天就會送到喔！」</text></svg><figcaption>圖 1-1　機器人回答一句話的過程</figcaption></figure>
+<p>電腦要會三件事：</p>
+<ul>
+<li><b>理解（Understand）</b>：聽懂你想做什麼、心情怎麼樣。</li>
+<li><b>處理（Process）</b>：把文字變成電腦會算的樣子，例如一串數字（特徵向量），或畫成句子的結構圖（語法樹）。</li>
+<li><b>生成（Generate）</b>：自己寫出通順的句子。</li>
+</ul>
+<table>
+<tr><th>名稱</th><th>像什麼</th><th>考試常見的工作</th></tr>
+<tr><td><b>NLP</b> 自然語言處理</td><td>全部加起來的總稱</td><td>對話系統、機器翻譯、語音助理</td></tr>
+<tr><td><b>NLU</b> 自然語言理解</td><td>耳朵：<b>聽懂</b></td><td>意圖辨識、命名實體辨識（NER，找出人名地名）、情感分析</td></tr>
+<tr><td><b>NLG</b> 自然語言生成</td><td>嘴巴：<b>說出來</b></td><td>自動摘要、回應生成、寫報告</td></tr>
+</table>
+<div class="sup"><b>補充：非學習指引內容，但考過——意圖識別與槽位填充</b>客服機器人要先知道「你想做什麼」（<b>意圖識別 Intent Classification</b>），再把需要的資料一格一格填好（<b>槽位填充 Slot Filling</b>）。</div>
+<figure class="fig"><svg viewBox="0 0 760 148" role="img" aria-label="意圖識別與槽位填充，就像填退貨單"><text x="70" y="60" font-size="40" text-anchor="middle" class="t">🙋</text><rect x="120" y="18" width="300" height="56" rx="14" class="b1"/><text x="270" y="52" font-size="16" text-anchor="middle" class="t">我想退昨天買的鞋子，太小了</text><line x1="425" y1="46" x2="461" y2="46" class="ln"/><path d="M470.0,46.0 L461.0,50.5 L461.0,41.5 Z" class="d0"/><rect x="475" y="8" width="275" height="132" rx="10" class="b2"/><text x="612" y="32" font-size="16" text-anchor="middle" class="t" font-weight="bold">退貨單（意圖：退貨）</text><text x="490" y="62" font-size="15" text-anchor="start" class="t">商品：鞋子 ✔</text><text x="490" y="88" font-size="15" text-anchor="start" class="t">購買日：昨天 ✔</text><text x="490" y="114" font-size="15" text-anchor="start" class="t">原因：太小 ✔</text><text x="270" y="100" font-size="15" text-anchor="middle" class="mu">先選對表單＝意圖識別</text><text x="270" y="124" font-size="15" text-anchor="middle" class="mu">再把格子填滿＝槽位填充</text></svg><figcaption>圖 1-2　意圖識別與槽位填充，就像填退貨單</figcaption></figure>
+<div class="key"><b>重點三句話</b><ol>
+<li>NLP 是總稱，NLU 管「聽懂」，NLG 管「說出來」。</li>
+<li>意圖辨識、NER、情感分析屬於 NLU；摘要、回應生成、報告撰寫屬於 NLG。</li>
+<li>NLP 的三個目標：理解、處理、生成。</li>
+</ol></div>
+
+
+<h3 id="s1-2">1-2　NLP 技術的四個時代<button class="bm" data-id="s1-2">📌 存檔</button></h3>
+<p>電腦學語言，走過四個時代。越後面的越厲害，但也越花電腦力氣。</p>
+<figure class="fig"><svg viewBox="0 0 760 142" role="img" aria-label="NLP 的四個時代，像四種學生"><rect x="8" y="6" width="166.5" height="130" rx="12" class="b1"/><text x="91.25" y="44" font-size="30" text-anchor="middle" class="t">📜</text><text x="91.25" y="68" font-size="15" text-anchor="middle" class="t" font-weight="bold">規則式</text><text x="91.25" y="91" font-size="13" text-anchor="middle" class="mu">背小抄：題目一換就不會</text><line x1="177.5" y1="71" x2="188.5" y2="71" class="ln"/><path d="M197.5,71.0 L188.5,75.5 L188.5,66.5 Z" class="d0"/><rect x="200.5" y="6" width="166.5" height="130" rx="12" class="b3"/><text x="283.75" y="44" font-size="30" text-anchor="middle" class="t">🎲</text><text x="283.75" y="68" font-size="15" text-anchor="middle" class="t" font-weight="bold">統計式</text><text x="283.75" y="91" font-size="13" text-anchor="middle" class="mu">猜下一個字：看哪個字最</text><text x="283.75" y="109.2" font-size="13" text-anchor="middle" class="mu">常接在後面</text><line x1="370" y1="71" x2="381" y2="71" class="ln"/><path d="M390.0,71.0 L381.0,75.5 L381.0,66.5 Z" class="d0"/><rect x="393" y="6" width="166.5" height="130" rx="12" class="b2"/><text x="476.25" y="44" font-size="30" text-anchor="middle" class="t">🧠</text><text x="476.25" y="68" font-size="15" text-anchor="middle" class="t" font-weight="bold">深度學習</text><text x="476.25" y="91" font-size="13" text-anchor="middle" class="mu">記得前面講過什麼</text><line x1="562.5" y1="71" x2="573.5" y2="71" class="ln"/><path d="M582.5,71.0 L573.5,75.5 L573.5,66.5 Z" class="d0"/><rect x="585.5" y="6" width="166.5" height="130" rx="12" class="b4"/><text x="668.75" y="44" font-size="30" text-anchor="middle" class="t">📚</text><text x="668.75" y="68" font-size="15" text-anchor="middle" class="t" font-weight="bold">預訓練模型</text><text x="668.75" y="91" font-size="13" text-anchor="middle" class="mu">先讀完整座圖書館，再補</text><text x="668.75" y="109.2" font-size="13" text-anchor="middle" class="mu">習一科</text></svg><figcaption>圖 1-3　NLP 的四個時代，像四種學生</figcaption></figure>
+<table>
+<tr><th>時代</th><th>怎麼學</th><th>代表</th><th>優點</th><th>缺點</th></tr>
+<tr><td>① 規則式（1980s–1990s）</td><td>人一條一條寫規則和字典</td><td>ELIZA、專家系統</td><td>看得懂它為什麼這樣回答（可解釋性高）</td><td>換個說法就聽不懂，規則寫不完</td></tr>
+<tr><td>② 統計語言模型（約 1990–2010）</td><td>讀很多文章，算哪個詞常接在一起</td><td>N-gram、HMM、CRF</td><td>會自己從文章找規律</td><td>不懂真正的意思，離太遠的詞就連不起來</td></tr>
+<tr><td>③ 深度學習（2010–2018）</td><td>用神經網路一個詞一個詞讀</td><td>RNN、LSTM、GRU</td><td>記得比較久以前的內容</td><td>只能照順序讀，所以很慢（難以平行運算）</td></tr>
+<tr><td>④ 預訓練語言模型（2018–現在）</td><td>先讀超多文章（<b>預訓練</b>），再練一種工作（<b>微調</b>）</td><td>Transformer（2017 提出）、BERT、GPT、RoBERTa、T5、PaLM</td><td>只要少少的標準答案就學得好</td><td>要很多、很強的電腦</td></tr>
+</table>
+<div class="mix"><b>容易搞混</b><table>
+<tr><th>A</th><th>B</th><th>怎麼分</th></tr>
+<tr><td>ELIZA</td><td>專家系統</td><td>都是規則式。ELIZA 看到<b>關鍵詞</b>就回固定的話，其實不懂；專家系統照專家寫的規則一步步推理</td></tr>
+<tr><td>LSTM</td><td>GRU</td><td>都是 RNN 的改良版。GRU 是 LSTM 的<b>簡化版</b>，比較快、效果差不多</td></tr>
+<tr><td>RNN</td><td>LSTM</td><td>RNN 讀久了會忘記前面（<b>梯度消失</b>）；LSTM 多了筆記本（記憶單元）和開關（門控），記得住</td></tr>
+</table></div>
+<div class="note"><b>小提醒</b>年份不用死背，記住順序就好：規則式 → 統計式 → 深度學習 → 預訓練。</div>
+<div class="key"><b>重點三句話</b><ol>
+<li>四個時代：規則式 → 統計式 → 深度學習 → 預訓練。</li>
+<li>LSTM、GRU 用「門控」改善 RNN 容易忘記的問題。</li>
+<li>預訓練＝先讀很多書；微調＝再補習一科。</li>
+</ol></div>
+
+
+<h3 id="s1-3">1-3　前處理：先把文字整理乾淨<button class="bm" data-id="s1-3">📌 存檔</button></h3>
+<p>煮菜前要先洗菜、切菜。文字交給電腦以前，也要先整理，這叫<b>前處理</b>。</p>
+<figure class="fig"><svg viewBox="0 0 760 300" role="img" aria-label="一句話被整理的過程"><rect x="10" y="8" width="230" height="54" rx="10" class="b1"/><text x="125" y="41" font-size="16" text-anchor="middle" class="t" font-weight="bold">原本的句子</text><rect x="262" y="8" width="488" height="54" rx="10" class="b0"/><text x="506" y="42" font-size="18" text-anchor="middle" class="t">他正在研究火箭引擎</text><line x1="125" y1="64" x2="125" y2="71" class="ln"/><path d="M125.0,80.0 L120.5,71.0 L129.5,71.0 Z" class="d0"/><rect x="10" y="82" width="230" height="54" rx="10" class="b3"/><text x="125" y="115" font-size="16" text-anchor="middle" class="t" font-weight="bold">① 分詞：切開</text><rect x="262" y="82" width="488" height="54" rx="10" class="b0"/><text x="506" y="116" font-size="18" text-anchor="middle" class="t">他｜正在｜研究｜火箭引擎</text><line x1="125" y1="138" x2="125" y2="145" class="ln"/><path d="M125.0,154.0 L120.5,145.0 L129.5,145.0 Z" class="d0"/><rect x="10" y="156" width="230" height="54" rx="10" class="b3"/><text x="125" y="189" font-size="16" text-anchor="middle" class="t" font-weight="bold">② 詞性標注：貼標籤</text><rect x="262" y="156" width="488" height="54" rx="10" class="b0"/><text x="506" y="190" font-size="18" text-anchor="middle" class="t">他＝代名詞　研究＝動詞　火箭引擎＝名詞</text><line x1="125" y1="212" x2="125" y2="219" class="ln"/><path d="M125.0,228.0 L120.5,219.0 L129.5,219.0 Z" class="d0"/><rect x="10" y="230" width="230" height="54" rx="10" class="b3"/><text x="125" y="263" font-size="16" text-anchor="middle" class="t" font-weight="bold">③ 移除停用詞：留重點</text><rect x="262" y="230" width="488" height="54" rx="10" class="b0"/><text x="506" y="264" font-size="18" text-anchor="middle" class="t">研究　火箭引擎</text></svg><figcaption>圖 1-4　一句話被整理的過程</figcaption></figure>
+<table>
+<tr><th>步驟</th><th>白話</th><th>例子</th></tr>
+<tr><td><b>分詞</b>（Tokenization）</td><td>把句子切成一塊一塊。中文沒有空格，要靠字典或模型來切；也可以切得比詞更小（子詞），代表方法是 BPE</td><td>「弟弟喜歡喝珍珠奶茶」→「弟弟」「喜歡」「喝」「珍珠奶茶」</td></tr>
+<tr><td><b>詞性標注</b>（POS Tagging）</td><td>替每個詞貼標籤：名詞、動詞…</td><td>媽媽＝名詞、買＝動詞</td></tr>
+<tr><td><b>詞形還原</b>（Lemmatization）</td><td>查字典，變回原本的字</td><td>mice → mouse</td></tr>
+<tr><td><b>詞幹提取</b>（Stemming）</td><td>直接剪掉字尾。快，但剪完<b>可能不是真的字</b></td><td>studies → studi</td></tr>
+<tr><td><b>停用詞移除</b>（Stopword Removal）</td><td>丟掉到處都有、沒什麼意思的詞（is、the、的）</td><td>只留下「研究」「火箭引擎」</td></tr>
+</table>
+<div class="mix"><b>容易搞混</b><table>
+<tr><th>A</th><th>B</th><th>怎麼分</th></tr>
+<tr><td>詞形還原</td><td>詞幹提取</td><td>兩個都是「把字變整齊」（文字正規化）。還原<b>查字典</b>：準但慢；詞幹<b>拿剪刀剪</b>：快但粗</td></tr>
+<tr><td>分詞</td><td>詞性標注</td><td>分詞是「切開」；詞性標注是「貼標籤」</td></tr>
+</table></div>
+<div class="note"><b>停用詞不一定要丟</b>找資料、整理主題時常常丟掉；但聊天機器人要留著，不然說話會變成「研究 火箭引擎」，不像人話。</div>
+<div class="key"><b>重點三句話</b><ol>
+<li>前處理：分詞 → 詞性標注 → 詞形還原／詞幹提取 → 停用詞移除。</li>
+<li>還原查字典（準、慢），詞幹用剪的（快、粗）。</li>
+<li>停用詞要不要丟，看工作的需要。</li>
+</ol></div>
+
+
+<h3 id="s1-4">1-4　文字怎麼變成數字：詞彙向量化<button class="bm" data-id="s1-4">📌 存檔</button></h3>
+<p>電腦只看得懂數字，所以要把每個詞變成一串數字，叫做<b>向量（Vector）</b>。這一步叫<b>詞彙向量化</b>，也叫文字表示學習。</p>
+<figure class="fig"><svg viewBox="0 0 760 290" role="img" aria-label="詞向量像一張地圖：每個詞都有自己的位置"><rect x="10" y="8" width="740" height="274" rx="12" class="b0"/><text x="110" y="80" font-size="34" text-anchor="middle" class="t">🐶</text><text x="110" y="104" font-size="14" text-anchor="middle" class="t">狗</text><text x="190" y="110" font-size="34" text-anchor="middle" class="t">🐱</text><text x="190" y="134" font-size="14" text-anchor="middle" class="t">貓</text><text x="120" y="165" font-size="34" text-anchor="middle" class="t">🐰</text><text x="120" y="189" font-size="14" text-anchor="middle" class="t">兔子</text><text x="560" y="70" font-size="34" text-anchor="middle" class="t">🚗</text><text x="560" y="94" font-size="14" text-anchor="middle" class="t">汽車</text><text x="650" y="110" font-size="34" text-anchor="middle" class="t">🚌</text><text x="650" y="134" font-size="14" text-anchor="middle" class="t">公車</text><text x="570" y="155" font-size="34" text-anchor="middle" class="t">🚲</text><text x="570" y="179" font-size="14" text-anchor="middle" class="t">腳踏車</text><text x="350" y="215" font-size="34" text-anchor="middle" class="t">🍎</text><text x="350" y="239" font-size="14" text-anchor="middle" class="t">蘋果</text><text x="440" y="240" font-size="34" text-anchor="middle" class="t">🍌</text><text x="440" y="264" font-size="14" text-anchor="middle" class="t">香蕉</text><ellipse cx="145" cy="115" rx="115" ry="100" class="ln1 dash"/><ellipse cx="605" cy="105" rx="125" ry="95" class="ln1 dash"/><ellipse cx="395" cy="222" rx="110" ry="54" class="ln1 dash"/><text x="385" y="60" font-size="17" text-anchor="middle" class="tb" font-weight="bold">意思越像，住得越近</text><text x="145" y="232" font-size="14" text-anchor="middle" class="mu">動物區</text><text x="605" y="222" font-size="14" text-anchor="middle" class="mu">交通工具區</text><text x="545" y="262" font-size="14" text-anchor="middle" class="mu">水果區</text></svg><figcaption>圖 1-5　詞向量像一張地圖：每個詞都有自己的位置</figcaption></figure>
+<p>數字給得好不好，會影響後面所有的工作。方法越來越聰明：<b>數次數（TF-IDF）→ 給每個詞一個固定地址（Word2Vec）→ 地址會跟著句子改變（BERT）</b>。</p>
+<table>
+<tr><th>類型</th><th>代表</th><th>知道意思嗎？</th><th>看前後文嗎？</th><th>一句話記住</th></tr>
+<tr><td>純離散</td><td>One-hot、Bag of Words</td><td>不知道</td><td>不看</td><td>最簡單，但數字又長又空（稀疏）</td></tr>
+<tr><td>統計型</td><td>TF-IDF</td><td>不知道</td><td>不看</td><td>找得出重點詞</td></tr>
+<tr><td>統計共現</td><td>N-grams</td><td>一點點</td><td>只看旁邊幾個詞</td><td>記得一小段順序</td></tr>
+<tr><td>靜態詞嵌入</td><td>Word2Vec、GloVe、FastText</td><td>知道</td><td>不看</td><td>每個詞只有<b>一個</b>固定地址</td></tr>
+<tr><td>語境型詞嵌入</td><td>ELMo、BERT、GPT</td><td>知道</td><td><b>會看</b></td><td>同一個詞，在不同句子有不同地址</td></tr>
+</table>
+<h4>三組名詞先分清楚</h4>
+<table>
+<tr><th>名詞</th><th>白話</th><th>例子</th></tr>
+<tr><td>語境型表示</td><td>同一個詞，換句子<b>數字就會變</b></td><td>「我用<b>蘋果</b>打電話」是手機，「我吃一顆<b>蘋果</b>」是水果，BERT 分得出來</td></tr>
+<tr><td>非語境型表示</td><td>同一個詞，<b>到哪裡都是同一串數字</b></td><td>Word2Vec、GloVe 的「蘋果」永遠只有一個</td></tr>
+<tr><td>分布式表示</td><td>意思像的詞，<b>住得近</b></td><td>狗和貓常出現在差不多的句子裡，所以很近</td></tr>
+<tr><td>非分布式表示</td><td>每個詞各住各的，看不出關係</td><td>One-hot</td></tr>
+<tr><td>詞嵌入（Word Embedding）</td><td>把詞變成「帶有意思的數字」這件事</td><td>Word2Vec 等</td></tr>
+</table>
+<div class="key"><b>重點三句話</b><ol>
+<li>電腦只會算數字，所以要把詞變成向量。</li>
+<li>意思越像的詞，向量越靠近。</li>
+<li>Word2Vec 是固定地址；BERT 的地址會跟著句子變。</li>
+</ol></div>
+
+
+<h3 id="s1-5">1-5　傳統表示法：One-hot、BoW、TF-IDF、N-gram<button class="bm" data-id="s1-5">📌 存檔</button></h3>
+<p>老方法的共同點是<b>數一數</b>：數這個詞有沒有出現、出現幾次。</p>
+<figure class="fig"><svg viewBox="0 0 760 222" role="img" aria-label="詞袋（BoW）只數次數，不管順序"><rect x="8" y="8" width="230" height="200" rx="12" class="b1"/><text x="123" y="34" font-size="15" text-anchor="middle" class="t">文件：蘋果 香蕉 香蕉 香蕉</text><text x="60" y="90" font-size="32" text-anchor="middle" class="t">🍎</text><text x="110" y="90" font-size="32" text-anchor="middle" class="t">🍌</text><text x="146" y="90" font-size="32" text-anchor="middle" class="t">🍌</text><text x="182" y="90" font-size="32" text-anchor="middle" class="t">🍌</text><text x="123" y="150" font-size="14" text-anchor="middle" class="mu">全部倒進袋子，不管順序</text><text x="123" y="196" font-size="34" text-anchor="middle" class="t">👜</text><line x1="245" y1="108" x2="281" y2="108" class="ln"/><path d="M290.0,108.0 L281.0,112.5 L281.0,103.5 Z" class="d0"/><text x="500" y="34" font-size="16" text-anchor="middle" class="t" font-weight="bold">數一數各有幾個</text><rect x="320" y="60" width="72" height="72" rx="2" class="b3"/><text x="356" y="102.12" font-size="17" text-anchor="middle" class="t">詞</text><rect x="392" y="60" width="72" height="72" rx="2" class="b3"/><text x="428" y="102.12" font-size="17" text-anchor="middle" class="t">蘋果</text><rect x="464" y="60" width="72" height="72" rx="2" class="b3"/><text x="500" y="102.12" font-size="17" text-anchor="middle" class="t">香蕉</text><rect x="536" y="60" width="72" height="72" rx="2" class="b3"/><text x="572" y="102.12" font-size="17" text-anchor="middle" class="t">芭樂</text><rect x="320" y="132" width="72" height="72" rx="2" class="b2"/><text x="356" y="174.12" font-size="17" text-anchor="middle" class="t">次數</text><rect x="392" y="132" width="72" height="72" rx="2" class="b2"/><text x="428" y="174.12" font-size="17" text-anchor="middle" class="t">1</text><rect x="464" y="132" width="72" height="72" rx="2" class="b2"/><text x="500" y="174.12" font-size="17" text-anchor="middle" class="t">3</text><rect x="536" y="132" width="72" height="72" rx="2" class="b2"/><text x="572" y="174.12" font-size="17" text-anchor="middle" class="t">0</text></svg><figcaption>圖 1-6　詞袋（BoW）只數次數，不管順序</figcaption></figure>
+<ul>
+<li><b>One-hot Encoding</b>：詞表有幾個詞，向量就有幾維，只有該詞的位置是 1，其他都是 0。很簡單，但數字又長又都是 0，<b>看不出哪些詞意思像</b>，也不管順序。</li>
+<li><b>Bag of Words（BoW，詞袋）</b>：把文件當成一袋詞，只算每個詞<b>出現幾次</b>，不管順序和文法。認識的詞越多，這串數字就越長（維度爆炸）。</li>
+<li><b>TF-IDF</b>：用「這個詞在這篇文章多常出現」乘上「這個詞在全部文章裡多稀有」，來衡量它對這篇文章有多重要。</li>
+<li><b>N-gram</b>：把連續 N 個詞當成一個特徵，可以記住一小段順序；N 越大看得越遠，但組合會多到爆炸，很多組合根本沒出現過（稀疏）。</li>
+</ul>
+<div class="eg"><b>One-hot 與 BoW 算算看</b>詞表 [蘋果, 香蕉, 芭樂]：<br>One-hot：蘋果＝[1, 0, 0]、香蕉＝[0, 1, 0]、芭樂＝[0, 0, 1]。<br>BoW：文件 1「蘋果 香蕉 香蕉 香蕉」→ [1, 3, 0]；文件 2「芭樂 蘋果」→ [1, 0, 1]。</div>
+<div class="formula">TF(t, d) ＝ 詞 t 在文件 d 出現的次數 ÷ 文件 d 的總詞數<br>IDF(t, D) ＝ log ( 文件總數 |D| ÷ 含有詞 t 的文件數 )<br>TF-IDF(t, d, D) ＝ TF(t, d) × IDF(t, D)</div>
+<div class="eg"><b>TF-IDF 算算看</b>校刊一共 5000 篇文章，「恐龍」只出現在 50 篇；其中一篇共 200 個詞，「恐龍」出現 8 次。<br>TF ＝ 8 ÷ 200 ＝ 0.04<br>IDF ＝ log(5000 ÷ 50) ＝ log(100) ＝ 2<br>TF-IDF ＝ 0.04 × 2 ＝ <b>0.08</b><br>白話：「恐龍」在這篇很常見、在別篇很少見，所以最能代表這篇；像「的」「是」每篇都有，IDF 很小，分數就被壓低。</div>
+<div class="note">log(100) ＝ 2 只有在 log 取<b>以 10 為底</b>時才成立（用自然對數會約等於 4.6）。考試遇到 TF-IDF 計算時，看題目給的算式即可。</div>
+<figure class="fig"><svg viewBox="0 0 760 196" role="img" aria-label="N-gram 像一個會往右滑的框框"><text x="10" y="48" font-size="16" text-anchor="start" class="t" font-weight="bold">Bi-gram：一次框 2 個</text><rect x="222" y="22" width="92" height="38" rx="8" class="b0"/><text x="268" y="47" font-size="17" text-anchor="middle" class="t">我們</text><rect x="326" y="22" width="92" height="38" rx="8" class="b0"/><text x="372" y="47" font-size="17" text-anchor="middle" class="t">週末</text><rect x="430" y="22" width="92" height="38" rx="8" class="b0"/><text x="476" y="47" font-size="17" text-anchor="middle" class="t">一起</text><rect x="534" y="22" width="92" height="38" rx="8" class="b0"/><text x="580" y="47" font-size="17" text-anchor="middle" class="t">去</text><rect x="638" y="22" width="92" height="38" rx="8" class="b0"/><text x="684" y="47" font-size="17" text-anchor="middle" class="t">爬山</text><rect x="216" y="16" width="208" height="50" rx="10" class="s1"/><line x1="228" y1="80" x2="351" y2="80" class="ln"/><path d="M360.0,80.0 L351.0,84.5 L351.0,75.5 Z" class="d0"/><text x="368" y="85" font-size="15" text-anchor="start" class="mu">框框往右滑，可以框出 4 組</text><text x="10" y="142" font-size="16" text-anchor="start" class="t" font-weight="bold">Tri-gram：一次框 3 個</text><rect x="222" y="116" width="92" height="38" rx="8" class="b0"/><text x="268" y="141" font-size="17" text-anchor="middle" class="t">我們</text><rect x="326" y="116" width="92" height="38" rx="8" class="b0"/><text x="372" y="141" font-size="17" text-anchor="middle" class="t">週末</text><rect x="430" y="116" width="92" height="38" rx="8" class="b0"/><text x="476" y="141" font-size="17" text-anchor="middle" class="t">一起</text><rect x="534" y="116" width="92" height="38" rx="8" class="b0"/><text x="580" y="141" font-size="17" text-anchor="middle" class="t">去</text><rect x="638" y="116" width="92" height="38" rx="8" class="b0"/><text x="684" y="141" font-size="17" text-anchor="middle" class="t">爬山</text><rect x="216" y="110" width="312" height="50" rx="10" class="s1"/><line x1="228" y1="174" x2="351" y2="174" class="ln"/><path d="M360.0,174.0 L351.0,178.5 L351.0,169.5 Z" class="d0"/><text x="368" y="179" font-size="15" text-anchor="start" class="mu">框框往右滑，可以框出 3 組</text></svg><figcaption>圖 1-7　N-gram 像一個會往右滑的框框</figcaption></figure>
+<div class="eg"><b>N-gram 算算看</b>詞序列 S ＝ [我們, 週末, 一起, 去, 爬山]（共 5 個詞）：<br>Bi-gram（N＝2）＝ (我們, 週末)、(週末, 一起)、(一起, 去)、(去, 爬山)，共 5 − 2 ＋ 1 ＝ 4 組。<br>Tri-gram（N＝3）＝ (我們, 週末, 一起)、(週末, 一起, 去)、(一起, 去, 爬山)，共 5 − 3 ＋ 1 ＝ 3 組。</div>
+<div class="mix"><b>容易搞混</b><table>
+<tr><th>A</th><th>B</th><th>怎麼分</th></tr>
+<tr><td>BoW</td><td>TF-IDF</td><td>BoW 只數次數，常用詞分數也高；TF-IDF 會<b>壓低到處都有的詞</b>，凸顯關鍵詞</td></tr>
+<tr><td>BoW／TF-IDF</td><td>N-gram</td><td>前兩者完全不管順序；N-gram 靠連續 N 個詞保留<b>一小段</b>順序，但看不到太遠</td></tr>
+<tr><td>N-gram 的限制</td><td>—</td><td>只依固定長度的前面幾個詞估機率，所以<b>句子片段合理、整句卻不連貫</b>，難捕捉長距離依賴</td></tr>
+</table></div>
+<div class="key"><b>重點三句話</b><ol>
+<li>One-hot 看有沒有；BoW 數幾次；TF-IDF 找重點；N-gram 記一小段順序。</li>
+<li>TF-IDF ＝ 在這篇多常出現 × 在別篇多稀有。</li>
+<li>這些方法都不懂詞的意思。</li>
+</ol></div>
+<div class="note">考古題 114-2-L21-Q05 問「TF-IDF 在長文本表現不好」的原因，官方答案選「長文本詞頻偏高，常見詞權重被放大」。但指引的 TF 公式其實有除以總詞數。這是講義另外補充的觀察：公式和題目說法有落差時，<b>考試以官方答案為準</b>，記成「TF-IDF 只看詞頻、不懂語意與語序」即可。</div>
+
+<h3 id="s1-6">1-6　靜態詞嵌入：Word2Vec、GloVe、FastText<button class="bm" data-id="s1-6">📌 存檔</button></h3>
+<p>新方法不再只是數數，而是讓電腦從很多句子裡學會：<b>常出現在類似句子裡的詞，意思也像</b>。</p>
+<figure class="fig"><svg viewBox="0 0 760 250" role="img" aria-label="詞向量可以做加減法（示意圖）"><line x1="60" y1="225" x2="381" y2="225" class="ln"/><path d="M390.0,225.0 L381.0,229.5 L381.0,220.5 Z" class="d0"/><line x1="60" y1="225" x2="60" y2="39" class="ln"/><path d="M60.0,30.0 L64.5,39.0 L55.5,39.0 Z" class="d0"/><text x="390" y="245" font-size="13" text-anchor="end" class="mu">有多「皇家」</text><circle cx="130" cy="185" r="7" class="d1"/><text x="130" y="209" font-size="16" text-anchor="middle" class="t" font-weight="bold">男人</text><circle cx="130" cy="110" r="7" class="d1"/><text x="130" y="96" font-size="16" text-anchor="middle" class="t" font-weight="bold">女人</text><circle cx="300" cy="170" r="7" class="d1"/><text x="300" y="194" font-size="16" text-anchor="middle" class="t" font-weight="bold">國王</text><circle cx="300" cy="90" r="7" class="d5"/><text x="300" y="76" font-size="16" text-anchor="middle" class="t" font-weight="bold">女王</text><line x1="130" y1="185" x2="130" y2="129" class="s3"/><path d="M130.0,120.0 L134.5,129.0 L125.5,129.0 Z" class="d0"/><line x1="300" y1="170" x2="300" y2="109" class="s3"/><path d="M300.0,100.0 L304.5,109.0 L295.5,109.0 Z" class="d0"/><text x="56" y="22" font-size="14" text-anchor="start" class="mu">↑ 偏女生</text><rect x="430" y="40" width="315" height="150" rx="12" class="b2"/><text x="588" y="72" font-size="18" text-anchor="middle" class="t" font-weight="bold">國王 − 男人 ＋ 女人 ≈ 女王</text><text x="588" y="110" font-size="15" text-anchor="middle" class="t">從「男人」走到「女人」的那一步，拿到</text><text x="588" y="131" font-size="15" text-anchor="middle" class="t">「國王」身上再走一次，就會走到「女王」</text><text x="588" y="152" font-size="15" text-anchor="middle" class="t">附近。</text></svg><figcaption>圖 1-8　詞向量可以做加減法（示意圖）</figcaption></figure>
+<p>最有名的例子是 <b>king − man ＋ woman ≈ queen</b>。它們共同的缺點：每個詞只有一個固定向量，分不出「蘋果」是手機還是水果；很少出現的詞也學不好。</p>
+<h4>Word2Vec（Google，2013）：兩種練法</h4>
+<figure class="fig"><svg viewBox="0 0 760 240" role="img" aria-label="CBOW 與 Skip-gram 的差別"><defs><marker id="ah-w2v" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0L10,5L0,10z" class="d0"/></marker></defs>
+<text x="190" y="22" font-size="16" text-anchor="middle" class="t" font-weight="bold">CBOW：用周圍詞，猜中心詞</text>
+<g><rect x="20" y="40" width="56" height="34" rx="8" class="b0"/><text x="48" y="63" font-size="16" text-anchor="middle" class="t">The</text></g>
+<g><rect x="86" y="40" width="56" height="34" rx="8" class="b0"/><text x="114" y="63" font-size="16" text-anchor="middle" class="t">cat</text></g>
+<g><rect x="152" y="40" width="56" height="34" rx="8" class="b0"/><text x="180" y="63" font-size="16" text-anchor="middle" class="t">on</text></g>
+<g><rect x="218" y="40" width="56" height="34" rx="8" class="b0"/><text x="246" y="63" font-size="16" text-anchor="middle" class="t">the</text></g>
+<g><rect x="284" y="40" width="56" height="34" rx="8" class="b0"/><text x="312" y="63" font-size="16" text-anchor="middle" class="t">mat</text></g>
+<line x1="48" y1="76" x2="170" y2="146" class="ln1" marker-end="url(#ah-w2v)"/><line x1="114" y1="76" x2="176" y2="146" class="ln1" marker-end="url(#ah-w2v)"/><line x1="180" y1="76" x2="180" y2="146" class="ln1" marker-end="url(#ah-w2v)"/><line x1="246" y1="76" x2="184" y2="146" class="ln1" marker-end="url(#ah-w2v)"/><line x1="312" y1="76" x2="190" y2="146" class="ln1" marker-end="url(#ah-w2v)"/>
+<g><rect x="140" y="150" width="80" height="36" rx="8" class="b2"/><text x="180" y="174" font-size="17" text-anchor="middle" class="t" font-weight="bold">sits</text></g>
+<text x="180" y="212" font-size="14" text-anchor="middle" class="mu">訓練較快，適合小型語料</text>
+<text x="570" y="22" font-size="16" text-anchor="middle" class="t" font-weight="bold">Skip-gram：用中心詞，猜周圍詞</text>
+<g><rect x="530" y="40" width="80" height="36" rx="8" class="b2"/><text x="570" y="64" font-size="17" text-anchor="middle" class="t" font-weight="bold">sits</text></g>
+<line x1="560" y1="78" x2="438" y2="148" class="ln1" marker-end="url(#ah-w2v)"/><line x1="564" y1="78" x2="504" y2="148" class="ln1" marker-end="url(#ah-w2v)"/><line x1="570" y1="78" x2="570" y2="148" class="ln1" marker-end="url(#ah-w2v)"/><line x1="576" y1="78" x2="636" y2="148" class="ln1" marker-end="url(#ah-w2v)"/><line x1="580" y1="78" x2="702" y2="148" class="ln1" marker-end="url(#ah-w2v)"/>
+<g><rect x="410" y="150" width="56" height="34" rx="8" class="b0"/><text x="438" y="173" font-size="16" text-anchor="middle" class="t">The</text></g>
+<g><rect x="476" y="150" width="56" height="34" rx="8" class="b0"/><text x="504" y="173" font-size="16" text-anchor="middle" class="t">cat</text></g>
+<g><rect x="542" y="150" width="56" height="34" rx="8" class="b0"/><text x="570" y="173" font-size="16" text-anchor="middle" class="t">on</text></g>
+<g><rect x="608" y="150" width="56" height="34" rx="8" class="b0"/><text x="636" y="173" font-size="16" text-anchor="middle" class="t">the</text></g>
+<g><rect x="674" y="150" width="56" height="34" rx="8" class="b0"/><text x="702" y="173" font-size="16" text-anchor="middle" class="t">mat</text></g>
+<text x="570" y="212" font-size="14" text-anchor="middle" class="mu">對低頻詞更有效，語意捕捉較好</text></svg><figcaption>圖 1-9　Word2Vec 的兩種訓練方式（句子：The cat sits on the mat）</figcaption></figure>
+<table>
+<tr><th></th><th>CBOW（Continuous Bag of Words）</th><th>Skip-gram</th></tr>
+<tr><td>輸入 → 猜什麼</td><td>周圍詞 → <b>中心詞</b></td><td>中心詞 → <b>周圍詞</b></td></tr>
+<tr><td>訓練速度</td><td>較快，適合小型語料</td><td>較慢</td></tr>
+<tr><td>低頻詞（罕見詞）</td><td>表現較差</td><td><b>較好</b>，每個罕見詞當中心詞時累積更多訓練樣本</td></tr>
+</table>
+<h4>GloVe 與 FastText</h4>
+<table>
+<tr><th>方法</th><th>來源</th><th>怎麼學</th><th>特色</th></tr>
+<tr><td>Word2Vec</td><td>Google，2013</td><td><b>基於預測</b>：用神經網路預測詞與上下文</td><td>CBOW／Skip-gram 兩種架構</td></tr>
+<tr><td>GloVe</td><td>史丹佛，2014</td><td><b>基於共現統計</b>：把所有文章看過一遍，做一張「誰常和誰一起出現」的大表格（共現矩陣），再從表格算出向量</td><td>king 和 queen 常和 throne、royal 一起出現，所以向量接近</td></tr>
+<tr><td>FastText</td><td>Facebook AI Research，2016</td><td>把詞拆成<b>子詞（n-gram 字母片段）</b>，把子詞向量加總或平均成詞向量（常用 3～6 個字母）</td><td>能處理沒看過的新詞（OOV）</td></tr>
+</table>
+<div class="eg"><b>FastText 的拆法</b>「reading」可拆成 rea、ead、adi、din、ing。就算模型沒看過「rebuilding」，只要學過 re-、build、-ing 這些片段，也能把它們加起來，推出這個新詞的向量。</div>
+<figure class="fig"><svg viewBox="0 0 760 150" role="img" aria-label="FastText 用「字的積木」認識新字"><rect x="20" y="20" width="112" height="54" rx="8" class="b1"/><text x="76" y="54" font-size="22" text-anchor="middle" class="t" font-weight="bold">re</text><text x="76" y="96" font-size="15" text-anchor="middle" class="mu">再一次</text><rect x="140" y="20" width="112" height="54" rx="8" class="b3"/><text x="196" y="54" font-size="22" text-anchor="middle" class="t" font-weight="bold">build</text><text x="196" y="96" font-size="15" text-anchor="middle" class="mu">建造</text><rect x="260" y="20" width="112" height="54" rx="8" class="b2"/><text x="316" y="54" font-size="22" text-anchor="middle" class="t" font-weight="bold">ing</text><text x="316" y="96" font-size="15" text-anchor="middle" class="mu">正在做</text><line x1="385" y1="48" x2="421" y2="48" class="ln"/><path d="M430.0,48.0 L421.0,52.5 L421.0,43.5 Z" class="d0"/><rect x="436" y="20" width="300" height="54" rx="8" class="b4"/><text x="586" y="54" font-size="22" text-anchor="middle" class="t" font-weight="bold">rebuilding</text><text x="586" y="96" font-size="15" text-anchor="middle" class="mu">沒背過這個字，也猜得出：正在重建</text><text x="380" y="136" font-size="15" text-anchor="middle" class="mu">把認識的積木拼起來，就能猜新的字</text></svg><figcaption>圖 1-10　FastText 用「字的積木」認識新字</figcaption></figure>
+<div class="mix"><b>容易搞混</b><table>
+<tr><th>A</th><th>B</th><th>怎麼分</th></tr>
+<tr><td>Word2Vec</td><td>GloVe</td><td>Word2Vec 是<b>預測型</b>（神經網路猜詞）；GloVe 是<b>共現統計型</b>（用全語料的共現矩陣）</td></tr>
+<tr><td>CBOW</td><td>Skip-gram</td><td>CBOW 周圍猜中心、快；Skip-gram 中心猜周圍、對罕見詞好</td></tr>
+<tr><td>FastText</td><td>Word2Vec／GloVe</td><td>只有 FastText 靠子詞處理<b>沒看過的新詞（OOV）</b></td></tr>
+<tr><td>One-hot</td><td>Word2Vec</td><td>One-hot 維度高、稀疏、沒語意；Word2Vec <b>降低維度並保留語意結構</b></td></tr>
+</table></div>
+<div class="key"><b>重點三句話</b><ol>
+<li>Word2Vec 用猜詞來學；GloVe 用「誰常和誰一起出現」的統計表來學。</li>
+<li>CBOW 用周圍猜中間（快）；Skip-gram 用中間猜周圍（罕見詞較好）。</li>
+<li>FastText 把字拆成小塊，所以認得沒看過的字。</li>
+</ol></div>
+
+
+<h3 id="s1-7">1-7　語境型詞嵌入：ELMo、BERT、GPT<button class="bm" data-id="s1-7">📌 存檔</button></h3>
+<figure class="fig"><svg viewBox="0 0 760 236" role="img" aria-label="BERT 和 GPT 的練習方法不一樣"><text x="14" y="28" font-size="17" text-anchor="start" class="t" font-weight="bold">BERT：玩克漏字，前後都能看</text><text x="746" y="28" font-size="15" text-anchor="end" class="mu">猜中間 → 擅長「看懂」</text><rect x="20" y="60" width="132" height="42" rx="8" class="b0"/><text x="86" y="88" font-size="18" text-anchor="middle" class="t">今天</text><rect x="166" y="60" width="132" height="42" rx="8" class="b0"/><text x="232" y="88" font-size="18" text-anchor="middle" class="t">天氣</text><rect x="312" y="60" width="132" height="42" rx="8" class="b5"/><text x="378" y="88" font-size="18" text-anchor="middle" class="t" font-weight="bold">？</text><rect x="458" y="60" width="132" height="42" rx="8" class="b0"/><text x="524" y="88" font-size="18" text-anchor="middle" class="t">我們</text><rect x="604" y="60" width="132" height="42" rx="8" class="b0"/><text x="670" y="88" font-size="18" text-anchor="middle" class="t">去野餐</text><line x1="100" y1="48" x2="345" y2="48" class="s1"/><path d="M354.0,48.0 L345.0,52.5 L345.0,43.5 Z" class="d0"/><line x1="660" y1="48" x2="411" y2="48" class="s1"/><path d="M402.0,48.0 L411.0,43.5 L411.0,52.5 Z" class="d0"/><text x="14" y="144" font-size="17" text-anchor="start" class="t" font-weight="bold">GPT：玩接龍，只能看前面</text><text x="746" y="144" font-size="15" text-anchor="end" class="mu">猜下一個 → 擅長「寫出來」</text><rect x="20" y="176" width="132" height="42" rx="8" class="b0"/><text x="86" y="204" font-size="18" text-anchor="middle" class="t">今天</text><rect x="166" y="176" width="132" height="42" rx="8" class="b0"/><text x="232" y="204" font-size="18" text-anchor="middle" class="t">天氣</text><rect x="312" y="176" width="132" height="42" rx="8" class="b0"/><text x="378" y="204" font-size="18" text-anchor="middle" class="t">很好</text><rect x="458" y="176" width="132" height="42" rx="8" class="b0"/><text x="524" y="204" font-size="18" text-anchor="middle" class="t">我們</text><rect x="604" y="176" width="132" height="42" rx="8" class="b5"/><text x="670" y="204" font-size="18" text-anchor="middle" class="t" font-weight="bold">？</text><line x1="100" y1="164" x2="637" y2="164" class="s3"/><path d="M646.0,164.0 L637.0,168.5 L637.0,159.5 Z" class="d0"/></svg><figcaption>圖 1-11　BERT 和 GPT 的練習方法不一樣</figcaption></figure>
+<p>上一節的方法，一個詞只有一個固定地址。語境型詞嵌入會<b>先看整句話，再決定數字</b>，所以分得出「蘋果」是手機還是水果，問答、情感分析、NER 都做得更好。缺點是模型很大，訓練要花很多錢，還需要很強的電腦（GPU／TPU）。</p>
+<table>
+<tr><th>模型</th><th>技術基礎</th><th>特點</th></tr>
+<tr><td>ELMo（2018，AllenNLP）</td><td>雙向 LSTM（BiLSTM）語言模型</td><td>可整合進現有模型加強語意表示；「我的蘋果沒電了」會因為「沒電」判斷蘋果＝手機</td></tr>
+<tr><td>BERT（2018，Google）</td><td>雙向 Transformer <b>編碼器</b>，預訓練任務是遮蔽語言模型（MLM）和下一句預測（Next Sentence Prediction, NSP，判斷兩句話是不是前後相連）</td><td>同時看前後文，擅長理解類任務：問答、分類、NER、資訊擷取</td></tr>
+<tr><td>GPT（OpenAI）</td><td>單向 Transformer（<b>自迴歸</b>語言模型）</td><td>只看前文、一個字一個字往後接，擅長生成；可搭配提示詞做 Few-shot／Zero-shot，用於對話、摘要、創作、翻譯</td></tr>
+</table>
+<div class="eg"><b>MLM 是什麼？</b>像「克漏字」：把句子裡隨機幾個詞蓋住，例如「今天天氣很［遮蔽］，我們去野餐」，讓模型<b>同時看前面和後面</b>來猜被蓋住的詞。這就是 BERT 預訓練的核心。</div>
+<div class="mix"><b>容易搞混</b><table>
+<tr><th>A</th><th>B</th><th>怎麼分</th></tr>
+<tr><td>BERT</td><td>GPT</td><td>BERT＝雙向、Encoder、<b>理解</b>強（MLM 猜被遮住的詞）；GPT＝單向、Decoder、<b>生成</b>強（自迴歸往後接）</td></tr>
+<tr><td>MLM</td><td>自迴歸</td><td>MLM 是隨機遮蔽、用<b>雙向上下文</b>猜；自迴歸是從左到右<b>逐個生成</b></td></tr>
+</table></div>
+<div class="key"><b>重點三句話</b><ol>
+<li>語境型詞嵌入：同一個詞，在不同句子有不同的向量。</li>
+<li>BERT 看前後文，擅長理解；GPT 只看前文，擅長生成。</li>
+<li>MLM 就是克漏字；自迴歸就是文字接龍。</li>
+</ol></div>
+
+
+<h3 id="s1-8">1-8　深度學習模型：從 RNN 到 Transformer<button class="bm" data-id="s1-8">📌 存檔</button></h3>
+<figure class="fig"><svg viewBox="0 0 760 250" role="img" aria-label="傳話遊戲（RNN）和攤開來看（自注意力）"><text x="14" y="24" font-size="16" text-anchor="start" class="t" font-weight="bold">RNN：一個一個傳話，傳到後面容易忘</text><rect x="20" y="38" width="116" height="40" rx="8" class="b3"/><text x="78" y="64" font-size="17" text-anchor="middle" class="t">那本</text><line x1="138" y1="58" x2="155" y2="58" class="ln"/><path d="M164.0,58.0 L155.0,62.5 L155.0,53.5 Z" class="d0"/><rect x="166" y="38" width="116" height="40" rx="8" class="b3"/><text x="224" y="64" font-size="17" text-anchor="middle" class="t">姊姊</text><line x1="284" y1="58" x2="301" y2="58" class="ln"/><path d="M310.0,58.0 L301.0,62.5 L301.0,53.5 Z" class="d0"/><rect x="312" y="38" width="116" height="40" rx="8" class="b3"/><text x="370" y="64" font-size="17" text-anchor="middle" class="t">借的</text><line x1="430" y1="58" x2="447" y2="58" class="ln"/><path d="M456.0,58.0 L447.0,62.5 L447.0,53.5 Z" class="d0"/><rect x="458" y="38" width="116" height="40" rx="8" class="b3"/><text x="516" y="64" font-size="17" text-anchor="middle" class="t">書</text><line x1="576" y1="58" x2="593" y2="58" class="ln"/><path d="M602.0,58.0 L593.0,62.5 L593.0,53.5 Z" class="d0"/><rect x="604" y="38" width="116" height="40" rx="8" class="b3"/><text x="662" y="64" font-size="17" text-anchor="middle" class="t">不見了</text><line x1="14" y1="98" x2="746" y2="98" class="ln1 dash"/><text x="14" y="124" font-size="16" text-anchor="start" class="t" font-weight="bold">Transformer：全部攤開，每個詞都能直接看其他詞</text><rect x="20" y="192" width="116" height="40" rx="8" class="b1"/><text x="78" y="218" font-size="17" text-anchor="middle" class="t">那本</text><rect x="166" y="192" width="116" height="40" rx="8" class="b1"/><text x="224" y="218" font-size="17" text-anchor="middle" class="t">姊姊</text><rect x="312" y="192" width="116" height="40" rx="8" class="b1"/><text x="370" y="218" font-size="17" text-anchor="middle" class="t">借的</text><rect x="458" y="192" width="116" height="40" rx="8" class="b1"/><text x="516" y="218" font-size="17" text-anchor="middle" class="t">書</text><rect x="604" y="192" width="116" height="40" rx="8" class="b2"/><text x="662" y="218" font-size="17" text-anchor="middle" class="t">不見了</text><path d="M662 190 Q 370.0 128 78 190" class="ln1"/><path d="M662 190 Q 443.0 136 224 190" class="ln1"/><path d="M662 190 Q 516.0 146 370 190" class="ln1"/><path d="M662 190 Q 589.0 156 516 190" class="s5"/><text x="735" y="160" font-size="14" text-anchor="end" class="mu">最在意「書」</text></svg><figcaption>圖 1-12　傳話遊戲（RNN）和攤開來看（自注意力）</figcaption></figure>
+<table>
+<tr><th>模型</th><th>特色</th><th>限制</th></tr>
+<tr><td>RNN</td><td>照順序一個一個讀，每一步都記著上一步的內容</td><td>讀到後面，前面的就忘了（<b>梯度消失</b>）</td></tr>
+<tr><td>LSTM</td><td>多了筆記本（記憶單元）和開關（門控），決定什麼要記、什麼要忘</td><td>零件多，訓練比較久</td></tr>
+<tr><td>GRU</td><td>LSTM 的精簡版，比較快，效果差不多</td><td>文章真的很長時，還是會忘</td></tr>
+</table>
+<p>把長文章分類時，LSTM 比傳統方法（如 SVM）<b>好</b>；Transformer 一次能看更大範圍，又比 LSTM 更好。</p>
+<p>這三種有同一個問題：要一個一個輪流讀，<b>不能很多人同時幫忙</b>（很難平行運算）。2017 年 Google 提出 <b>Transformer</b>，改用三個新設計：</p>
+<ul>
+<li><b>自注意力機制（Self-Attention）</b>：讀每個詞的時候，同時看<b>所有其他詞</b>，越有關係的看越用力。離很遠的詞也連得起來。例：「The book that my sister borrowed from the library is missing.」，即使 book 和 is 中間隔了很多詞，也能連起來。</li>
+<li><b>編碼器—解碼器（Encoder-Decoder）架構</b>：編碼器負責<b>讀懂</b>，解碼器負責<b>寫出來</b>。適合「一段文字變成另一段文字」的工作（序列到序列 Seq2Seq），例如翻譯、摘要、改寫。</li>
+<li><b>全平行架構</b>：整句話同時算，不用排隊，所以快很多，才能讀完超大量的文章（如 GPT-3、PaLM）。</li>
+</ul>
+<div class="eg"><b>生活例子</b>RNN 像<b>一個字一個字念完才懂意思</b>；Self-Attention 像<b>整段話攤在桌上，每個字都能回頭看其他每個字</b>，所以不用靠記性硬撐。</div>
+<div class="sup"><b>補充：非學習指引內容，但考過——注意力「太平均」</b>
+Transformer 如果把注意力<b>平均分給每個詞</b>（Attention Collapse），就像整本課本都畫重點，等於沒畫。改善方法是加上<b>稀疏化約束（Sparsity Constraint）</b>，規定只能認真看少數幾個重要的地方。</div>
+<div class="sup"><b>補充：非學習指引內容，但考過——位置編碼</b>
+Transformer 一次看整句話，本身不知道字的先後順序，所以要加上<b>位置編碼</b>（Positional Encoding），告訴模型每個字排第幾個。少了它，「先載貨再卸貨」和「先卸貨再載貨」在模型眼中幾乎一樣。</div>
+<div class="key"><b>重點三句話</b><ol>
+<li>RNN／LSTM／GRU 逐步處理，難平行；Transformer 靠自注意力一次看全部。</li>
+<li>Self-Attention 的核心：每個詞都去看其他所有詞，重要的多看一點，所以離很遠也連得起來。</li>
+<li>Seq2Seq（Encoder-Decoder）適合把一段文字轉成另一段，如翻譯、摘要。</li>
+</ol></div>
+
+<h3 id="s1-9">1-9　預訓練＋微調、提示學習、RAG、LoRA<button class="bm" data-id="s1-9">📌 存檔</button></h3>
+<p>現在最流行的做法是「<b>先預訓練，再微調</b>」（Pre-train and Fine-tune）：先讓模型讀超多文章，學會基本功；再針對一種工作補習。缺點是很花錢、要很多電腦。如果沒辦法重新訓練，還有四種省力的方法：</p>
+<figure class="fig"><svg viewBox="0 0 760 148" role="img" aria-label="四種省力的方法，像四種考試"><rect x="10" y="6" width="174.5" height="136" rx="12" class="b1"/><text x="97.25" y="50" font-size="34" text-anchor="middle" class="t">👀</text><text x="97.25" y="76" font-size="16" text-anchor="middle" class="t" font-weight="bold">少樣本 Few-shot</text><text x="97.25" y="101" font-size="14" text-anchor="middle" class="t">先看 5 題範例，再自己</text><text x="97.25" y="120.6" font-size="14" text-anchor="middle" class="t">作答</text><rect x="198.5" y="6" width="174.5" height="136" rx="12" class="b3"/><text x="285.75" y="50" font-size="34" text-anchor="middle" class="t">🙈</text><text x="285.75" y="76" font-size="16" text-anchor="middle" class="t" font-weight="bold">零樣本 Zero-shot</text><text x="285.75" y="101" font-size="14" text-anchor="middle" class="t">沒有範例，看題目就直接</text><text x="285.75" y="120.6" font-size="14" text-anchor="middle" class="t">作答</text><rect x="387" y="6" width="174.5" height="136" rx="12" class="b2"/><text x="474.25" y="50" font-size="34" text-anchor="middle" class="t">📖</text><text x="474.25" y="76" font-size="16" text-anchor="middle" class="t" font-weight="bold">RAG</text><text x="474.25" y="101" font-size="14" text-anchor="middle" class="t">開書考：先翻書找資料再</text><text x="474.25" y="120.6" font-size="14" text-anchor="middle" class="t">回答</text><rect x="575.5" y="6" width="174.5" height="136" rx="12" class="b4"/><text x="662.75" y="50" font-size="34" text-anchor="middle" class="t">📝</text><text x="662.75" y="76" font-size="16" text-anchor="middle" class="t" font-weight="bold">LoRA</text><text x="662.75" y="101" font-size="14" text-anchor="middle" class="t">課本不重印，只貼上便利</text><text x="662.75" y="120.6" font-size="14" text-anchor="middle" class="t">貼</text></svg><figcaption>圖 1-13　四種省力的方法，像四種考試</figcaption></figure>
+<table>
+<tr><th>技術</th><th>白話</th><th>要點</th></tr>
+<tr><td>提示學習（Prompt-based Learning）</td><td>把任務改寫成填空或問答，直接用模型原有的語言能力回答</td><td>不用大費周章重新訓練，能靈活應付新任務</td></tr>
+<tr><td>少樣本學習（Few-shot）</td><td>在提示裡給<b>少量範例</b>，模型照著學</td><td>例：給 5 則已標好情感的評論，再請它判斷新評論</td></tr>
+<tr><td>零樣本學習（Zero-shot）</td><td><b>不給任何範例</b>，只下指令</td><td>例：沒有標註資料的公司，直接用提示請 GPT 判斷信件屬於「技術支援請求」或「廣告」</td></tr>
+<tr><td>檢索增強生成（RAG）</td><td>先到外部資料庫<b>查資料</b>，再根據查到的內容生成答案</td><td>整合外部知識，提升需要背景知識任務的準確性。像<b>開書考試</b></td></tr>
+<tr><td>低秩自適應（LoRA）</td><td>不改動原本的大模型，只<b>外掛少量輕量參數</b>來快速適應新任務</td><td>大幅減少計算與儲存需求，適合資源有限的環境。像<b>不重買整套課本，只貼便利貼</b></td></tr>
+</table>
+<div class="mix"><b>容易搞混</b><table>
+<tr><th>A</th><th>B</th><th>怎麼分</th></tr>
+<tr><td>Few-shot</td><td>Zero-shot</td><td>Few-shot 給少量範例；Zero-shot 一個範例都沒有</td></tr>
+<tr><td>RAG</td><td>LoRA</td><td>RAG 是<b>生成時去查外部資料</b>（補知識）；LoRA 是<b>微調時只訓練少量外掛參數</b>（省資源）</td></tr>
+<tr><td>預訓練</td><td>微調</td><td>預訓練＝大量通用語料學通用能力；微調＝針對特定下游任務再調整</td></tr>
+</table></div>
+<div class="key"><b>重點三句話</b><ol>
+<li>先預訓練學基本功，再微調學專門的工作。</li>
+<li>Few-shot 給一點範例；Zero-shot 完全不給。</li>
+<li>RAG 是去查資料；LoRA 是外掛小零件來微調。</li>
+</ol></div>
+
+
+<h3 id="s1-10">1-10　NLP 的常見應用<button class="bm" data-id="s1-10">📌 存檔</button></h3>
+<figure class="fig"><svg viewBox="0 0 760 258" role="img" aria-label="NLP 每天都在幫忙的事"><rect x="10" y="6" width="237.333" height="116" rx="12" class="b1"/><text x="128.667" y="50" font-size="34" text-anchor="middle" class="t">📧</text><text x="128.667" y="76" font-size="16" text-anchor="middle" class="t" font-weight="bold">文字分類</text><text x="128.667" y="101" font-size="14" text-anchor="middle" class="t">垃圾信丟到垃圾桶</text><rect x="261.333" y="6" width="237.333" height="116" rx="12" class="b3"/><text x="380" y="50" font-size="34" text-anchor="middle" class="t">😊</text><text x="380" y="76" font-size="16" text-anchor="middle" class="t" font-weight="bold">情感分析</text><text x="380" y="101" font-size="14" text-anchor="middle" class="t">留言是開心還是生氣</text><rect x="512.667" y="6" width="237.333" height="116" rx="12" class="b2"/><text x="631.333" y="50" font-size="34" text-anchor="middle" class="t">💬</text><text x="631.333" y="76" font-size="16" text-anchor="middle" class="t" font-weight="bold">對話系統</text><text x="631.333" y="101" font-size="14" text-anchor="middle" class="t">陪你聊天、幫你訂位</text><rect x="10" y="136" width="237.333" height="116" rx="12" class="b4"/><text x="128.667" y="180" font-size="34" text-anchor="middle" class="t">📰</text><text x="128.667" y="206" font-size="16" text-anchor="middle" class="t" font-weight="bold">摘要</text><text x="128.667" y="231" font-size="14" text-anchor="middle" class="t">把長新聞變成三句話</text><rect x="261.333" y="136" width="237.333" height="116" rx="12" class="b5"/><text x="380" y="180" font-size="34" text-anchor="middle" class="t">🌏</text><text x="380" y="206" font-size="16" text-anchor="middle" class="t" font-weight="bold">機器翻譯</text><text x="380" y="231" font-size="14" text-anchor="middle" class="t">中文變成日文</text><rect x="512.667" y="136" width="237.333" height="116" rx="12" class="b1"/><text x="631.333" y="180" font-size="34" text-anchor="middle" class="t">🏷️</text><text x="631.333" y="206" font-size="16" text-anchor="middle" class="t" font-weight="bold">NER</text><text x="631.333" y="231" font-size="14" text-anchor="middle" class="t">找出人名、地名、公司名</text></svg><figcaption>圖 1-14　NLP 每天都在幫忙的事</figcaption></figure>
+<table>
+<tr><th>應用</th><th>在做什麼</th><th>例子</th><th>要留意</th></tr>
+<tr><td>文字分類</td><td>把文字歸到預先定好的類別</td><td>垃圾郵件偵測、商品評論分正面／負面／中立、客服請求分派（退款、詢問、投訴）</td><td>語言多樣、複雜時要精準理解意圖</td></tr>
+<tr><td>情感分析</td><td>判斷文本的情緒傾向（正面、負面、中立）</td><td>社群輿情監控、顧客滿意度調查</td><td>能快速處理大量文字、掌握情緒變化</td></tr>
+<tr><td>對話系統（Chatbot）</td><td>分<b>任務導向</b>與<b>開放式</b>兩種</td><td>任務導向：訂機票、訂位、查天氣；開放式：ChatGPT</td><td>開放式難以維持長期對話一致，實務要搭配監控與人工輔助</td></tr>
+<tr><td>文字生成與摘要</td><td>自動產生文本內容</td><td>新聞摘要、廣告標題、自動報表</td><td>注意<b>語意一致、邏輯、事實性</b>，避免誤導</td></tr>
+<tr><td>機器翻譯</td><td>跨語言轉換</td><td>商業合約翻譯、多語客服、教育與文化交流</td><td>語法差異與專業術語（法律、醫療）準確度要求高</td></tr>
+<tr><td>NER、關係抽取</td><td>從非結構化文字抽出結構化資訊</td><td>NER 標出人名、地點、組織、案件；關係抽取找出「公司—負責人」「藥品—療效」</td><td>可用來建構知識圖譜</td></tr>
+</table>
+<div class="mix"><b>容易搞混</b><table>
+<tr><th>A</th><th>B</th><th>怎麼分</th></tr>
+<tr><td>NER（命名實體辨識）</td><td>關係抽取</td><td>NER 找出「是誰、在哪、哪個組織」；關係抽取找出這些實體<b>之間的關係</b></td></tr>
+<tr><td>情感分析</td><td>文字分類</td><td>情感分析可視為一種分類，專看<b>情緒傾向</b>；文字分類的類別可以是主題、部門、是否垃圾信等任何預先定義的類別</td></tr>
+</table></div>
+<div class="key"><b>重點三句話</b><ol>
+<li>分類是「放進哪個盒子」，情感分析是「開心還是生氣」。</li>
+<li>NER 找出人、地、組織；關係抽取找出他們之間的關係。</li>
+<li>生成的文字一定要檢查對不對。</li>
+</ol></div>
+
+
+<h3 id="s1-11">1-11　NLP 的風險：資料層、模型層、應用層<button class="bm" data-id="s1-11">📌 存檔</button></h3>
+<figure class="fig"><svg viewBox="0 0 760 232" role="img" aria-label="風險像一棟三層樓：底下歪了，上面也會歪"><rect x="150" y="8" width="460" height="62" rx="10" class="b5"/><text x="186" y="50" font-size="30" text-anchor="middle" class="t">📱</text><text x="396" y="35" font-size="17" text-anchor="middle" class="t" font-weight="bold">應用層：用的時候出錯</text><text x="396" y="58" font-size="14.5" text-anchor="middle" class="mu">聽不懂反話、亂編答案、沒人維護</text><rect x="80" y="82" width="600" height="62" rx="10" class="b3"/><text x="116" y="124" font-size="30" text-anchor="middle" class="t">🧠</text><text x="396" y="109" font-size="17" text-anchor="middle" class="t" font-weight="bold">模型層：腦袋偏心</text><text x="396" y="132" font-size="14.5" text-anchor="middle" class="mu">對某些人比較不公平</text><rect x="10" y="156" width="740" height="62" rx="10" class="b1"/><text x="46" y="198" font-size="30" text-anchor="middle" class="t">🥬</text><text x="396" y="183" font-size="17" text-anchor="middle" class="t" font-weight="bold">資料層：食材有問題</text><text x="396" y="206" font-size="14.5" text-anchor="middle" class="mu">個資外洩、標錯、用了別人的作品</text></svg><figcaption>圖 1-15　風險像一棟三層樓：底下歪了，上面也會歪</figcaption></figure>
+<p>風險可以依照「在哪裡出錯」分成三層：</p>
+<table>
+<tr><th>層級</th><th>風險</th><th>情境</th><th>怎麼處理</th></tr>
+<tr><td rowspan="3">資料層</td><td>資料隱私</td><td>客服對話紀錄含真實姓名、住址、帳號就拿去訓練</td><td>匿名化或去識別化；收集、儲存、處理都要符合《個人資料保護法》、GDPR</td></tr>
+<tr><td>標註與品質</td><td>標註錯誤或不一致、樣本偏斜、有刻板印象（例：NER 的人名地名標得不一致）</td><td>標註資料要審查驗證；用資料增強或多重標註降低偏誤</td></tr>
+<tr><td>授權與版權</td><td>爬網站沒授權、生成內容和受版權保護的內容太像</td><td>確認資料來源有授權；清掉未授權內容；生成內容做版權檢查，公開時加聲明與使用條款</td></tr>
+<tr><td rowspan="2">模型層</td><td>模型偏見</td><td>履歷分類因訓練語料男性主管較多，傾向判男性「管理潛力高」</td><td>用 WEAT（Word Embedding Association Test）檢測詞向量偏見；平衡訓練資料、移除性別或族群欄位</td></tr>
+<tr><td>公平性評估不足</td><td>少數語言（如泰文、原住民族語）表現明顯較差</td><td>專案一開始就納入公平性指標；結果要有人工覆核與即時修正</td></tr>
+<tr><td rowspan="3">應用層</td><td>語意理解限制</td><td>反話（等了兩小時才上菜，留言「效率真高」，其實是在罵）、方言、俚語、多義詞會誤判</td><td>用語境型詞向量（BERT、GPT）；加入常識推理模組</td></tr>
+<tr><td>部署與維運</td><td>上線後沒再訓練導致答錯（例：FAQ Chatbot 沒持續再訓練與優化，答錯也沒人發現）、推論太慢（同時很多人使用時來不及回應）、資源耗盡、版本混亂</td><td>建立回饋機制、持續監控與再訓練；容錯與資源優化；版本控制與更新流程</td></tr>
+<tr><td>生成內容風險</td><td>生成式 NLP 模型（如 ChatGPT、Bard）可能產生不實、有害或帶偏見的內容。<b>幻覺（Hallucination）</b>：句子通順，內容卻是假的（例：「法國的首都在柏林」）；也可能冒犯、不實，高風險領域（醫療、法律、金融）更危險</td><td>加事實檢查；高風險領域人工審核；提供回饋機制；使用前加風險預告聲明</td></tr>
+</table>
+<h4>去識別化 vs 匿名化</h4>
+<figure class="fig"><svg viewBox="0 0 760 156" role="img" aria-label="去識別化和匿名化的差別"><rect x="8" y="6" width="356" height="144" rx="12" class="b1"/><text x="48" y="56" font-size="40" text-anchor="middle" class="t">🎭</text><text x="80" y="50" font-size="18" text-anchor="start" class="t" font-weight="bold">去識別化：戴面具</text><text x="30" y="88" font-size="15" text-anchor="start" class="t">・陳小華 → 客戶 A017</text><text x="30" y="111" font-size="15" text-anchor="start" class="t">・手上有對照表的人，還找得回來是誰</text><rect x="396" y="6" width="356" height="144" rx="12" class="b3"/><text x="436" y="56" font-size="40" text-anchor="middle" class="t">🔥</text><text x="468" y="50" font-size="18" text-anchor="start" class="t" font-weight="bold">匿名化：整張燒掉</text><text x="418" y="88" font-size="15" text-anchor="start" class="t">・只剩「五年級，平均每天走 8 千步」</text><text x="418" y="111" font-size="15" text-anchor="start" class="t">・誰都找不回來是哪一個人</text><text x="380" y="84" font-size="16" text-anchor="middle" class="mu" font-weight="bold"></text></svg><figcaption>圖 1-16　去識別化和匿名化的差別</figcaption></figure>
+<table>
+<tr><th></th><th>去識別化（De-identification）</th><th>匿名化（Anonymization）</th></tr>
+<tr><td>做法</td><td>遮蔽或替換<b>直接可辨識個人</b>的資訊</td><td>看得出「這是誰」的資料<b>全部刪掉</b>，救不回來</td></tr>
+<tr><td>能不能還原</td><td><b>有可能</b>：仍可能靠對照代碼重新連回個人</td><td><b>不行</b>：處理後無法再連到特定個人</td></tr>
+<tr><td>適用</td><td>研究、系統測試等需要「部分保留可識別性」的情境</td><td>開放資料、高風險環境、法規要求「無可辨識性」</td></tr>
+<tr><td>常見方法</td><td>代碼替換（Pseudonymization）：「陳小華」→「客戶 A017」<br>資料抽象化（Generalization）：「五年三班 12 號」→「五年級」<br>遮罩（Masking）：「02-1234-5678」→「02-****-5678」、「陳小華」→「陳○華」</td><td>徹底刪除辨識欄位（姓名、電話、ID）<br>資料隨機化（Randomization）：用隨機值或統計方法取代原值<br>聚合處理（Aggregation）：改成群體統計，如「五年三班 28 位學生，平均每天走 8 千步」</td></tr>
+</table>
+<div class="sup"><b>補充：非學習指引內容，但考過——語料太少怎麼辦</b>
+有些語言的資料很少（例如只有約 1 萬筆），模型容易死背（過擬合）。沒有新資料時，常用<b>反向翻譯（Back-Translation）</b>：把句子翻成另一種語言再翻回來，意思一樣、說法不同，練習題就變多了（偽平行語料）。</div>
+<div class="key"><b>重點三句話</b><ol>
+<li>NLP 風險分三層：資料層（隱私、標註品質、版權）、模型層（偏見、公平性）、應用層（語意誤判、維運、幻覺）。</li>
+<li>去識別化「還有機會還原」，匿名化「還原不了」。</li>
+<li>生成式 NLP 在高風險領域要有人工審核，並讓使用者知道內容可能出錯。</li>
+</ol></div>
+<div class="qs"><h3 id="c1q">第 1 章 考古題練習<button class="bm" data-id="c1q">📌 存檔</button></h3><div class="q"><div class="meta">第 1 題｜出處：iPAS 官方公告試題 115年第一次 第 1 題（I-115-1-L21-Q01）</div><div style="white-space:pre-wrap">某 工 程 師 正 在 建置 一 套 法 律 文 件 解 析 系 統 ， 在 進 行 資 訊 擷 取 （InformationExtraction） 前 ， 需要對文本進行詞性標註 （Part-of-Speech Tagging, POS Tagging）。請問此步驟的主要目的為何？</div><ol><li>將文本翻譯為其他語言以利跨語言分析</li><li>將文本切分為基本詞彙單位，以便後續處理</li><li>判斷文本中各詞彙的情感傾向</li><li>為每個詞彙標記其語法類別，如名詞、動詞與形容詞</li></ol><details><summary>看答案與解析</summary><div class="ans"><b>答案：（D）為每個詞彙標記其語法類別，如名詞、動詞與形容詞</b><br><b>核心觀念：</b>詞性標註為句子中的每個詞標上名詞、動詞、形容詞等語法類別，讓後續的剖析與資訊擷取能依語法角色判斷哪些詞可能是實體、動作或修飾語。<br><b>本題判斷：</b>題目問的是這個步驟本身的目的，要與斷詞、翻譯、情感判讀區分開。</div></details></div><div class="q"><div class="meta">第 2 題｜出處：iPAS 官方公告試題 114年第二梯次 第 6 題（I-114-2-L21-Q06）</div><div style="white-space:pre-wrap">某企業嘗試以 N-gram 語言模型（N-gram Language Model）建立客服自動回覆系統，但發現模型生成的句子雖在片段上合理，卻缺乏整體語意連貫性。此問題最可能源自 N-gram 模型的哪一項限制？</div><ol><li>N-gram 模型在訓練過程中需要龐大計算量，導致長句無法收斂</li><li>N-gram 模型僅根據固定長度的前序詞建立機率估計，難以捕捉長距離依賴關係（Long-range Dependencies）</li><li>N-gram 模型缺乏語意嵌入（Semantic Embedding）層，因此無法表徵詞語間的語意相似度</li><li>N-gram 模型假設詞與詞之間相互獨立，導致無法建構上下文語意關聯</li></ol><details><summary>看答案與解析</summary><div class="ans"><b>答案：（B）N-gram 模型僅根據固定長度的前序詞建立機率估計，難以捕捉長距離依賴關係（Long-range Dependencies）</b><br><b>核心觀念：</b>N-gram 只以前 N−1 個詞估計下一個詞的機率，超出這個視窗的資訊完全看不到，因此局部搭配自然，整段的主題與指代卻無法維持一致。<br><b>本題判斷：</b>題目的症狀是「片段合理但整體語意不連貫」，正好對應固定視窗的限制。</div></details></div><div class="q"><div class="meta">第 3 題｜出處：iPAS 官方公告試題 114年第二梯次 第 5 題（I-114-2-L21-Q05）</div><div style="white-space:pre-wrap">某企業以詞頻–逆文件頻率（Term Frequency–Inverse DocumentFrequency, TF-IDF）方法分析顧客意見內容，但發現模型在處理篇幅較長的回饋文本時，無法準確反映關鍵詞的重要性。下列何者為造成此現象的主要原因？</div><ol><li>長文本中的詞頻偏高，導致常見詞權重被過度放大</li><li>長文本中缺乏明確句子邊界，造成 TF-IDF 無法計算詞頻</li><li>TF-IDF 無法同時處理多份文件</li><li>長文本會改變 IDF（Inverse Document Frequency）的計算，使所有詞權重趨於相近</li></ol><details><summary>看答案與解析</summary><div class="ans"><b>答案：（A）長文本中的詞頻偏高，導致常見詞權重被過度放大</b><br><b>核心觀念：</b>TF-IDF 的詞頻項會隨文本變長而累積，長文本中原本就常出現的詞會取得偏高的權重；若未做長度正規化，關鍵詞的相對重要性就會被這些高頻詞稀釋。<br><b>本題判斷：</b>題目的症狀限定在「篇幅較長的回饋文本」上出現，因此原因必須與文本長度直接相關。</div></details></div><div class="q"><div class="meta">第 4 題｜出處：iPAS 官方公告試題 115年第一次 第 5 題（I-115-1-L21-Q05）</div><div style="white-space:pre-wrap">某電商平台的工程師在開發商品評論情感分析系統時，發現使用One-Hot 編碼無法表達詞語之間的語意關係，且隨著詞彙表擴大，向量維度與記憶體需求快速增加。工程師因此改用 Word2Vec 進行詞語表示。請問 Word2Vec 從根本上解決了上述問題的哪項限制？</div><ol><li>建立詞語之間的序列依賴關係，以捕捉長距離上下文語意</li><li>根據詞語在語料中的出現頻率調整其重要性，使模型更重視高頻詞</li><li>降低詞彙表示的維度，同時保留語意結構，避免高維稀疏表示所帶來的限制</li><li>透過監督式學習利用標註語料，提升詞語分類的準確性</li></ol><details><summary>看答案與解析</summary><div class="ans"><b>答案：（C）降低詞彙表示的維度，同時保留語意結構，避免高維稀疏表示所帶來的限制</b><br><b>核心觀念：</b>One-Hot 的維度等於詞彙表大小且彼此正交，任兩個詞的相似度都是零；詞向量把詞壓縮到數百維的稠密空間，語意相近的詞在空間中距離也相近，同時解決了高維稀疏與無法表達語意的問題。<br><b>本題判斷：</b>題目指出的兩個限制是「無法表達語意關係」與「維度隨詞彙表暴增」，答案要同時對應。</div></details></div><div class="q"><div class="meta">第 5 題｜出處：iPAS 官方公告試題 114年第二梯次 第 4 題（I-114-2-L21-Q04）</div><div style="white-space:pre-wrap">在詞向量（Word Embedding）訓練方法中，GloVe（Global Vectorsfor Word Representation）與 Word2Vec 的主要差異為何？</div><ol><li>Word2Vec 以詞頻權重訓練詞向量，而 GloVe 以隨機初始化向量進行學習</li><li>Word2Vec 以全局統計矩陣為基礎，而 GloVe 採用神經網路進行上下文預測</li><li>Word2Vec 為基於預測的模型，而 GloVe 為基於共現統計的模型</li><li>Word2Vec 僅能用於靜態文本語料，而 GloVe 可應用於即時語料更新</li></ol><details><summary>看答案與解析</summary><div class="ans"><b>答案：（C）Word2Vec 為基於預測的模型，而 GloVe 為基於共現統計的模型</b><br><b>核心觀念：</b>Word2Vec 以滑動視窗預測上下文或中心詞，屬於預測式方法；GloVe 先統計整個語料的詞共現矩陣，再以矩陣分解的方式擬合共現比值，屬於統計式方法。<br><b>本題判斷：</b>兩者的分野在於利用的是局部視窗的預測任務，還是全域的共現統計。</div></details></div><div class="q"><div class="meta">第 6 題｜出處：iPAS 官方公告試題 114年第二梯次 第 33 題（I-114-2-L21-Q33）</div><div style="white-space:pre-wrap">企業團隊在使用 Word2Vec 模型訓練客服文本語料時，若訓練資料量龐大且希望模型能更有效捕捉罕見詞的語意關聯，下列哪一種訓練策略最為適合？</div><ol><li>採用 Skip-gram 模型，但以隨機初始化權重加快高頻詞的訓練收斂</li><li>採用 CBOW 模型（Continuous Bag of Words Model）並結合 TF-IDF 權重以強化低頻詞表示</li><li>採用 Skip-gram 模型，利用中心詞預測周圍詞語，能更有效學習低頻詞關係</li><li>採用 CBOW 模型（Continuous Bag of Words Model），利用周圍詞預測中心詞，能提升罕見詞的語意穩定度</li></ol><details><summary>看答案與解析</summary><div class="ans"><b>答案：（C）採用 Skip-gram 模型，利用中心詞預測周圍詞語，能更有效學習低頻詞關係</b><br><b>核心觀念：</b>Skip-gram 以中心詞去預測周圍的每一個詞，同一個罕見詞在每次出現時都會產生多筆訓練樣本；CBOW 則把周圍詞平均起來預測中心詞，罕見詞的訊號容易被高頻詞稀釋。<br><b>本題判斷：</b>題目的目標是在大量語料下更有效捕捉罕見詞的語意關聯。</div></details></div><div class="q"><div class="meta">第 7 題｜出處：iPAS 官方公告試題 115年第一次 第 3 題（I-115-1-L21-Q03）</div><div style="white-space:pre-wrap">某工程師在建構搜尋引擎的詞向量模型時，語料庫規模達數十億 token，且包含大量長尾詞彙（Long-tail Terms） 。他在Word2Vec的 CBOW 與 Skip-gram 兩種訓練策略之間進行選擇，需考量訓練效率與低頻詞表示品質之差異。下列何者最能準確地反映兩者在此情境下的取捨？</div><ol><li>CBOW 對長尾詞表現更好，因為它透過多個上下文詞的平均來強化稀疏詞的訓練訊號</li><li>CBOW 訓練速度較快 、 整體語意平滑 ， 但對低頻詞的向量品質較差 ；Skip-gram以中心詞預測周圍詞，對長尾詞累積更多訓練樣本，向量品質較優</li><li>Skip-gram 訓練速度更快 ， 因為每次只需預測單一目標詞 ， 計算量低於CBOW</li><li>兩者對低頻詞的表現完全相同，差異僅在於訓練時的 Batch 組織方式</li></ol><details><summary>看答案與解析</summary><div class="ans"><b>答案：（B）CBOW 訓練速度較快 、 整體語意平滑 ， 但對低頻詞的向量品質較差 ；Skip-gram以中心詞預測周圍詞，對長尾詞累積更多訓練樣本，向量品質較優</b><br><b>核心觀念：</b>CBOW 把周圍詞平均起來預測中心詞，一次前向只產生一個訓練訊號，速度快但低頻詞的貢獻會被平均稀釋；Skip-gram 以中心詞逐一預測每個周圍詞，同一個低頻詞每次出現都能產生多筆訓練樣本，向量品質較好但訓練較慢。<br><b>本題判斷：</b>題目要比較的是「訓練效率」與「低頻詞表示品質」這兩個面向的取捨。</div></details></div><div class="q"><div class="meta">第 8 題｜出處：iPAS 官方公告試題 114年第二梯次 第 2 題（I-114-2-L21-Q02）</div><div style="white-space:pre-wrap">某跨國金融科技公司導入 Transformer 架構開發多語客服系統，以提升長篇金融文件的自動翻譯品質。下列何者為該模型能顯著改善翻譯準確度的主要原因？</div><ol><li>透過自注意力機制（Self-Attention Mechanism）捕捉長距離語境依賴關係</li><li>透過卷積運算（Convolution Operation）加速訓練過程</li><li>透過強化學習（Reinforcement Learning）自動調整語句生成策略</li><li>透過資料增強（Data Augmentation）平衡多語語料比例</li></ol><details><summary>看答案與解析</summary><div class="ans"><b>答案：（A）透過自注意力機制（Self-Attention Mechanism）捕捉長距離語境依賴關係</b><br><b>核心觀念：</b>自注意力讓序列中任兩個位置直接建立關聯，不必像 RNN 逐步傳遞，因此長篇文件中相隔很遠的指代與語境依賴也能被有效捕捉，翻譯的一致性因而提升。<br><b>本題判斷：</b>題目強調的是「長篇金融文件」的翻譯品質，關鍵在長距離語境的處理能力。</div></details></div><div class="q"><div class="meta">第 9 題｜出處：iPAS 官方公告試題 115年第一次 第 11 題（I-115-1-L21-Q11）</div><div style="white-space:pre-wrap">某工程師在分析 Transformer 架構時，發現自注意力機制 （Self-Attention） 能夠有效提升模型對序列中長距離依賴關係的建模能力 。 請問Self-Attention 的核心功能為何？</div><ol><li>透過隱藏狀態的遞迴傳遞，逐步累積序列中的上下文資訊</li><li>讓序列中每個 token 能與其他所有 token 建立關聯，並根據重要性分配權重</li><li>對輸入序列進行局部運算，以捕捉相鄰詞之間的關係</li><li>將整個序列壓縮為固定長度表示，以提供後續任務使用</li></ol><details><summary>看答案與解析</summary><div class="ans"><b>答案：（B）讓序列中每個 token 能與其他所有 token 建立關聯，並根據重要性分配權重</b><br><b>核心觀念：</b>自注意力讓序列中每個位置都與所有位置計算相關性分數，再依分數加權彙整資訊，因此任兩個位置無論相隔多遠都能直接建立連結。<br><b>本題判斷：</b>題目已點出它的價值在於長距離依賴，要挑出符合此機制的描述。</div></details></div><div class="q"><div class="meta">第 10 題｜出處：iPAS 官方公告試題 114年第二梯次 第 16 題（I-114-2-L21-Q16）</div><div style="white-space:pre-wrap">下列哪一種情境中最適合使用「序列到序列（Seq2Seq） 」模型？</div><ol><li>預測銷售趨勢曲線，輸出未來數值序列</li><li>辨識文本中出現的人名、地名與組織名稱等實體資訊</li><li>對輸入文本中的關鍵字進行頻率統計與可視化</li><li>將輸入文字轉換成語意等價的另一段文字，如自動翻譯或摘要生成</li></ol><details><summary>看答案與解析</summary><div class="ans"><b>答案：（D）將輸入文字轉換成語意等價的另一段文字，如自動翻譯或摘要生成</b><br><b>核心觀念：</b>序列到序列模型把一段輸入序列編碼後，再解碼成另一段長度可不同的輸出序列，適合輸入與輸出都是序列且需整體轉換的任務。<br><b>本題判斷：</b>要挑出輸入與輸出都是序列、且輸出為重新產生的另一段內容的情境。</div></details></div><div class="q"><div class="meta">第 11 題｜出處：iPAS 官方公告試題 114年第二梯次 第 3 題（I-114-2-L21-Q03）</div><div style="white-space:pre-wrap">某企業計畫應用 BERT（Bidirectional Encoder Representationsfrom Transformers）模型分析大量顧客意見，以強化客服自動回覆系統。在 BERT 的預訓練過程中， 「遮罩語言模型（Masked LanguageModel, MLM） 」的主要訓練策略為何？</div><ol><li>依序遮罩句尾詞語，讓模型從左到右逐步生成完整句子</li><li>隨機遮罩部分詞語，並讓模型根據雙向上下文（BidirectionalContext）預測被遮罩的詞</li><li>透過對抗訓練（Adversarial Training）生成語意相似的擾動樣本以提升泛化性</li><li>以未遮罩的詞為條件，使用解碼器（Decoder）結構重建整句內容</li></ol><details><summary>看答案與解析</summary><div class="ans"><b>答案：（B）隨機遮罩部分詞語，並讓模型根據雙向上下文（BidirectionalContext）預測被遮罩的詞</b><br><b>核心觀念：</b>遮罩語言模型在輸入中隨機遮住部分詞，要求模型同時參考被遮詞的左側與右側上下文來還原它，因此學到的是雙向的語境表示。<br><b>本題判斷：</b>要判斷 BERT 的預訓練是單向逐字生成還是雙向填空。</div></details></div><div class="q"><div class="meta">第 12 題｜出處：iPAS 官方公告試題 115年第一次 第 4 題（I-115-1-L21-Q04）</div><div style="white-space:pre-wrap">某金融科技公司的工程師正在準備內部客服對話與交易紀錄文本，進行BERT 模型的預訓練，以提升模型對金融語境的理解能力，並採用遮蔽語言建模 （MaskedLanguage Model, MLM）作為訓練任務。請問 MLM 的核心訓練目標為何？</div><ol><li>讓模型自左至右逐 token 生成句子 ， 學習自迴歸語言模型 （Autoregressive LM）能力</li><li>透過對抗訓練（Adversarial Training）縮小真實句與生成句之間的語意差異</li><li>隨機遮蔽輸入序列中部分 token，訓練模型根據雙向上下文預測被遮蔽的原始內容</li><li>透過遮蔽低頻詞來減少詞彙表大小，降低 Embedding 的記憶體使用</li></ol><details><summary>看答案與解析</summary><div class="ans"><b>答案：（C）隨機遮蔽輸入序列中部分 token，訓練模型根據雙向上下文預測被遮蔽的原始內容</b><br><b>核心觀念：</b>遮蔽語言建模隨機遮住輸入中的部分 token，要求模型同時參考被遮位置左右兩側的上下文來還原原始內容，因此學到的是雙向語境表示。<br><b>本題判斷：</b>要判斷這個訓練目標是單向生成、對抗訓練，還是雙向填空。</div></details></div><div class="q"><div class="meta">第 13 題｜出處：iPAS 官方公告試題 114年第二梯次 第 1 題（I-114-2-L21-Q01）</div><div style="white-space:pre-wrap">某電商企業希望利用自然語言處理（NLP）技術，分析顧客在社群平台與商品評論中的文字內容，以即時掌握顧客對產品的滿意度變化。若採用情感分析（Sentiment Analysis）模型，其主要目的為何？</div><ol><li>預測顧客使用的語言風格與語氣</li><li>判斷文本中所表達的情感傾向</li><li>將顧客留言自動翻譯成企業內部指定語言</li><li>產生顧客評論的自動化摘要內容</li></ol><details><summary>看答案與解析</summary><div class="ans"><b>答案：（B）判斷文本中所表達的情感傾向</b><br><b>核心觀念：</b>情感分析判讀文本所表達的情緒或立場，輸出通常是正面、負面、中性等傾向或情緒強度分數，用來衡量群體對某個對象的態度。<br><b>本題判斷：</b>題目的目的是掌握顧客對產品的滿意度變化，需要的是態度傾向的判讀。</div></details></div><div class="q"><div class="meta">第 14 題｜出處：iPAS 官方公告試題 114年第二梯次 第 18 題（I-114-2-L21-Q18）</div><div style="white-space:pre-wrap">當 Transformer 模型發生「注意力分布過於平均（AttentionCollapse） 」的情形時，導致模型無法有效聚焦於關鍵資訊，下列哪一項策略可有效改善此問題？</div><ol><li>提高 Query-Key 點積（Dot Product）的縮放常數</li><li>在 Softmax 前加入高斯雜訊（Gaussian Noise）</li><li>使用 ReLU 函數取代 Softmax</li><li>對注意力權重施加稀疏化約束（Sparsity Constraint）</li></ol><details><summary>看答案與解析</summary><div class="ans"><b>答案：（D）對注意力權重施加稀疏化約束（Sparsity Constraint）</b><br><b>核心觀念：</b>注意力分布過於平均代表權重沒有集中到關鍵位置。對注意力權重施加稀疏化約束，可迫使模型把權重集中在少數重要位置上，恢復聚焦能力。<br><b>本題判斷：</b>題目的症狀是權重分布太平均、無法聚焦，改善方向應是讓分布變得更集中。</div></details></div><div class="q"><div class="meta">第 15 題｜出處：iPAS 官方公告試題 114年第二梯次 第 19 題（I-114-2-L21-Q19）</div><div style="white-space:pre-wrap">某研究團隊正在訓練一個針對低資源語言（如少數民族語言）的語言模型，但該語言僅有約 1 萬筆語料可用。在訓練過程中出現明顯的過擬合現象，若希望在不新增真實語料的前提下提升模型的泛化能力，採用下列哪一種方法最為適合？</div><ol><li>將 Transformer 的隱藏層維度擴增至 1024，以提升表徵能力</li><li>採用反向翻譯（Back-Translation）技術，以生成額外目標語句的偽平行語料（Pseudo‑Parallel Corpus）</li><li>對詞嵌入矩陣（Embedding Matrix） ，施加L1 正則化以壓縮模型參數</li><li>將多語言 BERT（mBERT）中所有 Transformer 層全部凍結以保留預訓練知識</li></ol><details><summary>看答案與解析</summary><div class="ans"><b>答案：（B）採用反向翻譯（Back-Translation）技術，以生成額外目標語句的偽平行語料（Pseudo‑Parallel Corpus）</b><br><b>核心觀念：</b>反向翻譯把目標語言的單語句子譯回來源語言，構成偽平行語料，可在不取得新真實語料的情況下大幅擴充訓練資料，是低資源語言的標準作法。<br><b>本題判斷：</b>題目的兩個限制是「僅約 1 萬筆語料且已過擬合」與「不得新增真實語料」。</div></details></div><div class="q"><div class="meta">第 16 題｜出處：iPAS 官方公告試題 114年第二梯次 第 49 題（I-114-2-L21-Q49）</div><div style="white-space:pre-wrap">某電商平台導入 AI 情感分析模型，用以自動偵測顧客評論中的負面情緒並觸發客服機制。然而，上線後發現模型在面對不同語言或族群書寫風格的評論時表現不一致，例如部分語氣強烈的正面評論被誤判為負面，而禮貌但含批評意圖的評論卻被判為中性。若從技術與資料治理的角度分析，下列哪一項描述不正確？</div><ol><li>模型未啟用詞嵌入正規化（Embedding Normalization）可能造成語意距離不穩定，導致預測誤差</li><li>訓練語料若偏向特定文化或語氣特徵，可能使模型產生內隱偏誤（Implicit Bias）</li><li>模型若訓練資料來源不平衡，容易導致對不同語言或族群風格的情緒判斷不準確</li><li>Transformer 架構能捕捉上下文語意，但若訓練資料偏差仍存在，模型仍可能學習到偏誤判斷</li></ol><details><summary>看答案與解析</summary><div class="ans"><b>答案：（A）模型未啟用詞嵌入正規化（Embedding Normalization）可能造成語意距離不穩定，導致預測誤差</b><br><b>核心觀念：</b>題目描述的偏差來自訓練語料在文化、語氣與族群風格上的不平衡；這是資料治理層面的問題，即使使用能捕捉上下文的架構也無法自行消除。<br><b>本題判斷：</b>反向題要挑出描述不正確的一項；三項都把成因指向訓練資料偏斜，一項把成因歸到與此現象無關的技術細節。</div></details></div><div class="q"><div class="meta">第 17 題｜出處：iPAS 官方公告試題 115年第二次 第 1 題（I-115-2-L21-Q01）</div><div style="white-space:pre-wrap">某物流公司為在車載裝置上即時解析調度指令，自建輕量化 Transformer編碼器（Encoder）。系統將詞嵌入（Token Embeddings）送入編碼器後，以平均池化（Mean Pooling）取得句向量（Sentence Embeddings），再進行作業類型分類。測試發現，「甲車先載貨再卸貨」與「甲車先卸貨再載貨」的分詞結果都完整進入模型，卻得到幾乎相同的句向量，導致作業流程判讀錯誤。在不更換模型骨幹的前提下，下列哪項修改最能直接解決此問題？</div><ol><li>將平均池化（Mean Pooling）改為[CLS]詞元的輸出表示，再以該向量進行作業類型分類</li><li>提高詞嵌入（Token Embeddings）維度，使模型能表示更豐富的詞元語意特徵</li><li>在詞嵌入（Token Embeddings）送入編碼器前加入位置編碼（Positional Encoding），並重新訓練編碼器</li><li>增加注意力頭數（Attention Heads），使模型能學習更多樣的詞元關聯</li></ol><details><summary>看答案與解析</summary><div class="ans"><b>答案：（C）在詞嵌入（Token Embeddings）送入編碼器前加入位置編碼（Positional Encoding），並重新訓練編碼器</b><br><b>核心觀念：</b>Transformer 的自注意力本身不看先後順序，詞元順序資訊要靠位置編碼加進輸入；少了位置編碼，同一組詞換個順序，平均池化後的句向量幾乎一樣。<br><b>本題判斷：</b>兩句話用字相同、只差順序卻得到相同句向量，代表模型根本看不到順序，問題出在缺少位置資訊。</div></details></div><div class="q"><div class="meta">第 18 題｜出處：iPAS 官方公告試題 115年第二次 第 2 題（I-115-2-L21-Q02）</div><div style="white-space:pre-wrap">某電商公司建置客服聊天機器人，已完成意圖識別（Intent Classification）模型，可判斷使用者想「退貨」或「查詢物流」。當使用者輸入「我上週買的藍色防風外套尺寸太小，訂單 A12345想退」時，系統雖能正確判斷為「退貨」，但仍無法自動將後端退貨 API 所需的「訂單編號、商品及退貨原因」填入對應欄位。若希望改善上述問題，下一步最應建置下列哪一種自然語言理解（NLU）模組？</div><ol><li>擴充意圖分類模型，將退貨需求依原因細分為不同的意圖類別</li><li>建立語意相似度模型，將使用者訊息與既有退貨案例進行比對</li><li>建立槽位填充模型，辨識訊息中的關鍵資訊及其語意角色</li><li>建立文本摘要模型，將使用者訊息轉換為較精簡的退貨需求描述</li></ol><details><summary>看答案與解析</summary><div class="ans"><b>答案：（C）建立槽位填充模型，辨識訊息中的關鍵資訊及其語意角色</b><br><b>核心觀念：</b>意圖識別回答「使用者想做什麼」，槽位填充（Slot Filling）則從句子中抓出完成該意圖所需的參數，例如訂單編號、商品與原因。<br><b>本題判斷：</b>系統已知道是「退貨」，缺的是把句中關鍵資訊填進 API 欄位，這正是槽位填充的工作。</div></details></div><div class="q"><div class="meta">第 19 題｜出處：iPAS 官方公告試題 115年第二次 第 3 題（I-115-2-L21-Q03）</div><div style="white-space:pre-wrap">某法律事務所建置合約檢索系統，以 TF-IDF 作為RAG混合檢索的第一階段，先召回候選合約。工程師發現「本合約」、「甲方」、「乙方」等詞幾乎出現在每一份合約中，且在單份合約內出現的次數也很高。關於這類詞在系統中的權重表現，下列敘述何者最正確？</div><ol><li>這些詞的IDF 值偏低，會抑制其 TF-IDF 權重，使其對區辨不同合約的貢獻有限</li><li>這些詞的IDF 值偏高，因其在整個語料庫中的總出現次數多，代表具有較強的主題代表性</li><li>這些詞的IDF 值不受影響，因 IDF 只取決於該詞在單一文件內的出現次數與文件長度</li><li>這些詞會被 TF-IDF 自動視為停用詞並從索引中移除，因此不需另外設定停用詞表</li></ol><details><summary>看答案與解析</summary><div class="ans"><b>答案：（A）這些詞的IDF 值偏低，會抑制其 TF-IDF 權重，使其對區辨不同合約的貢獻有限</b><br><b>核心觀念：</b>IDF 衡量一個詞在多少份文件出現：幾乎每份文件都有的詞，IDF 接近 0，就算在單份文件出現很多次，TF-IDF 權重也會被壓低。<br><b>本題判斷：</b>「甲方」「乙方」出現在幾乎所有合約，屬於低 IDF 詞，對區分不同合約幫助有限。</div></details></div><div class="q"><div class="meta">第 20 題｜出處：iPAS 官方公告試題 115年第二次 第 4 題（I-115-2-L21-Q04）</div><div style="white-space:pre-wrap">某電商要分析商品評論情緒，評論常包含否定與轉折，例如「包裝很精美，但用兩天就壞了，不會再買」，整體應判為負面。團隊已有 5,000筆人工標註評論，希望在有限資料與開發時間下，提高對否定與轉折語意的判斷能力。下列哪一種技術方案最合適？</div><ol><li>以TF-IDF 詞袋特徵搭配羅吉斯迴歸（Logistic Regression），並加入二元詞組（Bigram）以捕捉部分詞序資訊</li><li>微調（Fine-tuning）中文預訓練Transformer編碼器進行評論情緒分類</li><li>以情緒詞典（Sentiment Lexicon）計算正負面詞彙分數，再依整體情緒分數判定評論的正負類別</li><li>以5,000筆標註資料從頭訓練雙向循環神經網路（BiRNN）</li></ol><details><summary>看答案與解析</summary><div class="ans"><b>答案：（B）微調（Fine-tuning）中文預訓練Transformer編碼器進行評論情緒分類</b><br><b>核心觀念：</b>預訓練 Transformer 已從大量文本學到上下文與否定、轉折等語意，用數千筆標註資料微調就能有不錯效果，適合資料與時間都有限的情況。<br><b>本題判斷：</b>題目重點是否定與轉折語意，且只有 5,000 筆資料、時間有限，最省力又有效的是微調預訓練模型。</div></details></div></div>
+</section>
+
+<p class="foot">本講義非 iPAS 官方教材。章節內容整理自經濟部產業發展署 iPAS《AI 應用規劃師（中級）學習指引》科目一，以及《中級學習指引勘誤表 1150410》（檔案位於 2_模擬考測試工具/sources/official）。考古題取自 2_模擬考測試工具/data/questions.json 所收錄的官方公告試題（共 20 題）；題目解析為本工具第 3 版解析，不是官方解析。標示「補充」的段落是依官方評鑑內容範圍與考古題考點整理，不是學習指引原文。考試規則以官方公告為準。</p>
+</div><script>
+function setAll(open){document.querySelectorAll('details').forEach(d=>d.open=open)}
+window.addEventListener('beforeprint',()=>setAll(true));
+// 手動存檔點：按小節旁的「📌 存檔」記下位置，按上方「⏩ 跳到上次看到的地方」回來。
+// 只存在這台電腦、這個瀏覽器（localStorage）；換電腦或清除瀏覽器資料會不見。
+const BM_KEY='ipas-handout-bookmark-mid-L21';
+function bmGet(){try{return JSON.parse(localStorage.getItem(BM_KEY))}catch(e){return null}}
+function bmShow(){
+  const b=bmGet(),btn=document.getElementById('resume');
+  document.querySelectorAll('.bm').forEach(x=>{const on=b&&x.dataset.id===b.id;x.classList.toggle('on',!!on);x.textContent=on?'📍 上次看到這裡':'📌 存檔'});
+  if(b&&document.getElementById(b.id)){btn.disabled=false;btn.textContent='⏩ 跳到上次看到的地方：'+b.label+'（'+b.time+'）'}
+  else{btn.disabled=true;btn.textContent='⏩ 跳到上次看到的地方（還沒有存檔）'}
+}
+function bmSave(id){
+  const h=document.getElementById(id),label=h.firstChild.textContent.trim(),d=new Date(),p=n=>String(n).padStart(2,'0');
+  try{localStorage.setItem(BM_KEY,JSON.stringify({id,label,time:(d.getMonth()+1)+'/'+d.getDate()+' '+p(d.getHours())+':'+p(d.getMinutes())}))}
+  catch(e){alert('這個瀏覽器不能存檔（可能是隱私模式）。');return}
+  bmShow();
+}
+function bmJump(){const b=bmGet(),h=b&&document.getElementById(b.id);if(h)h.scrollIntoView({behavior:'smooth'})}
+document.addEventListener('click',e=>{if(e.target.classList.contains('bm'))bmSave(e.target.dataset.id)});
+bmShow();
+</script></body></html>

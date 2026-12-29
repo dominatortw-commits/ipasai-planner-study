@@ -1,0 +1,1616 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AI應用規劃大冒險</title>
+<style>
+:root{--bg:#fbfaf7;--fg:#1f2328;--muted:#5b6470;--line:#d9d6cf;--card:#fff;--ok:#16a34a;--okbg:#ecfdf3;--bad:#dc2626;--badbg:#fff0f0;--acc:#3b82f6;--accbg:#eef6ff;--org:#d97706;--belt:#e8e4dc;--bg-rgb:251 250 247;--home-veil:.6;--home-img:url(assets/img/bg_home.webp)}
+@media (prefers-color-scheme:dark){:root{--bg:#16181c;--fg:#e6e6e6;--muted:#a0a7b1;--line:#353a42;--card:#1e2126;--okbg:#132a1d;--badbg:#331717;--accbg:#172437;--belt:#262a30;--bg-rgb:22 24 28;--home-veil:.5;--home-img:url(assets/img/bg_home_night.webp)}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:17px/1.7 "Microsoft JhengHei","Noto Sans TC","PingFang TC",sans-serif}
+/* 首頁背景：固定在視窗不跟著捲，上面蓋一層頁面底色（--home-veil 越大越淡），讓卡片外的文字看得清楚 */
+.credit{text-align:center;font-size:.78em;opacity:.7;padding:10px 12px 18px;line-height:1.6}
+body{background:linear-gradient(rgb(var(--bg-rgb) / var(--home-veil)),rgb(var(--bg-rgb) / var(--home-veil))),var(--home-img) center/cover fixed,var(--bg)}
+.tapstart{position:fixed;inset:0;z-index:999;width:100%;border:0;border-radius:0;background:rgb(0 0 0 / .55);color:#fff;font-size:1.6em;font-weight:bold;text-shadow:0 2px 6px #000}
+.wrap{max-width:900px;margin:0 auto;padding:20px 16px 60px}
+h1{font-size:1.6em;margin:.2em 0}h2{font-size:1.2em;margin:0}
+button{font:inherit;cursor:pointer;border:1px solid var(--line);background:var(--card);color:var(--fg);border-radius:10px;padding:8px 14px}
+button:hover:not(:disabled){border-color:var(--acc)}button:focus-visible{outline:3px solid var(--acc);outline-offset:2px}button:disabled{cursor:default}
+a{color:var(--acc)}
+.muted{color:var(--muted)}
+.part{border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin:16px 0;background:var(--card)}
+.part-head{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:baseline}
+.menu{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px;margin-top:10px}
+.tile{text-align:left;padding:12px;background:var(--bg)}.tile b{display:block}.tile small{color:var(--muted);display:block;line-height:1.5}
+.hud{display:flex;gap:16px;flex-wrap:wrap;color:var(--muted);margin:8px 0}.hud b{color:var(--fg)}
+.stage{position:relative;height:190px;background:var(--belt);border-radius:12px;overflow:hidden;margin:10px 0;border:1px solid var(--line)}
+.belt-line{position:absolute;left:0;right:0;bottom:16px;height:6px;background:repeating-linear-gradient(90deg,var(--line) 0 18px,transparent 18px 30px)}
+.fall{position:absolute;right:0;top:0;bottom:0;width:10px;background:var(--bad);opacity:.5}
+.card{position:absolute;top:22px;width:300px;max-width:70%;background:var(--card);border:2px solid var(--line);border-radius:12px;padding:12px 14px;box-shadow:0 3px 10px rgba(0,0,0,.12)}
+.static.stage{height:auto;padding:16px;display:flex;gap:14px;align-items:flex-start}
+.static .card{position:static;width:auto;max-width:none;flex:1;margin:0}
+.avatar{font-size:2.4em;line-height:1}
+.bins{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+.bin{padding:12px 8px;text-align:center}.bin b{display:block;font-size:1.05em}.bin small{color:var(--muted)}
+kbd{font-size:.75em;color:var(--muted);border:1px solid var(--line);border-radius:4px;padding:0 4px}
+.fb{border-radius:10px;padding:12px 14px;margin:12px 0;border-left:5px solid}
+.fb.ok{background:var(--okbg);border-color:var(--ok)}.fb.bad{background:var(--badbg);border-color:var(--bad)}.fb.info{background:var(--accbg);border-color:var(--acc)}
+.wrong{border:1px solid var(--line);border-radius:10px;padding:10px 14px;margin:8px 0;background:var(--card)}
+.row{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px;align-items:center}
+.err{background:var(--badbg);border:2px solid var(--bad);padding:12px;border-radius:8px}
+table.pt{border-collapse:collapse;margin-top:8px}table.pt th,table.pt td{border:1px solid var(--line);padding:0}table.pt th{padding:4px 10px;background:var(--belt)}
+.cell{border:0;border-radius:0;min-width:70px;min-height:36px;width:100%;background:transparent}
+.cell.hit,.seg.hit,.gcell.hit{background:var(--okbg);outline:2px solid var(--ok)}.cell.miss,.seg.miss,.gcell.miss{background:var(--badbg);outline:2px solid var(--bad)}
+.seg{display:block;width:100%;text-align:left;margin:6px 0}.seg small{color:var(--muted);display:block}
+.grid{display:grid;grid-template-columns:auto repeat(3,1fr);gap:4px;margin-top:8px;max-width:420px}
+.grid span{font-size:.85em;color:var(--muted);display:flex;align-items:center;justify-content:center}
+.gcell{min-height:44px;padding:4px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;min-height:48px;padding:8px;border:2px dashed var(--line);border-radius:10px;margin:8px 0}
+.chip{padding:6px 10px}.chip i{font-style:normal;color:var(--acc);font-weight:bold;margin-right:4px}
+.opt{display:block;width:100%;text-align:left;margin:8px 0}
+.opt.right{border-color:var(--ok);background:var(--okbg)}.opt.wrongpick{border-color:var(--bad);background:var(--badbg)}
+.lab svg{width:100%;height:auto;display:block;background:var(--card);border:1px solid var(--line);border-radius:10px}
+.lab input[type=range]{width:100%}
+.stat{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:8px;margin:8px 0}
+.stat div{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:6px 10px}.stat b{font-size:1.2em;display:block}
+.bar{height:22px;background:var(--acc);border-radius:4px}
+.range{position:relative;height:26px;background:var(--belt);border-radius:6px;margin:10px 0}.range div{position:absolute;top:0;bottom:0;background:var(--acc);opacity:.6;border-radius:6px}
+input[type=number]{font:inherit;width:110px;padding:6px 8px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--fg)}
+svg text{font-family:inherit}
+.sk.sel{border-color:var(--acc);background:var(--accbg);font-weight:bold}
+.status{display:flex;gap:14px;align-items:center;flex-wrap:wrap;border:3px solid var(--fg);border-radius:12px;padding:10px 14px;background:var(--card);margin:10px 0}
+.status .grow{flex:1;min-width:200px}
+.vol{display:flex;align-items:center;gap:4px;color:var(--muted)}.vol input{width:90px}
+.expbar{height:10px;background:var(--belt);border-radius:5px;overflow:hidden;margin-top:4px}.expbar i{display:block;height:100%;background:#3b82f6}
+.shop-item{cursor:default;border:2px solid var(--line);border-radius:10px}.shop-item button{margin-top:6px;align-self:flex-start}
+.medals{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.medal{display:flex;flex-direction:column;align-items:center;gap:4px;width:86px;padding:6px 0;border:0;background:none;font-size:.76em;white-space:nowrap;line-height:1.3;text-align:center}
+.medal .disc{width:56px;height:56px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:24px;font-weight:bold;color:#fff;text-shadow:1px 1px 0 #0006;background:radial-gradient(circle at 32% 28%,#fff9 0 14%,transparent 40%),var(--c);border:4px solid #f5c542;box-shadow:0 2px 6px #0004}
+.medal.plat .disc{background:radial-gradient(circle at 32% 28%,#fff 0 16%,transparent 42%),conic-gradient(#e5e7eb,#94a3b8,#f8fafc,#a5b4fc,#e5e7eb);border-color:#cbd5e1;color:#334155;text-shadow:none}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.medal small{color:var(--muted);font-size:.9em}
+.medal.off{filter:grayscale(1);opacity:.45}
+.medal.plat:not(.off){cursor:pointer}
+.bdg{display:inline-block;width:20px;height:20px;border-radius:50%;border:2px solid var(--line);margin-right:3px;vertical-align:middle}
+.locked{opacity:.55}
+.tile.gym{border:2px solid var(--org)}.tile.gym.ready{box-shadow:0 0 0 3px #f59e0b66}.tile:disabled{opacity:.6;cursor:not-allowed}
+.talk{display:flex;gap:16px;align-items:flex-start;flex-wrap:wrap}.sp-talk{width:120px;height:140px;flex:none}.talk-box{flex:1;min-width:240px;border:3px solid var(--fg);border-radius:10px;padding:4px 16px;background:var(--card)}
+input#pname{font:inherit;padding:6px 8px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--fg)}
+.sp{position:relative}.sp img{width:100%;height:100%;object-fit:contain;object-position:center bottom;display:block}   /* 靠下對齊：倒地圖比較扁，置中的話會浮在半空中 */
+.sp span{display:flex;align-items:center;justify-content:center;width:100%;height:100%;border-radius:50% 50% 14px 14px;background:var(--c);color:#fff;font-weight:bold;font-size:20px;border:3px solid #111;text-align:center;padding:6px;text-shadow:1px 1px 0 #000}
+/* ---- 劇情畫面 ---- */
+.scene{max-width:760px;margin:0 auto}.scene-title{font-weight:bold;color:var(--muted);margin:8px 0}
+.scene-stage{display:flex;gap:16px;align-items:flex-end;min-height:220px;padding:16px;border:4px solid #111;border-radius:8px;background:linear-gradient(#e0ecff,#f6f1e4)}
+.sp-scene{width:180px;height:200px;flex:none}
+.scene-box{flex:1;background:#fff;color:#111;border:4px solid #111;border-radius:8px;padding:12px 16px;min-height:90px;font-size:18px;box-shadow:inset 0 0 0 3px #fff,inset 0 0 0 5px #3b82f6}
+.scene-box.narr{text-align:center;font-style:italic;background:#111;color:#f5f5f5;box-shadow:none}
+.react{display:block;margin-top:6px;color:#444}
+/* ---- 古早味戰鬥畫面 ---- */
+.bt{max-width:760px;margin:0 auto;font-size:18px;color:#111}
+:root{--hpbox-alpha:.75}   /* 血條框不透明度的預設值：1＝完全不透明；玩家可在「⚙️ 設定」調整（存在 ipas-rpg-hpalpha） */
+.settings{border:1px solid var(--line);border-radius:12px;padding:10px 14px;margin-top:10px;background:var(--card)}.settings .row{margin-top:6px}.settings .vol input{width:160px}
+.hp-sample{display:inline-block;padding:10px 40px;border-radius:8px;background:repeating-linear-gradient(45deg,#3b82f6 0 12px,#a7dc95 12px 24px)}.hp-sample .hpbox{position:static;min-width:0}
+.bt-field{position:relative;height:300px;background:var(--bg,none) center/cover no-repeat,linear-gradient(#cfe8ff 0 52%,#a7dc95 52%);border:4px solid #111;border-radius:8px;overflow:hidden}
+.bt-field::before,.bt-field::after{content:"";position:absolute;border-radius:50%;background:#8bc77a;border:3px solid #5d9a4e}
+.bt-field::before{right:30px;top:150px;width:200px;height:44px}.bt-field::after{left:30px;bottom:-14px;width:240px;height:52px}
+/* 有平台圖時取代綠色橢圓。高度照圖片比例（--plat-r＝高÷寬）不壓扁；兩個平台都用「上緣」定位，側面厚度往下長，人物腳下的位置不變 */
+.bt-field.has-plat::before,.bt-field.has-plat::after{background:var(--plat) center/100% 100% no-repeat;border:0;border-radius:0}
+.bt-field.has-plat::before{height:calc(200px * var(--plat-r))}.bt-field.has-plat::after{top:254px;bottom:auto;height:calc(240px * var(--plat-r))}
+.sp-enemy{position:absolute;right:55px;top:24px;width:150px;height:150px;z-index:1}.sp-player{position:absolute;left:70px;bottom:14px;width:150px;height:150px;z-index:1}
+.hpbox{position:absolute;z-index:2;background:rgb(255 251 232 / var(--hpbox-alpha));backdrop-filter:blur(3px);border:3px solid #111;border-radius:10px;padding:6px 12px;min-width:240px;color:#111;box-shadow:4px 4px 0 #111}
+.hpbox small{color:#444}.hp-enemy{left:14px;top:14px}.hp-player{right:14px;bottom:20px}
+.hpbar{height:12px;border:2px solid #111;border-radius:6px;background:#555;margin-top:4px;overflow:hidden}.hpbar i{display:block;height:100%;transition:width .6s,background .6s}
+.hpnum{text-align:right;font-size:.85em}
+.bt-text,.bt-menu{border:4px solid #111;border-radius:8px;background:#fff;color:#111;padding:12px 16px;margin-top:8px;box-shadow:inset 0 0 0 3px #fff,inset 0 0 0 5px #3b82f6}
+.bt-text{min-height:96px}.bt-text small{color:#555}
+.moves{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.move,.bt-cmd{background:#fff;color:#111;border:3px solid #111;border-radius:8px;text-align:left}.move:hover:not(:disabled),.bt-cmd:hover:not(:disabled){background:#fff7d6}
+.move:disabled{opacity:.3;text-decoration:line-through}.bt-cmd:disabled{opacity:.4}
+.bt-menu a{color:#2563eb}.bt .fb{color:#111}.bt kbd{color:#555}
+/* 戰鬥框永遠是白底：深色模式下也固定用淺色的提示框與灰字，否則深色背景配黑字會看不見 */
+.bitem:disabled{text-decoration:none;opacity:.55}   /* 道具欄：不能用的道具不加刪除線，原因要看得清楚 */
+.bt{--okbg:#ecfdf3;--badbg:#fff0f0;--accbg:#eef6ff;--muted:#5b6470}
+/* 戰鬥特效：攻擊方往前衝 → 被打的一方左右晃動＋閃爍（像被打中的寶可夢）；玩家被打時整個畫面也會震一下 */
+.hit{animation:shake0 .45s}@keyframes shake0{0%,100%{transform:translateX(0)}20%{transform:translateX(-10px);opacity:.4}40%{transform:translateX(10px)}60%{transform:translateX(-6px);opacity:.4}80%{transform:translateX(4px)}}   /* 小遊戲的格子（原本的效果） */
+.sp.hit{animation:shake .7s .12s}
+.fx{position:absolute;pointer-events:none}
+.fx-stand{left:-60px;bottom:-40px;height:280px;z-index:2;opacity:.9;filter:drop-shadow(0 0 8px #22d3ee);animation:fxfloat 2s ease-in-out infinite}   /* Backpropagation 待機：身上有梯度時浮在玩家身後 */
+.fx-at{left:40px;bottom:-5px;width:210px;height:210px;object-fit:contain;z-index:2;opacity:.65;animation:fxpulse 1.6s ease-in-out infinite}   /* 力場罩住玩家 */
+.fx-burst{left:40px;bottom:0;width:560px;height:290px;object-fit:contain;object-position:left bottom;z-index:3}
+.fx-burst.play{animation:fxburst 1.3s ease-out both}
+.fx-text{position:absolute;left:0;right:0;top:36%;text-align:center;font-size:44px;font-weight:900;color:#fff;text-shadow:-2px -2px 0 #111,2px -2px 0 #111,-2px 2px 0 #111,2px 2px 0 #111,5px 5px 0 #a855f7;z-index:4;pointer-events:none}
+.fx-text.play{animation:fxtext 1.3s ease-out both}
+@keyframes fxfloat{50%{transform:translateY(-6px)}}
+@keyframes fxpulse{50%{opacity:.45;transform:scale(1.04)}}
+@keyframes fxburst{0%{opacity:0;transform:translate(-30px,20px) scale(.8)}20%{opacity:1;transform:none}80%{opacity:1}100%{opacity:0;transform:translate(20px,-10px)}}
+@keyframes fxtext{0%{opacity:0;transform:scale(2.2)}20%{opacity:1;transform:scale(1)}80%{opacity:1}100%{opacity:0}}
+@media (prefers-reduced-motion:reduce){.fx-stand,.fx-at,.fx-burst.play,.fx-text.play{animation:none}}
+.sp.down{transform:translateY(30%) rotate(-80deg);opacity:.75;filter:grayscale(.6);transition:transform .6s,opacity .6s}   /* 沒有倒地圖時：站姿往旁邊倒下 */
+@keyframes shake{0%,100%{transform:none;opacity:1;filter:none}8%{transform:translate(-16px,2px);filter:brightness(2.2)}16%{transform:translate(14px,-3px);opacity:0}24%{transform:translate(-12px,2px);opacity:1}32%{transform:translate(10px,0);opacity:0}40%{transform:translate(-8px,0);opacity:1}48%{transform:translate(6px,0);opacity:0}56%{transform:translate(-4px,0);opacity:1}64%{transform:translate(2px,0)}}
+.lunge-r{animation:lunge-r .3s}@keyframes lunge-r{50%{transform:translate(46px,-24px)}}
+.lunge-l{animation:lunge-l .3s}@keyframes lunge-l{50%{transform:translate(-46px,24px)}}
+.quake{animation:quake .4s .12s}@keyframes quake{25%{transform:translate(-6px,3px)}50%{transform:translate(5px,-3px)}75%{transform:translate(-3px,2px)}}
+@media (prefers-reduced-motion:reduce){.sp.hit,.lunge-r,.lunge-l,.quake{animation:none}}
+/* ---- 館主呼吸＋眨眼、ゴゴゴ特效字、最後一擊過場（數值在 rpg.js 的 fx） ---- */
+.alive img{transform-origin:50% 100%;animation:breathe var(--breath-sec,4s) ease-in-out infinite}   /* 從腳底往上微微伸長 */
+@keyframes breathe{50%{transform:scaleY(var(--breath-scale,1.012))}}
+.alive.down img,.alive.still img{animation:none}   /* 倒地就不呼吸 */
+.menace{position:absolute;inset:0;pointer-events:none;z-index:3;opacity:0;transition:opacity .3s}.menace.on{opacity:1}
+.mn{position:absolute;writing-mode:vertical-rl;font-family:"Yu Gothic UI","Yu Gothic","Meiryo","MS Gothic",sans-serif;font-weight:900;font-size:34px;letter-spacing:-2px;line-height:1;color:#2e1065;-webkit-text-stroke:1.5px #d8b4fe;text-shadow:3px 3px 0 #000,0 0 12px #7c3aed;animation:mnshake calc(var(--mn-step,.08s) * 4) steps(1) infinite}
+.mn1{right:212px;top:12px;--r:-8deg}.mn2{right:258px;top:80px;font-size:26px;--r:7deg;animation-delay:-.05s}
+.mn3{right:12px;top:8px;font-size:26px;--r:8deg;animation-delay:-.1s}.mn4{right:305px;top:118px;font-size:24px;--r:-6deg;animation-delay:-.15s}   /* 右側只放一欄：再往下會蓋到玩家血量框 */
+.mn5{right:348px;top:20px;font-size:30px;--r:-4deg;animation-delay:-.2s}
+.menace.champ .mn{font-size:40px}.menace.champ .mn2,.menace.champ .mn3,.menace.champ .mn4{font-size:30px}
+@keyframes mnshake{0%{transform:translate(0,0) rotate(var(--r,0deg))}25%{transform:translate(var(--mn-amp,1.5px),calc(var(--mn-amp,1.5px) * -1)) rotate(var(--r,0deg))}50%{transform:translate(calc(var(--mn-amp,1.5px) * -1),var(--mn-amp,1.5px)) rotate(var(--r,0deg))}75%{transform:translate(var(--mn-amp,1.5px),var(--mn-amp,1.5px)) rotate(var(--r,0deg))}}
+.fin{position:absolute;inset:0;z-index:20;background:rgba(10,0,20,.8);cursor:pointer;animation:finfade .2s both}.fin.out{opacity:0;transition:opacity .25s}
+.fin-a{position:absolute;left:-4%;right:-4%;top:26px;height:150px;transform:skewY(-5deg);background:repeating-linear-gradient(135deg,#1e0535 0 18px,#3b0764 18px 36px);border-top:4px solid #a855f7;border-bottom:4px solid #a855f7;overflow:hidden;box-shadow:0 0 0 3px #000;animation:finL .28s ease-out both}
+.fin-a img{position:absolute;left:50%;top:-6px;height:600px;width:auto;transform:translateX(-50%) skewY(5deg)}   /* 高度＝橫條的 4 倍：只露出立繪上方約 1/4，也就是頭到胸口 */
+.fin-a b{position:absolute;left:7%;bottom:12px;color:#fff;font-size:20px;transform:skewY(5deg);text-shadow:2px 2px 0 #000}
+.fin-b{position:absolute;left:-4%;right:-4%;top:196px;height:72px;display:flex;align-items:center;justify-content:center;transform:skewY(-5deg);background:#0b0b0f;border-top:3px solid #a855f7;border-bottom:3px solid #a855f7;animation:finR .28s .12s ease-out both}
+.fin-b span{color:#fff;font-size:30px;font-weight:900;text-shadow:3px 3px 0 #7c3aed;transform:skewY(5deg)}
+.fin.gold .fin-a{background:repeating-linear-gradient(135deg,#7c4a03 0 18px,#a16207 18px 36px);border-color:#facc15;box-shadow:0 0 0 3px #000,0 0 24px #facc15}
+.fin.gold .fin-b{border-color:#facc15;box-shadow:0 0 24px #facc15}.fin.gold .fin-b span{color:#fde047;text-shadow:3px 3px 0 #7c2d12}
+@keyframes finL{from{transform:skewY(-5deg) translateX(-110%)}to{transform:skewY(-5deg) translateX(0)}}
+@keyframes finR{from{transform:skewY(-5deg) translateX(110%)}to{transform:skewY(-5deg) translateX(0)}}
+@keyframes finfade{from{opacity:0}}
+/* 開戰 VS 過場：上半館主（代表色 --vc）、下半玩家（藍色），斜線切開 */
+.vs{position:absolute;inset:0;z-index:20;cursor:pointer;filter:drop-shadow(0 3px 0 #111) drop-shadow(0 -3px 0 #111)}.vs.out{opacity:0;transition:opacity .25s}
+.vs-top,.vs-bot{position:absolute;inset:0;overflow:hidden}
+.bt-field:has(>.vs:not(.out))>:is(.hpbox,.sp,.menace){visibility:hidden}   /* 上下留空只露背景，血條和小人先藏起來 */
+/* 兩條平行斜帶；四個百分比＝左上、右上、右下、左下的高度，帶子越窄、上下露出的背景越多 */
+.vs-top{clip-path:polygon(0 22%,100% 8%,100% 41%,0 55%);background:linear-gradient(135deg,var(--vc,#7c3aed),#0b0b0f 140%);animation:vsR .3s ease-out both}
+.vs-bot{clip-path:polygon(0 59%,100% 45%,100% 78%,0 92%);background:linear-gradient(315deg,#2563eb,#0b0b0f 140%);animation:vsL .3s .08s ease-out both}
+.vs-top img,.vs-bot img{position:absolute;height:490px;width:auto}   /* 帶子約 97px 高：只露出立繪最上面約 1/5（頭到肩膀） */
+.vs-top img{right:8%;top:38px}.vs-bot img{left:8%;top:169px}
+.vs b{position:absolute;color:#fff;font-size:30px;font-weight:900;text-shadow:3px 3px 0 #000,0 0 10px rgb(0 0 0 / .6)}
+.vs-top b{left:6%;top:88px}.vs-bot b{right:6%;bottom:90px}
+.vs-mark{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%) rotate(-8deg);font:italic 900 72px/1 Impact,"Arial Black",sans-serif;color:#facc15;-webkit-text-stroke:3px #111;text-shadow:5px 5px 0 #111;animation:vsPop .25s .3s ease-out both}
+@keyframes vsR{from{transform:translateX(100%)}}@keyframes vsL{from{transform:translateX(-100%)}}
+@keyframes vsPop{from{opacity:0;transform:translate(-50%,-50%) rotate(-8deg) scale(2.4)}}
+@media (prefers-reduced-motion:reduce){.vs-top,.vs-bot,.vs-mark{animation:finfade .3s both}}
+@media (prefers-reduced-motion:reduce){.alive img,.mn{animation:none}.fin-a,.fin-b{animation:finfade .3s both}}
+</style>
+</head>
+<body>
+<div class="wrap" id="app"></div>
+<footer class="credit" id="credit"></footer>
+<script src="data/cards.js"></script>
+<script src="data/rpg.js"></script>
+<script src="data/story.js"></script>
+<script src="data/questions.js" onerror="window.IPAS_QUESTION_BANK=null"></script>   <!-- 題庫複製自 ../2_模擬考測試工具/data/questions.js，題庫更新後要重新複製 -->
+<script>
+"use strict";
+const app = document.getElementById("app");
+const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+const $ = id => document.getElementById(id);
+const shuffle = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+const pct = (a, b) => b ? Math.round(a / b * 100) : 0;
+const LV = ["低", "中", "高"];
+const pick = a => a[Math.floor(Math.random() * a.length)];
+
+// ---------- 最高分：只存在這台電腦的瀏覽器；無法存取時（例如隱私模式）就不記錄 ----------
+const best = {
+  get(k) { try { return JSON.parse(localStorage.getItem("ipas-game2-" + k)) || { score: 0, pct: 0 }; } catch { return { score: 0, pct: 0 }; } },
+  set(k, v) { try { localStorage.setItem("ipas-game2-" + k, JSON.stringify(v)); } catch { } }
+};
+
+// ---------- 畫面切換時的清理 ----------
+let raf = 0, keyHandler = null, practice = false;
+function setKeys(fn) { if (keyHandler) document.removeEventListener("keydown", keyHandler); keyHandler = fn; if (fn) document.addEventListener("keydown", fn); }
+function reset() { cancelAnimationFrame(raf); setKeys(null); }
+function numKeys(n, fn, enter) { setKeys(e => { const k = Number(e.key); if (k >= 1 && k <= n) fn(k - 1); else if (enter && e.key === "Enter") { e.preventDefault(); enter(); } }); }
+function enterKey(fn) { setKeys(e => { if (e.key === "Enter") { e.preventDefault(); fn(); } }); }
+
+// ---------- 資料檢查：卡片答案打錯時直接顯示，不讓遊戲默默出錯 ----------
+function validate() {
+  if (!window.GAMES || !window.RPG || !window.STORY) return ["找不到 data/cards.js、data/rpg.js 或 data/story.js，請確認它們和 index.html 都在 GAME 資料夾內。"];
+  const errs = [];
+  if (STORY.interludes.length !== RPG.gyms.length) errs.push("story.js：過場數量必須和道館數量相同");
+  ["prologue", ...STORY.interludes.map((_, n) => "i" + n), "ending"].forEach(k => sceneOf(k).lines.forEach(([id], n) => { if (!speakerOf(id)) errs.push(`story.js ${k} 第 ${n + 1} 句：說話者「${id}」不存在`); }));
+  for (const [k, g] of Object.entries(GAMES)) {
+    if (!GAME_PARTS.some(p => p.id === g.part)) errs.push(`${k}：part ${g.part} 不存在`);
+    if (g.type === "classify") {
+      g.cards.forEach((c, i) => {
+        const bins = c.bins ? g.binSets && g.binSets[c.bins] : g.bins;
+        if (!bins) errs.push(`${k} 第 ${i + 1} 張：找不到選項組 ${c.bins}`);
+        else if (!bins.some(b => b.id === c.answer)) errs.push(`${k} 第 ${i + 1} 張：answer「${c.answer}」不在選項中`);
+        if (c.pick && c.pick.kind === "table" && !c.pick.rows[c.pick.answer[0]]) errs.push(`${k} 第 ${i + 1} 張：表格答案位置錯誤`);
+        if (c.pick && c.pick.kind === "segments" && !c.pick.items[c.pick.answer]) errs.push(`${k} 第 ${i + 1} 張：段落答案位置錯誤`);
+      });
+      if (g.cards.length < g.roundSize) errs.push(`${k}：卡片數少於每回合題數`);
+    }
+    if (g.type === "order" && g.rounds.length < g.roundSize) errs.push(`${k}：題數不足`);
+    if (g.type === "story") g.steps.forEach((s, i) => { if (s.options.filter(o => o.best).length !== 1) errs.push(`${k} 第 ${i + 1} 步：最佳選項必須剛好一個`); });
+  }
+  return errs;
+}
+
+// ---------- 開發者模式：在主頁輸入密技開啟（再輸入一次關閉）。開啟時解鎖全部關卡，並可直接修改存檔數值 ----------
+// 密技只存雜湊值，程式碼裡看不到原文。secret() 只是防偷看，不是加密
+function secret(t) {
+  let a = 0xdeadbeef, b = 0x41c6ce57;
+  for (const c of t) { a = Math.imul(a ^ c.charCodeAt(0), 2654435761); b = Math.imul(b ^ c.charCodeAt(0), 1597334677); }
+  a = Math.imul(a ^ (a >>> 16), 2246822507) ^ Math.imul(b ^ (b >>> 13), 3266489909);
+  b = Math.imul(b ^ (b >>> 16), 2246822507) ^ Math.imul(a ^ (a >>> 13), 3266489909);
+  return 4294967296 * (2097151 & b) + (a >>> 0);
+}
+const unhide = t => new TextDecoder().decode(Uint8Array.from(atob(t), c => c.charCodeAt(0)));
+let lastKeys = [];
+function cheatKeys(e) {
+  const k = e.key.toLowerCase();
+  lastKeys = [...lastKeys, k].slice(-10);
+  if (secret(lastKeys.join(" ")) !== 3011276823099149) return;
+  lastKeys = []; SAVE.cheat = !SAVE.cheat; persist(); sfx("sfxLevelUp"); menu();
+}
+
+// ---------- 成就徽章：0～6＝七館、7＝冠軍；拿到是彩色，沒拿到是黑白 ----------
+function medalsHtml() {
+  const A = RPG.achievements, got = SAVE.noMiss, all = got.length >= 8;
+  const list = [...RPG.gyms.map((g, i) => ({ name: g.badge, color: g.color, mark: i + 1, who: `館主 ${g.leader}` })),
+    { name: A.championBadge.name, color: A.championBadge.color, mark: "👑", who: `冠軍 ${RPG.champion.leader}` }];
+  const medal = (m, i) => { const T = A.titles[i], on = got.includes(i);
+    return `<div class="medal ${on ? "" : "off"}" title="${esc(`🏆 ${T.title}\n${T.flavor}\n條件：一題都不答錯打贏${m.who}\n獎勵：${m.name}（HP 上限 ＋${A.hpBonus}）${on ? "\n✔ 已解鎖" : ""}`)}"><span class="disc" style="--c:${m.color}" aria-hidden="true">${m.mark}</span><b>${esc(T.title)}</b><small>${esc(m.name)}</small><span class="sr">${on ? "（已解鎖）" : "（未解鎖）"}</span></div>`; };
+  return `<section class="part"><div class="part-head"><h2>🏅 成就徽章 ${got.length}／8</h2><span class="muted">一題都不答錯打贏館主就能獲得・每枚 HP 上限永久 ＋${A.hpBonus}（目前 ＋${got.length * A.hpBonus}）</span></div>
+    <div class="medals">${list.map(medal).join("")}<button class="medal plat ${all ? "" : "off"}" id="plat" ${all ? "" : "disabled"} title="${esc(`🏆 ${A.platinum.title}\n${A.platinum.flavor}\n條件：解鎖其他 8 個成就\n獎勵：${A.platinum.name}（開發者模式密技提示）${all ? "\n✔ 已解鎖，點一下看提示" : ""}`)}"><span class="disc" aria-hidden="true">💎</span><b>${esc(A.platinum.title)}</b><small>${esc(A.platinum.name)}</small><span class="sr">${all ? "（已獲得，按下看提示）" : "（未獲得）"}</span></button></div>
+    ${all ? `<div class="fb info" id="phint" hidden>💎 <b>開發者模式密技</b><br>${esc(unhide(A.platinum.hint))}</div>` : ""}</section>`;
+}
+
+// ---------- 關卡地圖 ----------
+const cumExp = lv => { let t = 0; for (let k = 1; k < lv; k++) t += RPG.expBase + RPG.expStep * k; return t; };
+function menu() {
+  reset();
+  const errs = validate();
+  if (errs.length) { app.innerHTML = `<h1>AI應用規劃大冒險</h1><div class="err"><b>卡片資料有問題：</b><br>${errs.map(esc).join("<br>")}</div>`; return; }
+  if (!SAVE) return intro();
+  bgm("field");
+  const notice = !SAVE.standNotice ? "" :
+    '<div class="fb info">🧠 你覺醒了替身——<b>Backpropagation（反向傳播）</b>！道館戰中自動發動：答錯會累積「梯度」，下一題答對時一口氣打回去。</div>';
+  if (SAVE.standNotice) { delete SAVE.standNotice; persist(); }
+  const L = levelOf(SAVE.exp), area = areaNow();
+  const tile = (key, title, intro) => {
+    const b = best.get(key), part = GAMES[key].part;
+    return `<button class="tile" data-k="${key}"><b>${b.pct >= 80 ? "⭐ " : ""}${esc(title)}</b><small>${esc(intro)}</small><small>最佳：${b.pct}%／${b.score} 分${part < area ? "　（舊區域 EXP ×" + RPG.oldAreaRate + "）" : ""}</small></button>`;
+  };
+  const gymTile = i => {
+    const G = RPG.gyms[i], st = gymState(i);
+    const note = st === "done" ? `🏅 已取得${G.badge}（可再挑戰複習）` : st === "ready" ? `Lv ${G.level} 以上 ✔ 點擊挑戰！` : `需要 Lv ${G.level}（還差 ${cumExp(G.level) - SAVE.exp} EXP）`;
+    return `<button class="tile gym ${st}" data-gym="${i}" ${st === "ready" || st === "done" ? "" : "disabled"}><b>🏟️ ${esc(G.gym)}</b><small>館主 ${esc(G.leader)}（${esc(G.title)}）</small><small>${note}</small></button>`;
+  };
+  const C = RPG.champion, cs = champState();
+  app.innerHTML = `<h1>AI應用規劃大冒險</h1>${flash()}${notice}
+  <div class="status"><div class="grow"><b>${esc(SAVE.name)}</b>　Lv <b>${L.lv}</b>${L.need ? `　<small class="muted">EXP ${L.into} / ${L.need}</small><div class="expbar"><i style="width:${L.into / L.need * 100}%"></i></div>` : "（已滿級）"}</div>
+    <div>${RPG.gyms.map((g, i) => `<span class="bdg" title="${esc(g.badge)}" style="${i < SAVE.badges ? `background:${g.color};border-color:${g.color}` : ""}"></span>`).join("")}${SAVE.champion ? " 🏆" : ""}</div>
+    ${SAVE.cheat ? '<span title="再輸入一次密技可關閉">🛠️ 開發者模式</span>' : ""}
+    <span title="戰鬥能力（隨等級成長）">❤️ ${myStats().hp}　⚔️ ${myStats().atk}</span>
+    <span title="金錢">💰 <b>${SAVE.money}</b> ${esc(RPG.shop.currency)}</span>
+</div>
+  <div class="row"><button id="bag">🎒 背包</button><button id="shop">🏪 道具屋</button><button id="story">📜 劇情回顧</button>${SAVE.cheat ? '<button id="dev">🛠️ 開發者模式</button>' : ""}<button id="export" title="把進度存成檔案，可以備份或搬到別台電腦">💾 匯出存檔</button><button id="import" title="讀入之前匯出的存檔檔案">📂 匯入存檔</button><button id="reset">重新開始冒險</button><button id="settings" aria-expanded="${SETTINGS_OPEN}">⚙️ 設定</button></div>
+  <section class="settings" id="setpanel" ${SETTINGS_OPEN ? "" : "hidden"}><b>⚙️ 設定</b>
+    <div class="row"><button id="mute" title="音樂與音效開關">${AUDIO.muted ? "🔇 已靜音（按一下開啟）" : "🔊 聲音開啟（按一下靜音）"}</button></div>
+    <div class="row"><label class="vol">🎵 音樂音量 <input type="range" id="vol-bgm" min="0" max="100" step="5" value="${VOL.bgm}"> <span id="vol-bgm-n">${VOL.bgm}</span></label></div>
+    <div class="row"><label class="vol">🔔 音效音量 <input type="range" id="vol-sfx" min="0" max="100" step="5" value="${VOL.sfx}"> <span id="vol-sfx-n">${VOL.sfx}</span></label></div>
+    <div class="row"><label class="vol">❤️ 戰鬥血條框不透明度 <input type="range" id="hp-alpha" min="30" max="100" step="5" value="${HP_ALPHA}"> <span id="hp-alpha-n">${HP_ALPHA}%</span></label>
+      <span class="hp-sample"><span class="hpbox">預覽 HP</span></span></div>
+    <div class="row"><label class="vol">🏞️ 首頁背景遮罩 <input type="range" id="home-veil" min="0" max="90" step="5" value="${homeVeil()}"> <span id="home-veil-n">${homeVeil()}%</span></label><span class="muted">數字越大背景越淡、文字越清楚</span></div>
+  </section>
+  ${SAVE_OK ? "" : '<p class="err">這個瀏覽器無法儲存進度（可能是隱私模式），關掉頁面後進度會消失。</p>'}
+  ${medalsHtml()}
+  <p class="muted">在各區域的練習關卡賺經驗值升級，等級夠了就能挑戰該區的道館館主（官方考古題，答對就攻擊館主、答錯會被反擊，先把對方 HP 打到 0 就贏）。打贏館主拿到徽章，才會開放下一個區域。集滿七枚徽章挑戰冠軍！情境卡為自編，非官方試題。本遊戲為個人製作，不是 iPAS 官方產品。</p>
+  <div class="row"><label><input type="checkbox" id="practice" ${practice ? "checked" : ""}> 練習模式：會移動的卡片改成不計時</label></div>
+  ${GAME_PARTS.map((p, i) => {
+    const keys = Object.keys(GAMES).filter(k => GAMES[k].part === p.id), open = p.id <= area;
+    const stars = keys.filter(k => best.get(k).pct >= 80).length;
+    return `<section class="part ${open ? "" : "locked"}"><div class="part-head"><h2>${open ? "" : "🔒 "}${esc(p.title)}</h2><span class="muted">⭐ ${stars}／${keys.length}　<a href="${esc(p.href)}" target="_blank">📖 讀講義</a></span></div>
+      ${open ? `<div class="menu">${keys.map(k => tile(k, GAMES[k].title, GAMES[k].intro)).join("")}${gymTile(i)}</div>` : `<p class="muted">打贏${esc(RPG.gyms[i - 1].gym)}（館主 ${esc(RPG.gyms[i - 1].leader)}）後開放。</p>`}</section>`;
+  }).join("")}
+  <section class="part ${cs === "locked" ? "locked" : ""}"><div class="part-head"><h2>${cs === "locked" ? "🔒 " : ""}👑 冠軍之路</h2></div>
+    ${cs === "locked" ? `<p class="muted">集滿七枚徽章後開放。目前 ${SAVE.badges}／7。</p>` :
+      `<div class="menu"><button class="tile gym ${cs}" data-gym="7" ${cs === "lowlv" ? "disabled" : ""}><b>👑 冠軍戰</b><small>冠軍 ${esc(C.leader)}（${esc(C.title)}）。HP ${C.hp}，從七個領域的題目裡出題。</small><small>${cs === "done" ? "🏆 你已經是冠軍了（可再挑戰）" : cs === "ready" ? `Lv ${C.level} 以上 ✔ 點擊挑戰！` : `需要 Lv ${C.level}（還差 ${cumExp(C.level) - SAVE.exp} EXP）`}</small></button></div>`}</section>
+  <p class="muted">鍵盤：數字鍵選答案，Enter 繼續。進度只記錄在這台電腦的瀏覽器，請用「💾 匯出存檔」定期備份。</p>`;
+  setKeys(cheatKeys);
+  const plat = $("plat"); if (plat && !plat.disabled) plat.onclick = () => { sfx("sfxSelect"); $("phint").hidden = !$("phint").hidden; };
+  $("practice").onchange = e => practice = e.target.checked;
+  $("mute").onclick = toggleMute;
+  $("vol-bgm").oninput = e => { setVol("bgm", +e.target.value); $("vol-bgm-n").textContent = e.target.value; };
+  $("vol-sfx").oninput = e => $("vol-sfx-n").textContent = e.target.value;
+  $("vol-sfx").onchange = e => { setVol("sfx", +e.target.value); sfx("sfxSelect"); };   // 放開時播一聲，讓玩家聽到新音量
+  $("home-veil").oninput = e => { setHomeVeil(+e.target.value); $("home-veil-n").textContent = e.target.value + "%"; };
+  $("hp-alpha").oninput = e => { setHpAlpha(+e.target.value); $("hp-alpha-n").textContent = e.target.value + "%"; };
+  $("settings").onclick = () => { SETTINGS_OPEN = !SETTINGS_OPEN; $("setpanel").hidden = !SETTINGS_OPEN; $("settings").setAttribute("aria-expanded", SETTINGS_OPEN); sfx("sfxSelect"); };
+  $("export").onclick = exportSave;
+  $("import").onclick = importSave;
+  $("story").onclick = storyList;
+  if (SAVE.cheat) $("dev").onclick = () => { sfx("sfxSelect"); devPanel(); };
+  $("shop").onclick = () => { sfx("sfxSelect"); shop(); };
+  $("bag").onclick = () => { sfx("sfxSelect"); bag(); };
+  $("reset").onclick = () => { const b = $("reset"); if (b.dataset.sure) { SAVE = null; try { localStorage.removeItem(SAVE_KEY); } catch { } menu(); } else { b.dataset.sure = 1; b.textContent = "⚠️ 確定要清除所有等級、徽章和經驗值嗎？再按一次確認"; } };
+  app.querySelectorAll(".tile[data-k]").forEach(b => b.onclick = () => { sfx("sfxSelect"); start(b.dataset.k); });
+  app.querySelectorAll(".tile[data-gym]").forEach(b => b.onclick = () => { sfx("sfxSelect"); battle(Number(b.dataset.gym)); });
+}
+
+function start(key) {
+  reset(); bgm("stage");
+  const g = GAMES[key];
+  ({ classify: clsStart, order: orderStart, story: storyStart, skew: skewStart, binary: binaryStart, fit: fitStart, threshold: thrStart, temp: tempStart })[g.type](key, g);
+}
+
+function frame(g, hud, body) {
+  app.innerHTML = `<h1>${esc(g.title)}</h1><div class="hud">${hud}</div>${body}<div class="row"><button id="quit">回選單</button></div>`;
+  $("quit").onclick = menu;
+}
+
+// ---------- 共用結算畫面 ----------
+function finish(key, info, r) {
+  reset();
+  const p = pct(r.correct, r.total), old = best.get(key);
+  const isBest = r.score > old.score || (r.score === old.score && p > old.pct);
+  best.set(key, { score: Math.max(r.score, old.score), pct: Math.max(p, old.pct) });
+  // 經驗值：round(gameExp × 答對率) ＋ 拿星 starBonus ＋ 第一次拿星 firstStarBonus；舊區域打折
+  let exp = Math.round(RPG.gameExp * p / 100) + (p >= 80 ? RPG.starBonus : 0);
+  if (p >= 80 && !SAVE.firstStar[key]) { exp += RPG.firstStarBonus; SAVE.firstStar[key] = true; }
+  if (GAMES[key].part < areaNow()) exp = Math.round(exp * RPG.oldAreaRate);
+  const expHtml = gainExp(exp);
+  SAVE.money += r.score; persist();   // 普通關的分數直接變成金錢
+  app.innerHTML = `<h1>${esc(info.title)}：結算</h1>
+  <p style="font-size:1.25em">答對 <b>${r.correct}</b> / ${r.total}（${p}%）　分數 <b>${r.score}</b>${isBest ? "　🎉 新紀錄！" : ""}${p >= 80 ? "　⭐" : ""}</p>
+  ${expHtml}<div class="fb info">💰 獲得 <b>${r.score}</b> ${esc(RPG.shop.currency)}（持有 ${SAVE.money} ${esc(RPG.shop.currency)}）</div>${r.extra || ""}
+  <p class="muted">${p >= 80 ? "很穩！可以挑戰下一個遊戲或館主。" : "建議先回講義複習，再挑戰一次。"}</p>
+  <p><a href="${esc(info.chapter.href)}" target="_blank">📖 ${esc(info.chapter.label)}</a></p>
+  ${r.review && r.review.length ? "<h2>錯題回顧</h2>" + r.review.map(w => `<div class="wrong">${w.q}<br><span class="muted">你的答案：${esc(w.picked)}　→　正確：<b>${esc(w.right)}</b></span>${w.why ? "<br>" + esc(w.why) : ""}</div>`).join("") : ""}
+  <div class="row"><button id="again">再玩一次</button><button id="back">回選單</button></div>`;
+  $("again").onclick = () => start(key);
+  $("back").onclick = menu;
+}
+const nextBtn = (label, fn) => { const b = document.createElement("button"); b.textContent = label + "（Enter）"; b.onclick = fn; $("fb").appendChild(b); b.focus(); enterKey(fn); };
+
+// =====================================================================
+// 分類遊戲（可選擇先「找出位置」再分類）
+// =====================================================================
+let S = null;
+function clsStart(key, g) {
+  S = { key, g, deck: shuffle(g.cards).slice(0, g.roundSize), i: 0, score: 0, streak: 0, correct: 0, review: [], bonusMs: 0 };
+  clsNext();
+}
+const binsOf = c => c.bins ? S.g.binSets[c.bins] : S.g.bins;
+
+function clsNext() {
+  if (S.i >= S.deck.length) return finish(S.key, S.g, { correct: S.correct, total: S.deck.length, score: S.score, review: S.review });
+  const c = S.deck[S.i];
+  S.stage = c.pick ? "pick" : "cls"; S.locked = false; S.timeLeft = 1; S.picked = null;
+  clsRender();
+}
+
+function pickHtml(c) {
+  const p = c.pick, done = S.picked !== null, mark = (ok, isPicked) => ok && done ? "hit" : isPicked ? "miss" : "";
+  if (p.kind === "table") return `<table class="pt">${p.rows.map((row, r) => `<tr>${row.map((v, col) => r === 0 ? `<th>${esc(v)}</th>` :
+    `<td><button class="cell ${mark(r === p.answer[0] && (p.answer[1] === -1 || col === p.answer[1]), S.picked && S.picked[0] === r && S.picked[1] === col)}" data-r="${r}" data-c="${col}" ${done ? "disabled" : ""}>${v === "" ? "&nbsp;" : esc(v)}</button></td>`).join("")}</tr>`).join("")}</table>`;
+  if (p.kind === "segments") return p.items.map((it, n) => `<button class="seg ${mark(n === p.answer, S.picked === n)}" data-n="${n}" ${done ? "disabled" : ""}><small>${esc(it.label)}</small>${esc(it.text)}</button>`).join("");
+  // grid：answer = [影響, 機率]，0 低 1 中 2 高；畫面上影響「高」在最上面
+  let h = `<div class="grid"><span></span>${LV.map(l => `<span>機率${l}</span>`).join("")}`;
+  for (let im = 2; im >= 0; im--) {
+    h += `<span>影響${LV[im]}</span>`;
+    for (let pr = 0; pr < 3; pr++) h += `<button class="gcell ${mark(im === p.answer[0] && pr === p.answer[1], S.picked && S.picked[0] === im && S.picked[1] === pr)}" data-r="${im}" data-c="${pr}" ${done ? "disabled" : ""}>　</button>`;
+  }
+  return h + "</div>";
+}
+
+function clsRender() {
+  const { g } = S, c = S.deck[S.i], belt = g.style === "belt" && !c.pick, timed = belt && g.timed && !practice;
+  const bins = binsOf(c);
+  const ask = S.stage === "pick" ? `<p class="muted">👉 先點出${c.pick.kind === "grid" ? "這個風險在九宮格中的位置" : c.pick.kind === "segments" ? "藏著攻擊的那一段" : "有問題的格子"}</p>` : "";
+  const cardInner = `${g.prefix ? `<b>${esc(g.prefix)}</b>` : ""}${esc(c.text)}${c.pick ? pickHtml(c) : ""}`;
+  frame(g, `<span>第 <b>${S.i + 1}</b> / ${S.deck.length} 題</span><span>分數 <b>${S.score}</b></span><span>連續答對 <b>${S.streak}</b></span>${belt && !timed ? "<span>不計時</span>" : ""}${timed ? worldBtn() : ""}`,
+    `${belt ? `<div class="stage"><div class="belt-line"></div>${timed ? '<div class="fall" title="掉落區"></div>' : ""}<div class="card" id="card">${cardInner}</div></div>`
+      : `<div class="stage static"><div class="avatar" aria-hidden="true">${g.avatar || "🃏"}</div><div class="card" id="card">${ask}${cardInner}</div></div>`}
+    ${S.stage === "cls" ? `${c.pick ? '<p class="muted">✔ 位置正確！現在判斷是哪一種：</p>' : ""}<div class="bins">${bins.map((b, n) => `<button class="bin" data-id="${b.id}"><b>${esc(b.label)}</b><small>${esc(b.hint)}</small> <kbd>${n + 1}</kbd></button>`).join("")}</div>` : ""}
+    <div id="fb"></div>`);
+  if (S.stage === "pick") {
+    app.querySelectorAll(".cell,.gcell").forEach(b => b.onclick = () => clsPick([Number(b.dataset.r), Number(b.dataset.c)]));
+    app.querySelectorAll(".seg").forEach(b => b.onclick = () => clsPick(Number(b.dataset.n)));
+    setKeys(null);
+  } else {
+    app.querySelectorAll(".bin").forEach(b => b.onclick = () => clsAnswer(b.dataset.id));
+    numKeys(bins.length, n => clsAnswer(bins[n].id));
+    if (belt) moveCard(timed);
+    if ($("world")) $("world").onclick = () => {
+      const it = itemOf("the_world");
+      if (S.bonusMs || !useItem(it.id)) return;
+      S.bonusMs = it.seconds * 1000; sfx("sfxSelect");   // 這一題也立刻生效（moveCard 每格重新讀取時間）
+      $("world").outerHTML = worldBtn();
+    };
+  }
+}
+// 「世界(THE WORLD)」：用過就顯示發動中；身上沒有就不顯示
+function worldBtn() {
+  const it = itemOf("the_world");
+  if (!it) return "";
+  if (S.bonusMs) return `<span>${esc(it.icon)} ${esc(it.name)} 發動中：每題 ＋${it.seconds} 秒</span>`;
+  return SAVE.items[it.id] > 0 ? `<button id="world" title="${esc(it.desc)}">${esc(it.icon)} ${esc(it.name)} ×${SAVE.items[it.id]}</button>` : "";
+}
+
+function pickWhere(p) {
+  if (p.kind === "table") { const [r, c] = p.answer; return c === -1 ? `第 ${r} 列（整列重複）` : `第 ${r} 列「${p.rows[0][c]}」欄`; }
+  if (p.kind === "segments") return `「${p.items[p.answer].label}」`;
+  return `影響${LV[p.answer[0]]}、機率${LV[p.answer[1]]}`;
+}
+
+function clsPick(v) {
+  const c = S.deck[S.i], p = c.pick;
+  const ok = p.kind === "segments" ? v === p.answer : v[0] === p.answer[0] && (p.answer[1] === -1 || v[1] === p.answer[1]);
+  S.picked = v;
+  if (ok) { S.stage = "cls"; return clsRender(); }
+  S.streak = 0;
+  S.review.push({ q: esc(c.text), picked: "位置選錯", right: pickWhere(p) + "；" + binsOf(c).find(b => b.id === c.answer).label, why: c.why });
+  clsRender();
+  $("fb").innerHTML = `<div class="fb bad"><b>✘ 位置不對，應該是 ${esc(pickWhere(p))}</b><br>${esc(c.why)}</div>`;
+  nextBtn(S.i + 1 < S.deck.length ? "下一題" : "看結果", () => { S.i++; clsNext(); });
+}
+
+// 輸送帶：卡片由左往右移動，越後面的題目越快；到底就算漏接
+function moveCard(timed) {
+  const el = $("card"), dist = el.parentElement.clientWidth - el.offsetWidth - 12;
+  if (!timed) { el.style.left = Math.max(12, dist / 2) + "px"; return; }
+  const base = Math.max(5000, 11000 - S.i * 500), t0 = performance.now();
+  const step = now => {
+    if (S.locked) return;
+    const p = (now - t0) / (base + S.bonusMs);   // 「世界」的加時中途使用也算
+    el.style.left = (12 + dist * Math.min(p, 1)) + "px";
+    S.timeLeft = 1 - p;
+    if (p >= 1) return clsAnswer(null);
+    raf = requestAnimationFrame(step);
+  };
+  raf = requestAnimationFrame(step);
+}
+
+function clsAnswer(id) {
+  if (S.locked) return;
+  S.locked = true; cancelAnimationFrame(raf);
+  const c = S.deck[S.i], bins = binsOf(c), ok = id === c.answer, right = bins.find(b => b.id === c.answer).label;
+  app.querySelectorAll(".bin").forEach(b => { b.disabled = true; if (b.dataset.id === c.answer) b.style.borderColor = "var(--ok)"; else if (b.dataset.id === id) b.style.borderColor = "var(--bad)"; });
+  if (ok) {
+    S.correct++; S.streak++;
+    const timed = S.g.style === "belt" && S.g.timed && !practice && !c.pick;
+    S.score += 10 + (timed ? Math.round(10 * Math.max(0, S.timeLeft)) : 0) + Math.min(S.streak - 1, 5) * 2;
+  } else {
+    S.streak = 0;
+    S.review.push({ q: esc(c.text), picked: id ? bins.find(b => b.id === id).label : "（來不及作答）", right, why: c.why });
+  }
+  const head = ok ? "✔ 答對了！" : id ? `✘ 不對，正確答案是「${esc(right)}」` : `⏰ 卡片掉下去了！正確答案是「${esc(right)}」`;
+  $("fb").innerHTML = `<div class="fb ${ok ? "ok" : "bad"}"><b>${head}</b><br>${esc(c.why)}</div>`;
+  nextBtn(S.i + 1 < S.deck.length ? "下一題" : "看結果", () => { S.i++; clsNext(); });
+}
+
+// =====================================================================
+// 排序遊戲
+// =====================================================================
+function orderStart(key, g) {
+  S = { key, g, deck: shuffle(g.rounds).slice(0, g.roundSize), i: 0, correct: 0, score: 0, review: [] };
+  orderNext();
+}
+function orderNext() {
+  if (S.i >= S.deck.length) return finish(S.key, S.g, { correct: S.correct, total: S.deck.length, score: S.score, review: S.review });
+  const r = S.deck[S.i];
+  S.pool = shuffle(r.steps.map((t, n) => n)); S.ans = []; S.done = false;
+  // 避免洗牌後剛好就是正確順序
+  if (S.pool.every((v, n) => v === n)) S.pool.reverse();
+  orderRender();
+}
+function orderRender() {
+  const r = S.deck[S.i];
+  frame(S.g, `<span>第 <b>${S.i + 1}</b> / ${S.deck.length} 題</span><span>分數 <b>${S.score}</b></span>`,
+    `<p style="font-size:1.15em"><b>${esc(r.q)}</b>：依序點選</p>
+    <div class="muted">你的順序（點一下可以拿掉）</div>
+    <div class="chips" id="ans">${S.ans.map((n, k) => `<button class="chip" data-n="${n}" ${S.done ? "disabled" : ""}><i>${k + 1}</i>${esc(r.steps[n])}</button>`).join("")}</div>
+    <div class="muted">零件</div>
+    <div class="chips" id="pool">${S.pool.filter(n => !S.ans.includes(n)).map(n => `<button class="chip" data-n="${n}" ${S.done ? "disabled" : ""}>${esc(r.steps[n])}</button>`).join("")}</div>
+    <div class="row"><button id="check" ${S.ans.length === r.steps.length && !S.done ? "" : "disabled"}>確認順序</button></div><div id="fb"></div>`);
+  if (S.done) return;
+  app.querySelectorAll("#ans .chip").forEach(b => b.onclick = () => { S.ans = S.ans.filter(n => n !== Number(b.dataset.n)); orderRender(); });
+  app.querySelectorAll("#pool .chip").forEach(b => b.onclick = () => { S.ans.push(Number(b.dataset.n)); orderRender(); });
+  $("check").onclick = orderCheck;
+  if (S.ans.length === r.steps.length) enterKey(orderCheck); else setKeys(null);
+}
+function orderCheck() {
+  const r = S.deck[S.i], right = S.ans.filter((n, k) => n === k).length, ok = right === r.steps.length;
+  S.done = true; S.score += right * 10; if (ok) S.correct++;
+  else S.review.push({ q: esc(r.q), picked: S.ans.map(n => r.steps[n]).join(" → "), right: r.steps.join(" → "), why: r.why });
+  orderRender();
+  $("fb").innerHTML = `<div class="fb ${ok ? "ok" : "bad"}"><b>${ok ? "✔ 完全正確！" : `✘ 有 ${right} / ${r.steps.length} 個位置正確。正確順序：`}</b>${ok ? "" : `<ol>${r.steps.map(s => `<li>${esc(s)}</li>`).join("")}</ol>`}${esc(r.why)}</div>`;
+  nextBtn(S.i + 1 < S.deck.length ? "下一題" : "看結果", () => { S.i++; orderNext(); });
+}
+
+// =====================================================================
+// 劇情決策（AI 導入大亨）
+// =====================================================================
+function storyStart(key, g) {
+  S = { key, g, i: 0, budget: g.budget, value: 0, correct: 0, review: [] };
+  storyNext();
+}
+function storyNext() {
+  const { g } = S;
+  if (S.i >= g.steps.length) {
+    const score = S.value + Math.max(0, S.budget);
+    const rank = S.correct >= 8 ? "🏆 傳奇 AI 導入大師" : S.correct >= 6 ? "🥈 稱職的 AI 專案經理" : S.correct >= 4 ? "🥉 還在學習的新手" : "💸 專案差點失敗";
+    return finish(S.key, g, { correct: S.correct, total: g.steps.length, score, review: S.review,
+      extra: `<p>剩餘預算 <b>${S.budget}</b> 萬　成效 <b>${S.value}</b>　評價：<b>${rank}</b></p>` });
+  }
+  const st = g.steps[S.i], opts = shuffle(st.options);
+  frame(g, `<span>第 <b>${S.i + 1}</b> / ${g.steps.length} 關</span><span>💰 預算 <b>${S.budget}</b> 萬</span><span>📈 成效 <b>${S.value}</b></span>`,
+    `<div class="stage static"><div class="avatar">💼</div><div class="card" style="position:static">${esc(st.q)}</div></div>
+    ${opts.map((o, n) => `<button class="opt" data-n="${n}"><kbd>${n + 1}</kbd> ${esc(o.t)}</button>`).join("")}<div id="fb"></div>`);
+  const choose = n => {
+    const o = opts[n];
+    S.budget += o.budget; S.value += o.value; if (o.best) S.correct++;
+    else S.review.push({ q: esc(st.q), picked: o.t, right: st.options.find(x => x.best).t, why: o.fb });
+    app.querySelectorAll(".opt").forEach((b, k) => { b.disabled = true; if (opts[k].best) b.classList.add("right"); else if (k === n) b.classList.add("wrongpick"); });
+    const fx = `（預算 ${o.budget >= 0 ? "+" : ""}${o.budget}、成效 ${o.value >= 0 ? "+" : ""}${o.value}）`;
+    $("fb").innerHTML = `<div class="fb ${o.best ? "ok" : "bad"}"><b>${o.best ? "✔ 好決定！" : "✘ 不是最好的決定。"}</b>${fx}<br>${esc(o.fb)}</div>`;
+    nextBtn(S.i + 1 < g.steps.length ? "下一關" : "看結算", () => { S.i++; storyNext(); });
+  };
+  app.querySelectorAll(".opt").forEach(b => b.onclick = () => choose(Number(b.dataset.n)));
+  numKeys(opts.length, choose);
+}
+
+// =====================================================================
+// 二分搜尋猜數字
+// =====================================================================
+function binaryStart(key, g) {
+  S = { key, g, round: 0, correct: 0, score: 0 };
+  binaryRound();
+}
+function binaryRound() {
+  if (S.round >= S.g.roundSize) return finish(S.key, S.g, { correct: S.correct, total: S.g.roundSize, score: S.score,
+    extra: "<p class='muted'>1～100 共 100 個數字，二分法每次砍一半：100→50→25→13→7→4→2→1，最多 7 次一定找到。</p>" });
+  Object.assign(S, { secret: 1 + Math.floor(Math.random() * 100), lo: 1, hi: 100, tries: 0, log: [] });
+  binaryRender();
+}
+function binaryRender(done) {
+  frame(S.g, `<span>第 <b>${S.round + 1}</b> / ${S.g.roundSize} 局</span><span>這局已猜 <b>${S.tries}</b> 次</span><span>總分 <b>${S.score}</b></span>`,
+    `<p>答案一定在 <b>${S.lo}</b> ～ <b>${S.hi}</b> 之間。提示：猜中間的數字 ⌊(${S.lo}+${S.hi})÷2⌋ ＝ ${Math.floor((S.lo + S.hi) / 2)}</p>
+    <div class="range"><div style="left:${(S.lo - 1)}%;width:${S.hi - S.lo + 1}%"></div></div>
+    <div class="row"><input type="number" id="guess" min="1" max="100" ${done ? "disabled" : ""} aria-label="你的猜測"><button id="go" ${done ? "disabled" : ""}>猜！（Enter）</button></div>
+    <div class="muted">${S.log.map(esc).join("　")}</div><div id="fb"></div>`);
+  if (done) return;
+  const go = () => {
+    const v = Number($("guess").value);
+    if (!Number.isInteger(v) || v < 1 || v > 100) { $("fb").innerHTML = `<div class="fb bad">請輸入 1～100 的整數。</div>`; return; }
+    S.tries++;
+    if (v === S.secret) {
+      const pts = S.tries <= 7 ? 100 : Math.max(0, 100 - 15 * (S.tries - 7));
+      S.score += pts; if (S.tries <= 7) S.correct++;
+      S.log.push(`${v} ✔`); binaryRender(true);
+      $("fb").innerHTML = `<div class="fb ${S.tries <= 7 ? "ok" : "bad"}"><b>🎯 答案就是 ${S.secret}！你猜了 ${S.tries} 次（+${pts} 分）</b><br>${S.tries <= 7 ? "在 7 次以內，二分法用得很好！" : "超過 7 次了。下一局試試每次都猜範圍的正中間。"}</div>`;
+      nextBtn(S.round + 1 < S.g.roundSize ? "下一局" : "看結果", () => { S.round++; binaryRound(); });
+      return;
+    }
+    if (v < S.secret) { S.lo = Math.max(S.lo, v + 1); S.log.push(`${v} 太小`); } else { S.hi = Math.min(S.hi, v - 1); S.log.push(`${v} 太大`); }
+    binaryRender(); $("guess").focus();
+  };
+  $("go").onclick = go; enterKey(go); $("guess").focus();
+}
+
+// =====================================================================
+// 共用小工具：常態亂數、SVG
+// =====================================================================
+const randn = () => { let u = 0; while (!u) u = Math.random(); return Math.sqrt(-2 * Math.log(u)) * Math.cos(2 * Math.PI * Math.random()); };
+const mean = a => a.reduce((s, v) => s + v, 0) / a.length;
+const median = a => { const b = a.slice().sort((x, y) => x - y), m = b.length >> 1; return b.length % 2 ? b[m] : (b[m - 1] + b[m]) / 2; };
+const vline = (x, y1, y2, color, dash = "", w = 3) => `<line x1="${x}" y1="${y1}" x2="${x}" y2="${y2}" stroke="${color}" stroke-width="${w}" ${dash ? `stroke-dasharray="${dash}"` : ""}/>`;
+
+// =====================================================================
+// 偏態猜猜看：圖上有 A～D 四條候選線，判斷分布形狀、中位數、平均數
+// =====================================================================
+function skewStart(key, g) {
+  S = { key, g, deck: shuffle(["right", "left", "sym", "right", "left"]).slice(0, g.roundSize), i: 0, correct: 0, score: 0, review: [] };
+  skewNext();
+}
+function skewNext() {
+  if (S.i >= S.deck.length) return finish(S.key, S.g, { correct: S.correct, total: S.deck.length, score: S.score, review: S.review,
+    extra: "<p class='muted'>口訣：中位數把資料切成左右各一半；平均數會被長尾巴拉走。右偏：平均 ＞ 中位；左偏：平均 ＜ 中位；對稱：兩者差不多。</p>" });
+  const kind = S.deck[S.i];
+  let data, med, avg;
+  do {   // 偏態題：平均數和中位數至少差 7，候選線才不會擠在一起
+    data = [];
+    for (let n = 0; n < 300; n++) {
+      let v = kind === "sym" ? 50 + 12 * randn() : 5 + 12 * Math.exp(randn());
+      if (kind === "left") v = 100 - v;
+      data.push(Math.min(99.9, Math.max(0.1, v)));
+    }
+    med = median(data); avg = mean(data);
+  } while (kind !== "sym" && Math.abs(avg - med) < 7);
+  // 候選線：中位數、平均數，再加兩條干擾線；對稱時兩者合併成一條
+  const gap = avg - med, raw = kind === "sym"
+    ? [{ x: med, role: "both" }, { x: med - 12, role: "" }, { x: med + 12, role: "" }, { x: med + 24 * (Math.random() < .5 ? -1 : 1), role: "" }]
+    : [{ x: med, role: "med" }, { x: avg, role: "mean" }, { x: med - gap, role: "" }, { x: avg + gap, role: "" }];
+  const cands = raw.filter(c => c.x > 1 && c.x < 99).sort((a, b) => a.x - b.x).map((c, n) => ({ ...c, letter: "ABCD"[n], below: data.filter(v => v <= c.x).length / data.length }));
+  Object.assign(S, { kind, data, med, avg, cands, ans: { shape: null, med: null, mean: null }, hint: false, done: false });
+  skewRender();
+}
+function skewSvg() {
+  const bins = Array(20).fill(0); S.data.forEach(v => bins[Math.min(19, Math.floor(v / 5))]++);
+  const mx = Math.max(...bins), X = v => 30 + v * 5.6;
+  let s = `<svg viewBox="0 0 620 280" role="img" aria-label="直方圖">`;
+  bins.forEach((c, k) => { const h = c / mx * 160; s += `<rect x="${X(k * 5) + 1}" y="${215 - h}" width="26" height="${h}" fill="var(--accbg)" stroke="var(--acc)"/>`; });
+  s += `<line x1="30" y1="215" x2="590" y2="215" stroke="var(--muted)"/>`;
+  for (let t = 0; t <= 100; t += 20) s += `<text x="${X(t)}" y="235" font-size="13" text-anchor="middle" fill="var(--muted)">${t}</text>`;
+  S.cands.forEach((c, n) => {
+    const role = S.done ? (c.role === "both" ? "中位＝平均" : c.role === "med" ? "中位數" : c.role === "mean" ? "平均數" : "") : "";
+    const color = S.done && c.role ? (c.role === "mean" ? "var(--org)" : "var(--ok)") : "var(--fg)";
+    s += vline(X(c.x), 34, 215, color, S.done && c.role ? "" : "6 4", S.done && c.role ? 4 : 2);
+    s += `<circle cx="${X(c.x)}" cy="22" r="13" fill="var(--card)" stroke="${color}" stroke-width="2"/><text x="${X(c.x)}" y="27" font-size="15" font-weight="bold" text-anchor="middle" fill="${color}">${c.letter}</text>`;
+    if (S.hint || S.done) s += `<text x="${X(c.x)}" y="${n % 2 ? 268 : 252}" font-size="12" text-anchor="middle" fill="var(--muted)">左邊 ${Math.round(c.below * 100)}%</text>`;
+    if (role) s += `<text x="${X(c.x) + 6}" y="${n % 2 ? 76 : 56}" font-size="13" fill="${color}">${role}</text>`;
+  });
+  return s + "</svg>";
+}
+function skewRender() {
+  const choice = (q, opts) => `<div class="row" style="margin-top:6px"><b style="min-width:7em">${q.label}</b>${opts.map(o => `<button class="sk ${S.ans[q.key] === o.v ? "sel" : ""}" data-q="${q.key}" data-v="${o.v}" ${S.done ? "disabled" : ""}>${esc(o.t)}</button>`).join("")}</div>`;
+  const lettersFor = role => S.cands.map(c => ({ v: c.letter, t: c.letter }));
+  frame(S.g, `<span>第 <b>${S.i + 1}</b> / ${S.deck.length} 題</span><span>分數 <b>${S.score}</b></span>`,
+    `<div class="lab"><p>300 位顧客的資料分布如下。圖上有 A～D 四條候選線，請回答三個問題。</p>
+    <div id="plot">${skewSvg()}</div>
+    ${choice({ key: "shape", label: "① 分布形狀" }, [{ v: "left", t: "左偏（負偏態）" }, { v: "sym", t: "對稱" }, { v: "right", t: "右偏（正偏態）" }])}
+    ${choice({ key: "med", label: "② 中位數是" }, lettersFor())}
+    ${choice({ key: "mean", label: "③ 平均數是" }, lettersFor())}
+    <div class="row"><button id="hint" ${S.hint || S.done ? "disabled" : ""}>💡 提示（扣 20 分）</button><button id="check" ${S.ans.shape && S.ans.med && S.ans.mean && !S.done ? "" : "disabled"}>送出（Enter）</button></div>
+    ${S.hint && !S.done ? `<div class="fb info">💡 中位數把資料切成左右各一半，找「左邊約 50%」的那條線。平均數會被長尾巴拉走：尾巴在哪一邊，平均數就偏向哪一邊。</div>` : ""}
+    <div id="fb"></div></div>`);
+  if (S.done) return;
+  app.querySelectorAll(".sk").forEach(b => b.onclick = () => { S.ans[b.dataset.q] = b.dataset.v; skewRender(); });
+  $("hint").onclick = () => { S.hint = true; skewRender(); };
+  const check = () => {
+    const medC = S.cands.find(c => c.role === "med" || c.role === "both").letter, meanC = S.cands.find(c => c.role === "mean" || c.role === "both").letter;
+    const okShape = S.ans.shape === S.kind, okMed = S.ans.med === medC, okMean = S.ans.mean === meanC;
+    const got = Math.max(0, (okShape ? 30 : 0) + (okMed ? 35 : 0) + (okMean ? 35 : 0) - (S.hint ? 20 : 0)), ok = okShape && okMed && okMean;
+    S.score += got; if (ok) S.correct++;
+    const shapeName = { left: "左偏（負偏態）", sym: "對稱", right: "右偏（正偏態）" }[S.kind];
+    const why = S.kind === "sym" ? `資料左右對稱，中位數和平均數幾乎在同一個位置（${medC}）。`
+      : `長尾巴在${S.kind === "right" ? "右" : "左"}邊，平均數 ${S.avg.toFixed(1)} 被拉到中位數 ${S.med.toFixed(1)} 的${S.kind === "right" ? "右" : "左"}邊。中位數是 ${medC}（左邊約 50%），平均數是 ${meanC}。`;
+    if (!ok) S.review.push({ q: `偏態第 ${S.i + 1} 題`, picked: `形狀 ${{ left: "左偏", sym: "對稱", right: "右偏" }[S.ans.shape]}、中位 ${S.ans.med}、平均 ${S.ans.mean}`, right: `形狀 ${shapeName}、中位 ${medC}、平均 ${meanC}`, why });
+    S.done = true; skewRender();
+    $("fb").innerHTML = `<div class="fb ${ok ? "ok" : "bad"}"><b>${ok ? "✔ 全部答對！" : "還差一點。"}（+${got} 分）</b><br>① 形狀：${okShape ? "✔" : "✘"} ${shapeName}　② 中位數：${okMed ? "✔" : "✘"} ${medC}　③ 平均數：${okMean ? "✔" : "✘"} ${meanC}<br>${esc(why)}</div>`;
+    nextBtn(S.i + 1 < S.deck.length ? "下一題" : "看結果", () => { S.i++; skewNext(); });
+  };
+  $("check").onclick = check;
+  if (S.ans.shape && S.ans.med && S.ans.mean) enterKey(check); else setKeys(null);
+}
+
+// =====================================================================
+// 調參大師：真的用最小平方法擬合多項式，比較訓練誤差與驗證誤差
+// =====================================================================
+function polyfit(xs, ys, d) {
+  const m = d + 1, A = Array.from({ length: m }, () => Array(m + 1).fill(0));
+  xs.forEach((x, k) => { const p = []; for (let j = 0; j < m; j++) p.push(x ** j); for (let r = 0; r < m; r++) { for (let c = 0; c < m; c++) A[r][c] += p[r] * p[c]; A[r][m] += p[r] * ys[k]; } });
+  for (let r = 0; r < m; r++) A[r][r] += 1e-9; // 極小的穩定項，避免矩陣奇異
+  for (let c = 0; c < m; c++) {
+    let piv = c; for (let r = c + 1; r < m; r++) if (Math.abs(A[r][c]) > Math.abs(A[piv][c])) piv = r;
+    [A[c], A[piv]] = [A[piv], A[c]];
+    for (let r = 0; r < m; r++) if (r !== c) { const f = A[r][c] / A[c][c]; for (let k = c; k <= m; k++) A[r][k] -= f * A[c][k]; }
+  }
+  return A.map((row, r) => row[m] / row[r]);
+}
+const peval = (w, x) => w.reduce((s, c, j) => s + c * x ** j, 0);
+const mse = (w, xs, ys) => mean(xs.map((x, k) => (peval(w, x) - ys[k]) ** 2));
+
+function fitStart(key, g) {
+  const fns = [x => 0.9 * Math.sin(2.5 * x), x => 1.2 * x ** 3 - 0.8 * x, x => 0.6 * Math.sin(4 * x) + 0.3 * x];
+  S = { key, g, deck: shuffle(fns).slice(0, g.roundSize), i: 0, correct: 0, score: 0, review: [] };
+  fitNext();
+}
+function fitNext() {
+  if (S.i >= S.deck.length) return finish(S.key, S.g, { correct: S.correct, total: S.deck.length, score: S.score, review: S.review,
+    extra: "<p class='muted'>重點：複雜度越高，訓練誤差一定越小；但驗證誤差會先降後升。選模型要看驗證（考新題目）的表現。</p>" });
+  const f = S.deck[S.i], noise = () => 0.18 * randn();
+  const tx = Array.from({ length: 10 }, (_, k) => Math.max(-1, Math.min(1, -1 + k * 2 / 9 + (Math.random() - .5) * 0.1)));
+  const vx = Array.from({ length: 40 }, () => Math.random() * 2 - 1);
+  Object.assign(S, { tx, ty: tx.map(x => f(x) + noise()), vx, vy: vx.map(x => f(x) + noise()), deg: 1 });
+  S.fits = [1, 2, 3, 4, 5, 6, 7, 8, 9].map(d => { const w = polyfit(S.tx, S.ty, d); return { d, w, tr: mse(w, S.tx, S.ty), va: mse(w, S.vx, S.vy) }; });
+  fitRender(false);
+}
+function fitSvg(reveal) {
+  const X = x => 310 + x * 270, Y = y => 140 - y * 55, w = S.fits[S.deg - 1].w;
+  let s = `<svg viewBox="0 0 620 280" role="img" aria-label="擬合曲線">`;
+  s += `<line x1="30" y1="140" x2="590" y2="140" stroke="var(--line)"/>`;
+  let path = ""; for (let k = 0; k <= 200; k++) { const x = -1 + k / 100, y = Math.max(-2.4, Math.min(2.4, peval(w, x))); path += (k ? "L" : "M") + X(x).toFixed(1) + "," + Y(y).toFixed(1); }
+  s += `<path d="${path}" fill="none" stroke="var(--ok)" stroke-width="3"/>`;
+  if (reveal) S.vx.forEach((x, k) => s += `<circle cx="${X(x)}" cy="${Y(S.vy[k])}" r="5" fill="none" stroke="var(--org)" stroke-width="2"/>`);
+  S.tx.forEach((x, k) => s += `<circle cx="${X(x)}" cy="${Y(S.ty[k])}" r="6" fill="var(--acc)"/>`);
+  return s + "</svg>";
+}
+function fitRender() {
+  const f = S.fits[S.deg - 1];
+  frame(S.g, `<span>第 <b>${S.i + 1}</b> / ${S.deck.length} 題</span><span>分數 <b>${S.score}</b></span>`,
+    `<div class="lab"><p>藍點是 10 筆訓練資料。選一個你認為「考新題目」也會表現最好的複雜度，再按送出。送出後會顯示 40 筆沒看過的驗證資料（橘色圈）。</p>
+    <div id="plot">${fitSvg(false)}</div>
+    <label>模型複雜度（多項式次數）：<b id="ld">${S.deg}</b><input type="range" id="sd" min="1" max="9" value="${S.deg}"></label>
+    <div class="stat"><div>訓練誤差 MSE<b id="tr">${f.tr.toFixed(3)}</b></div><div>驗證誤差 MSE<b>？？？</b></div></div>
+    <div class="row"><button id="check">送出（Enter）</button></div><div id="fb"></div></div>`);
+  $("sd").oninput = () => { S.deg = Number($("sd").value); $("ld").textContent = S.deg; $("tr").textContent = S.fits[S.deg - 1].tr.toFixed(3); $("plot").innerHTML = fitSvg(false); };
+  const check = () => {
+    // 驗證誤差在最低值 10% 以內都算好；其中最簡單的那個當「建議答案」（差不多時選簡單的）
+    const minVa = Math.min(...S.fits.map(x => x.va)), good = x => x.va <= minVa * 1.1;
+    const bestF = S.fits.find(good), mine = S.fits[S.deg - 1];
+    const ok = good(mine), got = ok ? 100 : Math.max(0, 100 - 30 * Math.abs(S.deg - bestF.d));
+    S.score += got; if (ok) S.correct++;
+    const label = d => good(S.fits[d - 1]) ? "剛剛好" : d < bestF.d ? "偏向欠擬合（太簡單）" : "偏向過擬合（死背訓練點）";
+    if (!ok) S.review.push({ q: `調參第 ${S.i + 1} 題`, picked: `${S.deg} 次（${label(S.deg)}）`, right: `${bestF.d} 次`, why: "看驗證誤差最低的複雜度，而不是訓練誤差最低的。" });
+    $("plot").innerHTML = fitSvg(true);
+    $("sd").disabled = true; $("check").disabled = true;
+    const cap = Math.max(...S.fits.map(x => x.tr)) * 1.5 + bestF.va * 2;
+    const rows = S.fits.map(x => `<tr${x.d === S.deg ? ' style="font-weight:bold"' : ""}><td>${x.d} 次${good(x) ? " ⭐" : ""}</td><td><div class="bar" style="width:${Math.min(100, x.tr / cap * 100)}%"></div>${x.tr.toFixed(3)}</td><td><div class="bar" style="background:var(--org);width:${Math.min(100, x.va / cap * 100)}%"></div>${x.va > 99 ? "＞99" : x.va.toFixed(3)}</td></tr>`).join("");
+    $("fb").innerHTML = `<div class="fb ${ok ? "ok" : "bad"}"><b>${ok ? "✔ 選得好！" : `✘ 你選的 ${S.deg} 次${label(S.deg)}。`}（+${got} 分）</b><br>驗證誤差夠低（⭐）的複雜度中，最簡單的是 <b>${bestF.d} 次</b>；表現差不多時，選比較簡單的模型。注意看：訓練誤差一路變小，驗證誤差卻會先降後升。</div>
+      <table style="width:100%;border-collapse:collapse"><tr><th align="left">複雜度</th><th align="left">訓練誤差</th><th align="left">驗證誤差</th></tr>${rows}</table>`;
+    nextBtn(S.i + 1 < S.deck.length ? "下一題" : "看結果", () => { S.i++; fitNext(); });
+  };
+  $("check").onclick = check; enterKey(check);
+}
+
+// =====================================================================
+// 癌症篩檢門檻：精確率與召回率的取捨
+// =====================================================================
+const THR_GOALS = [
+  { q: "院方最怕漏診。目標：召回率 ≥ 90%（12 位病人最多漏掉 1 位），在這個條件下，冤枉的人（誤報）越少越好。", ok: m => m.recall >= 0.9, val: m => -m.fp, unit: m => `誤報 ${m.fp} 人` },
+  { q: "後續檢查很貴。目標：精確率 ≥ 90%（AI 說有病的人，至少九成真的有病），在這個條件下，抓到的病人越多越好。", ok: m => m.prec >= 0.9 && m.tp > 0, val: m => m.tp, unit: m => `抓到 ${m.tp} 人` },
+  { q: "想兼顧兩邊。目標：讓 F1 分數（精確率和召回率的綜合）最高。", ok: () => true, val: m => m.f1, unit: m => `F1 ＝ ${m.f1.toFixed(3)}` }
+];
+function thrStart(key, g) {
+  S = { key, g, i: 0, correct: 0, score: 0, review: [], pts: g.patients };
+  thrNext();
+}
+function metrics(t) {
+  let tp = 0, fp = 0, fn = 0, tn = 0;
+  S.pts.forEach(p => { const pos = p.s >= t; if (pos && p.sick) tp++; else if (pos) fp++; else if (p.sick) fn++; else tn++; });
+  const prec = tp + fp ? tp / (tp + fp) : 0, recall = tp / (tp + fn), f1 = prec + recall ? 2 * prec * recall / (prec + recall) : 0;
+  return { tp, fp, fn, tn, prec, recall, f1 };
+}
+function thrNext() {
+  if (S.i >= S.g.roundSize) return finish(S.key, S.g, { correct: S.correct, total: S.g.roundSize, score: S.score, review: S.review,
+    extra: "<p class='muted'>重點：門檻調低 → 抓到更多病人（召回率↑），但冤枉的人也變多（精確率↓）；門檻調高則相反。</p>" });
+  S.t = 0.5; thrRender();
+}
+function thrSvg() {
+  const X = s => 30 + s * 560, rows = [];
+  let s = `<svg viewBox="0 0 620 170" role="img" aria-label="病人分數分布">`;
+  s += `<rect x="${X(S.t)}" y="10" width="${590 - X(S.t)}" height="125" fill="var(--badbg)"/>`;
+  s += `<text x="${Math.min(585, X(S.t) + 6)}" y="24" font-size="13" fill="var(--bad)">${X(S.t) > 520 ? "" : "AI 判定：有病 →"}</text>`;
+  S.pts.forEach(p => {
+    const x = X(p.s); let r = 0; while (rows[r] !== undefined && x - rows[r] < 15) r++; rows[r] = x;
+    const y = 120 - r * 15;
+    s += p.sick ? `<circle cx="${x}" cy="${y}" r="6.5" fill="var(--bad)"/>` : `<circle cx="${x}" cy="${y}" r="6" fill="var(--card)" stroke="var(--fg)" stroke-width="1.5"/>`;
+  });
+  s += `<line x1="30" y1="135" x2="590" y2="135" stroke="var(--muted)"/>`;
+  for (let t = 0; t <= 1.001; t += 0.2) s += `<text x="${X(t)}" y="155" font-size="13" text-anchor="middle" fill="var(--muted)">${t.toFixed(1)}</text>`;
+  return s + vline(X(S.t), 10, 140, "var(--acc)", "", 3) + "</svg>";
+}
+function thrRender() {
+  const m = metrics(S.t), goal = THR_GOALS[S.i];
+  frame(S.g, `<span>第 <b>${S.i + 1}</b> / ${S.g.roundSize} 關</span><span>分數 <b>${S.score}</b></span>`,
+    `<div class="lab"><div class="fb info">${esc(goal.q)}</div>
+    <p class="muted">● 紅點＝真的有病（12 人）　○ 空心＝健康（28 人）。橫軸是 AI 給的風險分數，分數 ≥ 門檻就判定「有病」（紅色區域）。</p>
+    <div id="plot">${thrSvg()}</div>
+    <label>判定門檻：<b id="lt">${S.t.toFixed(2)}</b><input type="range" id="st" min="0" max="1" step="0.01" value="${S.t}"></label>
+    <div class="stat" id="stats"></div>
+    <div class="row"><button id="check">送出（Enter）</button></div><div id="fb"></div></div>`);
+  const stats = () => { const m = metrics(S.t); $("stats").innerHTML = `<div>抓到的病人 TP<b>${m.tp}</b></div><div>冤枉的人 FP<b>${m.fp}</b></div><div>漏掉的病人 FN<b>${m.fn}</b></div><div>精確率<b>${(m.prec * 100).toFixed(0)}%</b></div><div>召回率<b>${(m.recall * 100).toFixed(0)}%</b></div><div>F1<b>${m.f1.toFixed(3)}</b></div>`; };
+  stats();
+  $("st").oninput = () => { S.t = Number($("st").value); $("lt").textContent = S.t.toFixed(2); $("plot").innerHTML = thrSvg(); stats(); };
+  const check = () => {
+    const m = metrics(S.t);
+    let bestT = null, bestV = -Infinity;
+    for (let k = 0; k <= 100; k++) { const mm = metrics(k / 100); if (goal.ok(mm) && goal.val(mm) > bestV) { bestV = goal.val(mm); bestT = k / 100; } }
+    const bm = metrics(bestT), met = goal.ok(m);
+    let got = 0;
+    if (met) got = S.i === 2 ? Math.round(100 * m.f1 / bm.f1) : Math.max(0, 100 - 15 * Math.round(Math.abs(goal.val(bm) - goal.val(m))));
+    const ok = met && got >= 90;
+    S.score += got; if (ok) S.correct++;
+    if (!ok) S.review.push({ q: esc(goal.q), picked: `門檻 ${S.t.toFixed(2)}（${met ? goal.unit(m) : "沒達到條件"}）`, right: `例如門檻 ${bestT.toFixed(2)}（${goal.unit(bm)}）`, why: "" });
+    $("st").disabled = true; $("check").disabled = true;
+    $("fb").innerHTML = `<div class="fb ${ok ? "ok" : "bad"}"><b>${!met ? "✘ 沒有達到條件。" : ok ? "✔ 達成目標！" : "條件達到了，但還可以更好。"}（+${got} 分）</b><br>你的結果：${goal.unit(m)}，精確率 ${(m.prec * 100).toFixed(0)}%、召回率 ${(m.recall * 100).toFixed(0)}%。<br>最佳可以做到：門檻 ${bestT.toFixed(2)}，${goal.unit(bm)}（精確率 ${(bm.prec * 100).toFixed(0)}%、召回率 ${(bm.recall * 100).toFixed(0)}%）。</div>`;
+    nextBtn(S.i + 1 < S.g.roundSize ? "下一關" : "看結果", () => { S.i++; thrNext(); });
+  };
+  $("check").onclick = check; enterKey(check);
+}
+
+// =====================================================================
+// 溫度實驗室：softmax(logits / 溫度)
+// =====================================================================
+const TEMP_GOALS = [
+  { q: "商品描述要每次都一樣穩定。任務：讓「好」的機率 ≥ 90%。", ok: p => p[0] >= 0.9, hint: "溫度調低，機率會集中在最可能的字上。" },
+  { q: "想要更有創意的文案。任務：讓「奇妙」的機率 ≥ 10%。", ok: p => p[4] >= 0.10, hint: "溫度調高，機率會分散，少見的字也有機會被選到。" },
+  { q: "想要穩定中帶一點變化。任務：讓「好」的機率落在 40%～60% 之間。", ok: p => p[0] >= 0.4 && p[0] <= 0.6, hint: "溫度在中間附近，最常見的字大約一半機會。" }
+];
+function tempStart(key, g) { S = { key, g, i: 0, correct: 0, score: 0, review: [] }; tempNext(); }
+function probs(T) { const e = S.g.logits.map(l => Math.exp(l / T)), z = e.reduce((a, b) => a + b, 0); return e.map(v => v / z); }
+function tempNext() {
+  if (S.i >= S.g.roundSize) return finish(S.key, S.g, { correct: S.correct, total: S.g.roundSize, score: S.score, review: S.review,
+    extra: "<p class='muted'>重點：溫度低 → 穩定、一致、每次差不多；溫度高 → 多樣、有創意，但也比較容易離題。（本遊戲的機率是示意數字。）</p>" });
+  S.T = 1; tempRender();
+}
+function tempRender() {
+  const goal = TEMP_GOALS[S.i];
+  frame(S.g, `<span>第 <b>${S.i + 1}</b> / ${S.g.roundSize} 關</span><span>分數 <b>${S.score}</b></span>`,
+    `<div class="lab"><div class="fb info">${esc(goal.q)}</div>
+    <p>「今天天氣很＿」下一個字的機率：</p><div id="bars"></div>
+    <label>溫度 Temperature：<b id="lT">${S.T.toFixed(2)}</b><input type="range" id="sT" min="0.1" max="3" step="0.05" value="${S.T}"></label>
+    <div class="row"><button id="sample">試生成 5 次</button><button id="check">送出（Enter）</button></div><div id="samples" class="muted"></div><div id="fb"></div></div>`);
+  const bars = () => { const p = probs(S.T); $("bars").innerHTML = S.g.words.map((w, k) => `<div class="row" style="margin:4px 0;flex-wrap:nowrap"><span style="width:3em;text-align:right">${esc(w)}</span><div style="flex:1"><div class="bar" style="width:${(p[k] * 100).toFixed(1)}%"></div></div><span style="width:4.5em">${(p[k] * 100).toFixed(1)}%</span></div>`).join(""); };
+  bars();
+  $("sT").oninput = () => { S.T = Number($("sT").value); $("lT").textContent = S.T.toFixed(2); bars(); };
+  $("sample").onclick = () => {
+    const p = probs(S.T), pickW = () => { let r = Math.random(); for (let k = 0; k < p.length; k++) { r -= p[k]; if (r <= 0) return S.g.words[k]; } return S.g.words[p.length - 1]; };
+    $("samples").innerHTML = Array.from({ length: 5 }, pickW).map(w => `今天天氣很<b>${esc(w)}</b>`).join("　");
+  };
+  const check = () => {
+    const ok = goal.ok(probs(S.T)); S.score += ok ? 100 : 0; if (ok) S.correct++;
+    else S.review.push({ q: esc(goal.q), picked: `溫度 ${S.T.toFixed(2)}`, right: "", why: goal.hint });
+    $("sT").disabled = true; $("check").disabled = true;
+    $("fb").innerHTML = `<div class="fb ${ok ? "ok" : "bad"}"><b>${ok ? "✔ 任務完成！" : "✘ 還沒達成。"}</b><br>${esc(goal.hint)}</div>`;
+    nextBtn(S.i + 1 < S.g.roundSize ? "下一關" : "看結果", () => { S.i++; tempNext(); });
+  };
+  $("check").onclick = check; enterKey(check);
+}
+
+// =====================================================================
+// 道具屋：用金錢買道具，也能把道具賣回去（賣價＝買價 × sellRate，無條件捨去）
+// 道具清單在 data/rpg.js 的 shop.items；道具在戰鬥中的效果之後再加
+// =====================================================================
+function shop(msg = "") {
+  reset();
+  const C = RPG.shop.currency, items = RPG.shop.items.filter(it => !it.special), sellPrice = it => Math.floor(it.price * RPG.shop.sellRate);
+  const owned = items.filter(it => SAVE.items[it.id] > 0);   // 特殊道具不在 items 裡，所以也不會出現在賣出清單
+  app.innerHTML = `<h1>🏪 道具屋</h1>
+  <div class="status"><div class="grow">${esc(RPG.shop.greet)}</div><span>💰 <b>${SAVE.money}</b> ${esc(C)}</span></div>
+  ${msg ? `<div class="fb info">${msg}</div>` : ""}
+  <h2>購買</h2>
+  ${items.length ? `<div class="menu">${items.map(it => `<div class="tile shop-item"><b>${esc(it.icon || "🎁")} ${esc(it.name)}</b><small>${esc(it.desc)}</small>
+    <small>價格 ${it.price} ${esc(C)}・持有 ${SAVE.items[it.id] || 0} 個</small>
+    <button data-buy="${esc(it.id)}" ${SAVE.money < it.price ? "disabled" : ""}>${SAVE.money < it.price ? "錢不夠" : "買一個"}</button></div>`).join("")}</div>`
+    : '<p class="muted">商品還在準備中，之後會上架。</p>'}
+  <h2>賣出</h2>
+  ${owned.length ? `<div class="menu">${owned.map(it => `<div class="tile shop-item"><b>${esc(it.icon || "🎁")} ${esc(it.name)} ×${SAVE.items[it.id]}</b><small>賣價 ${sellPrice(it)} ${esc(C)}（買價的 ${Math.round(RPG.shop.sellRate * 100)}%）</small>
+    <button data-sell="${esc(it.id)}">賣一個</button></div>`).join("")}</div>` : '<p class="muted">你身上還沒有道具。</p>'}
+  <div class="row"><button id="back">回地圖</button></div>`;
+  const byId = id => items.find(it => it.id === id);
+  app.querySelectorAll("[data-buy]").forEach(b => b.onclick = () => {
+    const it = byId(b.dataset.buy); if (SAVE.money < it.price) return;
+    SAVE.money -= it.price; SAVE.items[it.id] = (SAVE.items[it.id] || 0) + 1; persist(); sfx("sfxSelect");
+    shop(`買了 ${esc(it.name)}，花了 ${it.price} ${esc(C)}。`);
+  });
+  app.querySelectorAll("[data-sell]").forEach(b => b.onclick = () => {
+    const it = byId(b.dataset.sell); if (!(SAVE.items[it.id] > 0)) return;
+    SAVE.items[it.id]--; if (!SAVE.items[it.id]) delete SAVE.items[it.id];
+    SAVE.money += sellPrice(it); persist(); sfx("sfxSelect");
+    shop(`賣掉 ${esc(it.name)}，拿到 ${sellPrice(it)} ${esc(C)}。${(SAVE.equip || []).includes(it.id) && !SAVE.items[it.id] ? "（已經沒有這件裝備，自動卸下）" : ""}`);
+  });
+  $("back").onclick = menu;
+}
+
+// ---------- 背包：列出身上的道具（使用功能等道具效果決定後再加） ----------
+// 開發者模式：直接改存檔。輸入一律轉成整數並限制在合理範圍，避免存進負數或亂碼
+function devPanel(msg = "") {
+  reset(); bgm("field");
+  const L = levelOf(SAVE.exp), P = playerStats(L.lv);
+  const num = (id, label, v, min, max, ph = "") => `<label>${label}　<input type="number" id="${id}" min="${min}" max="${max}" step="1" value="${v ?? ""}" placeholder="${ph}" style="width:8em"></label>`;
+  app.innerHTML = `<h1>🛠️ 開發者模式</h1>
+  <p class="muted">直接修改存檔，用來測試關卡與數值。按「儲存」才會生效。</p>${msg}
+  <section class="part"><h2>玩家</h2><div class="row">
+    ${num("d-money", "💰 金錢", SAVE.money, 0, 9999999)}
+    ${num("d-lv", "等級", L.lv, 1, RPG.maxLevel)}
+    ${num("d-badges", "徽章數", SAVE.badges, 0, 7)}
+    <label><input type="checkbox" id="d-champ" ${SAVE.champion ? "checked" : ""}> 已是冠軍</label></div>
+    <div class="row">${num("d-hp", "❤️ 戰鬥 HP", SAVE.devHp, 1, 99999, `依等級 ${P.hp}`)}${num("d-atk", "⚔️ 攻擊力", SAVE.devAtk, 1, 99999, `依等級 ${P.atk}`)}</div>
+    <p class="muted">HP、攻擊力留空＝依等級計算；只在開發者模式開啟時有效。</p></section>
+  <section class="part"><h2>道具數量</h2><div class="row">${RPG.shop.items.map(it => num("d-it-" + it.id, `${esc(it.icon)} ${esc(it.name)}`, SAVE.items[it.id] || 0, 0, 99)).join("")}</div></section>
+  <div class="row"><button id="dsave">💾 儲存</button><button id="back">回地圖</button></div>`;
+  const int = (id, min, max) => { const v = $(id).value.trim(); if (v === "") return null; const n = Math.floor(Number(v)); return Number.isFinite(n) ? Math.min(max, Math.max(min, n)) : null; };
+  $("dsave").onclick = () => {
+    SAVE.money = int("d-money", 0, 9999999) ?? SAVE.money;
+    const lv = int("d-lv", 1, RPG.maxLevel);
+    if (lv && lv !== curLv()) SAVE.exp = cumExp(lv);   // 改等級＝把 EXP 設成剛升到該級
+    SAVE.badges = int("d-badges", 0, 7) ?? SAVE.badges;
+    SAVE.champion = $("d-champ").checked;
+    SAVE.devHp = int("d-hp", 1, 99999); SAVE.devAtk = int("d-atk", 1, 99999);
+    RPG.shop.items.forEach(it => { const n = int("d-it-" + it.id, 0, 99); if (n) SAVE.items[it.id] = n; else delete SAVE.items[it.id]; });
+    giveStand(SAVE);   // 開發者模式也不能繞過名字限制
+    persist(); sfx("sfxLevelUp");
+    devPanel('<div class="fb info">✔ 已儲存。</div>');
+  };
+  $("back").onclick = menu;
+}
+
+function bag(msg = "") {
+  reset();
+  const C = RPG.shop.currency, ids = Object.keys(SAVE.items).filter(id => SAVE.items[id] > 0);
+  const info = id => itemOf(id) || { name: id, desc: "（商店已不再販賣這個道具）" };   // 道具下架後仍顯示
+  const eq = equipped(), S = myStats(), slotName = sl => RPG.shop.slots[sl] || sl;
+  const inSlot = sl => eq.find(id => itemOf(id).slot === sl);
+  // 同部位已經有裝備時，按「換上」會直接替換
+  const btn = id => info(id).effect !== "equip" ? "" : eq.includes(id) ? `<button data-unequip="${esc(id)}">卸下</button>`
+    : `<button data-equip="${esc(id)}">${inSlot(info(id).slot) ? `換上（取代 ${esc(info(inSlot(info(id).slot)).name)}）` : "裝備"}</button>`;
+  app.innerHTML = `<h1>🎒 背包</h1>
+  <div class="status"><div class="grow"><b>${esc(SAVE.name)}</b> 的背包・共 ${ids.reduce((n, id) => n + SAVE.items[id], 0)} 個道具</div><span>❤️ ${S.hp}　⚔️ ${S.atk}${S.regen ? `　🔄 每回合 +${S.regen}` : ""}</span><span>💰 <b>${SAVE.money}</b> ${esc(C)}</span></div>
+  ${msg ? `<div class="fb info">${msg}</div>` : ""}
+  <p>🛡️ 裝備中：${Object.keys(RPG.shop.slots).map(sl => `${esc(slotName(sl))}：${inSlot(sl) ? `${esc(info(inSlot(sl)).icon)} ${esc(info(inSlot(sl)).name)}` : "無"}`).join("　")}</p>
+  ${ids.length ? `<div class="menu">${ids.map(id => { const it = info(id); return `<div class="tile shop-item"><b>${esc(it.icon || "🎁")} ${esc(it.name)} ${it.unlimited ? "∞" : "×" + SAVE.items[id]}${eq.includes(id) ? "（裝備中）" : ""}</b><small>${it.effect === "equip" ? `【${esc(slotName(it.slot))}】` : ""}${esc(it.desc)}</small>${btn(id)}</div>`; }).join("")}</div>`
+    : '<p class="muted">背包是空的。到 🏪 道具屋買點東西吧！</p>'}
+  <div class="row"><button id="toshop">🏪 去道具屋</button><button id="back">回地圖</button></div>`;
+  app.querySelectorAll("[data-equip]").forEach(b => b.onclick = () => {
+    const sl = info(b.dataset.equip).slot;
+    SAVE.equip = [...equipped().filter(id => itemOf(id).slot !== sl), b.dataset.equip]; persist(); sfx("sfxSelect");
+    bag(`裝上了 ${esc(info(b.dataset.equip).name)}。`);
+  });
+  app.querySelectorAll("[data-unequip]").forEach(b => b.onclick = () => {
+    SAVE.equip = equipped().filter(id => id !== b.dataset.unequip); persist(); sfx("sfxSelect");
+    bag(`卸下了 ${esc(info(b.dataset.unequip).name)}。`);
+  });
+  $("toshop").onclick = () => { sfx("sfxSelect"); shop(); };
+  $("back").onclick = menu;
+}
+
+// =====================================================================
+// 存檔：只存在這台電腦的瀏覽器（localStorage）；無法存取時改存在記憶體，並在畫面提醒
+// =====================================================================
+const SAVE_KEY = "ipas-rpg-save";
+let SAVE = null, SAVE_OK = true;
+// 存檔欄位檢查：讀檔與匯入共用。型別錯的欄位改回預設值（舊存檔缺的欄位也會補上），沒有名字就不是有效存檔
+function cleanSave(s) {
+  if (!s || typeof s !== "object" || typeof s.name !== "string" || !s.name.trim()) return null;
+  const int = (v, lo, hi) => Number.isFinite(+v) ? Math.min(hi, Math.max(lo, Math.floor(+v))) : lo;
+  const obj = v => v && typeof v === "object" && !Array.isArray(v) ? v : {};
+  const arr = v => Array.isArray(v) ? v : [];
+  s.name = s.name.trim().slice(0, 10);
+  s.exp = int(s.exp, 0, 1e9); s.badges = int(s.badges, 0, 7); s.champion = s.champion === true;
+  s.money = int(s.money, 0, 1e9); s.cheat = s.cheat === true;
+  s.firstStar = obj(s.firstStar); s.seen = obj(s.seen);
+  s.items = Object.fromEntries(Object.entries(obj(s.items)).map(([k, v]) => [k, int(v, 0, 99)]));
+  s.missed = arr(s.missed).slice(-200);
+  s.asked = arr(s.asked).filter(id => typeof id === "string");
+  s.noMiss = arr(s.noMiss).filter(n => Number.isInteger(n) && n >= 0 && n <= 7);
+  // 瘋狂鑽石已停售：身上的照原價 500 元退錢
+  if (s.items.crazy_diamond) s.money += 500 * s.items.crazy_diamond;
+  delete s.items.crazy_diamond;
+  giveStand(s);
+  s.equip = arr(s.equip).filter(id => typeof id === "string");
+  for (const k of ["devHp", "devAtk"]) if (s[k] != null) s[k] = int(s[k], 1, 99999);
+  return s;
+}
+try {
+  const raw = localStorage.getItem(SAVE_KEY);
+  try { SAVE = cleanSave(JSON.parse(raw)); } catch { SAVE = null; }
+  // 讀不懂的存檔先另存一份再當成新遊戲，避免被新存檔蓋掉後就找不回來
+  if (raw && !SAVE) localStorage.setItem(SAVE_KEY + "-broken", raw);
+} catch { SAVE_OK = false; }
+function persist() { try { localStorage.setItem(SAVE_KEY, JSON.stringify(SAVE)); SAVE_OK = true; } catch { SAVE_OK = false; } }
+function newSave(name) {
+  SAVE = { name, exp: 0, badges: 0, champion: false, firstStar: {}, missed: [], asked: [], money: 0, items: {}, noMiss: [] };
+  giveStand(SAVE);
+  persist();
+}
+
+// ---------- 匯出／匯入存檔：存成 .json 檔，用來備份或搬到別台電腦 ----------
+let FLASH = "";   // 匯入結果訊息，下一次畫面顯示一次
+const flash = () => { const m = FLASH; FLASH = ""; return m ? `<div class="fb info">${esc(m)}</div>` : ""; };
+function exportSave() {
+  // 練習關卡的最佳成績（⭐）存在另外的鍵，一起帶走
+  const data = { game: "ipas-rpg", version: 1, exportedAt: new Date().toISOString(), save: SAVE,
+    best: Object.fromEntries(Object.keys(GAMES).map(k => [k, best.get(k)])) };
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(new Blob([JSON.stringify(data, null, 1)], { type: "application/json" }));
+  a.download = `AI應用規劃大冒險_存檔_${SAVE.name.replace(/[\\/:*?"<>|]/g, "_")}_${new Date().toISOString().slice(0, 10)}.json`;
+  a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+  sfx("sfxSelect");
+}
+function importSave() {
+  const inp = document.createElement("input"); inp.type = "file"; inp.accept = ".json,application/json";
+  inp.onchange = async () => {
+    const f = inp.files[0]; if (!f) return;
+    let data = null;
+    try { data = JSON.parse(await f.text()); } catch { }
+    const s = data && data.game === "ipas-rpg" ? cleanSave(data.save) : null;
+    if (!s) { FLASH = "❌ 這個檔案不是 AI應用規劃大冒險的存檔，或檔案已損壞。目前的進度沒有變動。"; return menu(); }
+    if (SAVE && !confirm(`要用「${s.name}」（Lv ${levelOf(s.exp).lv}、徽章 ${s.badges} 枚）取代目前「${SAVE.name}」（Lv ${curLv()}、徽章 ${SAVE.badges} 枚）的進度嗎？\n目前的進度會先備份在這個瀏覽器裡。`)) return;
+    try { if (SAVE) localStorage.setItem(SAVE_KEY + "-before-import", JSON.stringify(SAVE)); } catch { }
+    SAVE = s; persist();
+    const B = data.best && typeof data.best === "object" ? data.best : {};
+    Object.keys(GAMES).forEach(k => { const v = B[k]; if (v && Number.isFinite(v.score) && Number.isFinite(v.pct)) best.set(k, { score: v.score, pct: v.pct }); });
+    FLASH = `✅ 已匯入「${s.name}」的存檔。`; sfx("sfxLevelUp"); menu();
+  };
+  inp.click();
+}
+
+// ---------- 等級：升到下一級需要 expBase ＋ expStep × 目前等級 ----------
+function levelOf(exp) {
+  let lv = 1, need = RPG.expBase + RPG.expStep * lv;
+  while (lv < RPG.maxLevel && exp >= need) { exp -= need; lv++; need = RPG.expBase + RPG.expStep * lv; }
+  return { lv, into: exp, need: lv < RPG.maxLevel ? need : 0 };
+}
+const curLv = () => levelOf(SAVE.exp).lv;
+const areaNow = () => SAVE.cheat ? 7 : Math.min(7, SAVE.badges + 1);   // 目前所在區域＝下一座要挑戰的道館
+function gainExp(n) {
+  const before = curLv(); SAVE.exp += n; persist();
+  const after = curLv();
+  const ready = [];
+  RPG.gyms.forEach((g, i) => { if (i === SAVE.badges && before < g.level && after >= g.level) ready.push(`${g.gym}（館主 ${g.leader}）`); });
+  if (SAVE.badges === 7 && !SAVE.champion && before < RPG.champion.level && after >= RPG.champion.level) ready.push("冠軍戰");
+  return `<div class="fb info"><b>獲得 ${n} EXP</b>${after > before ? `　🎉 <b>升級了！Lv ${before} → Lv ${after}</b>` : ""}${ready.length ? `<br>⚔️ 可以挑戰：${ready.map(esc).join("、")}！` : ""}</div>`;
+}
+function gymState(i) {
+  if (i < SAVE.badges) return "done";
+  if (SAVE.cheat) return "ready";   // 開發者模式：不看順序和等級（打贏也不會跳級拿徽章，只算複習賽）
+  if (i > SAVE.badges) return "locked";
+  return curLv() >= RPG.gyms[i].level ? "ready" : "lowlv";
+}
+function champState() {
+  if (SAVE.champion) return "done";
+  if (SAVE.cheat) return "ready";
+  if (SAVE.badges < 7) return "locked";
+  return curLv() >= RPG.champion.level ? "ready" : "lowlv";
+}
+
+// =====================================================================
+// 音樂與音效：檔案放在 assets/audio/。檔案不存在時 BGM 靜音，音效改用簡單的電子嗶聲代替
+// =====================================================================
+const AUDIO = { cur: null, name: "", missing: {}, muted: false, ctx: null };
+try { AUDIO.muted = localStorage.getItem("ipas-rpg-muted") === "1"; } catch { }
+// 音量 0～100，分成音樂與音效；預設值就是原本寫死的 0.45 與 0.6
+const VOL = { bgm: 45, sfx: 60 };
+try { const v = JSON.parse(localStorage.getItem("ipas-rpg-volume")) || {}; for (const k in VOL) if (Number.isFinite(v[k])) VOL[k] = Math.min(100, Math.max(0, v[k])); } catch { }
+// 戰鬥血條框不透明度（30～100%），和音量一樣存在這台電腦的瀏覽器，不跟著存檔匯出
+let SETTINGS_OPEN = false, HP_ALPHA = 75;
+try { const v = +localStorage.getItem("ipas-rpg-hpalpha"); if (v >= 30 && v <= 100) HP_ALPHA = v; } catch { }
+function setHpAlpha(v) {
+  HP_ALPHA = v; document.documentElement.style.setProperty("--hpbox-alpha", v / 100);
+  try { localStorage.setItem("ipas-rpg-hpalpha", v); } catch { }
+}
+document.documentElement.style.setProperty("--hpbox-alpha", HP_ALPHA / 100);
+// 首頁背景遮罩：沒調過就用 CSS 預設（亮色 60%、深色模式 50%，夜晚版背景本來就暗）；調過之後兩種模式都用玩家設定的值
+const homeVeil = () => Math.round(parseFloat(getComputedStyle(document.documentElement).getPropertyValue("--home-veil")) * 100);
+function setHomeVeil(v) {
+  document.documentElement.style.setProperty("--home-veil", v / 100);
+  try { localStorage.setItem("ipas-rpg-homeveil", v); } catch { }
+}
+try { const v = localStorage.getItem("ipas-rpg-homeveil"); if (v !== null && +v >= 0 && +v <= 90) document.documentElement.style.setProperty("--home-veil", +v / 100); } catch { }
+function setVol(kind, v) {
+  VOL[kind] = v;
+  if (kind === "bgm" && AUDIO.cur) AUDIO.cur.volume = v / 100;
+  try { localStorage.setItem("ipas-rpg-volume", JSON.stringify(VOL)); } catch { }
+}
+function bgm(name) {
+  if (AUDIO.name === name) return;
+  if (AUDIO.cur) { AUDIO.cur.pause(); AUDIO.cur = null; }
+  AUDIO.name = name;
+  if (AUDIO.muted || AUDIO.missing[name] || !RPG.audio[name]) return;
+  const a = new Audio("assets/" + RPG.audio[name]);
+  a.loop = name !== "lose"; a.volume = VOL.bgm / 100;
+  a.onerror = () => { AUDIO.missing[name] = true; };
+  a.play().catch(showTapToStart);   // 瀏覽器規定：使用者點過或按過鍵之前不能自動播放有聲音的音樂，被擋住就顯示「點一下開始」
+  AUDIO.cur = a;
+}
+function showTapToStart() {
+  if (document.getElementById("tapstart") || AUDIO.muted) return;
+  const b = document.createElement("button");
+  b.id = "tapstart"; b.className = "tapstart"; b.textContent = "🔊 點一下或按任意鍵開始";
+  document.body.append(b); b.focus();
+}
+// 第一次點擊或按鍵：解鎖聲音並播放目前的音樂。遮罩還在時，這一下只用來開始，不會同時觸發畫面上的按鈕或快捷鍵
+function unlockAudio(e) {
+  const tap = document.getElementById("tapstart");
+  if (tap) { tap.remove(); e.preventDefault(); e.stopPropagation(); }
+  if (AUDIO.cur && AUDIO.cur.paused && !AUDIO.muted) AUDIO.cur.play().catch(() => { });
+}
+window.addEventListener("pointerdown", unlockAudio, true);
+window.addEventListener("keydown", unlockAudio, true);
+function beep(kind) {
+  try {
+    AUDIO.ctx = AUDIO.ctx || new (window.AudioContext || window.webkitAudioContext)();
+    const notes = { sfxHit: [660, 880], sfxMiss: [300, 180], sfxLevelUp: [523, 659, 784, 1047], sfxSelect: [880] }[kind] || [440];
+    notes.forEach((f, k) => {
+      const o = AUDIO.ctx.createOscillator(), gn = AUDIO.ctx.createGain(), t = AUDIO.ctx.currentTime + k * 0.09;
+      o.type = "square"; o.frequency.value = f; gn.gain.setValueAtTime(0.1 * VOL.sfx / 100, t); gn.gain.exponentialRampToValueAtTime(0.001, t + 0.12);
+      o.connect(gn).connect(AUDIO.ctx.destination); o.start(t); o.stop(t + 0.13);
+    });
+  } catch { }
+}
+function sfx(name) {
+  if (AUDIO.muted || !VOL.sfx) return;
+  if (AUDIO.missing[name]) return beep(name);
+  const a = new Audio("assets/" + RPG.audio[name]); a.volume = VOL.sfx / 100;
+  a.onerror = () => { AUDIO.missing[name] = true; beep(name); };
+  a.play().catch(() => { });
+}
+function toggleMute() {
+  AUDIO.muted = !AUDIO.muted;
+  try { localStorage.setItem("ipas-rpg-muted", AUDIO.muted ? "1" : "0"); } catch { }
+  const n = AUDIO.name; AUDIO.name = ""; if (AUDIO.muted && AUDIO.cur) { AUDIO.cur.pause(); AUDIO.cur = null; } else bgm(n);
+  menu();
+}
+
+// 立繪：assets/img/ 有圖就顯示圖，沒有就顯示色塊加名字
+// 替身 Backpropagation：名字符合取名密技才有，不符合的舊存檔會收回；已停用的替身道具順便清掉
+function giveStand(s) {
+  delete s.items.backprop_jojo; delete s.items.star_platinum_jojo;
+  if (secret(s.name.toUpperCase()) !== 2889639590407584) { delete s.items.backprop; delete s.standNotice; }
+  else if (!s.items.backprop) { s.items.backprop = 1; s.standNotice = true; }
+}
+const ALIVE = new Set([...RPG.gyms.map(g => g.sprite), RPG.champion.sprite]);   // 館主與冠軍的立繪會呼吸、眨眼
+const sprite = (file, label, color, cls = "") => {
+  const alive = ALIVE.has(file);
+  return `<div class="sp ${cls}${alive ? " alive" : ""}" style="--c:${color}"><img src="assets/img/${esc(file)}"${alive ? ` data-base="${esc(file)}"` : ""} alt="${esc(label)}" onload="this.nextElementSibling?.remove()" onerror="this.remove()"><span>${esc(label)}</span></div>`;
+};
+// 呼吸的數值交給 CSS；眨眼由下面的計時器處理
+if (RPG.fx) {
+  const F = RPG.fx, st = document.documentElement.style;
+  st.setProperty("--breath-sec", F.breathSec + "s"); st.setProperty("--breath-scale", 1 + F.breathScale);
+  st.setProperty("--mn-amp", F.menaceShake + "px"); st.setProperty("--mn-step", F.menaceStep + "s");
+}
+// 眨眼：閉眼圖＝<立繪檔名>_blink.webp，載入失敗就不眨（只呼吸）。每 0.1 秒檢查畫面上所有館主立繪，各自用隨機間隔眨眼
+const BLINK_OK = {};
+function blinkReady(base) {
+  if (!(base in BLINK_OK)) { BLINK_OK[base] = false; const im = new Image(); im.onload = () => BLINK_OK[base] = true; im.src = "assets/img/" + base.replace(/\.webp$/, "_blink.webp"); }
+  return BLINK_OK[base];
+}
+function blinkOnce(img) {
+  const base = img.dataset.base, shut = base.replace(/\.webp$/, "_blink.webp");
+  if (!img.isConnected || !img.src.endsWith("/" + base)) return;   // 正在顯示攻擊／受傷／倒地姿勢時不眨眼，免得蓋掉姿勢圖
+  img.src = "assets/img/" + shut;
+  setTimeout(() => { if (img.src.endsWith("/" + shut)) img.src = "assets/img/" + base; }, RPG.fx.blinkMs);
+}
+if (RPG.fx) setInterval(() => {
+  const F = RPG.fx, now = Date.now(), gap = () => (F.blinkMin + Math.random() * (F.blinkMax - F.blinkMin)) * 1000;
+  document.querySelectorAll("img[data-base]").forEach(img => {
+    if (!blinkReady(img.dataset.base)) return;
+    const next = Number(img.dataset.next || 0);
+    if (!next) { img.dataset.next = now + gap(); return; }
+    if (now < next) return;
+    img.dataset.next = now + gap();
+    blinkOnce(img);
+    if (Math.random() < F.doubleBlink) setTimeout(() => blinkOnce(img), F.blinkMs * 2);
+  });
+}, 100);
+
+// =====================================================================
+// 開場：阿力博士＋輸入名字
+// =====================================================================
+function intro() {
+  reset(); bgm("title");
+  const P = RPG.professor;
+  app.innerHTML = `<h1>AI應用規劃大冒險</h1>${flash()}
+  <div class="talk">${sprite(P.sprite, P.name, "#6b7280", "sp-talk")}<div class="talk-box"><p>${esc(P.greet)}</p></div></div>
+  <div class="row"><label>你的名字：<input id="pname" maxlength="10" value="${esc(RPG.player.defaultName)}"></label><button id="go">出發！</button></div>
+  <div class="row"><span class="muted">在別台電腦玩過？</span><button id="import">📂 匯入存檔</button></div>
+  ${SAVE_OK ? "" : '<p class="err">這個瀏覽器無法儲存進度（可能是隱私模式），關掉頁面後進度會消失。</p>'}`;
+  const go = () => { newSave(($("pname").value || RPG.player.defaultName).trim().slice(0, 10)); sfx("sfxSelect"); cutscene("prologue", menu); };
+  $("go").onclick = go; enterKey(go);
+  $("import").onclick = importSave;
+}
+
+// =====================================================================
+// 劇情：前導（prologue）、過場（i0～i6，打贏第 1～7 館後）、結尾（ending）
+// =====================================================================
+const sceneOf = key => key === "prologue" ? STORY.prologue : key === "ending" ? STORY.ending : STORY.interludes[Number(key.slice(1))];
+function speakerOf(id) {
+  if (id === "narrator") return { name: "", sprite: null, color: "#374151" };
+  if (id === "professor") return { name: RPG.professor.name, sprite: RPG.professor.sprite, color: "#6b7280" };
+  if (id === "champ") return { name: RPG.champion.leader, sprite: RPG.champion.sprite, color: RPG.champion.color };
+  if (/^L[1-7]$/.test(id)) { const g = RPG.gyms[Number(id[1]) - 1]; return { name: g.leader, sprite: g.sprite, color: g.color }; }
+  if (id.startsWith("npc:")) return { name: id.slice(4), sprite: (RPG.npcs || {})[id.slice(4)] || null, color: "#9ca3af" };
+  return null;
+}
+const fillText = t => t.replace(/\{name\}/g, SAVE.name).replace(/\{champLv\}/g, RPG.champion.level);
+function cutscene(key, onDone) {
+  reset();
+  const sc = sceneOf(key);
+  bgm(sc.bgm);
+  SAVE.seen = SAVE.seen || {}; SAVE.seen[key] = true; persist();
+  let i = 0;
+  app.innerHTML = `<div class="scene"><div class="scene-title">📜 ${esc(sc.title)}</div><div class="scene-stage" id="sst"></div>
+    <div class="row"><button id="snext">▶ 下一句（Enter）</button><button id="sskip">跳過劇情</button><span class="muted" id="scount"></span></div></div>`;
+  const show = () => {
+    const [id, text] = sc.lines[i], sp = speakerOf(id);
+    $("sst").innerHTML = (sp.sprite ? sprite(sp.sprite, sp.name, sp.color, "sp-scene") : sp.name ? `<div class="sp sp-scene" style="--c:${sp.color}"><span>${esc(sp.name)}</span></div>` : "") +
+      `<div class="scene-box ${sp.name ? "" : "narr"}">${sp.name ? `<b>${esc(sp.name)}</b><br>` : ""}${esc(fillText(text))}</div>`;
+    $("scount").textContent = `${i + 1} / ${sc.lines.length}`;
+  };
+  const done = () => { reset(); onDone(); };
+  const next = () => { i++; if (i >= sc.lines.length) return done(); show(); };
+  show();
+  $("snext").onclick = next; $("sskip").onclick = done; enterKey(next);
+}
+function storyList() {
+  reset(); bgm("field");
+  const keys = ["prologue", ...STORY.interludes.map((_, n) => "i" + n), "ending"].filter(k => SAVE.seen && SAVE.seen[k]);
+  app.innerHTML = `<h1>📜 劇情回顧</h1><p class="muted">看過的劇情會出現在這裡。</p>
+    <div class="menu">${keys.map(k => `<button class="tile" data-s="${k}"><b>${esc(sceneOf(k).title)}</b></button>`).join("")}</div>
+    <div class="row"><button id="back">回地圖</button></div>`;
+  app.querySelectorAll("[data-s]").forEach(b => b.onclick = () => cutscene(b.dataset.s, storyList));
+  $("back").onclick = menu;
+}
+
+// =====================================================================
+// 道館戰鬥（古早味回合制）：答對＝攻擊館主，答錯＝館主反擊
+// =====================================================================
+let B = null;
+const playerStats = lv => { const b = RPG.battle; return { hp: b.hpBase + b.hpStep * (lv - 1), atk: b.atkBase + b.atkStep * (lv - 1) }; };
+const foeStats = idx => { const b = RPG.battle, C = RPG.champion;
+  return idx === 7 ? { hp: C.hp, atk: C.atk } : { hp: b.leaderHpBase + b.leaderHpStep * idx, atk: b.leaderAtkBase + b.leaderAtkStep * idx }; };
+const itemOf = id => RPG.shop.items.find(it => it.id === id);
+// 實際戰鬥數值：開發者模式有填 HP／攻擊力就用填的，否則依等級計算
+// 裝備加成另外加在上面。身上已經沒有的裝備（賣掉、或開發者模式改成 0）自動視為沒裝
+// 每個部位只算第一件（舊存檔可能同部位裝了兩件）
+const equipped = () => { const seen = {};
+  return (SAVE.equip || []).filter(id => { const it = itemOf(id); if (!(SAVE.items[id] > 0) || !it || seen[it.slot]) return false; return seen[it.slot] = true; }); };
+const myStats = () => {
+  const P = playerStats(curLv()); P.hp += SAVE.noMiss.length * RPG.achievements.hpBonus;   // 成就徽章：永久 HP 上限加成
+  const base = SAVE.cheat ? { hp: SAVE.devHp || P.hp, atk: SAVE.devAtk || P.atk } : P;
+  return equipped().map(itemOf).reduce((s, it) => ({ hp: s.hp + (it.hp || 0), atk: s.atk + (it.atk || 0), regen: s.regen + (it.regen || 0) }), { ...base, regen: 0 });
+};
+function battle(idx) {
+  reset();
+  const isChamp = idx === 7, L = isChamp ? RPG.champion : RPG.gyms[idx];
+  const bank = window.IPAS_QUESTION_BANK;
+  if (!bank) { app.innerHTML = `<h1>${esc(L.leader)}</h1><div class="err">讀不到題庫 data/questions.js。請確認 3_GAME/data/ 裡有這個檔案。</div><div class="row"><button onclick="menu()">回地圖</button></div>`; return; }
+  const byId = Object.fromEntries(bank.questions.map(q => [q.id, q]));
+  const ids = isChamp ? [...new Set(Object.values(BOSS_POOLS).flat())] : BOSS_POOLS[L.part];
+  const pool = ids.filter(id => byId[id]);
+  // 沒出過的題目優先，跨場記在存檔 asked；這一館全部出過一輪就清掉重來
+  if (pool.every(id => SAVE.asked.includes(id))) SAVE.asked = SAVE.asked.filter(id => !pool.includes(id));
+  const old = pool.filter(id => SAVE.asked.includes(id));
+  // 規則：血量制，答對＝打館主、答錯＝被館主打，誰先歸零誰輸。題目出完就重新洗牌再出
+  let queue = [...shuffle(pool.filter(id => !old.includes(id))), ...shuffle(old)];
+  const P = myStats(), E = foeStats(idx);
+  B = { idx, isChamp, L, byId, pool, queue, lv: curLv(), stand: SAVE.items.backprop > 0 ? itemOf("backprop") : null, grad: 0,
+    php: P.hp, pmax: P.hp, patk: P.atk, regen: P.regen, ehp: E.hp, emax: E.hp, eatk: E.atk, shield: false, onceUsed: {}, anyMiss: false, defended: false,
+    hints: RPG.battle.hints, streak: 0, introI: 0, correct: 0, wrong: 0, total: 0, wrongIds: [], said: {} };
+  B.ult = equipped().map(itemOf).find(it => it.ult)?.ult || null;   // 裝備帶的奧義（例：秘笈）
+  for (const c of [B.ult, ...RPG.shop.items.filter(it => SAVE.items[it.id] > 0).map(it => it.cutin)]) if (c) new Image().src = "assets/img/" + c.img;   // 先載入，過場時才不會慢半拍
+  B.rematch = isChamp ? SAVE.champion : idx < SAVE.badges;
+  B.introLines = B.rematch ? [L.rematch] : L.intro;
+  bgm(L.bgm);
+  app.innerHTML = `<div class="bt" id="bt">
+    <div class="bt-field" style="${L.bg ? `--bg:url('assets/img/${esc(L.bg)}');` : ""}${L.platform ? `--plat:url('assets/img/${esc(L.platform)}')` : ""}">
+      <div class="hpbox hp-enemy"><b>${esc(L.leader)}</b> <small>${esc(L.title)}</small><div class="hpbar"><i id="ehp"></i></div><div class="hpnum" id="ehpn"></div></div>
+      ${sprite(L.sprite, L.leader, L.color, "sp-enemy")}
+      ${sprite(RPG.player.sprite, SAVE.name, "#2563eb", "sp-player")}
+      <img class="fx fx-stand" src="assets/img/fx_backprop_idle.webp" alt="" hidden onerror="this.remove()">
+      <img class="fx fx-at" src="assets/img/fx_at_field.webp" alt="" hidden onerror="this.remove()">
+      <img class="fx fx-burst" alt="" hidden>
+      <div class="fx-text" hidden></div>
+      ${menaceHtml(L)}
+      <div class="hpbox hp-player"><b>${esc(SAVE.name)}</b> <small>Lv ${B.lv}</small><div class="hpbar"><i id="php"></i></div><div class="hpnum" id="phpn"></div></div>
+    </div>
+    <div class="bt-text" id="btxt"></div>
+    <div class="bt-menu" id="bmenu"></div>
+  </div>`;
+  if (L.platform) { const fld = app.querySelector(".bt-field"), im = new Image(); im.onload = () => { fld.style.setProperty("--plat-r", im.naturalHeight / im.naturalWidth); fld.classList.add("has-plat"); }; im.src = "assets/img/" + L.platform; }
+  btHp(); btIntro(); posePreload();
+}
+function btHp() {
+  const set = (id, v, m) => { const el = $(id), p = Math.max(0, v) / m * 100; el.style.width = p + "%"; el.style.background = p > 50 ? "#22c55e" : p > 20 ? "#eab308" : "#ef4444"; };
+  set("ehp", B.ehp, B.emax); set("php", B.php, B.pmax);
+  $("ehpn").textContent = `HP ${Math.max(0, B.ehp)} / ${B.emax}`;   // 對手攻擊力不顯示
+  $("phpn").textContent = `${B.phoenix ? "🪶 " : ""}${B.shield ? "🛡️ " : ""}${B.grad ? `🧠×${B.grad} ` : ""}HP ${Math.max(0, B.php)} / ${B.pmax}・攻擊力 ${B.patk}`;
+  const show = (sel, on) => { const el = app.querySelector(sel); if (el) el.hidden = !on; };
+  show(".fx-at", B.shield); show(".fx-stand", B.grad > 0);
+  // 處刑曲：對手 HP 第一次進入紅色（≤ 20%，和血條變紅同一條線）就換曲，之後不再換回來
+  if (!B.finishBgm && B.ehp > 0 && B.ehp <= B.emax * 0.2) { B.finishBgm = true; bgm("finish"); }
+}
+// 一次性特效：顯示 file 這張圖（和一行大字）ms 毫秒；file 留空或圖不存在就只顯示文字
+function fxBurst(file, text, ms = 1300) {
+  const img = app.querySelector(".fx-burst"), t = app.querySelector(".fx-text");
+  if (!img) return;
+  const token = String(Math.random()); img.dataset.t = token;
+  img.onerror = () => { img.hidden = true; };
+  if (file) img.src = "assets/img/" + file;
+  img.hidden = !file; img.classList.remove("play"); void img.offsetWidth; img.classList.add("play");
+  t.textContent = text; t.hidden = !text; t.classList.remove("play"); void t.offsetWidth; t.classList.add("play");
+  setTimeout(() => { if (img.dataset.t === token) { img.hidden = true; t.hidden = true; } }, ms);
+}
+function btSay(html) { $("btxt").innerHTML = html; }
+// ゴゴゴ特效字：登場時顯示、作答時隱藏、館主剩一半血或快輸時閃現 menaceFlashMs 毫秒
+function menaceHtml(L) {
+  const w = [].concat(L.menace || []);
+  if (!w.length) return "";
+  const n = B.isChamp ? 5 : 4;
+  return `<div class="menace${B.isChamp ? " champ" : ""}" id="menace">${Array.from({ length: n }, (_, i) => `<span class="mn mn${i + 1}">${esc(w[i % w.length])}</span>`).join("")}</div>`;
+}
+function menace(on) { $("menace")?.classList.toggle("on", on); }
+function menaceFlash() { const t = String(Math.random()); B.mnTok = t; menace(true); setTimeout(() => { if (B && B.mnTok === t) menace(false); }, RPG.fx.menaceFlashMs); }
+// 最後一擊過場（玩家輸掉時）：斜橫條＋館主上半身特寫＋專屬台詞，點一下或按 Enter 跳過
+// 開戰 VS 過場：館主講完開場白後播一次，點一下或按 Enter 跳過
+function versus(done) {
+  const { L } = B, field = app.querySelector(".bt-field");
+  if (!field || !RPG.fx) return done();
+  btMenu("");
+  const el = document.createElement("div");
+  el.className = "vs"; el.style.setProperty("--vc", L.color);
+  el.innerHTML = `<div class="vs-top"><img src="assets/img/${esc(L.sprite)}" style="margin-top:${L.vsY || 0}px" alt="" onerror="this.remove()"><b>${esc(L.leader)}</b></div>` +
+    `<div class="vs-bot"><img src="assets/img/${esc(RPG.player.front || "")}" alt="" onerror="this.remove()"><b>${esc(SAVE.name)}</b></div><div class="vs-mark">VS</div>`;
+  field.appendChild(el);
+  let over = false;
+  const end = () => { if (over) return; over = true; el.classList.add("out"); setTimeout(() => { el.remove(); done(); }, 250); };
+  el.onclick = end; enterKey(end);
+  setTimeout(() => { if (!over) { anim(".bt-field", "quake"); sfx("sfxHit"); } }, 550);   // VS 字出現時震一下
+  setTimeout(end, RPG.fx.versusMs);
+}
+// 奧義（裝備的 ult）：金色過場播完，玩家才出手、館主血條才歸零
+function ultBlow(go, preHp) {
+  const { ult, L } = B, dead = B.ehp; B.ehp = preHp; btHp(); B.ehp = dead;
+  cutIn(ult.img, SAVE.name, ult.line, "gold", () => {
+    sfx("sfxHit"); btFx("sp-enemy", "sp-player"); anim(".bt-field", "quake"); btHp();
+    btSay(`✔ 連續答對 ${ult.streak} 題！奧義「<b>${esc(ult.name)}</b>」對 ${esc(L.leader)} 造成 <b>${ult.atk}</b> 點傷害，打倒了 ${esc(L.leader)}！`);
+    setTimeout(go, 700);
+  });
+}
+// 玩家被打倒：過場播完，館主才出手、血條才歸零，最後才出現「繼續」
+function finishBlow(go, preHp) {
+  const dead = B.php; B.php = preHp; btHp(); B.php = dead;   // 過場中血條先停在被打之前
+  finisher(() => { sfx("sfxMiss"); btFx("sp-player", "sp-enemy"); btHp(); setTimeout(go, 700); });
+}
+function finisher(done) {
+  const { L } = B;
+  if (!L.finisher) return done();
+  cutIn(L.sprite, `${L.title} ${L.leader}`, L.finisher, "", done);
+}
+// 橫條特寫過場（館主最後一擊、玩家奧義共用）；cls 換配色，點一下或按 Enter 跳過
+function cutIn(img, name, line, cls, done) {
+  const field = app.querySelector(".bt-field");
+  if (!field || !RPG.fx) return done();
+  btMenu("");   // 先收掉選項按鈕，過場中不能再作答
+  const el = document.createElement("div");
+  el.className = "fin " + cls;
+  el.innerHTML = `<div class="fin-a"><img src="assets/img/${esc(img)}" alt="" onerror="this.remove()"><b>${esc(name)}</b></div><div class="fin-b"><span>「${esc(line)}」</span></div>`;
+  field.appendChild(el);
+  let over = false;
+  const end = () => { if (over) return; over = true; el.classList.add("out"); setTimeout(() => { el.remove(); done(); }, 250); };
+  el.onclick = end; enterKey(end);
+  setTimeout(() => { if (!over) anim(".bt-field", "quake"); }, 350);
+  setTimeout(end, RPG.fx.finisherMs);
+}
+function btMenu(html) { $("bmenu").innerHTML = html; }
+function btContinue(fn, label = "▶ 繼續") { btMenu(`<button id="bcont" class="bt-cmd">${label}（Enter）</button>`); $("bcont").onclick = fn; $("bcont").focus(); enterKey(fn); }
+function btIntro() {
+  const { L } = B;
+  menace(true);
+  if (B.introI < B.introLines.length) {
+    btSay(`<b>${esc(L.title)} ${esc(L.leader)}：</b>「${esc(B.introLines[B.introI])}」`);
+    return btContinue(() => { B.introI++; sfx("sfxSelect"); btIntro(); });
+  }
+  if (!B.vsDone) { B.vsDone = true; return versus(btIntro); }   // 開場白講完：先播 VS 過場
+  btSay(`${B.isChamp ? "冠軍" : "館主"} <b>${esc(L.leader)}</b> 向你發起挑戰！<br>規則：答對造成 <b>${B.patk}</b> 點傷害，答錯會被對手反擊，先讓對方 HP 歸零就贏。<br>🛡️ 不會的題目可以按「防禦」：直接看答案，這回合不攻擊，受到的傷害減半，但這場就拿不到無錯誤成就。`);
+  if (B.stand) $("btxt").insertAdjacentHTML("beforeend", `<br>🧠 替身 <b>Backpropagation</b>：答錯會累積梯度（最多 ${B.stand.gradMax} 層），下一題答對時每層 ＋${B.stand.grad} 傷害。`);
+  btContinue(btAsk, "▶ 開始戰鬥");
+}
+function btAsk() {
+  if (!B.queue.length) B.queue = shuffle(B.pool);   // 題庫出完了才會重複出題
+  const q = B.byId[B.queue.shift()];
+  if (!SAVE.asked.includes(q.id)) { SAVE.asked.push(q.id); persist(); }
+  btHp(); B.mnTok = null; menace(false);   // 作答時不顯示特效字
+  B.q = q; B.keys = shuffle(Object.keys(q.options)); B.used = false; B.bag = false; B.boost = 0; B.removed = []; B.note = "";
+  btSay(`<small class="muted">${esc(q.session)}（${esc(q.id)}）</small><br>${esc(q.prompt)}`);
+  btMoves();
+}
+function btMoves() {
+  const bagHints = SAVE.items.cheat_sheet || 0, hintLeft = B.hints + bagHints;
+  // 每一題（回合）只能用一次道具，小抄也算。其他道具身上有才顯示；AT力場已展開、HP 全滿、或 once 道具這場已用過時不能用
+  const others = RPG.shop.items.filter(it => it.effect !== "hint" && it.effect !== "equip" && it.effect !== "time" && it.effect !== "stand" && SAVE.items[it.id] > 0);
+  const usable = it => B.used || (it.once && B.onceUsed[it.id]) ? false
+    : it.effect === "shield" ? !B.shield : it.effect === "heal" ? B.php < B.pmax : it.effect === "boost" || it.effect === "ball" || it.effect === "revive";
+  const note = B.note ? `<div class="fb info">${B.note}</div>` : "";
+  if (B.bag) {
+    // 道具欄：小抄（免費＋背包）排第一個，其他戰鬥道具接在後面；數字鍵選、Esc 退出
+    const list = [];
+    if (hintLeft) list.push({ id: "hint", icon: "📜", name: "小抄", count: hintLeft + (bagHints ? `（免費 ${B.hints}＋背包 ${bagHints}）` : ""), desc: "刪除 2 個錯誤答案。", ok: !B.used });
+    others.forEach(it => list.push({ id: it.id, icon: it.icon, name: it.name, count: it.unlimited ? "∞" : SAVE.items[it.id], desc: it.desc, ok: usable(it),
+      why: it.once && B.onceUsed[it.id] ? "這場已經用過" : it.effect === "shield" && B.shield ? "AT力場已展開" : it.effect === "heal" && B.php >= B.pmax ? "HP 是滿的" : "" }));
+    btMenu(`${note}<p><b>🎒 道具欄</b>　<small class="muted">${B.used ? "這一回合已經用過道具了。" : "選一個使用（每回合限用一次），或按退出。"}</small></p>
+      ${list.length ? `<div class="moves">${list.map((it, n) => `<button class="move bitem" data-item="${esc(it.id)}" ${it.ok ? "" : "disabled"}><kbd>${n + 1}</kbd> ${esc(it.icon)} <b>${esc(it.name)}</b> ×${esc(String(it.count))}<br><small>${it.ok || !it.why ? esc(it.desc.replace(/^道館戰專用。(回答問題前使用，)?/, "")) : "🚫 " + esc(it.why)}</small></button>`).join("")}</div>` : '<p class="muted">身上沒有可以在戰鬥中使用的道具。</p>'}
+      <div class="row"><button id="bclose" class="bt-cmd">↩ 退出（Esc）</button></div>`);
+    const close = () => { B.bag = false; sfx("sfxSelect"); btMoves(); };
+    $("bclose").onclick = close;
+    setKeys(e => { const k = Number(e.key); if (e.key === "Escape") close(); else if (k >= 1 && k <= list.length && list[k - 1].ok) app.querySelector(`[data-item="${list[k - 1].id}"]`).click(); });
+  } else {
+    btMenu(`${note}<div class="moves">${B.keys.map((k, n) => `<button class="move" data-n="${n}" ${B.removed.includes(k) ? "disabled" : ""}><kbd>${n + 1}</kbd> ${esc(B.q.options[k])}</button>`).join("")}</div>
+      <div class="row"><button id="bdef" class="bt-cmd" ${B.used ? "disabled" : ""} title="看答案與解析，這回合不攻擊；館主傷害減半">🛡️ 防禦${B.used ? "（本回合已用道具）" : ""}</button><button id="bbag" class="bt-cmd">🎒 道具${B.used ? "（本回合已使用）" : ""}</button><button id="brun" class="bt-cmd">🏃 逃跑</button></div>`);
+    app.querySelectorAll(".move").forEach(b => b.onclick = () => btAnswer(Number(b.dataset.n)));
+    numKeys(B.keys.length, n => { if (!B.removed.includes(B.keys[n])) btAnswer(n); });
+    $("bdef").onclick = btDefend;
+    $("bbag").onclick = () => { B.bag = true; sfx("sfxSelect"); btMoves(); };
+    $("brun").onclick = () => { bgm("field"); menu(); };
+    return;
+  }
+  app.querySelector('[data-item="hint"]')?.addEventListener("click", () => {
+    if (B.used) return;
+    if (B.hints) B.hints--; else useItem("cheat_sheet");   // 先用每場免費的，用完才扣背包
+    B.used = true; B.bag = false; sfx("sfxSelect");
+    B.removed = shuffle(B.keys.filter(k => k !== B.q.answer)).slice(0, 2);
+    B.note = "📜 用了小抄，刪掉 2 個錯誤答案。";
+    btMoves();
+  });
+  app.querySelectorAll("[data-item]:not([data-item=hint])").forEach(b => b.onclick = () => {
+    const it = itemOf(b.dataset.item);
+    if (!usable(it) || !useItem(it.id)) return;
+    B.used = true; B.bag = false; sfx("sfxSelect");
+    if (it.effect === "shield") { B.shield = true; B.note = `${esc(it.icon)} ${esc(it.name)}展開！下一次被攻擊時不會受傷。`; }
+    else if (it.effect === "heal") { const before = B.php; B.php = it.full ? B.pmax : Math.min(B.pmax, B.php + it.heal); B.note = `${esc(it.icon)} 使用了 ${esc(it.name)}，回復 ${B.php - before} 點 HP。`; }
+    else if (it.effect === "boost") { B.boost = it.boost; B.note = `${esc(it.icon)} 歐拉歐拉歐拉！這一回合攻擊力 ＋${it.boost}（${B.patk + it.boost}）。`; }
+    else if (it.effect === "ball") {
+      const hit = Math.random() < it.chance;
+      if (hit) { B.ehp -= it.dmg; sfx("sfxHit"); btFx("sp-enemy", "sp-player"); }
+      B.note = `${esc(it.icon)} 丟出了 ${esc(it.name)}！${hit ? `砸中了，${esc(B.L.leader)} 的 HP −${it.dmg}。` : "沒有砸中……"}館主是沒辦法收服的！`;
+    }
+    else if (it.effect === "revive") { B.phoenix = true; B.phoenixRate = it.revive; B.note = `${esc(it.icon)} 使用了 ${esc(it.name)}！這場戰鬥中倒下時，會回復 ${Math.round(it.revive * 100)}% HP 繼續戰鬥。`; }
+    if (it.once) B.onceUsed[it.id] = true;
+    btHp();
+    if (B.ehp <= 0) { btSay(`${B.note}<br>✔ 打倒了 ${esc(B.L.leader)}！`); return btContinue(() => btEnd(true)); }   // 寶貝球補最後一刀
+    if (it.cutin) cutIn(it.cutin.img, SAVE.name, it.cutin.line, "gold", btMoves); else btMoves();
+  });
+}
+function useItem(id) {
+  if (!(SAVE.items[id] > 0)) return false;
+  if (itemOf(id)?.unlimited) return true;   // 不會用完的道具
+  SAVE.items[id]--; if (!SAVE.items[id]) delete SAVE.items[id];
+  persist(); return true;
+}
+// 防禦：不作答、直接看答案與解析；這回合不攻擊，館主照常出手但傷害減半
+function btDefend() {
+  if (B.used) return;   // 每回合只能做一件事：用了道具就不能防禦
+  const { L, q } = B;
+  B.defended = true; B.streak = 0; B.used = true;
+  if (!SAVE.missed.includes(q.id)) { SAVE.missed.push(q.id); SAVE.missed = SAVE.missed.slice(-200); persist(); }   // 不會的題目也列入錯題
+  const blocked = B.shield, half = Math.ceil(B.eatk * RPG.battle.defendRate);
+  const pre = B.php;
+  if (blocked) B.shield = false; else B.php -= half;
+  const revived = B.php <= 0 && B.phoenix;
+  if (revived) { B.phoenix = false; B.php = Math.ceil(B.pmax * B.phoenixRate); }
+  if (B.php > 0) { sfx("sfxSelect"); btFx("sp-player", "sp-enemy"); }   // 被打倒時，攻擊動作留到過場之後
+  const alive = B.php > 0;
+  const dmg = blocked ? "🛡️ AT力場擋下了這次攻擊，沒有受傷！" : `你擋下一半，只受到 <b>${half}</b> 點傷害。${revived ? `你倒下了……🪶 不死鳥之羽發動，回復到 <b>${B.php}</b> HP！` : alive ? "" : "你倒下了。"}`;
+  btSay(`🛡️ 你選擇防禦！${esc(L.leader)} 使出「${esc(pick(L.attacks))}」！${dmg}<br>正確答案：<b>${esc(q.options[q.answer])}</b><br><small>${esc(q.analysis.concept)}</small>`);
+  if (B.regen && B.php > 0 && B.ehp > 0 && B.php < B.pmax) {
+    const before = B.php; B.php = Math.min(B.pmax, B.php + B.regen);
+    $("btxt").insertAdjacentHTML("beforeend", `<br>🗿 裝備效果：回復 <b>${B.php - before}</b> 點 HP。`);
+  }
+  B.boost = 0;
+  btHp();
+  const go = () => btContinue(() => B.php <= 0 ? btEnd(false) : btAsk());
+  if (B.php <= 0) finishBlow(go, pre); else go();   // 防禦時被打倒也要播最後一擊過場
+}
+function btAnswer(n) {
+  const { L, q } = B, ok = B.keys[n] === q.answer;
+  let preUlt = null;   // 奧義發動前的館主 HP；null＝沒發動
+  B.total++;
+  if (ok) {
+    B.streak++; B.correct++;
+    SAVE.missed = SAVE.missed.filter(id => id !== q.id); persist();
+    const ult = B.ult && B.streak >= B.ult.streak; preUlt = ult ? B.ehp : null;
+    if (!ult) { sfx(B.boost ? "sfxOra" : "sfxHit"); B.boost ? btFx("sp-enemy", "sp-player", "ora", 1300) : btFx("sp-enemy", "sp-player"); }   // 奧義發動時，攻擊動作留到過場之後
+    const gradDmg = B.stand && !ult ? B.grad * B.stand.grad : 0;   // Backpropagation：累積的梯度一次打回去，然後清空
+    const dmg = ult ? B.ult.atk : B.patk + B.boost + gradDmg;   // 白金之星只加這一題
+    if (B.boost && !ult) fxBurst("", "歐拉歐拉歐拉！");
+    if (gradDmg) fxBurst("fx_backprop_attack.webp", "Loss！Loss！Loss！");
+    const gradNote = gradDmg ? `<br>🧠 Backpropagation 把 ${B.grad} 層梯度一次傳回去：傷害 ＋${gradDmg}！` : "";
+    B.grad = 0;
+    B.ehp = ult ? Math.min(0, B.ehp - dmg) : B.ehp - dmg;   // 奧義一定打倒
+    // 館主反應：再被打一下就倒、或第一次 HP 剩一半以下時說特別台詞，否則隨機一句
+    const alive = B.ehp > 0;
+    let react = "";
+    if (alive) {
+      if (!B.said.low && B.ehp <= B.patk) { react = L.low; B.said.low = B.said.half = true; }
+      else if (!B.said.half && B.ehp <= B.emax / 2) { react = L.half; B.said.half = true; }
+      else react = pick(L.reactHit);
+    }
+    if (react && (react === L.half || react === L.low)) menaceFlash();
+    if (ult) btSay(`✔ 答對了！連續答對 ${B.streak} 題……！`);
+    else btSay(`✔ 答對了！${esc(pick(RPG.hitLines))}對 ${esc(L.leader)} 造成 <b>${dmg}</b> 點傷害${alive ? "" : `，打倒了 ${esc(L.leader)}`}${B.streak > 1 ? `（連續答對 ${B.streak} 題！）` : "。"}${gradNote}${react ? `<span class="react"><b>${esc(L.leader)}：</b>「${esc(react)}」</span>` : ""}`);
+  } else {
+    B.wrong++; B.anyMiss = true; B.streak = 0; B.wrongIds.push(q.id);
+    const gradUp = B.stand && B.grad < B.stand.gradMax; if (gradUp) B.grad++;   // Backpropagation：從錯誤累積梯度
+    if (!SAVE.missed.includes(q.id)) { SAVE.missed.push(q.id); SAVE.missed = SAVE.missed.slice(-200); persist(); }
+    const blocked = B.shield;
+    B.pre = B.php;
+    if (blocked) B.shield = false; else B.php -= B.eatk;
+    const revived = B.php <= 0 && B.phoenix;
+    if (revived) { B.phoenix = false; B.php = Math.ceil(B.pmax * B.phoenixRate); }
+    if (B.php > 0) { sfx("sfxMiss"); btFx("sp-player", "sp-enemy"); }   // 被打倒時，攻擊動作留到過場之後
+    // 再被打一下就倒時，館主說特別台詞；否則給一句觀念小提醒（不一定和這題有關）
+    const alive = B.php > 0;
+    let react = "";
+    if (alive) {
+      if (!B.said.plow && B.php <= B.eatk) { react = L.playerLow; B.said.plow = true; }
+      else react = "💡 " + pick(L.reactMiss);
+    }
+    const dmg = blocked ? "🛡️ AT力場擋下了這次攻擊，沒有受傷！" : `你受到了攻擊！${revived ? `你倒下了……🪶 不死鳥之羽發動，回復到 <b>${B.php}</b> HP！` : alive ? "" : "你倒下了。"}`;
+    btSay(`✘ ${esc(L.leader)} 使出「${esc(pick(L.attacks))}」！${dmg}${B.stand && alive ? `<br>🧠 Backpropagation 吸收了誤差：梯度 ×${B.grad}${gradUp ? "" : "（已滿）"}，下一題答對 ＋${B.grad * B.stand.grad} 傷害。` : ""}<br>正確答案：<b>${esc(q.options[q.answer])}</b><br><small>${esc(q.analysis.concept)}</small>${react ? `<span class="react"><b>${esc(L.leader)}：</b>「${esc(react)}」</span>` : ""}`);
+  }
+  // 每回合結束：裝備的回血效果（雙方都還站著才有）
+  if (B.regen && B.php > 0 && B.ehp > 0 && B.php < B.pmax) {
+    const before = B.php; B.php = Math.min(B.pmax, B.php + B.regen);
+    $("btxt").insertAdjacentHTML("beforeend", `<br>🗿 裝備效果：回復 <b>${B.php - before}</b> 點 HP。`);
+  }
+  B.boost = 0;   // 白金之星只到這一題
+  btHp();
+  const go = () => btContinue(() => B.ehp <= 0 ? btEnd(true) : B.php <= 0 ? btEnd(false) : btAsk());
+  if (preUlt !== null) ultBlow(go, preUlt); else if (B.php <= 0 && B.ehp > 0) finishBlow(go, B.pre); else go();   // 玩家倒下：先播最後一擊過場
+}
+function anim(sel, cls) { const el = app.querySelector(sel); if (!el) return; el.classList.remove("hit", "lunge-r", "lunge-l", "quake"); void el.offsetWidth; el.classList.add(cls); }   // 先清掉上一次的特效，再重新觸發 CSS 動畫
+// 戰鬥姿勢：assets/img/<原檔名>_attack.webp、_hurt.webp、_down.webp；沒有的圖就沿用一般站姿
+const POSE_OK = {};
+const poseFile = (cls, pose) => (cls === "sp-player" ? RPG.player.sprite : B.L.sprite).replace(/\.webp$/, `_${pose}.webp`);
+function posePreload() {
+  for (const cls of ["sp-enemy", "sp-player"]) for (const pose of ["attack", "hurt", "down", ...(cls === "sp-player" ? ["ora"] : [])]) {   // ora＝白金之星的連打，只有玩家有
+    const f = poseFile(cls, pose);
+    if (f in POSE_OK) continue;
+    POSE_OK[f] = false; const im = new Image(); im.onload = () => POSE_OK[f] = true; im.src = "assets/img/" + f;
+  }
+}
+// ms 毫秒後換回一般站姿；ms 為 0 表示一直維持（倒地）
+function setPose(cls, pose, ms = 900) {
+  const img = app.querySelector(`.${cls} img`), base = cls === "sp-player" ? RPG.player.sprite : B.L.sprite;
+  if (pose === "down") { const box = app.querySelector("." + cls); box?.classList.toggle("down", !POSE_OK[poseFile(cls, "down")]); box?.classList.add("still"); }   // 沒有倒地圖：用 CSS 讓站姿倒下
+  if (!img || !POSE_OK[poseFile(cls, pose)]) return;
+  const token = String(Math.random()); img.dataset.pose = token;
+  img.src = "assets/img/" + poseFile(cls, pose);
+  if (ms) setTimeout(() => { if (img.dataset.pose === token) img.src = "assets/img/" + base; }, ms);
+}
+function btFx(target, attacker, pose = "attack", ms) {
+  setPose(attacker, pose, ms); setPose(target, "hurt");
+  anim("." + attacker, attacker === "sp-player" ? "lunge-r" : "lunge-l");
+  anim("." + target, "hit");
+  if (target === "sp-player") anim(".bt-field", "quake");
+}
+// 無錯誤打贏：給成就徽章（每位館主／冠軍一枚）。開發者模式可以亂改 HP，所以不給
+function noMissAward(idx) {
+  const A = RPG.achievements, name = idx === 7 ? A.championBadge.name : RPG.gyms[idx].badge, T = A.titles[idx];
+  if (B.anyMiss || B.defended) return SAVE.noMiss.includes(idx) ? "" : `<p class="muted">這場有${B.anyMiss ? "答錯" : "使用防禦"}，沒有拿到成就徽章「${esc(name)}」。不防禦、一題都不答錯打贏才會獲得。</p>`;
+  if (SAVE.noMiss.includes(idx)) return "";
+  if (SAVE.cheat) return `<p class="muted">開發者模式中不會獲得成就徽章。</p>`;
+  SAVE.noMiss.push(idx); persist();
+  return `<div class="fb ok">🏆 <b>成就解鎖：${esc(T.title)}</b><br><small>${esc(T.flavor)}</small><br>🏅 獲得成就徽章「${esc(name)}」：HP 上限永久 ＋${A.hpBonus}（目前 ❤️ ${myStats().hp}）</div>` +
+    (SAVE.noMiss.length === 8 ? `<div class="fb ok">💎 <b>成就解鎖：${esc(A.platinum.title)}</b><br><small>${esc(A.platinum.flavor)}</small><br>獲得「${esc(A.platinum.name)}」，回地圖點它可以看密技提示。</div>` : "");
+}
+function btEnd(win) {
+  const { L, isChamp, idx } = B;
+  let msg = "";
+  if (win) {
+    bgm(isChamp ? "championVictory" : "victory");
+    const first = isChamp ? !SAVE.champion : idx === SAVE.badges;
+    B.firstWin = first;
+    if (first) { if (isChamp) SAVE.champion = true; else SAVE.badges++; persist(); }
+    msg = `<p><b>${esc(L.leader)}：</b>「${esc(L.lose)}」</p>` +
+      (first && !isChamp ? L.growth.map(g => `<p><b>${esc(L.leader)}：</b>「${esc(g)}」</p>`).join("") : "") +
+      (first ? (isChamp ? "<p>🏆 <b>恭喜成為冠軍！</b></p>" : `<p>🏅 獲得 <b>${esc(L.badge)}</b>！${SAVE.badges < 7 ? `新區域開放：<b>${esc(GAME_PARTS[SAVE.badges].title)}</b>` : "七枚徽章到手，冠軍戰的大門打開了！"}</p>`) : "<p>（已經有這枚徽章了，這次是複習賽。）</p>") +
+      gainExp(first ? RPG.battle.winExp : RPG.battle.rematchExp) + noMissAward(idx);
+    sfx("sfxLevelUp");
+  } else {
+    bgm("lose");
+    msg = `<p><b>${esc(L.leader)}：</b>「${esc(L.win)}」</p><p><b>${esc(RPG.professor.name)}：</b>「${esc(pick(RPG.professor.loseLines))}」</p><p class="muted">回講義把不熟的觀念看一遍，再來挑戰吧。</p>`;
+  }
+  const part = isChamp ? null : GAME_PARTS[L.part - 1];
+  setPose(win ? "sp-enemy" : "sp-player", "down", 0);
+  btSay(`<b>${win ? "🎉 你贏了！" : "💥 你倒下了……"}</b>　答對 ${B.correct} 題、答錯 ${B.wrong} 題・剩餘 HP ${Math.max(0, B.php)} / ${B.pmax}`);
+  const finish = (got = "") => {
+    btMenu(`${got}${msg}<div class="row"><button id="bback" class="bt-cmd">${win && B.firstWin ? "繼續（Enter）" : "回地圖（Enter）"}</button>${win ? "" : '<button id="bagain" class="bt-cmd">再挑戰</button>'}${part ? `<a href="${esc(part.href)}" target="_blank">📖 讀講義：${esc(part.title)}</a>` : ""}</div>`);
+    // 第一次打贏：先播過場劇情（冠軍則播結尾），再回地圖
+    const story = win && B.firstWin ? (isChamp ? "ending" : "i" + idx) : null;
+    const back = () => story ? cutscene(story, menu) : (bgm("field"), menu());
+    $("bback").onclick = back; enterKey(back);
+    if (!win) $("bagain").onclick = () => battle(idx);
+  };
+  if (!win) return finish();
+  const loot = shuffle(RPG.shop.items.filter(it => it.effect !== "equip" && !it.shopOnly && !it.special)).slice(0, 2);   // 裝備和 shopOnly 道具只能在道具屋買
+  btMenu(`<p>🎁 <b>${esc(L.leader)}</b> 留下了兩個道具，選一個帶走：</p><div class="moves">${loot.map((it, n) => `<button class="move" data-loot="${n}"><kbd>${n + 1}</kbd> ${esc(it.icon)} <b>${esc(it.name)}</b><br><small>${esc(it.desc)}</small></button>`).join("")}</div>`);
+  const take = n => {
+    const it = loot[n];
+    SAVE.items[it.id] = (SAVE.items[it.id] || 0) + 1; persist(); sfx("sfxSelect");
+    finish(`<div class="fb info">🎁 獲得 ${esc(it.icon)} <b>${esc(it.name)}</b>！（背包裡現在有 ${SAVE.items[it.id]} 個）</div>`);
+  };
+  app.querySelectorAll("[data-loot]").forEach(b => b.onclick = () => take(Number(b.dataset.loot)));
+  numKeys(loot.length, take);
+}
+
+$("credit").textContent = `${RPG.about.purpose}｜製作時間：${RPG.about.made}｜版本：${RPG.about.version}`;
+menu();
+</script>
+</body>
+</html>

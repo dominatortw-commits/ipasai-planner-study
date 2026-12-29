@@ -1,0 +1,197 @@
+<!doctype html><html lang="zh-Hant-TW"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1"><title>中級科目三 3.3：數值優化技術與方法｜白話講義</title>
+<style>
+:root{--bg:#fbfaf7;--fg:#1f2328;--muted:#5b6470;--line:#d9d6cf;--card:#fff;
+--eg:#eef6ff;--egb:#3b82f6;--key:#ecfdf3;--keyb:#16a34a;--mix:#fff7e6;--mixb:#d97706;
+--sup:#f5f0ff;--supb:#7c3aed;--err:#fff0f0;--errb:#dc2626;--note:#f3f4f6;--noteb:#6b7280}
+@media screen and (prefers-color-scheme:dark){:root{--bg:#16181c;--fg:#e6e6e6;--muted:#a0a7b1;--line:#353a42;--card:#1e2126;
+--eg:#172437;--key:#132a1d;--mix:#2c2210;--sup:#231a36;--err:#331717;--note:#24272c}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:17px/1.8 "Microsoft JhengHei","Noto Sans TC","PingFang TC",sans-serif}
+.wrap{max-width:900px;margin:0 auto;padding:24px 16px 80px}
+h1{font-size:1.7em;margin:.2em 0}
+h2{font-size:1.4em;margin:0 0 .3em;padding-bottom:.3em;border-bottom:3px solid var(--fg)}
+h3{font-size:1.15em;margin:1.4em 0 .4em}
+.ch{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:20px 22px;margin:28px 0}
+.supch{border:2px dashed var(--supb)}
+.src{color:var(--muted);font-size:.9em;margin-top:0}
+table{border-collapse:collapse;width:100%;margin:.6em 0;font-size:.95em;display:block;overflow-x:auto}
+th,td{border:1px solid var(--line);padding:6px 9px;vertical-align:top;text-align:left}
+th{background:var(--note)}
+.eg,.key,.mix,.sup,.err,.note,.formula{border-left:5px solid;border-radius:8px;padding:10px 14px;margin:14px 0}
+.eg{background:var(--eg);border-color:var(--egb)}
+.key{background:var(--key);border-color:var(--keyb)}
+.mix{background:var(--mix);border-color:var(--mixb)}
+.sup{background:var(--sup);border-color:var(--supb)}
+.err{background:var(--err);border-color:var(--errb)}
+.note{background:var(--note);border-color:var(--noteb);font-size:.92em}
+.formula{background:var(--note);border-color:var(--fg);font-family:Consolas,monospace}
+.eg>b:first-child,.key>b:first-child,.mix>b:first-child,.sup>b:first-child,.err>b:first-child{display:block;margin-bottom:4px}
+.flow{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:10px 0}
+.flow span{background:var(--note);border:1px solid var(--line);border-radius:20px;padding:3px 12px}
+.flow span+span::before{content:"→ ";color:var(--muted)}
+.legend span{display:inline-block;margin:3px 6px 3px 0;padding:1px 10px;border-left:5px solid;border-radius:4px;font-size:.9em}
+nav ul{list-style:none;padding-left:0;columns:2;column-gap:28px}@media(max-width:640px){nav ul{columns:1}}
+nav li{break-inside:avoid}nav .pt{font-weight:bold;margin-top:8px}
+.ch,.part{scroll-margin-top:56px}.part h2{border:none;background:var(--fg);color:var(--bg);padding:8px 16px;border-radius:8px;margin:44px 0 0}
+.tag{display:inline-block;background:var(--note);border:1px solid var(--line);border-radius:10px;padding:0 8px;margin-right:6px;font-size:.9em;color:var(--fg)}
+.qs{margin-top:22px;border-top:2px solid var(--line);padding-top:8px}
+.q{border:1px solid var(--line);border-radius:10px;padding:10px 14px;margin:12px 0}
+.q .meta{color:var(--muted);font-size:.85em}
+.q ol{list-style:upper-alpha;margin:.3em 0}
+details summary{cursor:pointer;color:var(--egb);font-weight:bold}
+.ans{margin:.4em 0 0;padding:8px 12px;background:var(--key);border-radius:6px}
+.toolbar{position:sticky;top:0;background:var(--bg);padding:6px 0;z-index:2;display:flex;gap:8px;flex-wrap:wrap}
+button{font:inherit;font-size:.9em;padding:4px 12px;border:1px solid var(--line);border-radius:6px;background:var(--card);color:var(--fg);cursor:pointer}
+.foot{color:var(--muted);font-size:.85em}
+h3{scroll-margin-top:56px}
+.bm{font-size:.7em;padding:1px 8px;margin-left:10px;vertical-align:middle;color:var(--muted);font-weight:normal}
+.bm.on{background:var(--key);border-color:var(--keyb);color:var(--fg)}
+#resume{background:var(--eg);border-color:var(--egb)}#resume:disabled{opacity:.5;cursor:default}
+.fig{margin:18px 0;overflow-x:auto}.fig svg{display:block;width:100%;min-width:600px;height:auto;font-family:inherit}
+.fig figcaption{text-align:center;color:var(--muted);font-size:.88em;margin-top:4px}
+.fig .t{fill:var(--fg)}.fig .mu{fill:var(--muted)}.fig .tb{fill:var(--egb)}
+.fig .ln{stroke:var(--fg);stroke-width:2;fill:none}.fig .ln1{stroke:var(--muted);stroke-width:1;fill:none}.fig .dash{stroke-dasharray:6 4}
+.fig .b0{fill:var(--card);stroke:var(--line);stroke-width:1.5}.fig .hol{fill:var(--card);stroke:var(--fg);stroke-width:1.5}
+.fig .b1{fill:var(--eg);stroke:var(--egb);stroke-width:1.5}.fig .b2{fill:var(--key);stroke:var(--keyb);stroke-width:1.5}
+.fig .b3{fill:var(--mix);stroke:var(--mixb);stroke-width:1.5}.fig .b4{fill:var(--sup);stroke:var(--supb);stroke-width:1.5}
+.fig .b5{fill:var(--err);stroke:var(--errb);stroke-width:1.5}
+.fig .d0{fill:var(--fg)}.fig .d1{fill:var(--egb)}.fig .d3{fill:var(--mixb)}.fig .d4{fill:var(--supb)}.fig .d5{fill:var(--errb)}
+.fig .s1{stroke:var(--egb);stroke-width:2.5;fill:none}.fig .s2{stroke:var(--keyb);stroke-width:2.5;fill:none}
+.fig .s3{stroke:var(--mixb);stroke-width:2.5;fill:none}.fig .s5{stroke:var(--errb);stroke-width:2.5;fill:none}
+@media print{body{background:#fff;color:#000;font-size:12pt}.toolbar,.bm{display:none}.ch{break-inside:auto;border:1px solid #999}
+ .q,.fig{break-inside:avoid}.fig svg{min-width:0}h2{break-after:avoid}a{color:#000;text-decoration:none}}
+.tw,p,li,summary,b,code{overflow-wrap:anywhere}
+@media screen and (max-width:680px){.fig figcaption::after{content:'👉 圖可以左右滑動';display:block;font-size:.92em}}
+</style></head><body><div class="wrap">
+<div class="toolbar"><button onclick="setAll(true)">展開全部答案</button><button onclick="setAll(false)">收合全部答案</button><button onclick="print()">列印／存成 PDF</button><button id="resume" onclick="bmJump()" disabled>⏩ 跳到上次看到的地方</button></div>
+<h1>中級科目三 3.3：數值優化技術與方法</h1>
+<p>iPAS AI 應用規劃師（中級）白話講義。內容依官方學習指引整理，並套用官方 1150410 勘誤表；每章最後附 iPAS 官方公告試題。本份對應學習指引科目三 3.3：目標函數與凸性、損失函數、梯度下降與 Adam 等優化器、收斂與訓練穩定。學習指引沒涵蓋但考過的內容，會用「補充：非學習指引內容」標出。</p>
+<p class="legend"><span style="border-color:var(--egb)">生活例子</span><span style="border-color:var(--keyb)">重點三句話</span><span style="border-color:var(--mixb)">容易搞混</span><span style="border-color:var(--errb)">官方勘誤</span><span style="border-color:var(--supb)">補充：非學習指引內容</span><span style="border-color:var(--noteb)">講義提醒</span></p>
+<nav><b>目錄</b><ul class="toc"><li><a href="#c3">第 3 章　數值優化：一步一步走到山谷最低點</a></li></ul></nav>
+<section class="ch" id="c3">
+<h2>第 3 章　數值優化：一步一步走到山谷最低點</h2>
+<p class="src">對應學習指引：科目三 3.3（頁 3-18～3-31）</p>
+
+<h3 id="s3-1">3-1　優化問題的四個零件<button class="bm" data-id="s3-1">📌 存檔</button></h3>
+<div class="eg"><b>先用一句話懂</b>訓練模型就像<b>蒙著眼睛下山</b>：目標是走到最低點（誤差最小），能調整的是自己的腳步（參數），有些地方不能走（限制條件）。</div>
+<figure class="fig"><svg viewBox="0 0 760 148" role="img" aria-label="下山遊戲的四個零件"><rect x="10" y="6" width="174.5" height="136" rx="12" class="b1"/><text x="97.25" y="50" font-size="34" text-anchor="middle" class="t">🎯</text><text x="97.25" y="76" font-size="16" text-anchor="middle" class="t" font-weight="bold">目標函數</text><text x="97.25" y="101" font-size="14" text-anchor="middle" class="t">想變最小的分數：走到最</text><text x="97.25" y="120.6" font-size="14" text-anchor="middle" class="t">低點</text><rect x="198.5" y="6" width="174.5" height="136" rx="12" class="b3"/><text x="285.75" y="50" font-size="34" text-anchor="middle" class="t">👣</text><text x="285.75" y="76" font-size="16" text-anchor="middle" class="t" font-weight="bold">決策變數</text><text x="285.75" y="101" font-size="14" text-anchor="middle" class="t">可以調整的：你的腳步</text><rect x="387" y="6" width="174.5" height="136" rx="12" class="b2"/><text x="474.25" y="50" font-size="34" text-anchor="middle" class="t">🚧</text><text x="474.25" y="76" font-size="16" text-anchor="middle" class="t" font-weight="bold">可行域</text><text x="474.25" y="101" font-size="14" text-anchor="middle" class="t">不能走的地方：圍欄</text><rect x="575.5" y="6" width="174.5" height="136" rx="12" class="b4"/><text x="662.75" y="50" font-size="34" text-anchor="middle" class="t">⛰️</text><text x="662.75" y="76" font-size="16" text-anchor="middle" class="t" font-weight="bold">函數性質</text><text x="662.75" y="101" font-size="14" text-anchor="middle" class="t">山長什麼樣子</text></svg><figcaption>圖 3-1　下山遊戲的四個零件</figcaption></figure>
+<table>
+<tr><th>零件</th><th>白話</th><th>例子</th></tr>
+<tr><td>① <b>目標函數</b></td><td>要變小（或變大）的那個分數</td><td>迴歸用 <b>MSE</b>；分類用<b>交叉熵</b>；排序用對比損失、排序損失</td></tr>
+<tr><td>② <b>決策變數</b></td><td>可以調整的東西</td><td>線性模型的權重和偏差；神經網路幾萬到幾千億個權重；機率模型的潛在變數</td></tr>
+<tr><td>③ <b>可行域</b></td><td>參數必須遵守的限制</td><td>非負（NMF）；上下限；總和＝1（機率）；大多數為 0（L1 稀疏）</td></tr>
+<tr><td>④ <b>函數性質</b></td><td>山的形狀</td><td>凸或非凸、可不可以微分</td></tr>
+</table>
+<div class="eg"><b>生活例子：凸和非凸</b><b>凸函數</b>像一個<b>碗</b>：不管從哪裡開始往下走，一定走到同一個碗底（全域最佳）。<b>非凸函數</b>像<b>連綿的山谷</b>：可能走進一個小山谷就以為到底了，其實旁邊還有更低的——這叫<b>局部最優解</b>，還可能卡在<b>鞍點</b>（像馬鞍，一邊往上一邊往下）。</div>
+<figure class="fig"><svg viewBox="0 0 760 204" role="img" aria-label="凸函數和非凸函數"><polyline points="40.0,40.0 43.0,44.4 46.0,48.6 49.0,52.8 52.0,56.9 55.0,60.9 58.0,64.8 61.0,68.6 64.0,72.4 67.0,76.0 70.0,79.6 73.0,83.1 76.0,86.5 79.0,89.8 82.0,93.0 85.0,96.1 88.0,99.1 91.0,102.1 94.0,104.9 97.0,107.7 100.0,110.4 103.0,113.0 106.0,115.5 109.0,117.9 112.0,120.3 115.0,122.5 118.0,124.7 121.0,126.7 124.0,128.7 127.0,130.6 130.0,132.4 133.0,134.1 136.0,135.7 139.0,137.3 142.0,138.7 145.0,140.1 148.0,141.4 151.0,142.6 154.0,143.7 157.0,144.7 160.0,145.6 163.0,146.4 166.0,147.2 169.0,147.8 172.0,148.4 175.0,148.9 178.0,149.3 181.0,149.6 184.0,149.8 187.0,150.0 190.0,150.0 193.0,150.0 196.0,149.8 199.0,149.6 202.0,149.3 205.0,148.9 208.0,148.4 211.0,147.8 214.0,147.2 217.0,146.4 220.0,145.6 223.0,144.7 226.0,143.7 229.0,142.6 232.0,141.4 235.0,140.1 238.0,138.7 241.0,137.3 244.0,135.7 247.0,134.1 250.0,132.4 253.0,130.6 256.0,128.7 259.0,126.7 262.0,124.7 265.0,122.5 268.0,120.3 271.0,117.9 274.0,115.5 277.0,113.0 280.0,110.4 283.0,107.7 286.0,104.9 289.0,102.1 292.0,99.1 295.0,96.1 298.0,93.0 301.0,89.8 304.0,86.5 307.0,83.1 310.0,79.6 313.0,76.0 316.0,72.4 319.0,68.6 322.0,64.8 325.0,60.9 328.0,56.9 331.0,52.8 334.0,48.6 337.0,44.4 340.0,40.0" class="s1"/><circle cx="190" cy="142" r="9" class="d3"/><text x="190" y="198" font-size="16" text-anchor="middle" class="t" font-weight="bold">凸：像碗，只有一個底</text><line x1="380" y1="10" x2="380" y2="200" class="ln1 dash"/><polyline points="410.0,21.5 413.3,21.1 416.6,21.3 419.9,22.3 423.2,23.9 426.5,26.2 429.8,29.1 433.1,32.6 436.4,36.8 439.7,41.4 443.0,46.6 446.3,52.1 449.6,58.0 452.9,64.2 456.2,70.6 459.5,77.1 462.8,83.6 466.1,90.1 469.4,96.4 472.7,102.6 476.0,108.5 479.3,114.0 482.6,119.1 485.9,123.7 489.2,127.7 492.5,131.2 495.8,134.1 499.1,136.3 502.4,137.9 505.7,138.7 509.0,138.9 512.3,138.5 515.6,137.3 518.9,135.6 522.2,133.3 525.5,130.4 528.8,127.1 532.1,123.3 535.4,119.2 538.7,114.8 542.0,110.1 545.3,105.4 548.6,100.5 551.9,95.7 555.2,90.9 558.5,86.3 561.8,81.9 565.1,77.8 568.4,74.0 571.7,70.6 575.0,67.7 578.3,65.2 581.6,63.2 584.9,61.7 588.2,60.8 591.5,60.3 594.8,60.4 598.1,61.0 601.4,62.0 604.7,63.5 608.0,65.4 611.3,67.6 614.6,70.1 617.9,72.8 621.2,75.7 624.5,78.6 627.8,81.7 631.1,84.6 634.4,87.5 637.7,90.2 641.0,92.7 644.3,94.8 647.6,96.7 650.9,98.1 654.2,99.1 657.5,99.6 660.8,99.6 664.1,99.1 667.4,98.1 670.7,96.6 674.0,94.6 677.3,92.0 680.6,89.0 683.9,85.6 687.2,81.8 690.5,77.7 693.8,73.2 697.1,68.6 700.4,63.8 703.7,59.0 707.0,54.2 710.3,49.4 713.6,44.8 716.9,40.4 720.2,36.3 723.5,32.6 726.8,29.3 730.1,26.5 733.4,24.2 736.7,22.5 740.0,21.5" class="s1"/><circle cx="660.8" cy="89.6342" r="8" class="d5"/><circle cx="509" cy="128.924" r="8" class="d4"/><text x="660.8" y="123.634" font-size="14" text-anchor="middle" class="t">小山谷（局部最優）</text><text x="509" y="162.924" font-size="14" text-anchor="middle" class="t">真正最低</text><text x="575" y="198" font-size="16" text-anchor="middle" class="t" font-weight="bold">非凸：好多山谷，容易走錯</text></svg><figcaption>圖 3-2　凸函數和非凸函數</figcaption></figure>
+<p>線性迴歸、邏輯斯迴歸是<b>凸問題</b>，一定找得到最低點；<b>深度學習</b>是<b>超大的非凸</b>問題，山谷很多，要靠好的出發點（初始化）、動量、調整學習率來幫忙。山路要<b>滑順（可微分）</b>，才量得出坡度、知道往哪走。</p>
+<div class="key"><b>重點三句話</b><ol>
+<li>優化四零件：目標函數、決策變數、可行域、函數性質。</li>
+<li>凸函數只有一個最低點；非凸函數有多個局部最優解和鞍點（深度學習就是非凸）。</li>
+<li>要可微分才能用梯度找下降方向。</li>
+</ol></div>
+
+<h3 id="s3-2">3-2　損失函數：怎麼替錯誤「扣分」<button class="bm" data-id="s3-2">📌 存檔</button></h3>
+<div class="eg"><b>先用一句話懂</b>損失函數是模型的「<b>扣分規則</b>」：錯多少扣多少、哪種錯扣比較重，決定模型努力的方向。</div>
+<figure class="fig"><svg viewBox="0 0 760 230" role="img" aria-label="兩種扣分規則（示意圖）"><line x1="60" y1="190" x2="531" y2="190" class="ln"/><path d="M540.0,190.0 L531.0,194.5 L531.0,185.5 Z" class="d0"/><line x1="60" y1="190" x2="60" y2="34" class="ln"/><path d="M60.0,25.0 L64.5,34.0 L55.5,34.0 Z" class="d0"/><text x="66" y="19" font-size="13" text-anchor="start" class="mu">扣分</text><line x1="300" y1="190" x2="300" y2="20" class="ln1 dash"/><polyline points="95.0,21.9 100.0,30.0 105.0,37.9 110.0,45.6 115.0,53.1 120.0,60.4 125.0,67.5 130.0,74.4 135.0,81.1 140.0,87.6 145.0,93.9 150.0,100.0 155.0,105.9 160.0,111.6 165.0,117.1 170.0,122.4 175.0,127.5 180.0,132.4 185.0,137.1 190.0,141.6 195.0,145.9 200.0,150.0 205.0,153.9 210.0,157.6 215.0,161.1 220.0,164.4 225.0,167.5 230.0,170.4 235.0,173.1 240.0,175.6 245.0,177.9 250.0,180.0 255.0,181.9 260.0,183.6 265.0,185.1 270.0,186.4 275.0,187.5 280.0,188.4 285.0,189.1 290.0,189.6 295.0,189.9 300.0,190.0 305.0,189.9 310.0,189.6 315.0,189.1 320.0,188.4 325.0,187.5 330.0,186.4 335.0,185.1 340.0,183.6 345.0,181.9 350.0,180.0 355.0,177.9 360.0,175.6 365.0,173.1 370.0,170.4 375.0,167.5 380.0,164.4 385.0,161.1 390.0,157.6 395.0,153.9 400.0,150.0 405.0,145.9 410.0,141.6 415.0,137.1 420.0,132.4 425.0,127.5 430.0,122.4 435.0,117.1 440.0,111.6 445.0,105.9 450.0,100.0 455.0,93.9 460.0,87.6 465.0,81.1 470.0,74.4 475.0,67.5 480.0,60.4 485.0,53.1 490.0,45.6 495.0,37.9 500.0,30.0 505.0,21.9" class="s1"/><polyline points="75.0,109.0 300.0,190.0 525.0,109.0" class="s3"/><text x="300" y="212" font-size="15" text-anchor="middle" class="t">猜得剛剛好</text><text x="110" y="212" font-size="15" text-anchor="middle" class="t">猜太少</text><text x="490" y="212" font-size="15" text-anchor="middle" class="t">猜太多</text><line x1="560" y1="60" x2="590" y2="60" class="s1"/><text x="598" y="65" font-size="15" text-anchor="start" class="t">MSE：錯很大，</text><text x="598" y="87" font-size="15" text-anchor="start" class="t">扣超級多</text><line x1="560" y1="122" x2="590" y2="122" class="s3"/><text x="598" y="127" font-size="15" text-anchor="start" class="t">MAE：錯多少，</text><text x="598" y="149" font-size="15" text-anchor="start" class="t">就扣多少</text></svg><figcaption>圖 3-3　兩種扣分規則（示意圖）</figcaption></figure>
+<table>
+<tr><th>任務</th><th>損失函數</th><th>特色</th></tr>
+<tr><td rowspan="3"><b>迴歸</b>（預測數字）</td><td><b>MSE</b>（均方誤差）</td><td>誤差<b>平方</b>，大錯被扣超重；對極端值很敏感</td></tr>
+<tr><td><b>MAE</b>（平均絕對誤差）</td><td>每個錯誤一樣重，比較不怕極端值，但學得比較慢</td></tr>
+<tr><td><b>Huber</b></td><td>小誤差像 MSE、大誤差像 MAE，兩邊的優點都要</td></tr>
+<tr><td rowspan="3"><b>分類</b>（預測類別）</td><td><b>交叉熵</b>（Cross-Entropy）</td><td>預測機率和真實答案差多遠，分類的標準選擇；二元用二元交叉熵</td></tr>
+<tr><td><b>對比損失</b></td><td>學「這兩個像不像」，用在人臉辨識、語意比對</td></tr>
+<tr><td><b>Focal Loss</b></td><td>加重<b>難分</b>樣本的權重，適合<b>不平衡</b>資料</td></tr>
+<tr><td><b>排序、重建</b></td><td>排序損失；重建損失</td><td>搜尋與推薦看順序；自編碼器看輸出和輸入像不像</td></tr>
+</table>
+<div class="eg"><b>生活例子：MSE 對豪宅特別嚴格</b>猜錯 10 萬，MSE 扣 10²＝100 分；猜錯 100 萬，扣 100²＝10,000 分。所以如果你<b>希望模型特別在意豪宅這種大誤差</b>，就選 MSE；如果<b>不想被極端值牽著走</b>，就選 MAE 或 Huber。</div>
+<p><b>選錯損失函數會出問題</b>：例如分類問題用迴歸的損失，模型就學不好。預測「使用時長（分鐘）」用 MSE、預測「是否流失」用二元交叉熵。</p>
+<div class="key"><b>重點三句話</b><ol>
+<li>迴歸：MSE（重罰大誤差）、MAE（較穩健）、Huber（兩者折衷）。</li>
+<li>分類：交叉熵；相似度：對比損失；不平衡：Focal Loss。</li>
+<li>損失函數決定模型怎麼看待不同的錯誤，選錯任務類型就學不好。</li>
+</ol></div>
+
+<h3 id="s3-3">3-3　梯度下降和它的升級版<button class="bm" data-id="s3-3">📌 存檔</button></h3>
+<div class="eg"><b>先用一句話懂</b>梯度告訴你「<b>哪個方向最陡</b>」，梯度下降就是每次朝最陡的下坡走一小步；學習率決定<b>一步跨多大</b>。</div>
+<figure class="fig"><svg viewBox="0 0 760 236" role="img" aria-label="三種下山走法：從黑點走到橘色谷底（示意圖）"><ellipse cx="130" cy="98" rx="105.0" ry="84" class="ln1" fill="none"/><ellipse cx="130" cy="98" rx="70.0" ry="56" class="ln1" fill="none"/><ellipse cx="130" cy="98" rx="35.0" ry="28" class="ln1" fill="none"/><polyline points="38.0,40.0 66.0,58.0 92.0,74.0 113.0,87.0 128.0,97.0" class="s1"/><circle cx="38" cy="40" r="5" class="d0"/><circle cx="130" cy="98" r="6" class="d3"/><text x="130" y="206" font-size="16" text-anchor="middle" class="t" font-weight="bold">全部資料（GD）</text><text x="130" y="228" font-size="14" text-anchor="middle" class="mu">很穩，但每步很慢</text><ellipse cx="380" cy="98" rx="105.0" ry="84" class="ln1" fill="none"/><ellipse cx="380" cy="98" rx="70.0" ry="56" class="ln1" fill="none"/><ellipse cx="380" cy="98" rx="35.0" ry="28" class="ln1" fill="none"/><polyline points="288.0,40.0 298.5,53.9 310.4,65.3 313.8,67.4 295.0,53.2 331.2,63.5 334.9,48.6 327.3,57.2 335.2,71.3 326.8,64.4 340.0,87.7 357.5,71.1 363.5,74.8 365.2,78.7 359.0,98.5 369.2,88.9 387.7,104.6" class="s5"/><circle cx="288" cy="40" r="5" class="d0"/><circle cx="380" cy="98" r="6" class="d3"/><text x="380" y="206" font-size="16" text-anchor="middle" class="t" font-weight="bold">一次一筆（SGD）</text><text x="380" y="228" font-size="14" text-anchor="middle" class="mu">很快，但歪歪扭扭</text><ellipse cx="630" cy="98" rx="105.0" ry="84" class="ln1" fill="none"/><ellipse cx="630" cy="98" rx="70.0" ry="56" class="ln1" fill="none"/><ellipse cx="630" cy="98" rx="35.0" ry="28" class="ln1" fill="none"/><polyline points="538.0,40.0 547.3,52.9 561.4,56.4 570.3,65.6 585.1,72.3 597.3,75.2 606.6,82.3 618.0,90.0 630.0,98.0" class="s2"/><circle cx="538" cy="40" r="5" class="d0"/><circle cx="630" cy="98" r="6" class="d3"/><text x="630" y="206" font-size="16" text-anchor="middle" class="t" font-weight="bold">一次一小批（Mini-batch）</text><text x="630" y="228" font-size="14" text-anchor="middle" class="mu">剛剛好，最常用</text></svg><figcaption>圖 3-4　三種下山走法：從黑點走到橘色谷底（示意圖）</figcaption></figure>
+<table>
+<tr><th>方法</th><th>每次用多少資料算梯度</th><th>優點</th><th>缺點</th></tr>
+<tr><td><b>梯度下降</b>（GD，全批次）</td><td><b>全部</b>資料</td><td>方向最準、最穩</td><td><b>每步很慢</b>、很吃資源</td></tr>
+<tr><td><b>隨機梯度下降</b>（SGD）</td><td><b>一筆</b></td><td>每步超快、省記憶體，適合線上學習</td><td>方向<b>很抖</b>，不穩定</td></tr>
+<tr><td><b>小批次梯度下降</b>（Mini-batch）</td><td><b>一小批</b>（例如 256～2048 筆）</td><td>穩定和效率的<b>平衡</b>，配合 GPU，是<b>深度學習的業界標準</b></td><td>要選批次大小</td></tr>
+</table>
+<p><b>進階優化器</b>（解決震盪、鞍點、每個參數更新速度不一、固定學習率不好用的問題）：</p>
+<figure class="fig"><svg viewBox="0 0 760 148" role="img" aria-label="四種升級版走法"><rect x="10" y="6" width="174.5" height="136" rx="12" class="b1"/><text x="97.25" y="50" font-size="34" text-anchor="middle" class="t">🎳</text><text x="97.25" y="76" font-size="16" text-anchor="middle" class="t" font-weight="bold">Momentum</text><text x="97.25" y="101" font-size="14" text-anchor="middle" class="t">像滾下山的球，會越滾越</text><text x="97.25" y="120.6" font-size="14" text-anchor="middle" class="t">順</text><rect x="198.5" y="6" width="174.5" height="136" rx="12" class="b3"/><text x="285.75" y="50" font-size="34" text-anchor="middle" class="t">👟</text><text x="285.75" y="76" font-size="16" text-anchor="middle" class="t" font-weight="bold">Adagrad</text><text x="285.75" y="101" font-size="14" text-anchor="middle" class="t">每個參數換自己的鞋，但</text><text x="285.75" y="120.6" font-size="14" text-anchor="middle" class="t">會越走越慢</text><rect x="387" y="6" width="174.5" height="136" rx="12" class="b2"/><text x="474.25" y="50" font-size="34" text-anchor="middle" class="t">🔧</text><text x="474.25" y="76" font-size="16" text-anchor="middle" class="t" font-weight="bold">RMSprop</text><text x="474.25" y="101" font-size="14" text-anchor="middle" class="t">修好「越走越慢」的問題</text><rect x="575.5" y="6" width="174.5" height="136" rx="12" class="b4"/><text x="662.75" y="50" font-size="34" text-anchor="middle" class="t">🏆</text><text x="662.75" y="76" font-size="16" text-anchor="middle" class="t" font-weight="bold">Adam</text><text x="662.75" y="101" font-size="14" text-anchor="middle" class="t">動量＋RMSprop，最常用</text></svg><figcaption>圖 3-5　四種升級版走法</figcaption></figure>
+<table>
+<tr><th>優化器</th><th>白話</th><th>特色</th></tr>
+<tr><td><b>動量法</b>（Momentum）</td><td>像<b>滾下山的球</b>會累積速度，參考過去幾步的方向</td><td>減少左右震盪、加速收斂</td></tr>
+<tr><td><b>Adagrad</b></td><td>每個參數依過去的梯度大小<b>自動調學習率</b></td><td>適合稀疏特徵；但學習率會越變越小，最後停住</td></tr>
+<tr><td><b>RMSprop</b></td><td>用<b>滑動平均</b>修正 Adagrad 學習率掉太快的問題</td><td>適合 RNN、語音等不穩定的梯度</td></tr>
+<tr><td><b>Adam</b></td><td><b>動量 ＋ RMSprop</b>：一邊記住走的<b>方向</b>（一階動量），一邊記住坡的<b>大小</b>（二階動量），幫每個參數自動調步伐</td><td>快又穩，<b>最常用</b>；本身就內建動量</td></tr>
+</table>
+<div class="mix"><b>容易搞混</b><table>
+<tr><th>A</th><th>B</th><th>怎麼分</th></tr>
+<tr><td>SGD</td><td>Mini-batch</td><td>SGD 一次<b>一筆</b>；Mini-batch 一次<b>一小批</b></td></tr>
+<tr><td>Momentum</td><td>Adam</td><td>Momentum 只累積方向；Adam ＝ Momentum ＋ 自適應學習率</td></tr>
+<tr><td>Adagrad</td><td>RMSprop</td><td>Adagrad 學習率會<b>一直變小</b>；RMSprop 用滑動平均<b>避免掉太快</b></td></tr>
+</table></div>
+<div class="key"><b>重點三句話</b><ol>
+<li>GD 用全部資料（穩但慢）、SGD 用一筆（快但抖）、Mini-batch 折衷是業界標準。</li>
+<li>Momentum 累積方向減少震盪；Adagrad、RMSprop 會幫每個參數各自決定一步要跨多大。</li>
+<li>Adam＝動量＋自適應學習率，快速又穩定。</li>
+</ol></div>
+
+<h3 id="s3-4">3-4　收斂與訓練穩定：什麼時候停、怎麼不翻車<button class="bm" data-id="s3-4">📌 存檔</button></h3>
+<div class="eg"><b>先用一句話懂</b>下山時，<b>腳步太大</b>會在山谷兩邊跳來跳去，甚至衝出去；<b>到底了</b>就該停下來，不要繼續亂走。</div>
+<figure class="fig"><svg viewBox="0 0 760 210" role="img" aria-label="學習率＝一步跨多大"><polyline points="20.0,30.0 22.0,34.4 24.0,38.6 26.0,42.8 28.0,46.9 30.0,50.9 32.0,54.8 34.0,58.6 36.0,62.4 38.0,66.0 40.0,69.6 42.0,73.1 44.0,76.5 46.0,79.8 48.0,83.0 50.0,86.1 52.0,89.1 54.0,92.1 56.0,94.9 58.0,97.7 60.0,100.4 62.0,103.0 64.0,105.5 66.0,107.9 68.0,110.3 70.0,112.5 72.0,114.7 74.0,116.7 76.0,118.7 78.0,120.6 80.0,122.4 82.0,124.1 84.0,125.7 86.0,127.3 88.0,128.7 90.0,130.1 92.0,131.4 94.0,132.6 96.0,133.7 98.0,134.7 100.0,135.6 102.0,136.4 104.0,137.2 106.0,137.8 108.0,138.4 110.0,138.9 112.0,139.3 114.0,139.6 116.0,139.8 118.0,140.0 120.0,140.0 122.0,140.0 124.0,139.8 126.0,139.6 128.0,139.3 130.0,138.9 132.0,138.4 134.0,137.8 136.0,137.2 138.0,136.4 140.0,135.6 142.0,134.7 144.0,133.7 146.0,132.6 148.0,131.4 150.0,130.1 152.0,128.7 154.0,127.3 156.0,125.7 158.0,124.1 160.0,122.4 162.0,120.6 164.0,118.7 166.0,116.7 168.0,114.7 170.0,112.5 172.0,110.3 174.0,107.9 176.0,105.5 178.0,103.0 180.0,100.4 182.0,97.7 184.0,94.9 186.0,92.1 188.0,89.1 190.0,86.1 192.0,83.0 194.0,79.8 196.0,76.5 198.0,73.1 200.0,69.6 202.0,66.0 204.0,62.4 206.0,58.6 208.0,54.8 210.0,50.9 212.0,46.9 214.0,42.8 216.0,38.6 218.0,34.4 220.0,30.0" class="ln1"/><polyline points="28.0,46.9 34.0,58.6 40.0,69.6 46.0,79.8 52.0,89.1" class="s1"/><circle cx="28" cy="46.896" r="5" class="d0"/><circle cx="34" cy="58.644" r="5" class="d0"/><circle cx="40" cy="69.6" r="5" class="d0"/><circle cx="46" cy="79.764" r="5" class="d0"/><circle cx="52" cy="89.136" r="5" class="d0"/><text x="120" y="174" font-size="16" text-anchor="middle" class="t" font-weight="bold">學習率太小</text><text x="120" y="198" font-size="14.5" text-anchor="middle" class="mu">太小：走好久都到不了</text><polyline points="280.0,30.0 282.0,34.4 284.0,38.6 286.0,42.8 288.0,46.9 290.0,50.9 292.0,54.8 294.0,58.6 296.0,62.4 298.0,66.0 300.0,69.6 302.0,73.1 304.0,76.5 306.0,79.8 308.0,83.0 310.0,86.1 312.0,89.1 314.0,92.1 316.0,94.9 318.0,97.7 320.0,100.4 322.0,103.0 324.0,105.5 326.0,107.9 328.0,110.3 330.0,112.5 332.0,114.7 334.0,116.7 336.0,118.7 338.0,120.6 340.0,122.4 342.0,124.1 344.0,125.7 346.0,127.3 348.0,128.7 350.0,130.1 352.0,131.4 354.0,132.6 356.0,133.7 358.0,134.7 360.0,135.6 362.0,136.4 364.0,137.2 366.0,137.8 368.0,138.4 370.0,138.9 372.0,139.3 374.0,139.6 376.0,139.8 378.0,140.0 380.0,140.0 382.0,140.0 384.0,139.8 386.0,139.6 388.0,139.3 390.0,138.9 392.0,138.4 394.0,137.8 396.0,137.2 398.0,136.4 400.0,135.6 402.0,134.7 404.0,133.7 406.0,132.6 408.0,131.4 410.0,130.1 412.0,128.7 414.0,127.3 416.0,125.7 418.0,124.1 420.0,122.4 422.0,120.6 424.0,118.7 426.0,116.7 428.0,114.7 430.0,112.5 432.0,110.3 434.0,107.9 436.0,105.5 438.0,103.0 440.0,100.4 442.0,97.7 444.0,94.9 446.0,92.1 448.0,89.1 450.0,86.1 452.0,83.0 454.0,79.8 456.0,76.5 458.0,73.1 460.0,69.6 462.0,66.0 464.0,62.4 466.0,58.6 468.0,54.8 470.0,50.9 472.0,46.9 474.0,42.8 476.0,38.6 478.0,34.4 480.0,30.0" class="ln1"/><polyline points="288.0,46.9 330.0,112.5 356.0,133.7 370.0,138.9 380.0,140.0" class="s2"/><circle cx="288" cy="46.896" r="5" class="d0"/><circle cx="330" cy="112.5" r="5" class="d0"/><circle cx="356" cy="133.664" r="5" class="d0"/><circle cx="370" cy="138.9" r="5" class="d0"/><circle cx="380" cy="140" r="5" class="d0"/><text x="380" y="174" font-size="16" text-anchor="middle" class="t" font-weight="bold">學習率剛好</text><text x="380" y="198" font-size="14.5" text-anchor="middle" class="mu">剛好：穩穩走到底</text><polyline points="540.0,30.0 542.0,34.4 544.0,38.6 546.0,42.8 548.0,46.9 550.0,50.9 552.0,54.8 554.0,58.6 556.0,62.4 558.0,66.0 560.0,69.6 562.0,73.1 564.0,76.5 566.0,79.8 568.0,83.0 570.0,86.1 572.0,89.1 574.0,92.1 576.0,94.9 578.0,97.7 580.0,100.4 582.0,103.0 584.0,105.5 586.0,107.9 588.0,110.3 590.0,112.5 592.0,114.7 594.0,116.7 596.0,118.7 598.0,120.6 600.0,122.4 602.0,124.1 604.0,125.7 606.0,127.3 608.0,128.7 610.0,130.1 612.0,131.4 614.0,132.6 616.0,133.7 618.0,134.7 620.0,135.6 622.0,136.4 624.0,137.2 626.0,137.8 628.0,138.4 630.0,138.9 632.0,139.3 634.0,139.6 636.0,139.8 638.0,140.0 640.0,140.0 642.0,140.0 644.0,139.8 646.0,139.6 648.0,139.3 650.0,138.9 652.0,138.4 654.0,137.8 656.0,137.2 658.0,136.4 660.0,135.6 662.0,134.7 664.0,133.7 666.0,132.6 668.0,131.4 670.0,130.1 672.0,128.7 674.0,127.3 676.0,125.7 678.0,124.1 680.0,122.4 682.0,120.6 684.0,118.7 686.0,116.7 688.0,114.7 690.0,112.5 692.0,110.3 694.0,107.9 696.0,105.5 698.0,103.0 700.0,100.4 702.0,97.7 704.0,94.9 706.0,92.1 708.0,89.1 710.0,86.1 712.0,83.0 714.0,79.8 716.0,76.5 718.0,73.1 720.0,69.6 722.0,66.0 724.0,62.4 726.0,58.6 728.0,54.8 730.0,50.9 732.0,46.9 734.0,42.8 736.0,38.6 738.0,34.4 740.0,30.0" class="ln1"/><polyline points="615.0,133.1 682.0,120.6 578.0,97.7 724.0,62.4 540.0,30.0" class="s5"/><circle cx="615" cy="133.125" r="5" class="d0"/><circle cx="682" cy="120.596" r="5" class="d0"/><circle cx="578" cy="97.716" r="5" class="d0"/><circle cx="724" cy="62.384" r="5" class="d0"/><circle cx="540" cy="30" r="5" class="d0"/><text x="640" y="174" font-size="16" text-anchor="middle" class="t" font-weight="bold">學習率太大</text><text x="640" y="198" font-size="14.5" text-anchor="middle" class="mu">太大：越跳越外面</text></svg><figcaption>圖 3-6　學習率＝一步跨多大</figcaption></figure>
+<p><b>收斂判準</b>（什麼時候算練好了）：損失<b>幾乎不再下降</b>、參數變化很小、梯度接近 0、或<b>驗證集表現不再進步</b>。</p>
+<p><b>不穩定的徵兆</b>：損失<b>劇烈震盪或發散</b>（越來越大，甚至變成 NaN）。常見原因是<b>學習率太大</b>——每步跨太大，在最低點兩邊來回跳，永遠停不下來。</p>
+<p><b>常用的穩定策略</b>：</p>
+<ul>
+<li><b>調整學習率</b>：學習率排程（越練越小）、暖身（Warm-up，一開始小步走）。</li>
+<li><b>梯度裁剪</b>（Gradient Clipping）：梯度太大時<b>剪短</b>，避免一步跨太大。</li>
+<li><b>標準化</b>（例如 Batch Normalization）、好的權重初始化。</li>
+<li><b>Early Stopping</b>：驗證集不再進步就停。</li>
+</ul>
+<div class="sup"><b>補充：非學習指引內容，但考過——梯度裁剪放在哪一行</b>
+PyTorch 的訓練迴圈順序是：<code>optimizer.zero_grad()</code>（清掉舊梯度）→ <code>loss.backward()</code>（算梯度）→ <b><code>clip_grad_norm_(...)</code>（裁剪梯度）</b>→ <code>optimizer.step()</code>（更新參數）。裁剪一定要放在「<b>算完梯度之後、更新參數之前</b>」，才能防止 Loss 突然變成 NaN。</div>
+<figure class="fig"><svg viewBox="0 0 760 124" role="img" aria-label="PyTorch 訓練一次的順序"><rect x="8" y="6" width="166.5" height="112" rx="12" class="b1"/><text x="91.25" y="44" font-size="30" text-anchor="middle" class="t">🧽</text><text x="91.25" y="68" font-size="15" text-anchor="middle" class="t" font-weight="bold">zero_grad()</text><text x="91.25" y="91" font-size="13" text-anchor="middle" class="mu">擦掉舊的梯度</text><line x1="177.5" y1="62" x2="188.5" y2="62" class="ln"/><path d="M197.5,62.0 L188.5,66.5 L188.5,57.5 Z" class="d0"/><rect x="200.5" y="6" width="166.5" height="112" rx="12" class="b3"/><text x="283.75" y="44" font-size="30" text-anchor="middle" class="t">🧮</text><text x="283.75" y="68" font-size="15" text-anchor="middle" class="t" font-weight="bold">backward()</text><text x="283.75" y="91" font-size="13" text-anchor="middle" class="mu">算出新的梯度</text><line x1="370" y1="62" x2="381" y2="62" class="ln"/><path d="M390.0,62.0 L381.0,66.5 L381.0,57.5 Z" class="d0"/><rect x="393" y="6" width="166.5" height="112" rx="12" class="b2"/><text x="476.25" y="44" font-size="30" text-anchor="middle" class="t">✂️</text><text x="476.25" y="68" font-size="15" text-anchor="middle" class="t" font-weight="bold">clip_grad_norm_()</text><text x="476.25" y="91" font-size="13" text-anchor="middle" class="mu">太大就剪短</text><line x1="562.5" y1="62" x2="573.5" y2="62" class="ln"/><path d="M582.5,62.0 L573.5,66.5 L573.5,57.5 Z" class="d0"/><rect x="585.5" y="6" width="166.5" height="112" rx="12" class="b4"/><text x="668.75" y="44" font-size="30" text-anchor="middle" class="t">👣</text><text x="668.75" y="68" font-size="15" text-anchor="middle" class="t" font-weight="bold">step()</text><text x="668.75" y="91" font-size="13" text-anchor="middle" class="mu">走一步，更新參數</text></svg><figcaption>圖 3-7　PyTorch 訓練一次的順序</figcaption></figure>
+<div class="key"><b>重點三句話</b><ol>
+<li>學習率太大 → 損失震盪或發散；太小 → 收斂很慢。</li>
+<li>穩定策略：學習率排程與暖身、梯度裁剪、Batch Normalization、Early Stopping。</li>
+<li>梯度裁剪要放在 backward() 之後、step() 之前。</li>
+</ol></div>
+
+<div class="qs"><h3 id="c3q">第 3 章 考古題練習<button class="bm" data-id="c3q">📌 存檔</button></h3><div class="q"><div class="meta">第 1 題｜出處：iPAS 官方公告試題 114年第二梯次 第 3 題（I-114-2-L23-Q03）</div><div style="white-space:pre-wrap">在訓練非線性模型時，若目標函數為非凸函數（Non-convex Function），演算法在參數更新過程中可能出現多個極值點，導致最佳化結果不穩定。請問此時最可能發生下列哪一種情況？</div><ol><li>梯度消失</li><li>資料過少</li><li>局部最優解</li><li>過擬合</li></ol><details><summary>看答案與解析</summary><div class="ans"><b>答案：（C）局部最優解</b><br><b>核心觀念：</b>非凸目標函數的曲面有多個谷底，梯度下降只依當下的斜率往下走，很可能停在某個並非全域最低的谷底，也就是收斂到局部最優解。<br><b>本題判斷：</b>題目已明說目標函數非凸且存在多個極值點，要判斷最佳化過程最可能出現的後果。</div></details></div><div class="q"><div class="meta">第 2 題｜出處：iPAS 官方公告試題 115年第一次 第 2 題（I-115-1-L23-Q02）</div><div style="white-space:pre-wrap">某工程師在建立房價預測模型時，訓練資料中存在少數豪宅（成交價超過一般物件 10 倍以上） 。若工程師希望模型對這些極端高價物件的預測誤差更敏感，並在訓練時產生較大的梯度更新影響，應優先選擇下列哪種損失函數？</div><ol><li>平均絕對誤差（MAE） ：對誤差進行線性懲罰，對離群值較不敏感，梯度近似固定</li><li>Huber 損失 （Huber Loss） ：小誤差採平方懲罰，大誤差轉為線性懲罰，以降低離群值影響</li><li>均方誤差（MSE） ：對誤差進行平方處理，使大誤差產生更大的懲罰與梯度</li><li>交叉熵損失（Cross-Entropy Loss） ：用於分類問題的機率分布差異衡量</li></ol><details><summary>看答案與解析</summary><div class="ans"><b>答案：（C）均方誤差（MSE） ：對誤差進行平方處理，使大誤差產生更大的懲罰與梯度</b><br><b>核心觀念：</b>均方誤差把誤差平方後取平均，誤差愈大受到的懲罰成平方成長，對應的梯度也隨誤差線性放大，因此模型會特別去修正大誤差的樣本。<br><b>本題判斷：</b>題目要求的是「對極端高價物件的誤差更敏感、產生較大的梯度更新」。</div></details></div><div class="q"><div class="meta">第 3 題｜出處：iPAS 官方公告試題 115年第一次 第 10 題（I-115-1-L23-Q10）</div><div style="white-space:pre-wrap">某工程師同時開發兩個模型：一個預測使用者「隔日App 使用時長（分鐘） 」 ，另一個預測使用者 「隔日是否流失 （是/否） 」 。關於上述兩個任務，他應分別選擇哪種適當的損失函數？</div><ol><li>使用時長預測：均方誤差（ MSE） ；流失預測：二元交叉熵（Binary Cross -Entropy）</li><li>使用時長預測：交叉熵損失（Cross-Entropy） ；流失預測：均方誤差（MSE）</li><li>使用時長預測：Hinge 損失 （Hinge Loss） ；流失預測：MAE（平均絕對誤差）</li><li>兩個任務均使用交叉熵損失，因為兩者的輸出都有不確定性</li></ol><details><summary>看答案與解析</summary><div class="ans"><b>答案：（A）使用時長預測：均方誤差（ MSE） ；流失預測：二元交叉熵（Binary Cross -Entropy）</b><br><b>核心觀念：</b>損失函數要配合輸出型態：連續數值的迴歸用均方誤差衡量數值差距，二元類別的分類用二元交叉熵衡量預測機率與真實標籤的差異。<br><b>本題判斷：</b>使用時長是連續數值，是否流失是二元類別，兩者需分別對應。</div></details></div><div class="q"><div class="meta">第 4 題｜出處：iPAS 官方公告試題 115年第一次 第 11 題（I-115-1-L23-Q11）</div><div style="white-space:pre-wrap">某工程師在 A100 GPU 叢集上訓練大型語言模型，觀察到以下現象：全批次梯度下降時 GPU 利用率達 100%，但每次更新耗時 45 秒；隨機梯度下降（SGD）每次更新僅需 0.01 秒，但梯度極不穩定、訓練曲線震盪劇烈。為兼顧梯度穩定性與GPU 吞吐量（Throughput） ，應採用下列哪種策略？</div><ol><li>全批次梯度下降（Full-batch GD ） ：使用完整資料集計算梯度，更新穩定但每次更新耗時長</li><li>隨機梯度下降（SGD） ：每次只用一個樣本，速度快但梯度雜訊大，收斂不穩定</li><li>第二階梯度法（Newton&#x27;s Method ） ：利用Hessian 矩陣精確估計曲率，大幅減少更新次數</li><li>小批次梯度下降（Mini-batch GD） ：以適當批次大小（如256-2048）平衡梯度估計穩定性與 GPU 平行效率，是深度學習的業界標準</li></ol><details><summary>看答案與解析</summary><div class="ans"><b>答案：（D）小批次梯度下降（Mini-batch GD） ：以適當批次大小（如256-2048）平衡梯度估計穩定性與 GPU 平行效率，是深度學習的業界標準</b><br><b>核心觀念：</b>小批次梯度下降取數百到數千筆樣本估計梯度，既保留足夠的統計穩定性，又能填滿加速器的平行運算單元，是兼顧收斂品質與吞吐量的標準作法。<br><b>本題判斷：</b>題目的兩個極端分別是全批次穩定但太慢、單樣本快但太不穩定，要在兩者之間取平衡。</div></details></div><div class="q"><div class="meta">第 5 題｜出處：iPAS 官方公告試題 114年第二梯次 第 17 題（I-114-2-L23-Q17）</div><div style="white-space:pre-wrap">下列哪一種優化演算法內建動量（Momentum）的設計機制？</div><ol><li>SGD+Momentum</li><li>Adam</li><li>RMSProp</li><li>Adagrad</li></ol><details><summary>看答案與解析</summary><div class="ans"><b>答案：（B）Adam</b><br><b>核心觀念：</b>Adam 同時維護梯度的一階動差與二階動差：一階動差就是動量項，二階動差提供每個參數的自適應學習率，兩者整合在同一個演算法中。<br><b>本題判斷：</b>題目問的是「內建」動量設計的演算法，也就是動量屬於演算法本身的組成，而非外加的選項。</div></details></div><div class="q"><div class="meta">第 6 題｜出處：iPAS 官方公告試題 115年第一次 第 9 題（I-115-1-L23-Q09）</div><div style="white-space:pre-wrap">某工程師訓練深度神經網路時發現損失函數震盪嚴重且收斂速度慢，改用 Adam優化器後訓練變得穩定且收斂更快。下列何者為 Adam 能改善此問題的主要原因？</div><ol><li>同時結合一階動量（Momentum）與自適應學習率（Adaptive Learning Rate），為每個參數調整更新步長</li><li>強制所有參數使用相同學習率（Learning Rate） ，避免梯度差異造成不穩定</li><li>透過批次正規化（Batch Normalization）重新分布輸入資料</li><li>將梯度裁剪為固定範圍以避免梯度爆炸（Gradient Explosion）</li></ol><details><summary>看答案與解析</summary><div class="ans"><b>答案：（A）同時結合一階動量（Momentum）與自適應學習率（Adaptive Learning Rate），為每個參數調整更新步長</b><br><b>核心觀念：</b>Adam 同時維護梯度的一階動差與二階動差：前者累積歷史方向以平滑震盪，後者依各參數的梯度大小自動調整步長，因此收斂較穩定也較快。<br><b>本題判斷：</b>題目的症狀是損失震盪且收斂慢，改用 Adam 後改善，要說明其機制。</div></details></div><div class="q"><div class="meta">第 7 題｜出處：iPAS 官方公告試題 115年第一次 第 8 題（I-115-1-L23-Q08）</div><div style="white-space:pre-wrap">某深度學習工程師訓練 ResNet 時 ， 發現模型在前幾個Epoch 驗證損失快速下降 ，但從第 15 個 Epoch 起驗證損失開始上升，而訓練損失持續下降。工程師將學習率調高後，訓練損失反而開始明顯震盪。學習率過大最直接導致下列哪種現象？</div><ol><li>梯度消失（Gradient Vanishing） ：梯度在反向傳播中逐層縮小趨近於零，底層無法學習</li><li>損失函數震盪或發散（Oscillation / Divergence ） ：每次更新步伐過大，參數在最優點兩側反覆跳越，無法穩定收斂</li><li>過擬合（Overfitting） ：模型記憶訓練資料的雜訊，泛化能力下降</li><li>死亡 ReLU（Dying ReLU） ：大量神經元輸出永久為零，停止參與梯度更新</li></ol><details><summary>看答案與解析</summary><div class="ans"><b>答案：（B）損失函數震盪或發散（Oscillation / Divergence ） ：每次更新步伐過大，參數在最優點兩側反覆跳越，無法穩定收斂</b><br><b>核心觀念：</b>學習率決定每次更新的步幅。步幅過大時，參數會在最低點附近來回跨越甚至愈跳愈遠，表現為損失曲線劇烈震盪或直接發散。<br><b>本題判斷：</b>題目問的是「學習率過大最直接導致」的現象，而觀察到的正是調高學習率後訓練損失開始震盪。</div></details></div><div class="q"><div class="meta">第 8 題｜出處：iPAS 官方公告試題 115年第一次 第 50 題（I-115-1-L23-Q50）</div><div><img src="../2_模擬考測試工具/assets/figures/I-115-1-L23-p17-ctx485.png" style="max-width:100%;height:auto" alt="題目附圖" loading="lazy"></div><div style="white-space:pre-wrap">為了修復訓練過程中 Loss 突然變成 NaN 的問題，工程師考慮在PyTorch 訓練迴圈中加入梯度裁剪 （Gradient Clipping） 機制，例如 torch.nn.utils.clip_grad_norm_。若要正確加入梯度裁剪，最適合插入於哪個位置？其主要作用為何？</div><div><img src="../2_模擬考測試工具/assets/figures/I-115-1-L23-p18-295.png" style="max-width:100%;height:auto" alt="題目附圖" loading="lazy"></div><ol><li>插入於位置 3 與位置 4 之間；用以限制 Loss 數值大小，避免梯度消失</li><li>插入於位置 4 與位置 5 之間；用以限制梯度範數過大，避免更新步幅失控導致數值不穩</li><li>插入於位置 5 之後；用以將更新後的權重強制壓縮回正常範圍</li><li>插入於位置 1 與位置 2 之間；用以對輸入影像進行批次標準化</li></ol><details><summary>看答案與解析</summary><div class="ans"><b>答案：（B）插入於位置 4 與位置 5 之間；用以限制梯度範數過大，避免更新步幅失控導致數值不穩</b><br><b>核心觀念：</b>梯度裁剪要在反向傳播算出梯度之後、優化器執行更新之前插入，作用是把梯度的範數限制在門檻內，避免單次更新步幅失控造成數值不穩甚至溢位。<br><b>本題判斷：</b>題目的症狀是損失突然變成非數值，屬於梯度爆炸造成的數值不穩，因此要在梯度已存在但尚未套用時介入。</div></details></div><div class="q"><div class="meta">第 9 題｜出處：iPAS 官方公告試題 115年第二次 第 6 題（I-115-2-L23-Q06）</div><div style="white-space:pre-wrap">某新創公司微調中文 Transformer進行客服工單分類。使用 Momentum 時，訓練初期收斂速度改善，但發現所有參數仍共用相同的基礎更新尺度。改採另一優化器（Optimizer）後，系統除了保留梯度方向的移動平均，也會依各參數近期梯度平方的統計量調整更新幅度。依各優化器的標準形式，該優化器最可能為何？</div><ol><li>Nesterov Momentum</li><li>Adagrad</li><li>RMSprop</li><li>Adam</li></ol><details><summary>看答案與解析</summary><div class="ans"><b>答案：（D）Adam</b><br><b>核心觀念：</b>Adam 結合 Momentum（梯度的移動平均）與 RMSprop（梯度平方的移動平均），能依每個參數近期梯度大小調整更新幅度。<br><b>本題判斷：</b>新優化器同時保留梯度方向的移動平均，又依梯度平方調整各參數的更新幅度，正是 Adam。</div></details></div><div class="q"><div class="meta">第 10 題｜出處：iPAS 官方公告試題 115年第二次 第 17 題（I-115-2-L23-Q17）</div><div style="white-space:pre-wrap">訓練深度神經網路時，工程師觀察到損失值偶爾突增、梯度異常增大，且不同批次之間的訓練表現波動明顯，因此評估導入梯度裁剪（Gradient Clipping）與批次正規化（Batch Normalization，BN）。關於這兩項技術的功能與限制，下列敘述哪些正確？
+I、梯度裁剪透過限制梯度的大小或範數，可降低梯度爆炸造成過大參數更新的風險。
+II、BN在訓練時利用批次統計量正規化中間表示，通常有助於提升訓練穩定性與收斂速度。
+III、梯度裁剪限制反向傳播時的梯度幅度，因此可同時避免梯度爆炸與梯度消失問題。
+IV、BN可能具有一定的正則化效果，但是否仍需搭配 Dropout，應依模型表現與驗證結果判斷。</div><ol><li>I、II</li><li>I、III、IV</li><li>II、IV</li><li>I、II、IV</li></ol><details><summary>看答案與解析</summary><div class="ans"><b>答案：（D）I、II、IV</b><br><b>核心觀念：</b>梯度裁剪限制梯度大小，可防止梯度爆炸，但無法解決梯度消失；BN 用批次統計量正規化中間層，能穩定訓練，也帶有些許正則化效果。<br><b>本題判斷：</b>I、II、IV 的描述正確；III 錯在梯度裁剪只能壓低過大的梯度，無法放大過小的梯度。</div></details></div><div class="q"><div class="meta">第 11 題｜出處：iPAS 官方公告試題 115年第二次 第 30 題（I-115-2-L23-Q30）</div><div style="white-space:pre-wrap">某語音辨識模型的架構與資料固定。訓練後段，訓練與驗證損失皆在低值附近小幅反覆震盪，梯度數值有限，且兩者差距未持續擴大。團隊希望從目前權重繼續訓練，改善細部收斂品質。下列調整何者最合理？</div><ol><li>降低後段學習率（Learning Rate），觀察更新幅度與驗證損失是否改善</li><li>提高後段學習率（Learning Rate），讓參數更快跳離目前低損失區域</li><li>維持後段學習率並延長訓練，以確保損失震盪會隨訓練輪數增加而消失</li><li>調高梯度裁剪（Gradient Clipping）上限，以抑制梯度造成的更新幅度</li></ol><details><summary>看答案與解析</summary><div class="ans"><b>答案：（A）降低後段學習率（Learning Rate），觀察更新幅度與驗證損失是否改善</b><br><b>核心觀念：</b>訓練後段損失在低值附近震盪，通常是學習率太大、步伐跨過最低點；降低學習率可以讓參數更細緻地收斂。<br><b>本題判斷：</b>損失已在低值附近，梯度正常、也沒有過擬合跡象，只是更新步伐太大而來回震盪。</div></details></div></div>
+</section>
+
+<p class="foot">本講義非 iPAS 官方教材。章節內容整理自經濟部產業發展署 iPAS《AI 應用規劃師（中級）學習指引》科目三，以及《中級學習指引勘誤表 1150410》（檔案位於 2_模擬考測試工具/sources/official）。考古題取自 2_模擬考測試工具/data/questions.json 所收錄的官方公告試題（共 11 題）；題目解析為本工具第 3 版解析，不是官方解析。標示「補充」的段落是依官方評鑑內容範圍與考古題考點整理，不是學習指引原文。考試規則以官方公告為準。</p>
+</div><script>
+function setAll(open){document.querySelectorAll('details').forEach(d=>d.open=open)}
+window.addEventListener('beforeprint',()=>setAll(true));
+// 手動存檔點：按小節旁的「📌 存檔」記下位置，按上方「⏩ 跳到上次看到的地方」回來。
+// 只存在這台電腦、這個瀏覽器（localStorage）；換電腦或清除瀏覽器資料會不見。
+const BM_KEY='ipas-handout-bookmark-mid-L23-3.3';
+function bmGet(){try{return JSON.parse(localStorage.getItem(BM_KEY))}catch(e){return null}}
+function bmShow(){
+  const b=bmGet(),btn=document.getElementById('resume');
+  document.querySelectorAll('.bm').forEach(x=>{const on=b&&x.dataset.id===b.id;x.classList.toggle('on',!!on);x.textContent=on?'📍 上次看到這裡':'📌 存檔'});
+  if(b&&document.getElementById(b.id)){btn.disabled=false;btn.textContent='⏩ 跳到上次看到的地方：'+b.label+'（'+b.time+'）'}
+  else{btn.disabled=true;btn.textContent='⏩ 跳到上次看到的地方（還沒有存檔）'}
+}
+function bmSave(id){
+  const h=document.getElementById(id),label=h.firstChild.textContent.trim(),d=new Date(),p=n=>String(n).padStart(2,'0');
+  try{localStorage.setItem(BM_KEY,JSON.stringify({id,label,time:(d.getMonth()+1)+'/'+d.getDate()+' '+p(d.getHours())+':'+p(d.getMinutes())}))}
+  catch(e){alert('這個瀏覽器不能存檔（可能是隱私模式）。');return}
+  bmShow();
+}
+function bmJump(){const b=bmGet(),h=b&&document.getElementById(b.id);if(h)h.scrollIntoView({behavior:'smooth'})}
+document.addEventListener('click',e=>{if(e.target.classList.contains('bm'))bmSave(e.target.dataset.id)});
+bmShow();
+</script></body></html>

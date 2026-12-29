@@ -1,0 +1,169 @@
+<!doctype html><html lang="zh-Hant-TW"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1"><title>中級科目三 6.2：演算法偏見與公平性｜白話講義</title>
+<style>
+:root{--bg:#fbfaf7;--fg:#1f2328;--muted:#5b6470;--line:#d9d6cf;--card:#fff;
+--eg:#eef6ff;--egb:#3b82f6;--key:#ecfdf3;--keyb:#16a34a;--mix:#fff7e6;--mixb:#d97706;
+--sup:#f5f0ff;--supb:#7c3aed;--err:#fff0f0;--errb:#dc2626;--note:#f3f4f6;--noteb:#6b7280}
+@media screen and (prefers-color-scheme:dark){:root{--bg:#16181c;--fg:#e6e6e6;--muted:#a0a7b1;--line:#353a42;--card:#1e2126;
+--eg:#172437;--key:#132a1d;--mix:#2c2210;--sup:#231a36;--err:#331717;--note:#24272c}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:17px/1.8 "Microsoft JhengHei","Noto Sans TC","PingFang TC",sans-serif}
+.wrap{max-width:900px;margin:0 auto;padding:24px 16px 80px}
+h1{font-size:1.7em;margin:.2em 0}
+h2{font-size:1.4em;margin:0 0 .3em;padding-bottom:.3em;border-bottom:3px solid var(--fg)}
+h3{font-size:1.15em;margin:1.4em 0 .4em}
+.ch{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:20px 22px;margin:28px 0}
+.supch{border:2px dashed var(--supb)}
+.src{color:var(--muted);font-size:.9em;margin-top:0}
+table{border-collapse:collapse;width:100%;margin:.6em 0;font-size:.95em;display:block;overflow-x:auto}
+th,td{border:1px solid var(--line);padding:6px 9px;vertical-align:top;text-align:left}
+th{background:var(--note)}
+.eg,.key,.mix,.sup,.err,.note,.formula{border-left:5px solid;border-radius:8px;padding:10px 14px;margin:14px 0}
+.eg{background:var(--eg);border-color:var(--egb)}
+.key{background:var(--key);border-color:var(--keyb)}
+.mix{background:var(--mix);border-color:var(--mixb)}
+.sup{background:var(--sup);border-color:var(--supb)}
+.err{background:var(--err);border-color:var(--errb)}
+.note{background:var(--note);border-color:var(--noteb);font-size:.92em}
+.formula{background:var(--note);border-color:var(--fg);font-family:Consolas,monospace}
+.eg>b:first-child,.key>b:first-child,.mix>b:first-child,.sup>b:first-child,.err>b:first-child{display:block;margin-bottom:4px}
+.flow{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:10px 0}
+.flow span{background:var(--note);border:1px solid var(--line);border-radius:20px;padding:3px 12px}
+.flow span+span::before{content:"→ ";color:var(--muted)}
+.legend span{display:inline-block;margin:3px 6px 3px 0;padding:1px 10px;border-left:5px solid;border-radius:4px;font-size:.9em}
+nav ul{list-style:none;padding-left:0;columns:2;column-gap:28px}@media(max-width:640px){nav ul{columns:1}}
+nav li{break-inside:avoid}nav .pt{font-weight:bold;margin-top:8px}
+.ch,.part{scroll-margin-top:56px}.part h2{border:none;background:var(--fg);color:var(--bg);padding:8px 16px;border-radius:8px;margin:44px 0 0}
+.tag{display:inline-block;background:var(--note);border:1px solid var(--line);border-radius:10px;padding:0 8px;margin-right:6px;font-size:.9em;color:var(--fg)}
+.qs{margin-top:22px;border-top:2px solid var(--line);padding-top:8px}
+.q{border:1px solid var(--line);border-radius:10px;padding:10px 14px;margin:12px 0}
+.q .meta{color:var(--muted);font-size:.85em}
+.q ol{list-style:upper-alpha;margin:.3em 0}
+details summary{cursor:pointer;color:var(--egb);font-weight:bold}
+.ans{margin:.4em 0 0;padding:8px 12px;background:var(--key);border-radius:6px}
+.toolbar{position:sticky;top:0;background:var(--bg);padding:6px 0;z-index:2;display:flex;gap:8px;flex-wrap:wrap}
+button{font:inherit;font-size:.9em;padding:4px 12px;border:1px solid var(--line);border-radius:6px;background:var(--card);color:var(--fg);cursor:pointer}
+.foot{color:var(--muted);font-size:.85em}
+h3{scroll-margin-top:56px}
+.bm{font-size:.7em;padding:1px 8px;margin-left:10px;vertical-align:middle;color:var(--muted);font-weight:normal}
+.bm.on{background:var(--key);border-color:var(--keyb);color:var(--fg)}
+#resume{background:var(--eg);border-color:var(--egb)}#resume:disabled{opacity:.5;cursor:default}
+.fig{margin:18px 0;overflow-x:auto}.fig svg{display:block;width:100%;min-width:600px;height:auto;font-family:inherit}
+.fig figcaption{text-align:center;color:var(--muted);font-size:.88em;margin-top:4px}
+.fig .t{fill:var(--fg)}.fig .mu{fill:var(--muted)}.fig .tb{fill:var(--egb)}
+.fig .ln{stroke:var(--fg);stroke-width:2;fill:none}.fig .ln1{stroke:var(--muted);stroke-width:1;fill:none}.fig .dash{stroke-dasharray:6 4}
+.fig .b0{fill:var(--card);stroke:var(--line);stroke-width:1.5}.fig .hol{fill:var(--card);stroke:var(--fg);stroke-width:1.5}
+.fig .b1{fill:var(--eg);stroke:var(--egb);stroke-width:1.5}.fig .b2{fill:var(--key);stroke:var(--keyb);stroke-width:1.5}
+.fig .b3{fill:var(--mix);stroke:var(--mixb);stroke-width:1.5}.fig .b4{fill:var(--sup);stroke:var(--supb);stroke-width:1.5}
+.fig .b5{fill:var(--err);stroke:var(--errb);stroke-width:1.5}
+.fig .d0{fill:var(--fg)}.fig .d1{fill:var(--egb)}.fig .d3{fill:var(--mixb)}.fig .d4{fill:var(--supb)}.fig .d5{fill:var(--errb)}
+.fig .s1{stroke:var(--egb);stroke-width:2.5;fill:none}.fig .s2{stroke:var(--keyb);stroke-width:2.5;fill:none}
+.fig .s3{stroke:var(--mixb);stroke-width:2.5;fill:none}.fig .s5{stroke:var(--errb);stroke-width:2.5;fill:none}
+@media print{body{background:#fff;color:#000;font-size:12pt}.toolbar,.bm{display:none}.ch{break-inside:auto;border:1px solid #999}
+ .q,.fig{break-inside:avoid}.fig svg{min-width:0}h2{break-after:avoid}a{color:#000;text-decoration:none}}
+.tw,p,li,summary,b,code{overflow-wrap:anywhere}
+@media screen and (max-width:680px){.fig figcaption::after{content:'👉 圖可以左右滑動';display:block;font-size:.92em}}
+</style></head><body><div class="wrap">
+<div class="toolbar"><button onclick="setAll(true)">展開全部答案</button><button onclick="setAll(false)">收合全部答案</button><button onclick="print()">列印／存成 PDF</button><button id="resume" onclick="bmJump()" disabled>⏩ 跳到上次看到的地方</button></div>
+<h1>中級科目三 6.2：演算法偏見與公平性</h1>
+<p>iPAS AI 應用規劃師（中級）白話講義。內容依官方學習指引整理，並套用官方 1150410 勘誤表；每章最後附 iPAS 官方公告試題。本份對應學習指引科目三 6.2：偏見來源、公平性指標與工具、前中後處理的去偏方法與公平性治理。學習指引沒涵蓋但考過的內容，會用「補充：非學習指引內容」標出。</p>
+<p class="legend"><span style="border-color:var(--egb)">生活例子</span><span style="border-color:var(--keyb)">重點三句話</span><span style="border-color:var(--mixb)">容易搞混</span><span style="border-color:var(--errb)">官方勘誤</span><span style="border-color:var(--supb)">補充：非學習指引內容</span><span style="border-color:var(--noteb)">講義提醒</span></p>
+<nav><b>目錄</b><ul class="toc"><li><a href="#c12">第 12 章　演算法偏見與公平性：AI 不能偏心</a></li></ul></nav>
+<section class="ch" id="c12">
+<h2>第 12 章　演算法偏見與公平性：AI 不能偏心</h2>
+<p class="src">對應學習指引：科目三 6.2（頁 6-14～6-29）</p>
+
+<h3 id="s12-1">12-1　偏見從哪裡來<button class="bm" data-id="s12-1">📌 存檔</button></h3>
+<div class="eg"><b>先用一句話懂</b>如果一個 AI 只看過「醫師都是男生」的資料，它就會以為醫師一定是男生。AI 的偏見，大多是從<b>資料、標註和訓練方式</b>學來的。</div>
+<figure class="fig"><svg viewBox="0 0 760 148" role="img" aria-label="偏見從三個地方跑進來"><rect x="10" y="6" width="237.333" height="136" rx="12" class="b1"/><text x="128.667" y="50" font-size="34" text-anchor="middle" class="t">🎤</text><text x="128.667" y="76" font-size="16" text-anchor="middle" class="t" font-weight="bold">來源偏誤</text><text x="128.667" y="101" font-size="14" text-anchor="middle" class="t">只收年輕人的聲音，聽不懂阿公說</text><text x="128.667" y="120.6" font-size="14" text-anchor="middle" class="t">話</text><rect x="261.333" y="6" width="237.333" height="136" rx="12" class="b3"/><text x="380" y="50" font-size="34" text-anchor="middle" class="t">🖼️</text><text x="380" y="76" font-size="16" text-anchor="middle" class="t" font-weight="bold">內容偏誤</text><text x="380" y="101" font-size="14" text-anchor="middle" class="t">故事書裡的護理師都是女生</text><rect x="512.667" y="6" width="237.333" height="136" rx="12" class="b2"/><text x="631.333" y="50" font-size="34" text-anchor="middle" class="t">🏷️</text><text x="631.333" y="76" font-size="16" text-anchor="middle" class="t" font-weight="bold">製程偏誤</text><text x="631.333" y="101" font-size="14" text-anchor="middle" class="t">貼標籤的人，想法不一樣</text></svg><figcaption>圖 12-1　偏見從三個地方跑進來</figcaption></figure>
+<table>
+<tr><th>來源</th><th>白話</th><th>例子</th></tr>
+<tr><td><b>來源偏誤</b>（Source Bias）</td><td>資料<b>收得不平均</b></td><td>語音助理只用年輕人的聲音訓練，聽不懂阿公阿嬤說話；人臉資料大多是大人，很少小朋友</td></tr>
+<tr><td><b>內容偏誤</b>（Content Bias）</td><td>資料本身就帶著<b>刻板印象或歷史不公平</b></td><td>一提到護理師就以為是女生；過去的主管名單幾乎都是男性</td></tr>
+<tr><td><b>製程偏誤</b>（Process Bias）</td><td><b>標註或處理</b>時，標註者的主觀和文化差異造成偏差</td><td>不同標註者對同一句話的情緒判斷不同——這就是<b>標籤偏差</b>（Label Bias）</td></tr>
+</table>
+<p><b>模型也會放大偏見</b>：</p>
+<ul>
+<li><b>演算法偏見</b>：追求整體表現，忽略少數群體。</li>
+<li><b>目標函數偏誤</b>：只優化「整體平均準確率」，少數群體錯再多也不在乎。</li>
+<li><b>正規化與簡化偏誤</b>：為了防過擬合把模型簡化，連少數群體的特殊模式也被抹掉。</li>
+<li><b>對抗式訓練不足</b>：去偏的訓練做得不夠。</li>
+</ul>
+<p><b>後果</b>：有些人會被不公平對待，例如女生、原住民、老人家、行動不方便的人；大家不再相信這家公司（<b>信譽受損</b>）；還可能違法被罰（<b>法律風險</b>）。</p>
+<div class="sup"><b>補充：非學習指引內容，但考過——取樣偏差</b>
+做「顧客流失預測」時，只拿「<b>曾經買過三次以上</b>」的高活躍會員來訓練，模型從來沒看過低活躍、最容易流失的顧客——這叫<b>取樣偏差</b>（Sampling Bias），模型上線後對真正要預測的人會不準。</div>
+<div class="key"><b>重點三句話</b><ol>
+<li>資料偏誤三來源：來源偏誤（收得不均）、內容偏誤（刻板印象）、製程偏誤（標註主觀）。</li>
+<li>標籤偏差來自標註資料本身的主觀偏見；只收特定族群的樣本是取樣偏差。</li>
+<li>只優化整體準確率會忽略少數群體，造成歧視、信譽與法律風險。</li>
+</ol></div>
+
+<h3 id="s12-2">12-2　怎麼量「公不公平」<button class="bm" data-id="s12-2">📌 存檔</button></h3>
+<div class="eg"><b>先用一句話懂</b>公平有好幾種定義：是「<b>大家錄取比例一樣</b>」？還是「<b>真正有資格的人都不會被漏掉</b>」？還是「<b>誤判的機率也要一樣</b>」？</div>
+<figure class="fig"><svg viewBox="0 0 760 236" role="img" aria-label="公平有好幾種量法"><text x="16" y="38" font-size="16" text-anchor="start" class="t" font-weight="bold">甲組</text><rect x="72" y="18" width="24" height="24" rx="12" class="b2"/><rect x="102" y="18" width="24" height="24" rx="12" class="b2"/><rect x="132" y="18" width="24" height="24" rx="12" class="b2"/><rect x="162" y="18" width="24" height="24" rx="12" class="b2"/><rect x="192" y="18" width="24" height="24" rx="12" class="b2"/><rect x="222" y="18" width="24" height="24" rx="12" class="b2"/><rect x="252" y="18" width="24" height="24" rx="12" class="b0"/><rect x="282" y="18" width="24" height="24" rx="12" class="b0"/><rect x="312" y="18" width="24" height="24" rx="12" class="b0"/><rect x="342" y="18" width="24" height="24" rx="12" class="b0"/><text x="384" y="36" font-size="16" text-anchor="start" class="t">錄取 6 個 → 60%</text><text x="16" y="94" font-size="16" text-anchor="start" class="t" font-weight="bold">乙組</text><rect x="72" y="74" width="24" height="24" rx="12" class="b2"/><rect x="102" y="74" width="24" height="24" rx="12" class="b2"/><rect x="132" y="74" width="24" height="24" rx="12" class="b2"/><rect x="162" y="74" width="24" height="24" rx="12" class="b0"/><rect x="192" y="74" width="24" height="24" rx="12" class="b0"/><rect x="222" y="74" width="24" height="24" rx="12" class="b0"/><rect x="252" y="74" width="24" height="24" rx="12" class="b0"/><rect x="282" y="74" width="24" height="24" rx="12" class="b0"/><rect x="312" y="74" width="24" height="24" rx="12" class="b0"/><rect x="342" y="74" width="24" height="24" rx="12" class="b0"/><text x="384" y="92" font-size="16" text-anchor="start" class="t">錄取 3 個 → 30%</text><text x="660" y="40" font-size="15.5" text-anchor="middle" class="t" font-weight="bold">60% 和 30% 差很多 →</text><text x="660" y="61.7" font-size="15.5" text-anchor="middle" class="t" font-weight="bold">不符合群體平等率</text><rect x="8" y="130" width="240" height="96" rx="12" class="b1"/><text x="128" y="160" font-size="17" text-anchor="middle" class="t" font-weight="bold">群體平等率</text><text x="128" y="186" font-size="15" text-anchor="middle" class="t">錄取比例要一樣</text><rect x="260" y="130" width="240" height="96" rx="12" class="b3"/><text x="380" y="160" font-size="17" text-anchor="middle" class="t" font-weight="bold">機會平等</text><text x="380" y="186" font-size="15" text-anchor="middle" class="t">有資格的人，被選上的比例要一</text><text x="380" y="207" font-size="15" text-anchor="middle" class="t">樣</text><rect x="512" y="130" width="240" height="96" rx="12" class="b4"/><text x="632" y="160" font-size="17" text-anchor="middle" class="t" font-weight="bold">均衡機率</text><text x="632" y="186" font-size="15" text-anchor="middle" class="t">選對和選錯的比例，都要一樣</text></svg><figcaption>圖 12-2　公平有好幾種量法</figcaption></figure>
+<table>
+<tr><th>指標</th><th>要求什麼</th><th>適合</th><th>限制</th></tr>
+<tr><td><b>Demographic Parity</b>（群體平等率、統計均等）</td><td>各群體得到<b>正向結果的比例</b>（錄取率、核准率）要差不多</td><td>重視結果平等：招聘、入學</td><td>不管實際資格差異，可能犧牲個別準確度</td></tr>
+<tr><td><b>Equal Opportunity</b>（機會平等）</td><td>在「<b>真的有資格</b>」的人當中，各群體被正確選上的比例要一樣（真陽率相同）</td><td>不能漏掉該被服務的人：醫療、社福</td><td>只看正例，不管誤判</td></tr>
+<tr><td><b>Equalized Odds</b>（均衡機率）</td><td>真陽率<b>和</b>偽陽率在各群體都要一樣</td><td>司法判決、信用評分</td><td>很難完全做到，可能要犧牲整體表現</td></tr>
+<tr><td><b>Disparate Impact</b>（不利影響比）</td><td>比較各群體得到正向結果的<b>比例</b>，差太多就算有不利影響</td><td>法律合規審查</td><td>只看結果，說不出原因</td></tr>
+</table>
+<div class="eg"><b>判斷看看</b>AI 履歷篩選：男性通過率 55%、女性 30%，差很多 → <b>不符合統計均等（Demographic Parity）</b>。</div>
+<p><b>評估工具</b>：<b>IBM AI Fairness 360（AIF360）</b>（指標和去偏方法最多，含前、中、後處理）；<b>Microsoft Fairlearn</b>（和 scikit-learn 相容、好整合，去偏功能比 AIF360 少）。</p>
+<div class="sup"><b>補充：非學習指引內容，但考過——反事實公平性與小樣本</b>
+<b>反事實公平性</b>（Counterfactual Fairness）是想像「同一個人，只有性別不同」，結果會不會改變？要依因果模型一起推算被性別影響的其他條件（例如受訓機會），不能只把性別欄位改掉。另外，某一群只有十幾筆資料時，指標差距可能只是運氣，要看<b>信賴區間</b>再決定。</div>
+<div class="key"><b>重點三句話</b><ol>
+<li>Demographic Parity：各群體正向結果比例相同。</li>
+<li>Equal Opportunity：有資格的人被選上的比例相同；Equalized Odds：真陽率和偽陽率都相同。</li>
+<li>工具：AIF360（功能最多）、Fairlearn（好整合 scikit-learn）。</li>
+</ol></div>
+
+<h3 id="s12-3">12-3　去除偏見：訓練前、訓練中、訓練後<button class="bm" data-id="s12-3">📌 存檔</button></h3>
+<div class="eg"><b>先用一句話懂</b>改善偏見可以在三個時間點動手：<b>做菜前</b>挑好食材（前處理）、<b>做菜時</b>調整火候（訓練中）、<b>上桌前</b>調味（後處理）。</div>
+<figure class="fig"><svg viewBox="0 0 760 124" role="img" aria-label="去除偏見的三個時間點"><rect x="8" y="6" width="230.667" height="112" rx="12" class="b1"/><text x="123.333" y="44" font-size="30" text-anchor="middle" class="t">🥕</text><text x="123.333" y="68" font-size="15" text-anchor="middle" class="t" font-weight="bold">做菜前：前處理</text><text x="123.333" y="91" font-size="13" text-anchor="middle" class="mu">資料太偏就補齊</text><line x1="241.667" y1="62" x2="252.667" y2="62" class="ln"/><path d="M261.7,62.0 L252.7,66.5 L252.7,57.5 Z" class="d0"/><rect x="264.667" y="6" width="230.667" height="112" rx="12" class="b3"/><text x="380" y="44" font-size="30" text-anchor="middle" class="t">🍳</text><text x="380" y="68" font-size="15" text-anchor="middle" class="t" font-weight="bold">做菜時：訓練中</text><text x="380" y="91" font-size="13" text-anchor="middle" class="mu">規定不能偏心，偏心就扣分</text><line x1="498.333" y1="62" x2="509.333" y2="62" class="ln"/><path d="M518.3,62.0 L509.3,66.5 L509.3,57.5 Z" class="d0"/><rect x="521.333" y="6" width="230.667" height="112" rx="12" class="b2"/><text x="636.667" y="44" font-size="30" text-anchor="middle" class="t">🧂</text><text x="636.667" y="68" font-size="15" text-anchor="middle" class="t" font-weight="bold">上桌前：後處理</text><text x="636.667" y="91" font-size="13" text-anchor="middle" class="mu">調整及格標準或分數</text></svg><figcaption>圖 12-3　去除偏見的三個時間點</figcaption></figure>
+<table>
+<tr><th>階段</th><th>方法</th><th>例子</th></tr>
+<tr><td rowspan="3"><b>前處理</b>（Pre-processing）</td><td><b>重新抽樣</b></td><td>鄉下學生資料太少，就多抽幾次，讓兩邊數量差不多</td></tr>
+<tr><td><b>特徵去偏</b></td><td>移除或調整敏感特徵（例如族群）</td></tr>
+<tr><td><b>匿名化與泛化</b></td><td>年齡改成年齡區間</td></tr>
+<tr><td rowspan="3"><b>訓練中</b>（In-processing）</td><td><b>公平性約束</b></td><td>訓練時規定：城市和鄉下申請人的通過率不能差太多</td></tr>
+<tr><td><b>對抗式去偏</b></td><td>同時訓練一個「猜性別」的對抗網路，讓主模型的結果<b>猜不出</b>申請者性別</td></tr>
+<tr><td><b>公平性正規化</b></td><td>在損失函數加入<b>公平性懲罰項</b>，讓各群體的錯誤率接近</td></tr>
+<tr><td rowspan="2"><b>後處理</b>（Post-processing）</td><td><b>門檻調整</b></td><td><b>改變判斷標準</b>：某群體的錄取門檻從 80 分調成 76 分</td></tr>
+<tr><td><b>結果校準</b></td><td><b>不改判斷標準</b>，改分數：某群體的 72 分重新校準成 75 分，讓同樣分數代表同樣的意思</td></tr>
+</table>
+<div class="eg"><b>判斷看看</b>銀行發現「有還款能力卻被拒絕」的女性比男性多，但法規<b>不准在推論時用性別欄位調整結果</b>（所以不能做後處理的門檻調整）。這時適合用<b>訓練中</b>的方法：在損失函數加入公平性懲罰項，降低不同群體錯誤拒絕比例的差距。</div>
+<p><b>公平性治理</b>：訂定公平性政策和可接受的指標範圍；找<b>不同部門的人一起組成公平審查小組</b>（懂法律的、寫程式的、設計產品的都要有），計畫<b>一開始</b>就加入；把公平性納入高階主管的 <b>KPI</b>，審查過程要留紀錄、可追溯；組成<b>多元化團隊</b>並做公平意識教育訓練；建立<b>評估與稽核制度</b>；對外<b>揭露與溝通</b>公平性資訊。</p>
+<div class="key"><b>重點三句話</b><ol>
+<li>前處理：重新抽樣、特徵去偏、匿名化泛化。</li>
+<li>訓練中：公平性約束、對抗式去偏、公平性正規化（損失函數加懲罰項）。</li>
+<li>後處理：門檻調整（改標準）、結果校準（改分數、不改標準）。</li>
+</ol></div>
+
+<div class="qs"><h3 id="c12q">第 12 章 考古題練習<button class="bm" data-id="c12q">📌 存檔</button></h3><div class="q"><div class="meta">第 1 題｜出處：iPAS 官方公告試題 114年第二梯次 第 13 題（I-114-2-L23-Q13）</div><div style="white-space:pre-wrap">標籤偏差(Label Bias)通常是因為什麼原因造成？</div><ol><li>訓練資料量過大</li><li>標記資料本身帶有主觀偏見</li><li>模型結構設計不當</li><li>特徵數量設定過多</li></ol><details><summary>看答案與解析</summary><div class="ans"><b>答案：（B）標記資料本身帶有主觀偏見</b><br><b>核心觀念：</b>標籤偏差指的是標註過程本身帶進了主觀判斷或群體成見，使標籤系統性地偏離真實情況；模型忠實學習這些標籤後，就把偏見一併複製下來。<br><b>本題判斷：</b>要判斷偏差的來源是資料標註、資料量，還是模型設計。</div></details></div><div class="q"><div class="meta">第 2 題｜出處：iPAS 官方公告試題 114年第二梯次 第 28 題（I-114-2-L23-Q28）</div><div style="white-space:pre-wrap">一家零售電商公司希望建立顧客流失預測模型，用以判斷哪些會員可能在三個月內不再消費。團隊以去年會員資料進行訓練，並僅採用「曾經購買三次以上」的活躍顧客紀錄作為樣本。模型上線後，對整體會員進行預測時，發現模型對於新註冊會員與低消費會員的預測準確率明顯偏低。下列何者為造成此現象最可能的原因？</div><ol><li>特徵設計未排除與會員忠誠度高度相關的變數，導致特徵偏差（Feature Bias）</li><li>標記（Label）由人工標註，導致標籤偏差（Label Bias）</li><li>訓練樣本僅涵蓋高活躍顧客，造成取樣偏差（Sampling Bias）</li><li>模型未進行超參數調整，導致過擬合（Overfitting）</li></ol><details><summary>看答案與解析</summary><div class="ans"><b>答案：（C）訓練樣本僅涵蓋高活躍顧客，造成取樣偏差（Sampling Bias）</b><br><b>核心觀念：</b>取樣偏差指訓練樣本的抽取方式使其無法代表實際要預測的母體；模型只學過某一類族群，遇到訓練時未曾出現的族群自然表現不佳。<br><b>本題判斷：</b>題目明說訓練樣本只取「曾購買三次以上」的活躍顧客，預測對象卻是全體會員。</div></details></div><div class="q"><div class="meta">第 3 題｜出處：iPAS 官方公告試題 115年第一次 第 38 題（I-115-1-L23-Q38）</div><div style="white-space:pre-wrap">某公司導入 AI 履歷篩選系統，用於自動決定是否進入面試。模型對男性應徵者的面試通過率為 55%，對女性應徵者為 30%。在其他條件不變的情況下，工程師需評估模型是否符合統計均等（Statistical Parity ）的公平性定義。下列何者最正確？</div><ol><li>符合統計均等，因為模型未使用性別作為輸入特徵</li><li>符合統計均等，因為兩個族群皆有部分應徵者被錄取</li><li>不符合統計均等，因為不同群體的正向決策比例（通過率）存在明顯差異</li><li>不符合統計均等，因為女性族群的預測準確率較低</li></ol><details><summary>看答案與解析</summary><div class="ans"><b>答案：（C）不符合統計均等，因為不同群體的正向決策比例（通過率）存在明顯差異</b><br><b>核心觀念：</b>統計均等要求不同群體獲得正向決策的比例相近；它只看結果比例，不管模型有沒有把敏感屬性當成輸入，也不看預測正確與否。<br><b>本題判斷：</b>題目給的兩個通過率是 55% 與 30%，差距明顯。</div></details></div><div class="q"><div class="meta">第 4 題｜出處：iPAS 官方公告試題 115年第一次 第 39 題（I-115-1-L23-Q39）</div><div style="white-space:pre-wrap">某銀行信貸模型上線後稽核發現，女性申請者中「實際具有還款能力卻被模型拒絕」 的比例顯著高於男性 ， 但法務限制不允許在推論階段使用性別欄位調整輸出 。下列去偏策略何者在此限制下仍可執行？</div><ol><li>訓練中 （In-processing） ：在損失函數加入公平性懲罰項，降低不同群體的錯誤拒絕比例差異</li><li>前處理（Pre-processing） ：僅於訓練資料進行重新採樣，無法直接修正既有模型在推論階段的偏誤</li><li>後處理 （Post-processing） ：依性別分組調整決策門檻，使不同群體的錯誤拒絕比例一致</li><li>改用人口統計均等指標（Demographic Parity） ，錯誤拒絕比例差異將自動消失</li></ol><details><summary>看答案與解析</summary><div class="ans"><b>答案：（A）訓練中 （In-processing） ：在損失函數加入公平性懲罰項，降低不同群體的錯誤拒絕比例差異</b><br><b>核心觀念：</b>訓練中去偏是在損失函數加入公平性懲罰，讓模型在學習階段就同時最小化預測誤差與群體之間的差距；模型一旦訓練完成，推論時完全不需要再取用敏感欄位。<br><b>本題判斷：</b>題目的限制是「推論階段不得使用性別欄位」，但訓練階段可以使用敏感屬性來計算公平性指標。</div></details></div><div class="q"><div class="meta">第 5 題｜出處：iPAS 官方公告試題 115年第二次 第 37 題（I-115-2-L23-Q37）</div><div style="white-space:pre-wrap">某職訓媒合平台以 AI 模型評分，並依固定分類閾值推薦學員給合作廠商。群體甲200人中有80 人獲推薦，群體乙100人中有 40人獲推薦；在實際符合資格的學員中，甲有75%獲推薦，乙僅 50%。若依據「統計均等（Statistical Parity）」與「均等機會（Equal Opportunity）」兩項公平性指標，下列結論何者最合理？</div><ol><li>符合均等機會，但不符合統計均等</li><li>符合統計均等，但不符合均等機會</li><li>兩項指標皆符合，因兩群體的整體獲推薦比例相同</li><li>不符合統計均等，因甲獲推薦的人數為乙的兩倍</li></ol><details><summary>看答案與解析</summary><div class="ans"><b>答案：（B）符合統計均等，但不符合均等機會</b><br><b>核心觀念：</b>統計均等要求各群體的獲推薦比例相同；均等機會要求「實際符合資格者」中各群體的獲推薦比例（真陽率）相同。<br><b>本題判斷：</b>甲 80÷200＝40%，乙 40÷100＝40%，統計均等成立；符合資格者中甲 75%、乙 50%，均等機會不成立。</div></details></div><div class="q"><div class="meta">第 6 題｜出處：iPAS 官方公告試題 115年第二次 第 38 題（I-115-2-L23-Q38）</div><div style="white-space:pre-wrap">某招募模型整體準確率達標，稽核發現不同年齡群的漏判率（False Negative Rate, FNR）估計不同，其中一群僅有 12筆實際正例。團隊要判斷差異是否值得採取改善措施，下列分析何者最合適？</div><ol><li>比較各群漏判率，差距超過預設容忍值（Tolerance Threshold）就啟動改善</li><li>對各群漏判率做顯著性檢定，未達顯著就不需改善</li><li>計算各群漏判率的信賴區間（Confidence Interval），再對照可接受的差距決定下一步</li><li>分別計算各年齡群的 AUC，數值相近就代表沒有差異</li></ol><details><summary>看答案與解析</summary><div class="ans"><b>答案：（C）計算各群漏判率的信賴區間（Confidence Interval），再對照可接受的差距決定下一步</b><br><b>核心觀念：</b>樣本數很少時，比率估計的不確定性很大；用信賴區間呈現估計範圍，再對照可接受的差距決定是否改善，比只看點估計或顯著性更可靠。<br><b>本題判斷：</b>其中一群只有 12 筆正例，漏判率的估計非常不穩定，要先了解估計的不確定範圍。</div></details></div><div class="q"><div class="meta">第 7 題｜出處：iPAS 官方公告試題 115年第二次 第 39 題（I-115-2-L23-Q39）</div><div style="white-space:pre-wrap">某人才媒合團隊已建立並驗證因果圖模型，顯示敏感屬性會影響求職者的受訓機會，而受訓機會又會影響系統的推薦結果。稽核人員欲依此因果模型檢驗推薦模型是否符合反事實公平性（Counterfactual Fairness）。下列檢驗方式何者最合適？</div><ol><li>將個體的敏感屬性替換為另一數值，其餘特徵欄位維持原值，比較推薦結果是否改變</li><li>固定個體背景因素，依因果模型介入敏感屬性並重新推估受訓機會，再比較推薦結果是否改變</li><li>比較不同敏感屬性群體的總體推薦比例，若通過 Four-Fifths Rule（80% Rule）即視為符合公平性要求</li><li>直接移除敏感屬性欄位後重新訓練模型，再比較移除前後各群體的推薦準確率差異</li></ol><details><summary>看答案與解析</summary><div class="ans"><b>答案：（B）固定個體背景因素，依因果模型介入敏感屬性並重新推估受訓機會，再比較推薦結果是否改變</b><br><b>核心觀念：</b>反事實公平性問的是：如果同一個人只有敏感屬性不同，結果會不會改變；要依因果模型連帶推估受影響的變數，而不是只換掉一個欄位。<br><b>本題判斷：</b>敏感屬性會影響受訓機會，所以改變敏感屬性時，受訓機會也要依因果模型重新推估。</div></details></div></div>
+</section>
+
+<p class="foot">本講義非 iPAS 官方教材。章節內容整理自經濟部產業發展署 iPAS《AI 應用規劃師（中級）學習指引》科目三，以及《中級學習指引勘誤表 1150410》（檔案位於 2_模擬考測試工具/sources/official）。考古題取自 2_模擬考測試工具/data/questions.json 所收錄的官方公告試題（共 7 題）；題目解析為本工具第 3 版解析，不是官方解析。標示「補充」的段落是依官方評鑑內容範圍與考古題考點整理，不是學習指引原文。考試規則以官方公告為準。</p>
+</div><script>
+function setAll(open){document.querySelectorAll('details').forEach(d=>d.open=open)}
+window.addEventListener('beforeprint',()=>setAll(true));
+// 手動存檔點：按小節旁的「📌 存檔」記下位置，按上方「⏩ 跳到上次看到的地方」回來。
+// 只存在這台電腦、這個瀏覽器（localStorage）；換電腦或清除瀏覽器資料會不見。
+const BM_KEY='ipas-handout-bookmark-mid-L23-6.2';
+function bmGet(){try{return JSON.parse(localStorage.getItem(BM_KEY))}catch(e){return null}}
+function bmShow(){
+  const b=bmGet(),btn=document.getElementById('resume');
+  document.querySelectorAll('.bm').forEach(x=>{const on=b&&x.dataset.id===b.id;x.classList.toggle('on',!!on);x.textContent=on?'📍 上次看到這裡':'📌 存檔'});
+  if(b&&document.getElementById(b.id)){btn.disabled=false;btn.textContent='⏩ 跳到上次看到的地方：'+b.label+'（'+b.time+'）'}
+  else{btn.disabled=true;btn.textContent='⏩ 跳到上次看到的地方（還沒有存檔）'}
+}
+function bmSave(id){
+  const h=document.getElementById(id),label=h.firstChild.textContent.trim(),d=new Date(),p=n=>String(n).padStart(2,'0');
+  try{localStorage.setItem(BM_KEY,JSON.stringify({id,label,time:(d.getMonth()+1)+'/'+d.getDate()+' '+p(d.getHours())+':'+p(d.getMinutes())}))}
+  catch(e){alert('這個瀏覽器不能存檔（可能是隱私模式）。');return}
+  bmShow();
+}
+function bmJump(){const b=bmGet(),h=b&&document.getElementById(b.id);if(h)h.scrollIntoView({behavior:'smooth'})}
+document.addEventListener('click',e=>{if(e.target.classList.contains('bm'))bmSave(e.target.dataset.id)});
+bmShow();
+</script></body></html>
