@@ -91,15 +91,15 @@ window.RPG = {
       { id: "the_world", icon: "⏱️", name: "世界(THE WORLD)", price: 500, effect: "time", seconds: 5, desc: "輸送帶普通關卡專用。一場關卡只能使用一次，效果到關卡結束。每題時間 ＋5 秒。" },
       // 裝備：effect "equip"，slot 是部位（hand＝手部、body＝身體），每個部位一件；只在道具屋賣，打贏館主不會掉落。
       //   atk＝攻擊力加成、hp＝HP 上限加成、regen＝每回合（每答完一題）回復的 HP
-      { id: "excalibur", icon: "🗡️", name: "石中劍", price: 3000, effect: "equip", slot: "hand", atk: 30, desc: "裝備用。攻擊力 ＋30。" },
-      { id: "mastersword", icon: "🗡️", name: "大師之劍", price: 5000, effect: "equip", slot: "hand", atk: 50, desc: "裝備用。攻擊力 ＋50。" },
-      { id: "longinus", icon: "🔱", name: "朗基努斯之槍", price: 2000, effect: "equip", slot: "hand", atk: 20, desc: "裝備道具。攻擊力 ＋20。" },
-      { id: "chickenknife", icon: "🗡️", name: "小雞刀", price: 1000, effect: "equip", slot: "hand", atk: 10, desc: "裝備道具。攻擊力 ＋10。" },
+      { id: "excalibur", icon: "🗡️", name: "石中劍", price: 3000, effect: "equip", slot: "hand", atk: 30, desc: "手部裝備。攻擊力 ＋30。" },
+      { id: "mastersword", icon: "🗡️", name: "大師之劍", price: 5000, effect: "equip", slot: "hand", atk: 50, desc: "手部裝備。攻擊力 ＋50。" },
+      { id: "longinus", icon: "🔱", name: "朗基努斯之槍", price: 2000, effect: "equip", slot: "hand", atk: 20, desc: "手部裝備。攻擊力 ＋20。" },
+      { id: "chickenknife", icon: "🗡️", name: "小雞刀", price: 1000, effect: "equip", slot: "hand", atk: 10, desc: "手部裝備。攻擊力 ＋10。" },
       // ult＝奧義：這件裝備在身上時，道館戰（含冠軍戰）連續答對 streak 題就發動，傷害 atk 而且一定打倒對手；line＝過場台詞、img＝過場用的圖
-      { id: "hokuto", icon: "📕", name: "秘笈 北斗神拳", price: 5000, effect: "equip", slot: "hand", atk: 0, ult: { streak: 7, atk: 1000, name: "無想轉生", line: "北斗神拳奧義!!無想轉生!!", img: "player_musou.webp" }, desc: "裝備用。攻擊力 ＋0。道館戰中連續答對 7 題，發動奧義「無想轉生」：攻擊力 1000，強制獲勝。答錯或防禦會重新計算。" },
-      { id: "vest", icon: "🦺", name: "防彈衣", price: 2000, effect: "equip", slot: "body", hp: 100, desc: "裝備用。HP ＋100。" },
-      { id: "studentcloth", icon: "🦺", name: "學生服", price: 1000, effect: "equip", slot: "body", hp: 50, desc: "裝備用。HP ＋50。" },
-      { id: "stone_mask", icon: "🗿", name: "石假面", price: 4000, effect: "equip", slot: "body", hp: 50, regen: 15, desc: "裝備用。HP ＋50，每回合回復 15 點 HP。" }
+      { id: "hokuto", icon: "📕", name: "秘笈 北斗神拳", price: 5000, effect: "equip", slot: "hand", atk: 0, ult: { streak: 7, atk: 1000, name: "無想轉生", line: "北斗神拳奧義!!無想轉生!!", img: "player_musou.webp" }, desc: "手部裝備。攻擊力 ＋0。道館戰中連續答對 7 題，發動奧義「無想轉生」：攻擊力 1000，強制獲勝。答錯或防禦會重新計算。" },
+      { id: "vest", icon: "🦺", name: "防彈衣", price: 2000, effect: "equip", slot: "body", hp: 100, desc: "身體裝備。HP ＋100。" },
+      { id: "studentcloth", icon: "🦺", name: "學生服", price: 1000, effect: "equip", slot: "body", hp: 50, desc: "身體裝備。HP ＋50。" },
+      { id: "stone_mask", icon: "🗿", name: "石假面", price: 4000, effect: "equip", slot: "body", hp: 50, regen: 15, desc: "身體裝備。HP ＋50，每回合回復 15 點 HP。" }
     ]
   },
 

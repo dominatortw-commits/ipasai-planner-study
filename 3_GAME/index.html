@@ -932,7 +932,7 @@ function bag(msg = "") {
   <div class="status"><div class="grow"><b>${esc(SAVE.name)}</b> 的背包・共 ${ids.reduce((n, id) => n + SAVE.items[id], 0)} 個道具</div><span>❤️ ${S.hp}　⚔️ ${S.atk}${S.regen ? `　🔄 每回合 +${S.regen}` : ""}</span><span>💰 <b>${SAVE.money}</b> ${esc(C)}</span></div>
   ${msg ? `<div class="fb info">${msg}</div>` : ""}
   <p>🛡️ 裝備中：${Object.keys(RPG.shop.slots).map(sl => `${esc(slotName(sl))}：${inSlot(sl) ? `${esc(info(inSlot(sl)).icon)} ${esc(info(inSlot(sl)).name)}` : "無"}`).join("　")}</p>
-  ${ids.length ? `<div class="menu">${ids.map(id => { const it = info(id); return `<div class="tile shop-item"><b>${esc(it.icon || "🎁")} ${esc(it.name)} ${it.unlimited ? "∞" : "×" + SAVE.items[id]}${eq.includes(id) ? "（裝備中）" : ""}</b><small>${it.effect === "equip" ? `【${esc(slotName(it.slot))}】` : ""}${esc(it.desc)}</small>${btn(id)}</div>`; }).join("")}</div>`
+  ${ids.length ? `<div class="menu">${ids.map(id => { const it = info(id); return `<div class="tile shop-item"><b>${esc(it.icon || "🎁")} ${esc(it.name)} ${it.unlimited ? "∞" : "×" + SAVE.items[id]}${eq.includes(id) ? "（裝備中）" : ""}</b><small>${esc(it.desc)}</small>${btn(id)}</div>`; }).join("")}</div>`
     : '<p class="muted">背包是空的。到 🏪 道具屋買點東西吧！</p>'}
   <div class="row"><button id="toshop">🏪 去道具屋</button><button id="back">回地圖</button></div>`;
   app.querySelectorAll("[data-equip]").forEach(b => b.onclick = () => {
